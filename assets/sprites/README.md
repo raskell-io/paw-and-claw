@@ -54,25 +54,25 @@ manifest (`check` enforces this).
 |---|---|---|---|---|---|---|---|
 | scout | Militia | Cheap infantry with a sword (Northern: an axe), captures | tanuki | hedgehog | raccoon | meerkat | mole |
 | archer | Bowmen | Unarmored light foot artillery, range 2-3 | red panda | stoat | squirrel | mongoose | shrew |
-| shocktrooper | Halberdier | Anti-armor infantry, halberd held level | snow monkey | badger | opossum | hyena | stag beetle |
-| recon | Outrider | Fast scout | fox on sika deer | stoat on hare | coyote on pronghorn | meerkat on cheetah | mole on centipede |
-| ironclad | Charger | Main war-beast | boar | brown bear | armadillo | warthog | rhino beetle |
-| juggernaut | Warbeast | Heavy war-beast | water buffalo | elk | bison | rhinoceros | soldier ant |
-| behemoth | Colossus | Strongest ground unit | pagoda tortoise | mammoth fortress | watchtower tortoise | war elephant | armored earthworm |
+| shocktrooper | Halberdier | Anti-armor infantry, halberd held level | snow monkey | badger | opossum | hyena | naked mole rat |
+| recon | Outrider | Fast scout | fox on sika deer | stoat on hare | coyote on pronghorn | meerkat on cheetah | shrew on ferret |
+| ironclad | Charger | Main war-beast | tanuki on boar | stoat on brown bear | armadillo | meerkat on warthog | mole on pangolin |
+| juggernaut | Warbeast | Heavy war-beast | water buffalo | elk | bison | rhinoceros | mole on anteater |
+| behemoth | Colossus | Strongest ground unit | pagoda tortoise | mammoth fortress | watchtower tortoise | war elephant | giant pangolin tower |
 | flak | Hawkbane | Anti-air slinger on a mount | crane on sika deer | hedgehog on reindeer | raccoon on pronghorn | meerkat on zebra | skunk on shrew |
 | siege | Catapult | Indirect fire, short | red panda | badger | opossum | hyena | mole rat |
-| barrage | Trebuchet | Indirect fire, long | snow monkey | brown bear | coyote | baboon | scorpion |
+| barrage | Trebuchet | Indirect fire, long | snow monkey | brown bear | coyote | baboon | moles |
 | stinger | Skylance | Long-range anti-air | fox | fox | raccoon | meerkat | mole |
-| carrier | Caravan | Foot transport | buffalo cart | reindeer sledge | mule wagon | zebra cart | millipede |
+| carrier | Caravan | Foot transport | buffalo cart | reindeer sledge | mule wagon | zebra cart | aardvark wagon |
 | supplier | Supply Cart | Resupply | tanuki | badger | squirrel | warthog | mole rat |
-| ferrier | Skyferry | Air transport | crane | swan | condor | marabou stork | cave moth |
-| skywing | Hawk Rider | Air-to-ground | monkey on kite | stoat on goshawk | raccoon on hawk | meerkat on eagle | mole on scarab |
-| raptor | Sky Knight | Air superiority | fox on pheasant | fox on snowy owl | coyote on eagle | lion on eagle | beetle on hornet |
-| talon | Bombardier | Bomber | tanuki on owl | badger on raven | opossum on vulture | hyena on vulture | mole rat on bat |
-| barge | Raft | Naval transport | bamboo raft | log raft | log raft | reed raft | fungus raft |
-| frigate | Galley | Anti-air/anti-diver ship | war junk | longship | keelboat | sun galley | bone galley |
-| lurker | Diver | Submerged ambusher | otter | seal | beaver | crocodile | diving beetle |
-| dreadnought | Flagship | Naval bombardment | atakebune | dragon longship | river fort | sun warship | leviathan |
+| ferrier | Skyferry | Air transport | crane | swan | condor | marabou stork | bat with basket |
+| skywing | Hawk Rider | Air-to-ground | monkey on kite | stoat on goshawk | raccoon on hawk | meerkat on eagle | shrew on bat |
+| raptor | Sky Knight | Air superiority | fox on pheasant | fox on snowy owl | coyote on eagle | lion on eagle | mole on bat |
+| talon | Bombardier | Bomber | tanuki on owl | badger on raven | opossum on vulture | hyena on vulture | skunk on bat |
+| barge | Raft | Naval transport | bamboo raft | log raft | log raft | reed raft | wooden barge |
+| frigate | Galley | Anti-air/anti-diver ship | war junk | longship | keelboat | sun galley | dark wooden galley |
+| lurker | Diver | Submerged ambusher | otter | seal | beaver | crocodile | water shrew in covered boat |
+| dreadnought | Flagship | Naval bombardment | atakebune | dragon longship | river fort | sun warship | iron-prow wooden warship |
 
 The full subjects live in the manifest. This table is a summary.
 
@@ -84,21 +84,27 @@ tile all have the same pixel size, and one sprite spans one tile.
 | Kind | Canvas | View | Background | Path |
 |---|---|---|---|---|
 | Unit map sprites | 32×32 | low top-down, facing right | transparent | `units/{faction}/{id}.png` |
-| Unit battle sprites | 64×64 | low top-down, facing right | transparent | `battle/{faction}/{id}.png` |
+| Unit battle sprites | 64×64 | side view, facing right | transparent | `battle/{faction}/{id}.png` |
 | Terrain tiles | 32×32 | top-down, seamless | opaque | `terrain/tiles/{id}.png` |
 | Terrain features | 32×32 | low top-down | transparent | `terrain/features/{id}.png` |
 | Commander portraits | 64×64 | head and shoulders | `#4E321C` | `portraits/{id}.png` |
 
 Battle sprites are shown in the battle scenes (`ui/battle_scene.rs`); a unit
-without one falls back to its map sprite. Like the map units, one Western roster
-is generated (`originals/battle/western/`, raw sheet `originals/battle/western-sheet.png`)
-and `team_colors.py` builds every army's version into `battle/{faction}/` as a
-2-frame idle strip; `originals/battle/northern/scout.png` is the Northern axe
-militia. They were made with **Pro Flash** at 64×64, Remove background on, with
-the right-facing Western battle anchor as style image (all "Copy from style image"
-boxes on), described as "{Name} battle sprite. A detailed pixel art battle
-sprite for Advance Wars Dual Strike style battle scenes, full body in side view,
-facing right: {subject}. Large flat team cloth in bright pure green …".
+without one falls back to its map sprite. Each faction has its own 21 map and
+21 battle originals in `originals/{units|battle}/{faction}/`. The builder makes
+two-frame idle strips in `units/{faction}/` and `battle/{faction}/`.
+
+The Northern, Southern, Eastern and Nether rosters were completed on
+2026-11-21: 166 new originals, retaining the existing Western roster and
+Northern axe Militia. They use **Pro Flash**, native 32×32 or 64×64 canvases,
+transparent backgrounds and the faction's Militia as the initial style reference
+(all "Copy from style image" options on). Southern, Eastern and Nether's
+Militia references were derived from Western's established pixel style.
+Selected corrections use another approved unit of the same kind as a reference
+to keep wide wagons and ships completely inside the canvas.
+`originals/{faction}-generation.json` records prompts, source hashes and usage.
+These are distinct unit designs with procedural idle frames; authored walk
+and attack animations remain a separate task below.
 
 ### PixelLab settings
 
@@ -106,20 +112,21 @@ Each style in the manifest has a `pixellab` block with the settings that
 worked, and `prompts` prints them with every prompt.
 
 **Team colors (palette swap).** As in Advance Wars, armies are told apart by
-color. `python3 tools/sprites/team_colors.py` builds every army's map units
-from the raw Western roster in `originals/units/western/`: the green team cloth
-is repainted in the army's color (`factions.ron`), the unit is stood on the
-ground and given its idle sheet. Western is recolored too, so all five read the
-same way. Re-run it after adding or regenerating a Western unit.
+color. `python3 tools/sprites/team_colors.py` builds each army's map and battle
+units from its raw originals: the green team cloth is repainted in the army's
+color (`factions.ron`), the unit is stood on the ground and given its idle sheet.
+Western is recolored too, so all five read the same way. Re-run the builder
+after adding or regenerating originals.
 
-For the swap to read well, the Western roster is drawn with **large, flat team
+For the swap to read well, every roster is drawn with **large, flat team
 cloth in one bright pure green**: tabards and cloaks for walkers, saddle
 blankets and caparisons for mounts, canvas tops, banners and sails for wagons,
 siege engines and boats. Put that in every unit prompt ("wearing a large bright
 pure green tabard; the bright green cloth covers most of the body"). Any other
-green in a design would be recolored too, so avoid it. When an army
-gets its own generated roster (its own animals), drop it from `--factions` so
-its sprites aren't overwritten.
+green in a design would be recolored too, so avoid it. Each army's own original
+in `originals/{units|battle}/{faction}/{id}.png` takes precedence over the
+Western fallback. Rebuild the army with `--factions northern` after adding
+reviewed Northern originals; its distinct designs are preserved.
 
 **Buildings** are a woodland army's field camp: command tent (HQ), forge tent
 (workshop), lookout on stilts (outpost), supply depot (storehouse), jetty and
@@ -310,17 +317,56 @@ manifest and `assets/data/units.ron`. `check` reports any mismatch.
 
 ### 2. Lock the style with anchor sprites
 
-Consistency across about 130 sprites is the hard part. Before batch work:
+Consistency across 210 unit images is the hard part. Before batch work:
 
 1. For each faction, generate one **anchor** unit (Militia is a good choice)
    in both sizes from its prompts. Iterate until it's right.
 2. Generate every other sprite for that faction with the anchor as the
    **style reference** (PixelLab's Pro model takes a style image; with Pixen,
    use the anchor as the init image).
-3. Keep the approved anchors as `assets/sprites/anchors/{faction}-map.png` and
-   `{faction}-battle.png`, so a later regeneration uses the same reference.
+3. Keep the approved anchors as `originals/units/{faction}/scout.png` and
+   `originals/battle/{faction}/scout.png`. These are the reference paths used
+   by the API queue; `anchors/` also contains earlier style experiments.
 
 ### 3. Generate
+
+For a faction that currently has recolored placeholders, export its missing
+**originals**, rather than relying on runtime-file presence:
+
+```sh
+python3 tools/sprites/pixellab_queue.py /private/tmp/paw-northern --roster northern
+```
+
+This writes an offline `queue.json`, one Pro Flash request per image, and
+`prompts.md` for browser use. It uses that faction's original Militia in each
+size as the reference, puts Bowmen first, and skips originals already saved.
+Each prompt uses the manifest's animal and faction styling, with green team
+cloth for recoloring. For a new faction, add `--anchors` to export just its
+two Militia references, using Western's established pixel style. Review and
+save those originals before exporting the remaining roster.
+
+Submit through the secure store after checking the live cost and balance:
+
+```sh
+secret run PIXELLAB_API_KEY=pixellab-api-key -- python3 tools/sprites/pixellab_client.py /private/tmp/paw-northern --name units-northern-archer
+```
+
+The client saves job receipts and downloads to `candidates/`. Repeat the same
+command to resume a job; it does not submit it again. After reviewing the first
+image, `--all --jobs 3` submits the rest. A request with an uncertain submission
+outcome stops for inspection. Keep requests and receipts unchanged; put any
+confirmed retry or art correction in a new queue directory.
+
+```sh
+python3 tools/sprites/roster_review.py /private/tmp/northern-review.html --faction northern --candidates /private/tmp/paw-northern/candidates
+```
+
+This creates a contact sheet and an HTML board with native-size, mirrored and
+idle previews in faction colors. Save approved downloads to their queue's
+`raw` paths, then run `python3 tools/sprites/team_colors.py --factions northern`
+and check the roster and combat in the game. Preserve prompts, reference and
+image hashes, and actual generation usage in `originals/{faction}-generation.json`;
+keep account download URLs and credentials out of the repository.
 
 Print the prompts you need, with target path and size:
 
@@ -389,9 +435,9 @@ manifest and this README in the same commit so the set can be regenerated.
 
 - **Licensing:** check the generator's terms for commercial use and output
   ownership before shipping. Steam requires disclosing AI-generated content.
-- **Faction colors:** the sprite palettes are the art palette from
-  `prompts/palette.md`. The UI's faction colors come from
-  `assets/data/factions.ron`. Western differs (bright green in the UI, sage in
-  the art); align them once the sprites exist.
+- **Faction colors:** runtime unit cloth and UI colors come from
+  `assets/data/factions.ron`: Western red-orange, Northern blue, Southern
+  green, Eastern yellow and Nether dark violet. The green in raw unit art is
+  a recoloring mask; fur, armor and other materials keep their own palettes.
 - `prompts/` keeps the original art direction and palette notes. The old
   per-unit prompt files were replaced by the manifest.

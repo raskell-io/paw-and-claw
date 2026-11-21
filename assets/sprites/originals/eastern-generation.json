@@ -1,0 +1,431 @@
+{
+  "faction": "eastern",
+  "date": "2026-11-21",
+  "provider": "PixelLab",
+  "model": "Pro Flash",
+  "new_originals": 42,
+  "generations_used": 220.0,
+  "notes": "Reviewed map and battle originals. Green team cloth is recolored by team_colors.py. Native references, prompts and raw hashes are retained; account download URLs and credentials are excluded.",
+  "images": [
+    {
+      "kind": "units",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/units/eastern/scout.png",
+      "runtime": "assets/sprites/units/eastern/scout.png",
+      "reference": "assets/sprites/originals/units/western/scout.png",
+      "reference_sha256": "87bbd9c4da66c978d3696fed91103cf936c7f17b9af9f7f4e246bb29cc78265d",
+      "prompt": "Eastern Empire Militia map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a tanuki foot soldier with a short straight sword, a small round shield and a conical straw jingasa hat. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e"
+    },
+    {
+      "kind": "battle",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/battle/eastern/scout.png",
+      "runtime": "assets/sprites/battle/eastern/scout.png",
+      "reference": "assets/sprites/originals/battle/western/scout.png",
+      "reference_sha256": "aed0540c24de0de8473bdd075f7b53b07360f3c291565cc3b62b67ae853fe000",
+      "prompt": "Eastern Empire Militia battle sprite. A detailed battle sprite, full body in side view, facing right: a tanuki foot soldier with a short straight sword, a small round shield and a conical straw jingasa hat. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0"
+    },
+    {
+      "kind": "units",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/units/eastern/archer.png",
+      "runtime": "assets/sprites/units/eastern/archer.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Bowmen map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a red panda archer in light lacquered armor drawing a tall yumi longbow, a quiver on the back. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4c7c0ac0087392568e916d6dc8af1db7932ec45cdea419b435198a0a8878ff2c"
+    },
+    {
+      "kind": "units",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/units/eastern/shocktrooper.png",
+      "runtime": "assets/sprites/units/eastern/shocktrooper.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Halberdier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "1ba142ac02a0298ecd95530e4799af4c46f30a3824afcdbf6de52786c6b0f8c4"
+    },
+    {
+      "kind": "units",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/units/eastern/recon.png",
+      "runtime": "assets/sprites/units/eastern/recon.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Outrider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a fox outrider in light armor holding a short bow while riding a sika deer at a gallop. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "9bd31e68be132b87ddd62542f30c64a8c6b00a483022d4428d6c133626b111c6"
+    },
+    {
+      "kind": "units",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/units/eastern/ironclad.png",
+      "runtime": "assets/sprites/units/eastern/ironclad.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Charger map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored wild boar war-beast in red lacquered plate barding with a small tanuki spearman rider. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "dba71e1a6b119180ba0c31aa51d29b4761928d3b13435552aa5e1990e22234ce"
+    },
+    {
+      "kind": "units",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/units/eastern/juggernaut.png",
+      "runtime": "assets/sprites/units/eastern/juggernaut.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Warbeast map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a massive water buffalo war-beast in red lacquered plates ridden by a tanuki lancer. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "089957817dfaf6f4caa45a0f358a8bd892c5971e49123d18be5549dd633311fe"
+    },
+    {
+      "kind": "units",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/units/eastern/behemoth.png",
+      "runtime": "assets/sprites/units/eastern/behemoth.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Colossus map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a giant armored tortoise carrying a small red pagoda tower on its shell, a tanuki driver on its neck and archers in the tower. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "cf1995c05bfb5ec999cef56ff3e4e3230bcb07bacd34b32c93d4d55cefc08d28"
+    },
+    {
+      "kind": "units",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/units/eastern/flak.png",
+      "runtime": "assets/sprites/units/eastern/flak.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Hawkbane map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a crane slinger riding an armored sika deer, whirling a stone sling above its head aimed at the sky. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4ae3a58ed749e464f211369bae5db43da0d353bff617a39a557ccbc929239805"
+    },
+    {
+      "kind": "units",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/units/eastern/siege.png",
+      "runtime": "assets/sprites/units/eastern/siege.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Catapult map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a red panda engineer operating a small wooden catapult loaded with a stone. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "47691b8920065f7a1869be77e6c1b56eb366111474cc60eeba19243dd652fa8e"
+    },
+    {
+      "kind": "units",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/units/eastern/barrage.png",
+      "runtime": "assets/sprites/units/eastern/barrage.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Trebuchet map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "bd44432626117f2bef2b8b100e3f57e338bf70c9c751bea077f1c7c80da3122a"
+    },
+    {
+      "kind": "units",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/units/eastern/stinger.png",
+      "runtime": "assets/sprites/units/eastern/stinger.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Skylance map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "48e40529b5241082920cce92f9915b3c959616a174ab122f6f909555a2824256"
+    },
+    {
+      "kind": "units",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/units/eastern/carrier.png",
+      "runtime": "assets/sprites/units/eastern/carrier.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Caravan map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a covered ox cart with a red lacquered canopy pulled by a water buffalo. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ce3074fbbf32bb2706fdcf3f9a216f3a4c23172470249b3dd337d0f877062d44"
+    },
+    {
+      "kind": "units",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/units/eastern/supplier.png",
+      "runtime": "assets/sprites/units/eastern/supplier.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Supply Cart map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a tanuki quartermaster pulling a handcart stacked with rice bales and sake barrels. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4e2c0d9fe7958f83a8a0c3a56288db23c6ed1af3494f998c64b4b5d6ff444c4e"
+    },
+    {
+      "kind": "units",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/units/eastern/ferrier.png",
+      "runtime": "assets/sprites/units/eastern/ferrier.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Skyferry map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a great red-crowned crane in flight carrying a woven passenger basket. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f9e22e79edc36d1e67881c5469be1d901c80a3d38bec46a9f23e3e46050182c8"
+    },
+    {
+      "kind": "units",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/units/eastern/skywing.png",
+      "runtime": "assets/sprites/units/eastern/skywing.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Hawk Rider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a snow monkey rider with a short spear flying on a black kite. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6c148a46be6fa7ee0b726446d36bd10a00045cc6bf8dec428ef7225ebd23ac0e"
+    },
+    {
+      "kind": "units",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/units/eastern/raptor.png",
+      "runtime": "assets/sprites/units/eastern/raptor.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Sky Knight map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a fox knight in lacquered armor holding a long lance while flying on a golden pheasant. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "c22f5febe596eec3d5a24bedca1579dc1d9f01f5e24ac2e1dd4e0086840b252a"
+    },
+    {
+      "kind": "units",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/units/eastern/talon.png",
+      "runtime": "assets/sprites/units/eastern/talon.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Bombardier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a tanuki bomber flying on a great horned owl, dropping a clay fire pot. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "17c21e1d0bc167c50c7c340f3f72a54e8b27902d8b9ac8de4d9db2b861202f3d"
+    },
+    {
+      "kind": "units",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/units/eastern/barge.png",
+      "runtime": "assets/sprites/units/eastern/barge.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Raft map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a bamboo raft with a small square paper sail. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "320f07a258839f54259a44ca774e4d0458b96bd44f30deeb8fca42ab9f5df3ad"
+    },
+    {
+      "kind": "units",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/units/eastern/frigate.png",
+      "runtime": "assets/sprites/units/eastern/frigate.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Galley map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a small red lacquered war junk with oars and a ribbed paper sail. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "07576d59bbbf7953655b362e216e0de3c1eb7fc1ba9beed122e3c591443a489c"
+    },
+    {
+      "kind": "units",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/units/eastern/lurker.png",
+      "runtime": "assets/sprites/units/eastern/lurker.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Diver map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an otter diver swimming at the surface with a breathing reed and a dagger. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "fb66aa5b844aff5a867bd57947d97b734df840e9e9b56bc81b6b393f7f599db5"
+    },
+    {
+      "kind": "units",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/units/eastern/dreadnought.png",
+      "runtime": "assets/sprites/units/eastern/dreadnought.png",
+      "reference": "assets/sprites/originals/units/eastern/scout.png",
+      "reference_sha256": "f6be339b79e36b182a8df5c52532078f61347d7c4e7b723ad80be1140e1e0d7e",
+      "prompt": "Eastern Empire Flagship map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a large red atakebune warship with a pagoda castle deck. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "facf537d2bd63fa9a73a3354e01df702f7c0b08311bc7d304f7ab6d48f05d75f"
+    },
+    {
+      "kind": "battle",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/battle/eastern/archer.png",
+      "runtime": "assets/sprites/battle/eastern/archer.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Bowmen battle sprite. A detailed battle sprite, full body in side view, facing right: a red panda archer in light lacquered armor drawing a tall yumi longbow, a quiver on the back. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ba0c00915fdb2cfdbd4b729c60d0ca595fa47b00fc88e519d12c086fa11751b7"
+    },
+    {
+      "kind": "battle",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/battle/eastern/shocktrooper.png",
+      "runtime": "assets/sprites/battle/eastern/shocktrooper.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Halberdier battle sprite. A detailed battle sprite, full body in side view, facing right: a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "93f82bf70214afdcebcd4d48f6daf37c4de26c0d375df3654ecef04fa4cf7a95"
+    },
+    {
+      "kind": "battle",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/battle/eastern/recon.png",
+      "runtime": "assets/sprites/battle/eastern/recon.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Outrider battle sprite. A detailed battle sprite, full body in side view, facing right: a fox outrider in light armor holding a short bow while riding a sika deer at a gallop. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "56ccfe5d20473c25b516c00cf0ea9db97de1abd994c13110aa75064769f390cf"
+    },
+    {
+      "kind": "battle",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/battle/eastern/ironclad.png",
+      "runtime": "assets/sprites/battle/eastern/ironclad.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Charger battle sprite. A detailed battle sprite, full body in side view, facing right: an armored wild boar war-beast in red lacquered plate barding with a small tanuki spearman rider. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e8575656051a463fb19f5a39060e645c532124e2d4a170fa63dfd80fca0116f4"
+    },
+    {
+      "kind": "battle",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/battle/eastern/juggernaut.png",
+      "runtime": "assets/sprites/battle/eastern/juggernaut.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Warbeast battle sprite. A detailed battle sprite, full body in side view, facing right: a massive water buffalo war-beast in red lacquered plates ridden by a tanuki lancer. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "215c13f61967d30129932b43cec63014cee84b6cca9928f6e9fbf226e20f3cf6"
+    },
+    {
+      "kind": "battle",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/battle/eastern/behemoth.png",
+      "runtime": "assets/sprites/battle/eastern/behemoth.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Colossus battle sprite. A detailed battle sprite, full body in side view, facing right: a giant armored tortoise carrying a small red pagoda tower on its shell, a tanuki driver on its neck and archers in the tower. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "0c366cdc6866093a72473fdbd396651f2e62b96ffafd4316e0359678d572f2e7"
+    },
+    {
+      "kind": "battle",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/battle/eastern/flak.png",
+      "runtime": "assets/sprites/battle/eastern/flak.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Hawkbane battle sprite. A detailed battle sprite, full body in side view, facing right: a crane slinger riding an armored sika deer, whirling a stone sling above its head aimed at the sky. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "c76f36b76dfa1918cfa7bf50900ac41564312eefb8853ab48da88cdae391b918"
+    },
+    {
+      "kind": "battle",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/battle/eastern/siege.png",
+      "runtime": "assets/sprites/battle/eastern/siege.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Catapult battle sprite. A detailed battle sprite, full body in side view, facing right: a red panda engineer operating a small wooden catapult loaded with a stone. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6e122e9723a9081dce5b9a56feb4cb2cb1747706d3a2f1b7a7b19c8246e685dd"
+    },
+    {
+      "kind": "battle",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/battle/eastern/barrage.png",
+      "runtime": "assets/sprites/battle/eastern/barrage.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Trebuchet battle sprite. A detailed battle sprite, full body in side view, facing right: a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "a6d2e72e8f412f76dbb19872847c4d4140752735373dbfd29d8161e7e521315c"
+    },
+    {
+      "kind": "battle",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/battle/eastern/stinger.png",
+      "runtime": "assets/sprites/battle/eastern/stinger.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Skylance battle sprite. A detailed battle sprite, full body in side view, facing right: an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4c862a115d90f6bce548f1e747e2ac1a67808742be51e6eb7dbe036c57de3b48"
+    },
+    {
+      "kind": "battle",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/battle/eastern/carrier.png",
+      "runtime": "assets/sprites/battle/eastern/carrier.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Caravan battle sprite. A complete small covered two-wheeled wooden cart pulled by a compact water buffalo, both facing right, full side view. Samurai-inspired red lacquered wood, one paper lantern and a subtle cherry blossom emblem. Large flat bright pure green cloth canopy and buffalo saddle cloth, no other green anywhere. Short wagon, short harness, compact buffalo: the ENTIRE cart, both wheels, canopy, horns, nose, hooves and tail fit in a 54 pixel wide silhouette with at least 4 transparent pixels of empty margin on ALL four sides. The full back edge of the cart must be visible at the left, not cropped. Crisp dark pixel outline and 3-4 tone shading, matching the style reference. Medieval woodland transport, no guns, engines or magic. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d9b6ce239892c69eca9e4856a5b497257b1303c4dda3a403fbb05fb7cecca225"
+    },
+    {
+      "kind": "battle",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/battle/eastern/supplier.png",
+      "runtime": "assets/sprites/battle/eastern/supplier.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Supply Cart battle sprite. A detailed battle sprite, full body in side view, facing right: a tanuki quartermaster pulling a handcart stacked with rice bales and sake barrels. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "b01075f8acc0c8c65b446d68ca9af8c4970a17a8b388deed10490ff0a39a1093"
+    },
+    {
+      "kind": "battle",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/battle/eastern/ferrier.png",
+      "runtime": "assets/sprites/battle/eastern/ferrier.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Skyferry battle sprite. A detailed battle sprite, full body in side view, facing right: a great red-crowned crane in flight carrying a woven passenger basket. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "93604726db5fa0a396cbefe66fda4693bb516e80d30871dcbe6b3c29c01d3ca5"
+    },
+    {
+      "kind": "battle",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/battle/eastern/skywing.png",
+      "runtime": "assets/sprites/battle/eastern/skywing.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Hawk Rider battle sprite. A detailed battle sprite, full body in side view, facing right: a snow monkey rider with a short spear flying on a black kite. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d7af48e4392d59dc87dfd767a2c09049f1ecd3aa4b121f0e06f582a4ff1a2a20"
+    },
+    {
+      "kind": "battle",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/battle/eastern/raptor.png",
+      "runtime": "assets/sprites/battle/eastern/raptor.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Sky Knight battle sprite. A detailed battle sprite, full body in side view, facing right: a fox knight in lacquered armor holding a long lance while flying on a golden pheasant. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4956f274f794f65c0eddd1d8f0d915cd36d01a5ce60d5743af109f1205167348"
+    },
+    {
+      "kind": "battle",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/battle/eastern/talon.png",
+      "runtime": "assets/sprites/battle/eastern/talon.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Bombardier battle sprite. A detailed battle sprite, full body in side view, facing right: a tanuki bomber flying on a great horned owl, dropping a clay fire pot. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "168605641da253878a18da3e9d160b935cadd083937ae2b3640325ded10162b8"
+    },
+    {
+      "kind": "battle",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/battle/eastern/barge.png",
+      "runtime": "assets/sprites/battle/eastern/barge.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Raft battle sprite. A detailed battle sprite, full body in side view, facing right: a bamboo raft with a small square paper sail. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "97c19c16e2c8704cb67ce098974daef5040fddb753d5d28ad91f74818a7f5a39"
+    },
+    {
+      "kind": "battle",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/battle/eastern/frigate.png",
+      "runtime": "assets/sprites/battle/eastern/frigate.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Galley battle sprite. A detailed battle sprite, full body in side view, facing right: a small red lacquered war junk with oars and a ribbed paper sail. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "564e3cb42e624edb6b1f780b7aa48c1fbf606e0018af40476cb8d999327f8679"
+    },
+    {
+      "kind": "battle",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/battle/eastern/lurker.png",
+      "runtime": "assets/sprites/battle/eastern/lurker.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Diver battle sprite. A detailed battle sprite, full body in side view, facing right: an otter diver swimming at the surface with a breathing reed and a dagger. samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "aaf66ba4ce5a0e4f6c77bd6ab67f5136342c53e5cfdc6aab5bc55dc8ea134c22"
+    },
+    {
+      "kind": "battle",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/battle/eastern/dreadnought.png",
+      "runtime": "assets/sprites/battle/eastern/dreadnought.png",
+      "reference": "assets/sprites/originals/battle/eastern/scout.png",
+      "reference_sha256": "c5bbaa564e099ad71f2b5e5a3b00fa65d9f56c9b2334e66388a0552b4df717a0",
+      "prompt": "Eastern Empire Flagship battle sprite. A complete compact Japanese atakebune wooden warship facing right in side view, one low red-lacquered tower, short oars and one small square bright pure green sail with a single cherry blossom emblem. One small tanuki crew member. Dark timber and iron fittings, plain medieval materials. The entire vessel must fit inside 54 pixels of width, leaving at least 4 transparent pixels on ALL sides: show the complete rear stern on the left and the complete bow on the right, all oars and mast. Compact short hull, centered, no cropping. Crisp dark pixel outline and 3-4 tone shading matching the style reference, restrained detail. Green sail and banners are a team recoloring mask; no other green. Transparent background, no water, no ground, no shadow, no text, no guns, engines or magic.",
+      "sha256": "44262ae46c6ef8220ff28678b0e5739ad9e504f2b6bd6bbe1fe1083392069c56"
+    }
+  ]
+}

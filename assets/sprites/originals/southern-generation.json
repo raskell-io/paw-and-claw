@@ -1,0 +1,431 @@
+{
+  "faction": "southern",
+  "date": "2026-11-21",
+  "provider": "PixelLab",
+  "model": "Pro Flash",
+  "new_originals": 42,
+  "generations_used": 210.0,
+  "notes": "Reviewed map and battle originals. Green team cloth is recolored by team_colors.py. Native references, prompts and raw hashes are retained; account download URLs and credentials are excluded.",
+  "images": [
+    {
+      "kind": "units",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/units/southern/scout.png",
+      "runtime": "assets/sprites/units/southern/scout.png",
+      "reference": "assets/sprites/originals/units/western/scout.png",
+      "reference_sha256": "87bbd9c4da66c978d3696fed91103cf936c7f17b9af9f7f4e246bb29cc78265d",
+      "prompt": "Southern Pride Militia map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a meerkat foot soldier with a short bronze sword and a tall hide shield. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537"
+    },
+    {
+      "kind": "battle",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/battle/southern/scout.png",
+      "runtime": "assets/sprites/battle/southern/scout.png",
+      "reference": "assets/sprites/originals/battle/western/scout.png",
+      "reference_sha256": "aed0540c24de0de8473bdd075f7b53b07360f3c291565cc3b62b67ae853fe000",
+      "prompt": "Southern Pride Militia battle sprite. A detailed battle sprite, full body in side view, facing right: a meerkat foot soldier with a short bronze sword and a tall hide shield. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772"
+    },
+    {
+      "kind": "units",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/units/southern/archer.png",
+      "runtime": "assets/sprites/units/southern/archer.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Bowmen map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a mongoose archer in a linen tunic drawing a recurve bow, a quiver on the back. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "325508c54edcbce96aacc30f4f3d9c6d5dc2e61d1fdf250b18268fc8b41c1bd6"
+    },
+    {
+      "kind": "units",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/units/southern/shocktrooper.png",
+      "runtime": "assets/sprites/units/southern/shocktrooper.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Halberdier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ee11fba27a9445adf73ece300c8e0e851c6e492ec7859abfb9c9c593afe8beae"
+    },
+    {
+      "kind": "units",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/units/southern/recon.png",
+      "runtime": "assets/sprites/units/southern/recon.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Outrider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a meerkat outrider with a light spear riding a sprinting cheetah. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "58f15ea67a1da0b701405f726fc151260e2e0ca74c9e0f89549ad63ff016e353"
+    },
+    {
+      "kind": "units",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/units/southern/ironclad.png",
+      "runtime": "assets/sprites/units/southern/ironclad.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Charger map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored warthog war-beast with bronze tusk caps and gold-trimmed barding, ridden by a meerkat spearman. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "45034fd408373af4750c8b85482a79023e875cf6c71158164b7cd52a6c297764"
+    },
+    {
+      "kind": "units",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/units/southern/juggernaut.png",
+      "runtime": "assets/sprites/units/southern/juggernaut.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Warbeast map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a rhinoceros war-beast in heavy bronze plates with a gilded horn, ridden by a hyena lancer. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "beba47773ea566b7fe7196a454728c584486730cc574b9acfbc36eaaec16830a"
+    },
+    {
+      "kind": "units",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/units/southern/behemoth.png",
+      "runtime": "assets/sprites/units/southern/behemoth.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Colossus map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a war elephant in golden armor carrying a covered howdah with sun banners, a meerkat driver on its head. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "43455768373bd9334d88b12a0ae6ac5d214c910530391e30c7cbaaf117d16dc4"
+    },
+    {
+      "kind": "units",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/units/southern/flak.png",
+      "runtime": "assets/sprites/units/southern/flak.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Hawkbane map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a meerkat slinger riding an armored zebra, whirling a stone sling above its head aimed at the sky. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8a2313b26d8381da9e934a96f542ec07c8bf8b7cbc8316f0e3b66807e2cfcf95"
+    },
+    {
+      "kind": "units",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/units/southern/siege.png",
+      "runtime": "assets/sprites/units/southern/siege.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Catapult map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a hyena engineer operating a small wooden catapult with bronze fittings. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "551a66292cc4a211aecf8cdb5df4d6e11938ba1b5d79c58b87afb661c462f123"
+    },
+    {
+      "kind": "units",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/units/southern/barrage.png",
+      "runtime": "assets/sprites/units/southern/barrage.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Trebuchet map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a baboon engineer beside a tall trebuchet with a sun banner. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "19ff8f3b53a324e7f0c5f4d461f33ee3f4e83fb5cf6f10465a9c50c121bd27a3"
+    },
+    {
+      "kind": "units",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/units/southern/stinger.png",
+      "runtime": "assets/sprites/units/southern/stinger.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Skylance map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6d944177231ce84f69a8b324080962b2fba6df61487949c1e2efca95fe4216b0"
+    },
+    {
+      "kind": "units",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/units/southern/carrier.png",
+      "runtime": "assets/sprites/units/southern/carrier.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Caravan map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a covered cart with a striped awning pulled by a zebra. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3ff7326e3bf05a70a6cfa63280724ed4d9ea4b4a0255dcfc619063af158ba26d"
+    },
+    {
+      "kind": "units",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/units/southern/supplier.png",
+      "runtime": "assets/sprites/units/southern/supplier.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Supply Cart map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a warthog quartermaster pulling a handcart of clay jars and bundled spears. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "cc895e16b0b8ebfc20d10f787d4aa255aba557c469ba3a36d8beceee1a5def5e"
+    },
+    {
+      "kind": "units",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/units/southern/ferrier.png",
+      "runtime": "assets/sprites/units/southern/ferrier.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Skyferry map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a marabou stork in flight carrying a woven passenger basket. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7aff067d2a91c5cb303a8817e5df791203ec238df3a0f9e02f1bd45a3dac6b5d"
+    },
+    {
+      "kind": "units",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/units/southern/skywing.png",
+      "runtime": "assets/sprites/units/southern/skywing.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Hawk Rider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a meerkat rider with a spear flying on a bateleur eagle. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e44b88cb14f3c656e0ba0fbd6528786c8fb43d65f317b22bd69825789ac3f87c"
+    },
+    {
+      "kind": "units",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/units/southern/raptor.png",
+      "runtime": "assets/sprites/units/southern/raptor.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Sky Knight map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a lion knight in golden armor holding a long lance while flying on a martial eagle. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "180d6af276a653d69bdf565569a48fc362a5c23b7de2607933a23d5f5c0ffb14"
+    },
+    {
+      "kind": "units",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/units/southern/talon.png",
+      "runtime": "assets/sprites/units/southern/talon.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Bombardier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a hyena bomber flying on a lappet-faced vulture, dropping a clay fire pot. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "49e795269215866540daf77e6d8ec39577077b5c633ddfd294ecc7263e74b758"
+    },
+    {
+      "kind": "units",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/units/southern/barge.png",
+      "runtime": "assets/sprites/units/southern/barge.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Raft map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a papyrus reed raft with a woven sail. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f841531c2254037c8974519890f71f76c511c2a76419437e62233dffea7d3127"
+    },
+    {
+      "kind": "units",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/units/southern/frigate.png",
+      "runtime": "assets/sprites/units/southern/frigate.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Galley map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a river galley with oars and a sun-emblem sail. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "c77f9b534d9ed81d18feccb8b21c4244dca236967ac543e9126349df3cac5474"
+    },
+    {
+      "kind": "units",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/units/southern/lurker.png",
+      "runtime": "assets/sprites/units/southern/lurker.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Diver map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a crocodile ambusher half-submerged with only eyes and back above the water. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8cdbfce3fc883dc2fde128093021f42261df479b2a55c9faf04aff5ca4396cfe"
+    },
+    {
+      "kind": "units",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/units/southern/dreadnought.png",
+      "runtime": "assets/sprites/units/southern/dreadnought.png",
+      "reference": "assets/sprites/originals/units/southern/scout.png",
+      "reference_sha256": "8eb78097655de1c88944b39d71b42592b2f5f0aff0eaa0c54019faa3c5a02537",
+      "prompt": "Southern Pride Flagship map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a great reed-and-timber warship with a golden sun sail and a catapult on deck. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7db206a5122fad6c7f71897825851237799c65d6f094c224730e566f1a750d59"
+    },
+    {
+      "kind": "battle",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/battle/southern/archer.png",
+      "runtime": "assets/sprites/battle/southern/archer.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Bowmen battle sprite. A detailed battle sprite, full body in side view, facing right: a mongoose archer in a linen tunic drawing a recurve bow, a quiver on the back. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d236897d8a2e19f82274faa28adc6042a9e0ed48e8054a5e83f030bc5c69911d"
+    },
+    {
+      "kind": "battle",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/battle/southern/shocktrooper.png",
+      "runtime": "assets/sprites/battle/southern/shocktrooper.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Halberdier battle sprite. A detailed battle sprite, full body in side view, facing right: a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5c76696fddb9cc1a3e2b88bfcc942b80ad961829dc43db0a7cd89001ae55d33b"
+    },
+    {
+      "kind": "battle",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/battle/southern/recon.png",
+      "runtime": "assets/sprites/battle/southern/recon.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Outrider battle sprite. A detailed battle sprite, full body in side view, facing right: a meerkat outrider with a light spear riding a sprinting cheetah. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text. Keep the meerkat rider and cheetah visually distinct and fully opaque with a strong dark silhouette. Compact complete animal and rider with a 3 pixel empty margin.",
+      "sha256": "adbc69107744abdf2a7c32d26d8bb0a7130a78c511420ef5be81a869db1cf578"
+    },
+    {
+      "kind": "battle",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/battle/southern/ironclad.png",
+      "runtime": "assets/sprites/battle/southern/ironclad.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Charger battle sprite. A detailed battle sprite, full body in side view, facing right: an armored warthog war-beast with bronze tusk caps and gold-trimmed barding, ridden by a meerkat spearman. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d6705beb3c392bdb5ba3c0f30747d85c736f1c70dabad4189939d56eef32986e"
+    },
+    {
+      "kind": "battle",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/battle/southern/juggernaut.png",
+      "runtime": "assets/sprites/battle/southern/juggernaut.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Warbeast battle sprite. A detailed battle sprite, full body in side view, facing right: a rhinoceros war-beast in heavy bronze plates with a gilded horn, ridden by a hyena lancer. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7ea576aeffca44f2b51892691e17c33ff5d1dcfbb1d4ec5acd7408e7a41a13c2"
+    },
+    {
+      "kind": "battle",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/battle/southern/behemoth.png",
+      "runtime": "assets/sprites/battle/southern/behemoth.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Colossus battle sprite. A detailed battle sprite, full body in side view, facing right: a war elephant in golden armor carrying a covered howdah with sun banners, a meerkat driver on its head. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7c3a4b71394ea245d3684d056662f34f0f06e24c188c702a90f9e4d73a96205d"
+    },
+    {
+      "kind": "battle",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/battle/southern/flak.png",
+      "runtime": "assets/sprites/battle/southern/flak.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Hawkbane battle sprite. A detailed battle sprite, full body in side view, facing right: a meerkat slinger riding an armored zebra, whirling a stone sling above its head aimed at the sky. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4dc0230e5e0eec99a1eec763dc7a5d99824d2ce8ce608c0be2d75e77b9c960c7"
+    },
+    {
+      "kind": "battle",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/battle/southern/siege.png",
+      "runtime": "assets/sprites/battle/southern/siege.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Catapult battle sprite. A detailed battle sprite, full body in side view, facing right: a hyena engineer operating a small wooden catapult with bronze fittings. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f2d88681335d9f1bcd44f67f0144e4c0717a082a9242a65e355b690cff4df644"
+    },
+    {
+      "kind": "battle",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/battle/southern/barrage.png",
+      "runtime": "assets/sprites/battle/southern/barrage.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Trebuchet battle sprite. A detailed battle sprite, full body in side view, facing right: a baboon engineer beside a tall trebuchet with a sun banner. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "39aa58e7195cfa5f854ca97b169cac24823eb6a5e467f1a85cf41af02a21ed62"
+    },
+    {
+      "kind": "battle",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/battle/southern/stinger.png",
+      "runtime": "assets/sprites/battle/southern/stinger.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Skylance battle sprite. A detailed battle sprite, full body in side view, facing right: an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "251c45a503efbfb048fbec194b25f66082a14177ccd9d1cda1d4df59022e17a4"
+    },
+    {
+      "kind": "battle",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/battle/southern/carrier.png",
+      "runtime": "assets/sprites/battle/southern/carrier.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Caravan battle sprite. A detailed battle sprite, full body in side view, facing right: a covered cart with a striped awning pulled by a zebra. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "64a6ac1144999dfbb65b197e98411ea90be594995c408326dea6a6c205e070c3"
+    },
+    {
+      "kind": "battle",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/battle/southern/supplier.png",
+      "runtime": "assets/sprites/battle/southern/supplier.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Supply Cart battle sprite. A detailed battle sprite, full body in side view, facing right: a warthog quartermaster pulling a handcart of clay jars and bundled spears. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3424a9f87cc4cd961613bb47f0f7a92ff3afb5622cd34f7a785cce73994443ac"
+    },
+    {
+      "kind": "battle",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/battle/southern/ferrier.png",
+      "runtime": "assets/sprites/battle/southern/ferrier.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Skyferry battle sprite. A detailed battle sprite, full body in side view, facing right: a marabou stork in flight carrying a woven passenger basket. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "53cdfb6247adc60be00a68dc020e1958b2a1190e3b799449d24ff20fbe1468bc"
+    },
+    {
+      "kind": "battle",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/battle/southern/skywing.png",
+      "runtime": "assets/sprites/battle/southern/skywing.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Hawk Rider battle sprite. A detailed battle sprite, full body in side view, facing right: a meerkat rider with a spear flying on a bateleur eagle. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "39075427a4616cd9341b403201f973d1fcc58e18d2ab0da93cb871c8286d4893"
+    },
+    {
+      "kind": "battle",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/battle/southern/raptor.png",
+      "runtime": "assets/sprites/battle/southern/raptor.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Sky Knight battle sprite. A detailed battle sprite, full body in side view, facing right: a lion knight in golden armor holding a long lance while flying on a martial eagle. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "aef5dff52a56d140bc2fcb7447da6550bf110e02a2fd1e10cb5c356b0eb0336a"
+    },
+    {
+      "kind": "battle",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/battle/southern/talon.png",
+      "runtime": "assets/sprites/battle/southern/talon.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Bombardier battle sprite. A detailed battle sprite, full body in side view, facing right: a hyena bomber flying on a lappet-faced vulture, dropping a clay fire pot. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e4b46f9f7667f3c316c8dcf35d0472b6bf703321bf48a94edfb013af18cfcbfa"
+    },
+    {
+      "kind": "battle",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/battle/southern/barge.png",
+      "runtime": "assets/sprites/battle/southern/barge.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Raft battle sprite. A detailed battle sprite, full body in side view, facing right: a papyrus reed raft with a woven sail. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "05175988fbd7b470af7c6820a7e78b4d753d401ac1b80650205f8652f7fb7b35"
+    },
+    {
+      "kind": "battle",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/battle/southern/frigate.png",
+      "runtime": "assets/sprites/battle/southern/frigate.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Galley battle sprite. A detailed battle sprite, full body in side view, facing right: a river galley with oars and a sun-emblem sail. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5924a6f8df1611cc9e19efd3d0c6dc101f6f05e97316ddb2f9ae684eb1299d0e"
+    },
+    {
+      "kind": "battle",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/battle/southern/lurker.png",
+      "runtime": "assets/sprites/battle/southern/lurker.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Diver battle sprite. A detailed battle sprite, full body in side view, facing right: a crocodile ambusher half-submerged with only eyes and back above the water. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5415280b9b873f5e21b98a3154b5486c8a15003fa7c5bfbef26113718b53e27d"
+    },
+    {
+      "kind": "battle",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/battle/southern/dreadnought.png",
+      "runtime": "assets/sprites/battle/southern/dreadnought.png",
+      "reference": "assets/sprites/originals/battle/southern/scout.png",
+      "reference_sha256": "6333dd1e7ad290c51ee7ada5ffe102109600f184679529bd33d88b80abf62772",
+      "prompt": "Southern Pride Flagship battle sprite. A detailed battle sprite, full body in side view, facing right: a great reed-and-timber warship with a golden sun sail and a catapult on deck. regal bronze armor with gold trim, sun emblems and savanna motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "949ab005531ad3fca364c4d87363cdeab9228a7c667e9c1ea9582ee6061bcf3a"
+    }
+  ]
+}

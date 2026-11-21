@@ -1,0 +1,411 @@
+{
+  "faction": "northern",
+  "date": "2026-11-21",
+  "provider": "PixelLab",
+  "model": "Pro Flash",
+  "new_originals": 40,
+  "generations_used": 210,
+  "notes": "Existing axe Militia retained. Galley map and Caravan battle each regenerated once after visual review. Raw green cloth is recolored by team_colors.py.",
+  "images": [
+    {
+      "kind": "units",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/units/northern/archer.png",
+      "runtime": "assets/sprites/units/northern/archer.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Bowmen map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a stoat archer in a fur-lined hood drawing a longbow, a quiver on the back. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "fb00c13610f5b534fbb99654c1cc1c540a570ad30139fe52b81546c688c1cf37",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/units/northern/shocktrooper.png",
+      "runtime": "assets/sprites/units/northern/shocktrooper.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Halberdier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8c335969f754fa5422eb2cd85913b07cd6c65132a3fe6ec2bb15fd88b884625c",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/units/northern/recon.png",
+      "runtime": "assets/sprites/units/northern/recon.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Outrider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a stoat outrider in a fur cloak holding a short bow while riding a large mountain hare. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "24b287ac21a0408872c4ae5cd54a6ea0574a223067691826557ecbadf528a4fe",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/units/northern/ironclad.png",
+      "runtime": "assets/sprites/units/northern/ironclad.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Charger map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored brown bear war-beast in chainmail barding with iron plates and fur trim, ridden by a stoat spearman. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "475bf68a3837bb4cf8ed7738bf338759810df1a2efe3ccc3483bbd8f19414f35",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/units/northern/juggernaut.png",
+      "runtime": "assets/sprites/units/northern/juggernaut.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Warbeast map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a great elk war-beast in iron barding with iron-capped antlers, ridden by a stoat lancer. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ee7b03086161a8a7ee6b0b846aa155f9e79507a3c0625c4ca91b0cf68c7ce0d6",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/units/northern/behemoth.png",
+      "runtime": "assets/sprites/units/northern/behemoth.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Colossus map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a woolly mammoth carrying a wooden fortress platform with shields along its rails, a stoat driver on its head. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8eb2121b6f905bf9e1e5588b87611293abdc2e6173571b2532cd557c00a5b7f7",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/units/northern/flak.png",
+      "runtime": "assets/sprites/units/northern/flak.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Hawkbane map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a hedgehog slinger riding an armored reindeer, whirling a stone sling above its head aimed at the sky. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "78b6d97e26c51f95eb3190f3a69d1610e62bb3f8313ef9114e10369a52b17ada",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/units/northern/siege.png",
+      "runtime": "assets/sprites/units/northern/siege.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Catapult map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a badger engineer operating a small torsion catapult with iron fittings. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e0d57cd2e5bde13107bb87d3ab6e71e0a5d53aa4a94729ebd795a905e5b12f7a",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/units/northern/barrage.png",
+      "runtime": "assets/sprites/units/northern/barrage.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Trebuchet map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3b0c828e3b3321a309a202bddba370d8b09a171a42299861b5794d0424273366",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/units/northern/stinger.png",
+      "runtime": "assets/sprites/units/northern/stinger.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Skylance map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "cd31a901a7de0a0aa647619f1d7f44c0f4ccf667a30b3eef1a2afa7ec2c44644",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/units/northern/carrier.png",
+      "runtime": "assets/sprites/units/northern/carrier.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Caravan map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a covered sledge-wagon with fur blankets pulled by a reindeer. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "413347788d59cc8c894af56d06614053941a0e8f52dda6e4fbfaeb4dee70258c",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/units/northern/supplier.png",
+      "runtime": "assets/sprites/units/northern/supplier.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Supply Cart map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a badger quartermaster pulling a handcart of barrels, furs and arrow bundles. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e1015a27e7c084c690cf191c3358e8539b32bf48dfa0dbd6e353d3547e8acb90",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/units/northern/ferrier.png",
+      "runtime": "assets/sprites/units/northern/ferrier.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Skyferry map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a great white swan in flight carrying a wicker passenger basket. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "a7bc1b43b4b418ffe0f8fb81ac65ecced94186643342021d4e13c9dda9dec27e",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/units/northern/skywing.png",
+      "runtime": "assets/sprites/units/northern/skywing.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Hawk Rider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a stoat rider with a javelin flying on a goshawk. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "68d1ce3b4531f49355ad4ff1c0f9a5b595f4e55c20413b3e00d607099a01f563",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/units/northern/raptor.png",
+      "runtime": "assets/sprites/units/northern/raptor.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Sky Knight map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a fox knight in silver mail holding a long lance while flying on a snowy owl. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "baa7123fbf2c998043efc4a79ed7429be57e7c413dd1ed847a74a9db41ec193c",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/units/northern/talon.png",
+      "runtime": "assets/sprites/units/northern/talon.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Bombardier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a badger bomber flying on a great raven, dropping a stone. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d12a0686f1b8f8c7aad91b918f2eda254790f7cf0d08223efb831ebef90d0f60",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/units/northern/barge.png",
+      "runtime": "assets/sprites/units/northern/barge.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Raft map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a log raft with a striped square sail. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7a2ff20c244a8d4cac2c41c36fff5615a1bffade17bcee50773774da6734b4c9",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/units/northern/frigate.png",
+      "runtime": "assets/sprites/units/northern/frigate.png",
+      "reference": "assets/sprites/originals/units/northern/barge.png",
+      "prompt": "Northern Realm Galley map sprite. A single small brown wooden Norse longship in low top-down side view, facing RIGHT. Curved upturned brown prow at the RIGHT end, a dark brown plank hull, three round silver-rimmed brown wooden shields along the near side and wooden oars angled outward. One short mast with a large bright pure green square sail. Green only on the sail and a small pennant. Simple chunky shapes, crisp dark 1px outline, 3 tones per material, clearly readable at 32x32. Match the reference pixel style, brown wooden hull colors and proportions. Entire boat and oars fit with a one-pixel transparent margin. No water, no ground, no shadow, no text. No red wood or red hull.",
+      "sha256": "da9aa2be32a96f56e67e2d3767829b76d748f49535dc891d2cfda55971276b15",
+      "reference_sha256": "7a2ff20c244a8d4cac2c41c36fff5615a1bffade17bcee50773774da6734b4c9"
+    },
+    {
+      "kind": "units",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/units/northern/lurker.png",
+      "runtime": "assets/sprites/units/northern/lurker.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Diver map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a harbor seal diver swimming at the surface with a seax knife. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d25c250628af91836aa23c56179a506f71784b23f608088c9aa3af582081eab3",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "units",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/units/northern/dreadnought.png",
+      "runtime": "assets/sprites/units/northern/dreadnought.png",
+      "reference": "assets/sprites/originals/units/northern/scout.png",
+      "prompt": "Northern Realm Flagship map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a large dragon-prowed longship with a striped sail and a catapult on deck. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "82a2b9c70b0195e7141ee76cd97612f010fd3f9bdf7e397f49b4ca0eda611c86",
+      "reference_sha256": "f188aa851720a0ea886872cdaff717ec7d84dc293f5ef268f4264edb2a7a2462"
+    },
+    {
+      "kind": "battle",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/battle/northern/archer.png",
+      "runtime": "assets/sprites/battle/northern/archer.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Bowmen battle sprite. A detailed battle sprite, full body in side view, facing right: a stoat archer in a fur-lined hood drawing a longbow, a quiver on the back. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "32af24946cef35b5f87f375cf2fc0db8ec92d926632bc834a9a24cb5fe793820",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/battle/northern/shocktrooper.png",
+      "runtime": "assets/sprites/battle/northern/shocktrooper.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Halberdier battle sprite. A detailed battle sprite, full body in side view, facing right: a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e6c1bc53bdca6a74d80fd28819c2edec442e2a8a96cec0a58eb3c4125478993c",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/battle/northern/recon.png",
+      "runtime": "assets/sprites/battle/northern/recon.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Outrider battle sprite. A detailed battle sprite, full body in side view, facing right: a stoat outrider in a fur cloak holding a short bow while riding a large mountain hare. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "081523179235a1a4a6be9f2157d00840da1029219082abb3e1320ce9fdbe5827",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/battle/northern/ironclad.png",
+      "runtime": "assets/sprites/battle/northern/ironclad.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Charger battle sprite. A detailed battle sprite, full body in side view, facing right: an armored brown bear war-beast in chainmail barding with iron plates and fur trim, ridden by a stoat spearman. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ae4005d39797af4601037f522cd7601747ef88270528d06f2730d303b2b60ee1",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/battle/northern/juggernaut.png",
+      "runtime": "assets/sprites/battle/northern/juggernaut.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Warbeast battle sprite. A detailed battle sprite, full body in side view, facing right: a great elk war-beast in iron barding with iron-capped antlers, ridden by a stoat lancer. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "0ad14bfc492a3c73d99a129ed4bb7833fdbea0152942ac0eb44c62b6e1132049",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/battle/northern/behemoth.png",
+      "runtime": "assets/sprites/battle/northern/behemoth.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Colossus battle sprite. A detailed battle sprite, full body in side view, facing right: a woolly mammoth carrying a wooden fortress platform with shields along its rails, a stoat driver on its head. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "84f403923312c2d999681865b8c3a999f104c7b5ccd715dd887a5dc1193020a7",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/battle/northern/flak.png",
+      "runtime": "assets/sprites/battle/northern/flak.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Hawkbane battle sprite. A detailed battle sprite, full body in side view, facing right: a hedgehog slinger riding an armored reindeer, whirling a stone sling above its head aimed at the sky. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e91845f4da134fa41ac245b9a9901130aad9d69405da09c1ff2a90ee8e88725b",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/battle/northern/siege.png",
+      "runtime": "assets/sprites/battle/northern/siege.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Catapult battle sprite. A detailed battle sprite, full body in side view, facing right: a badger engineer operating a small torsion catapult with iron fittings. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "322a4b6947bbe086e682cd694d87bec9c83a760d6541e50f290cb623d3594370",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/battle/northern/barrage.png",
+      "runtime": "assets/sprites/battle/northern/barrage.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Trebuchet battle sprite. A detailed battle sprite, full body in side view, facing right: a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "99b1d763a2a78f45fe9ea2b7c9855be74489439e62c4d17063a2425d1ae92c71",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/battle/northern/stinger.png",
+      "runtime": "assets/sprites/battle/northern/stinger.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Skylance battle sprite. A detailed battle sprite, full body in side view, facing right: an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "2c54293ba1a3c10bf4704115131f7baf8089fcd4ed2d26f5905eefbbd0d4e604",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/battle/northern/supplier.png",
+      "runtime": "assets/sprites/battle/northern/supplier.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Supply Cart battle sprite. A detailed battle sprite, full body in side view, facing right: a badger quartermaster pulling a handcart of barrels, furs and arrow bundles. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "40db61197e5f7a72266a3518813493fb5f79339f5dab255d51746557c6c89f05",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/battle/northern/ferrier.png",
+      "runtime": "assets/sprites/battle/northern/ferrier.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Skyferry battle sprite. A detailed battle sprite, full body in side view, facing right: a great white swan in flight carrying a wicker passenger basket. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "117d990183ab794f4caa0cf47937df7194dd998947ecbac5a39eed7100a326b6",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/battle/northern/skywing.png",
+      "runtime": "assets/sprites/battle/northern/skywing.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Hawk Rider battle sprite. A detailed battle sprite, full body in side view, facing right: a stoat rider with a javelin flying on a goshawk. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "942bd429e55561ff030eca4726eeb9dcfbdc218dbadda2763383381f555c3472",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/battle/northern/raptor.png",
+      "runtime": "assets/sprites/battle/northern/raptor.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Sky Knight battle sprite. A detailed battle sprite, full body in side view, facing right: a fox knight in silver mail holding a long lance while flying on a snowy owl. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "acef894eb943149a1b8684e0c019a04302c13ed9fcf6de4dc4830fc3595712de",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/battle/northern/talon.png",
+      "runtime": "assets/sprites/battle/northern/talon.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Bombardier battle sprite. A detailed battle sprite, full body in side view, facing right: a badger bomber flying on a great raven, dropping a stone. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "b67e05b29e4870078114a543723086042acad46eab37d8fad48e46c268fc9c11",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/battle/northern/barge.png",
+      "runtime": "assets/sprites/battle/northern/barge.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Raft battle sprite. A detailed battle sprite, full body in side view, facing right: a log raft with a striped square sail. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3c5304ca8faae3b198cf0871a35e3ff14da8791f8ad51051d116cbb24efde552",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/battle/northern/frigate.png",
+      "runtime": "assets/sprites/battle/northern/frigate.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Galley battle sprite. A detailed battle sprite, full body in side view, facing right: a small longship with round shields along the side and oars. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6709a880829c6619ab7a9b81790480e6b00553809a2d4fc1236c3eae5e0c3ed8",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/battle/northern/lurker.png",
+      "runtime": "assets/sprites/battle/northern/lurker.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Diver battle sprite. A detailed battle sprite, full body in side view, facing right: a harbor seal diver swimming at the surface with a seax knife. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3d562e5ef82e8b26d97592656b39aa1b3f7775d151123a36834537dc2721a4b4",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/battle/northern/dreadnought.png",
+      "runtime": "assets/sprites/battle/northern/dreadnought.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Flagship battle sprite. A detailed battle sprite, full body in side view, facing right: a large dragon-prowed longship with a striped sail and a catapult on deck. Norse-inspired fur-lined chainmail and iron with pine and snowflake motifs. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "a6342cab375847f0c2154e6f7cd241a61668ca1b5669e2dadf9eee6d2030858d",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    },
+    {
+      "kind": "battle",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/battle/northern/carrier.png",
+      "runtime": "assets/sprites/battle/northern/carrier.png",
+      "reference": "assets/sprites/originals/battle/northern/scout.png",
+      "prompt": "Northern Realm Caravan battle sprite. A small compact covered sledge wagon pulled by ONE reindeer, full body side view facing RIGHT. Show the ENTIRE wagon at the LEFT, the wooden sled runners, a short harness and the entire reindeer at the RIGHT, including its antlers and all four legs. Keep the unit compact: total silhouette no more than 56 pixels wide within the 64x64 canvas, with at least four transparent pixels of space at BOTH left and right edges. Norse woodland transport, dark brown wood, tan fur, iron fittings and fur blankets. Large flat bright pure green cloth canopy and saddle blanket, green nowhere else. Same crisp dark outlines and detailed pixel shading as the style reference. No cropping, no ground, no shadow, no text.",
+      "sha256": "e9196b15f9967969eb65de34a3ca30138a06089f7837e9821b4ad43737c9dc06",
+      "reference_sha256": "4a3b37728156bc624c94a42372a1a857ebe038326d72fe276c636b60bb2b072d"
+    }
+  ]
+}

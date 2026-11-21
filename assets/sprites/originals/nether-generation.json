@@ -1,0 +1,431 @@
+{
+  "faction": "nether",
+  "date": "2026-11-21",
+  "provider": "PixelLab",
+  "model": "Pro Flash",
+  "new_originals": 42,
+  "generations_used": 235.0,
+  "notes": "Reviewed map and battle originals. Green team cloth is recolored by team_colors.py. Native references, prompts and raw hashes are retained; account download URLs and credentials are excluded.",
+  "images": [
+    {
+      "kind": "units",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/units/nether/scout.png",
+      "runtime": "assets/sprites/units/nether/scout.png",
+      "reference": "assets/sprites/originals/units/western/scout.png",
+      "reference_sha256": "87bbd9c4da66c978d3696fed91103cf936c7f17b9af9f7f4e246bb29cc78265d",
+      "prompt": "Nether Dominion Militia map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a mole foot soldier with a short iron sword and a dented iron miner's helmet. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4"
+    },
+    {
+      "kind": "battle",
+      "unit": "scout",
+      "raw": "assets/sprites/originals/battle/nether/scout.png",
+      "runtime": "assets/sprites/battle/nether/scout.png",
+      "reference": "assets/sprites/originals/battle/western/scout.png",
+      "reference_sha256": "aed0540c24de0de8473bdd075f7b53b07360f3c291565cc3b62b67ae853fe000",
+      "prompt": "Nether Dominion Militia battle sprite. A detailed battle sprite, full body in side view, facing right: a mole foot soldier with a short iron sword and a dented iron miner's helmet. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536"
+    },
+    {
+      "kind": "units",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/units/nether/archer.png",
+      "runtime": "assets/sprites/units/nether/archer.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Bowmen map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a shrew archer in a dark leather hood drawing a short bow, a quiver on the back. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "2790f49128fb48330b4d0e293cd17476dcd095f6da266c15d81efe9937b0cfe7"
+    },
+    {
+      "kind": "units",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/units/nether/shocktrooper.png",
+      "runtime": "assets/sprites/units/nether/shocktrooper.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Halberdier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "3a44484b1e506696759cc25c92410e0c9edd09deed66ad79bb7d95ebdd34f5a4"
+    },
+    {
+      "kind": "units",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/units/nether/recon.png",
+      "runtime": "assets/sprites/units/nether/recon.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Outrider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a shrew scout with a short bow riding a fast ferret. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "da23b3a1db50c4e36e4b4af523d6c27c8c7f95302cf8deaeb272a4bef97689f0"
+    },
+    {
+      "kind": "units",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/units/nether/ironclad.png",
+      "runtime": "assets/sprites/units/nether/ironclad.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Charger map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored pangolin war-beast in riveted iron barding with a mole spearman rider. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "977ef2985470b3d8c14b8b55c80fc36690fe7a503d214dfb9c2b4f143a1e70b1"
+    },
+    {
+      "kind": "units",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/units/nether/juggernaut.png",
+      "runtime": "assets/sprites/units/nether/juggernaut.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Warbeast map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a giant anteater war-beast in riveted iron plates, ridden by a mole lancer. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "689c754768dda09dee0f82bb14b11a41429ced93c2963decaca80c9ee1447294"
+    },
+    {
+      "kind": "units",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/units/nether/behemoth.png",
+      "runtime": "assets/sprites/units/nether/behemoth.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Colossus map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a giant armored pangolin carrying an iron tower on its back, a mole driver on its neck. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "75099cb5f4e2639bc12509e92875601e0d925492babd749ad45077217eb39018"
+    },
+    {
+      "kind": "units",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/units/nether/flak.png",
+      "runtime": "assets/sprites/units/nether/flak.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Hawkbane map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a skunk slinger riding an armored giant shrew, whirling a stone sling above its head aimed at the sky. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5457c94468b0e9fd3e26e6c4816d5d7b116d960421c4b38b4c9124dfe4bb3952"
+    },
+    {
+      "kind": "units",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/units/nether/siege.png",
+      "runtime": "assets/sprites/units/nether/siege.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Catapult map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a naked mole rat engineer operating a small wooden catapult. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "345ccccc23db0dbf78d3253afa4a99e2af1d825db7e0bc948a52538f7970cdb1"
+    },
+    {
+      "kind": "units",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/units/nether/barrage.png",
+      "runtime": "assets/sprites/units/nether/barrage.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Trebuchet map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a large wooden trebuchet crewed by moles. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4d85e97cf7d4e8be32573cf9fad0bc0374dbff7ef04f94f6a7e8b756e810dfc0"
+    },
+    {
+      "kind": "units",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/units/nether/stinger.png",
+      "runtime": "assets/sprites/units/nether/stinger.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Skylance map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f984a06b0f41fc7d21784f811f0236bec92c6a1d878340a600e24737c1c25f23"
+    },
+    {
+      "kind": "units",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/units/nether/carrier.png",
+      "runtime": "assets/sprites/units/nether/carrier.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Caravan map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a covered troop wagon pulled by an aardvark. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. Compact short silhouette with at least 2 transparent pixels of margin on all sides. Show the complete front and rear, all wheels or oars, and the entire canopy or mast; no cropping. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "825b8d74e058b4778da17bc817f63a0345240cbbc6ed833350348f9517c9af81"
+    },
+    {
+      "kind": "units",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/units/nether/supplier.png",
+      "runtime": "assets/sprites/units/nether/supplier.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Supply Cart map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a naked mole rat hauling a supply cart of crates and lamp oil. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "2ae2918f47dd4017b98fe14394ed538de5503e37b5ed276a01d3a0723aafecfe"
+    },
+    {
+      "kind": "units",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/units/nether/ferrier.png",
+      "runtime": "assets/sprites/units/nether/ferrier.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Skyferry map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a large bat in flight carrying a woven passenger basket. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "4662c68edd78392a6a6108934e36c2073d5d6451328ac20ba29489dbf544903b"
+    },
+    {
+      "kind": "units",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/units/nether/skywing.png",
+      "runtime": "assets/sprites/units/nether/skywing.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Hawk Rider map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a shrew rider with a short spear flying on a bat. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "98216ddac6d6e9897fba3386014efc3c5d98ac6591ea2edb0f6ee2631b72ea8a"
+    },
+    {
+      "kind": "units",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/units/nether/raptor.png",
+      "runtime": "assets/sprites/units/nether/raptor.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Sky Knight map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a mole knight with a lance flying on a large bat. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "8a51853679bf7dc648c533ac66c90f4695286d63b069829736760895029f99f0"
+    },
+    {
+      "kind": "units",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/units/nether/talon.png",
+      "runtime": "assets/sprites/units/nether/talon.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Bombardier map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a skunk bomber flying on a large bat, dropping a clay pot bomb. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5d10146d474919e312f8da5a3bbd7c04295111361721a009cacdcf78e6a3ae87"
+    },
+    {
+      "kind": "units",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/units/nether/barge.png",
+      "runtime": "assets/sprites/units/nether/barge.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Raft map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a flat wooden barge poled by moles. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "eeaa646128daea17637422dd0e0fc806e67c7bfaadcf832751092f24c69b29f9"
+    },
+    {
+      "kind": "units",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/units/nether/frigate.png",
+      "runtime": "assets/sprites/units/nether/frigate.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Galley map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a dark wooden galley with oars and a violet sail. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e192a0c22d1c921bbd7ab91428f33cde5b0c8c6bcfefbabfeb4a28aac78d9b14"
+    },
+    {
+      "kind": "units",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/units/nether/lurker.png",
+      "runtime": "assets/sprites/units/nether/lurker.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Diver map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a water shrew raider in a low covered boat that rides almost under the water. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "e87a6f7a97802cf23d6e5e8ed7df1f4bf926bf4f98edb5ea269bfd2cd2d1345a"
+    },
+    {
+      "kind": "units",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/units/nether/dreadnought.png",
+      "runtime": "assets/sprites/units/nether/dreadnought.png",
+      "reference": "assets/sprites/originals/units/nether/scout.png",
+      "reference_sha256": "218be86f9003a7d3cfd2247768a1bbf337cde6bfe9024ff79b6e7a530ec3e7f4",
+      "prompt": "Nether Dominion Flagship map sprite. A single tiny map unit sprite, full body in low top-down view, facing right: a big wooden warship with an iron-plated prow and violet sails. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Very simple chunky shapes, bold 1px dark outline, few colors, readable at a glance. Compact short silhouette with at least 2 transparent pixels of margin on all sides. Show the complete front and rear, all wheels or oars, and the entire canopy or mast; no cropping. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "c8bdf30c739273dbf0c2edc497e11031cd3a1f06b8b7882a6a435ab42bad20c2"
+    },
+    {
+      "kind": "battle",
+      "unit": "archer",
+      "raw": "assets/sprites/originals/battle/nether/archer.png",
+      "runtime": "assets/sprites/battle/nether/archer.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Bowmen battle sprite. A detailed battle sprite, full body in side view, facing right: a shrew archer in a dark leather hood drawing a short bow, a quiver on the back. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "b612976c2042dca7197d0521d7e8d3f0f48fb47249cf4d6db5bc64df8c9aae05"
+    },
+    {
+      "kind": "battle",
+      "unit": "shocktrooper",
+      "raw": "assets/sprites/originals/battle/nether/shocktrooper.png",
+      "runtime": "assets/sprites/battle/nether/shocktrooper.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Halberdier battle sprite. A detailed battle sprite, full body in side view, facing right: a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "71378794e1a0222cc9503ed1f6a02a6f9572e7d6123225a05230ab6b24890e5e"
+    },
+    {
+      "kind": "battle",
+      "unit": "recon",
+      "raw": "assets/sprites/originals/battle/nether/recon.png",
+      "runtime": "assets/sprites/battle/nether/recon.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Outrider battle sprite. A detailed battle sprite, full body in side view, facing right: a shrew scout with a short bow riding a fast ferret. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "fb8e16feff0d14e0d661158f5fe06dd73d9b854646bbde5f54bd742147d3affe"
+    },
+    {
+      "kind": "battle",
+      "unit": "ironclad",
+      "raw": "assets/sprites/originals/battle/nether/ironclad.png",
+      "runtime": "assets/sprites/battle/nether/ironclad.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Charger battle sprite. A detailed battle sprite, full body in side view, facing right: an armored pangolin war-beast in riveted iron barding with a mole spearman rider. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "7978865e1bc2e4254a48048cf6eff487ab20257e69aa7b8d8ea499c1110e838c"
+    },
+    {
+      "kind": "battle",
+      "unit": "juggernaut",
+      "raw": "assets/sprites/originals/battle/nether/juggernaut.png",
+      "runtime": "assets/sprites/battle/nether/juggernaut.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Warbeast battle sprite. A detailed battle sprite, full body in side view, facing right: a giant anteater war-beast in riveted iron plates, ridden by a mole lancer. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f6dbd3db1d1bd919ef6d8f428d7b7c08cfe667dc49f0b4d1a8d3164a024fd316"
+    },
+    {
+      "kind": "battle",
+      "unit": "behemoth",
+      "raw": "assets/sprites/originals/battle/nether/behemoth.png",
+      "runtime": "assets/sprites/battle/nether/behemoth.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Colossus battle sprite. A detailed battle sprite, full body in side view, facing right: a giant armored pangolin carrying an iron tower on its back, a mole driver on its neck. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f7707752bace9a1bf403457374a7d44f3affd3499ef8e39505dfd9e5f37667f9"
+    },
+    {
+      "kind": "battle",
+      "unit": "flak",
+      "raw": "assets/sprites/originals/battle/nether/flak.png",
+      "runtime": "assets/sprites/battle/nether/flak.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Hawkbane battle sprite. A detailed battle sprite, full body in side view, facing right: a skunk slinger riding an armored giant shrew, whirling a stone sling above its head aimed at the sky. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "6f9234de9d0bc5036df633c5c19fc86ec929f1af38fd7c8d004f9a06766271f8"
+    },
+    {
+      "kind": "battle",
+      "unit": "siege",
+      "raw": "assets/sprites/originals/battle/nether/siege.png",
+      "runtime": "assets/sprites/battle/nether/siege.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Catapult battle sprite. A detailed battle sprite, full body in side view, facing right: a naked mole rat engineer operating a small wooden catapult. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "b41f05db10288374b663b3e43fb97aeb0970ed5a406cdf4f8b26cf1fda43282c"
+    },
+    {
+      "kind": "battle",
+      "unit": "barrage",
+      "raw": "assets/sprites/originals/battle/nether/barrage.png",
+      "runtime": "assets/sprites/battle/nether/barrage.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Trebuchet battle sprite. A detailed battle sprite, full body in side view, facing right: a large wooden trebuchet crewed by moles. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "1474d3ca21ede6bdb28a2c438478a5eb0e4a0694ef5ac149b09e2ed3b4215664"
+    },
+    {
+      "kind": "battle",
+      "unit": "stinger",
+      "raw": "assets/sprites/originals/battle/nether/stinger.png",
+      "runtime": "assets/sprites/battle/nether/stinger.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Skylance battle sprite. A detailed battle sprite, full body in side view, facing right: an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "f012e08d79f0b3b59e89d060cbf22174f0346176dc52051b55e72d0df9d54b02"
+    },
+    {
+      "kind": "battle",
+      "unit": "carrier",
+      "raw": "assets/sprites/originals/battle/nether/carrier.png",
+      "runtime": "assets/sprites/battle/nether/carrier.png",
+      "reference": "assets/sprites/originals/battle/eastern/carrier.png",
+      "reference_sha256": "d9b6ce239892c69eca9e4856a5b497257b1303c4dda3a403fbb05fb7cecca225",
+      "prompt": "Nether Dominion Caravan battle sprite. Use the reference image as a template for the SAME COMPLETE compact wagon-and-animal arrangement, same size and same empty margins. Replace the buffalo with a small grey-brown aardvark with a long nose and tall ears, pulling the wagon toward the right. Replace red lacquer with plain dark brown timber and dull iron wheel rims. One green canvas canopy and a green saddle cloth, no other green. No lanterns, no flowers, no cherry blossoms. Grounded medieval woodland transport. The entire wagon, both wheels, full rear wall on the LEFT, short harness, and entire aardvark all fit on canvas with empty space around ALL sides. Centered compact silhouette, matching the reference framing exactly. Crisp dark pixel outline, restrained 3-4 tone shading. Transparent background, no ground, no shadow, no text, no guns or engines.",
+      "sha256": "e2434b4454584af81abd0d2e8df02c928fd83c7888d79042f1944e1ee4505ba7"
+    },
+    {
+      "kind": "battle",
+      "unit": "supplier",
+      "raw": "assets/sprites/originals/battle/nether/supplier.png",
+      "runtime": "assets/sprites/battle/nether/supplier.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Supply Cart battle sprite. A small naked mole rat quartermaster pulling a complete short two-wheeled handcart with two small crates and a single oil flask, side view facing right. Grounded medieval woodland style, practical plain dark wood, dull iron and brown leather. Large flat bright pure green team cloth over the cargo or canopy, no other green. Keep the ENTIRE composition inside a compact 50 pixel wide by 42 pixel tall silhouette, centered on the 64 pixel canvas. Leave at least 6 transparent pixels of margin on ALL sides. The complete REAR of the wagon at the LEFT must be visible, including the back wheel and the full cargo; leave empty space to its left. Both the animal and the complete wagon fit, short harness, small cargo, absolutely no cropping. Crisp dark pixel outline and 3-4 tone shading matching the style reference. Transparent background, no ground, no shadow, no text, no guns, engines or magic.",
+      "sha256": "24597f91567bb2914d2f0681c5634e8c834b35a526207289b7c9dbb7245dd9c1"
+    },
+    {
+      "kind": "battle",
+      "unit": "ferrier",
+      "raw": "assets/sprites/originals/battle/nether/ferrier.png",
+      "runtime": "assets/sprites/battle/nether/ferrier.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Skyferry battle sprite. A small brown bat flying toward the right, carrying a small woven passenger basket suspended by leather straps under its belly. Show the WHOLE bat with BOTH wing tips, both ears and the whole basket. Compact wings angled upward, total wingspan only 50 pixels, centered on the 64 pixel canvas with 6 transparent pixels of EMPTY SPACE at the left and right. No wing crosses the canvas edge. A mole passenger wears a dull iron miner helmet. Small bright pure green cloth canopy on the basket for team recoloring, no other green. Practical medieval woodland materials, leather and wicker. Crisp dark pixel outline and 3-4 tone shading matching the style reference. Transparent background, no ground, no shadow, no text, no magic.",
+      "sha256": "fdc2f5e2dd7978f60ab4f384c402682462262facdd2dae57a84dc41235417510"
+    },
+    {
+      "kind": "battle",
+      "unit": "skywing",
+      "raw": "assets/sprites/originals/battle/nether/skywing.png",
+      "runtime": "assets/sprites/battle/nether/skywing.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Hawk Rider battle sprite. A detailed battle sprite, full body in side view, facing right: a shrew rider with a short spear flying on a bat. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d80ac3871c07a87aadb11b64ed1344c1246f38d0b6778b1bb8152c7b21279083"
+    },
+    {
+      "kind": "battle",
+      "unit": "raptor",
+      "raw": "assets/sprites/originals/battle/nether/raptor.png",
+      "runtime": "assets/sprites/battle/nether/raptor.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Sky Knight battle sprite. A detailed battle sprite, full body in side view, facing right: a mole knight with a lance flying on a large bat. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "ee3777af9afc644f2c6932f946ad77ce0a640c8783f2fc03bd66a4cebc159d17"
+    },
+    {
+      "kind": "battle",
+      "unit": "talon",
+      "raw": "assets/sprites/originals/battle/nether/talon.png",
+      "runtime": "assets/sprites/battle/nether/talon.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Bombardier battle sprite. A detailed battle sprite, full body in side view, facing right: a skunk bomber flying on a large bat, dropping a clay pot bomb. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "5fb84b292f2217e49c3d7da20b95ffc65e59c620473a50a8536e1038ab4776ad"
+    },
+    {
+      "kind": "battle",
+      "unit": "barge",
+      "raw": "assets/sprites/originals/battle/nether/barge.png",
+      "runtime": "assets/sprites/battle/nether/barge.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Raft battle sprite. A detailed battle sprite, full body in side view, facing right: a flat wooden barge poled by moles. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "9533f3b1310b2163f29201e3adb708e0fb36f64c5c143fc7aea15b7aa1548b9a"
+    },
+    {
+      "kind": "battle",
+      "unit": "frigate",
+      "raw": "assets/sprites/originals/battle/nether/frigate.png",
+      "runtime": "assets/sprites/battle/nether/frigate.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Galley battle sprite. A detailed battle sprite, full body in side view, facing right: a dark wooden galley with oars and a violet sail. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "2f030f771b91753209e02ca87c28b5dbd9c4f3336d2ead82c131f4732c4c0334"
+    },
+    {
+      "kind": "battle",
+      "unit": "lurker",
+      "raw": "assets/sprites/originals/battle/nether/lurker.png",
+      "runtime": "assets/sprites/battle/nether/lurker.png",
+      "reference": "assets/sprites/originals/battle/nether/scout.png",
+      "reference_sha256": "a6c374cec4a8033a8018a975de743f418dacfcdb26ed4dcff09fc362f88b9536",
+      "prompt": "Nether Dominion Diver battle sprite. A detailed battle sprite, full body in side view, facing right: a water shrew raider in a low covered boat that rides almost under the water. practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Medieval woodland animals, practical leather, wood and iron; no guns, engines or magic. Large flat team cloth in bright pure green (tabard, cloak, saddle blanket, canopy or sail); no other green anywhere. The cloth is a recoloring mask, not the final faction color. Clear silhouette, crisp dark outline and 3-4 tone shading. The whole unit fits inside the canvas. Match the style image's scale, outline and shading. Transparent background, no ground, no shadow, no text.",
+      "sha256": "d340b4bf9cfb657eaebd3631143240632507b50d79dfedb282084260f66a8fef"
+    },
+    {
+      "kind": "battle",
+      "unit": "dreadnought",
+      "raw": "assets/sprites/originals/battle/nether/dreadnought.png",
+      "runtime": "assets/sprites/battle/nether/dreadnought.png",
+      "reference": "assets/sprites/originals/battle/eastern/dreadnought.png",
+      "reference_sha256": "44262ae46c6ef8220ff28678b0e5739ad9e504f2b6bd6bbe1fe1083392069c56",
+      "prompt": "Nether Dominion Flagship battle sprite. A complete compact dark wooden warship with a low cabin, iron-plated prow and ONE short mast with a square bright pure green sail. A mole crew member in a dull iron miner helmet. Full side view facing right, grounded medieval woodland materials, dull iron rivets, plain dark timber and green team sail. No flowers, no cherry blossoms, no pagoda. Use the style reference for its COMPACT COMPLETE SHIP silhouette and framing. Total ship width only 50 pixels; at least 6 transparent pixels of EMPTY SPACE at BOTH the left and right. Entire rear stern visible on the left, entire bow on the right, all oars and mast fully inside canvas. Small, centered vessel with absolutely no cropping. Crisp dark pixel outline and 3-4 tone shading. Transparent background, no water, no ground, no shadow, no text, no guns, engines or magic.",
+      "sha256": "99c6a005d18c7b1d583a69f4917e0984271ae84abec7d98008a968d61028328e"
+    }
+  ]
+}

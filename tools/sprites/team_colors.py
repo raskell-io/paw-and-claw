@@ -1,25 +1,15 @@
 #!/usr/bin/env python3
-"""Build every army's map unit sprites from one roster by swapping team colors.
+"""Build each army's map and battle strips from its own original unit art.
 
-Advance Wars draws all armies with the same unit designs and tells them apart
-by color. This does the same: it takes the raw Western roster in
-`assets/sprites/originals/units/western/`, repaints the team cloth (the green
-pixels) in each army's color from `assets/data/factions.ron`, stands the unit
-on the ground, centers it on its tile and makes its 2-frame idle sheet, writing
-`assets/sprites/units/{faction}/{id}.png`. The 64x64 battle-scene sprites in
-`originals/battle/western/` become `assets/sprites/battle/{faction}/{id}.png`
-the same way.
+Raw sprites in `assets/sprites/originals/{units|battle}/{faction}/` use green
+team cloth. This repaints that cloth in the army's color from `factions.ron`,
+centers the unit, registers it to the ground and makes its two-frame idle
+sheet in `assets/sprites/{units|battle}/{faction}/`. Leather, fur, skin, gold
+trim and dark outlines keep their colors.
 
-Western gets the same treatment, so its sage green becomes the same vivid kind
-of team color as the others. Brown leather, fur, skin, gold trim and the dark
-outline keep their colors.
-
-A single unit can differ for one army: a raw sprite in
-`assets/sprites/originals/units/{faction}/{id}.png` (say the Northern militia
-with an axe instead of a sword) is used for that army instead of the Western
-one, recolored the same way. An army that gets its own generated roster later
-(its own animals) is left out by dropping it from --factions; its sprites are
-then built from its own originals instead (see assets/sprites/README.md).
+Each faction's original takes precedence over the Western fallback. Keep the
+army in --factions when rebuilding its distinct roster; missing originals can
+still use Western's art (see assets/sprites/README.md).
 
 Buildings work the same way: the raw war-camp buildings in
 `assets/sprites/originals/features/` (canvas and flags in team green) become a
