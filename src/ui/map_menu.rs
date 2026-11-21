@@ -73,6 +73,7 @@ pub struct MenuNav {
 /// What the menu can change
 #[derive(SystemParam)]
 pub struct MenuActions<'w> {
+    end_confirmation: ResMut<'w, super::battle_controls::EndTurnConfirmation>,
     commanders: ResMut<'w, Commanders>,
     power_events: MessageWriter<'w, PowerActivatedEvent>,
     end_turn: MessageWriter<'w, EndTurnRequest>,
@@ -170,7 +171,7 @@ pub fn draw_map_menu(
             }
         }
         items.push(MainItem::Options);
-        if info.players_turn() {
+        if info.players_turn() && info.turn_state.phase == crate::game::TurnPhase::Select {
             items.push(MainItem::EndTurn);
         }
         items
@@ -218,7 +219,19 @@ pub fn draw_map_menu(
         .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
         .order(egui::Order::Tooltip)
         .show(ctx, |ui| {
-            theme::card().show(ui, |ui| match nav.page {
+            theme::card().show(ui, |ui| {
+                let compact = theme::compact(ctx);
+                let width = match nav.page {
+                    Page::Main => 300.0,
+                    Page::Units => 380.0,
+                    Page::Intel => (200.0 + 130.0 * info.armies().len() as f32).max(460.0),
+                    Page::Commanders => 460.0,
+                    Page::Options => 320.0,
+                };
+                ui.set_width(width);
+                let footer = if compact { theme::screen_pixels(ctx, 52.0) } else { 0.0 };
+                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 64.0 - footer)
+                    .auto_shrink([false, true]).show(ui, |ui| match nav.page {
                 Page::Main => {
                     ui.set_width(300.0);
                     ui.vertical_centered(|ui| {
@@ -250,6 +263,7 @@ pub fn draw_map_menu(
                             MainItem::EndTurn => Icon::Hourglass,
                         };
                         let response = theme::menu_item_icon(ui, Some(icon), &label, detail.as_deref(), i == nav.selected, true, tone);
+                        if nav.stepped && i == nav.selected { response.scroll_to_me(Some(egui::Align::Center)); }
                         if theme::pointer_selects(ui, &response) {
                             nav.selected = i;
                         }
@@ -342,6 +356,7 @@ pub fn draw_map_menu(
                             OptionItem::Title => Icon::Door,
                         };
                         let response = theme::menu_item_icon(ui, Some(icon), &label, detail, i == nav.selected, true, tone);
+                        if nav.stepped && i == nav.selected { response.scroll_to_me(Some(egui::Align::Center)); }
                         if theme::pointer_selects(ui, &response) {
                             nav.selected = i;
                         }
@@ -350,6 +365,16 @@ pub fn draw_map_menu(
                         }
                     }
                     hint = hint.or(hints(ui, &[("↑↓", "Choose"), ("Enter", "Select"), ("Esc", "Back")]));
+                }
+                });
+                if compact {
+                    ui.separator();
+                    ui.horizontal(|ui| {
+                        if nav.page == Page::Commanders
+                            && theme::key_hint_button(ui, "←→", "Next commander", false) { hint = Some("←→"); }
+                        let label = if nav.page == Page::Main { "Close" } else { "Back" };
+                        if theme::key_hint_button(ui, "Esc", label, false) { hint = Some("Esc"); }
+                    });
                 }
             });
         });
@@ -395,7 +420,10 @@ pub fn draw_map_menu(
                 menu.open = false;
             }
             MainItem::EndTurn => {
-                actions.end_turn.write(EndTurnRequest);
+                let ready = my_units.iter().filter(|(u, _)| !u.exhausted).count();
+                if actions.end_confirmation.request(player, ready) {
+                    actions.end_turn.write(EndTurnRequest);
+                }
                 menu.open = false;
             }
         },
@@ -456,6 +484,8 @@ fn heading(ui: &mut egui::Ui, title: &str, detail: &str) {
 /// The key hints under a page, tappable for touch and mouse players; returns
 /// the key whose hint was pressed
 fn hints(ui: &mut egui::Ui, keys: &[(&'static str, &str)]) -> Option<&'static str> {
+    // Finger controls live in a fixed footer outside the scrollable content.
+    if theme::compact(ui.ctx()) { return None; }
     ui.add_space(6.0);
     let mut pressed = None;
     ui.horizontal(|ui| {

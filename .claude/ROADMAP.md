@@ -1,22 +1,43 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (v0.1)
+## Current State (2026-11-21, working branch)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
 - 5 factions (4 main + Nether antagonist)
-- 20 unit types (foot, vehicle, air, naval)
-- 15 commanders with CO powers
+- 21 unit types (foot, mounted, air, naval and support)
+- 28 commanders with CO powers and Super CO powers
 - Fog of war
 - Weather system
 - AI opponents
 - Save/load system
+- Six-mission campaign, The Hollow Roads
+- 24 built-in maps, including 15 renamed Advance Wars adaptations
+- 2-4 armies, free-for-all or teams, with hot-seat play
+- Map editor and custom map loading
 
 ### Technical ✅
 - Bevy 0.17 engine
 - 3D board with 2D billboarded sprites
 - bevy_egui for UI
 - RON-based modding system
+- WebGL2 browser build with touch controls and save backups
+
+## Next Work
+
+- Play all six campaign missions through normal victories and defeats to assess
+  difficulty, AI behavior and starting funds. Scripted screen transitions are a
+  smoke check, not evidence of balance.
+- Review and generate the 17 missing commander figures, starting with the five
+  Nether campaign opponents. PixelLab setup is deferred by the user; the offline
+  request queue and art review board are ready (`tools/sprites/pixellab_queue.py`
+  and `tools/sprites/review.py`).
+- Generate and review the Militia walk and attack pilot before expanding to
+  other units. Playback, frame import and palette conversion are implemented;
+  authored clips have not yet been generated. See `assets/sprites/README.md`.
+- Check the larger imported skirmish maps in normal play, including naval and
+  air routes and phone camera navigation. Layout validation alone does not
+  establish balance under Paw & Claw's rules.
 
 ---
 
@@ -31,32 +52,35 @@
 - [x] Externalize movement cost tables to RON
 
 ### Map System
-- [ ] Standardize map format as RON files
+- [ ] Move the remaining code-authored skirmish maps into data (six already use RON)
 - [ ] Map editor improvements
-- [ ] Custom map loading
+- [x] Custom map loading
 
 ---
 
 ## Phase 2: Polish & Content
 
 ### Visual Polish
-- [ ] Unit sprites (currently procedural placeholders)
-- [ ] Terrain tile sprites
-- [ ] Commander portraits
-- [ ] UI art pass
-- [ ] Attack/damage animations
-- [ ] Sound effects
+- [x] Unit sprites and faction colors
+- [x] Terrain tile sprites
+- [x] All 28 commander portraits
+- [ ] Finish commander full-body figures (11 of 28 present)
+- [x] Parchment UI, faction HUD and studio boot sequence
+- [x] Battle replay scenes, damage effects and animation playback
+- [ ] Authored walk and attack clips (Militia pilot first)
+- [x] Sound effects and commander music
 
 ### Gameplay Refinement
 - [ ] Balance pass on all units
 - [ ] Balance pass on all commanders
-- [ ] Additional maps
-- [ ] Tutorial/campaign mode
+- [x] Additional maps
+- [x] Tutorial/campaign mode
+- [ ] Campaign difficulty playthrough and tuning
 
 ### Quality of Life
 - [x] Undo move (before confirming action)
-- [ ] Quick save/load
-- [ ] Game speed options
+- [x] Quick save/load and autosave
+- [x] Battle scene options: Full, Quick, Off
 - [ ] Accessibility options
 
 ---
@@ -64,7 +88,7 @@
 ## Phase 3: Multiplayer (Future)
 
 ### Local Multiplayer
-- [ ] Hot-seat mode (already partially works)
+- [x] Hot-seat mode, with a handover cover in fog
 - [ ] Split-screen consideration
 
 ### Online Multiplayer
@@ -77,8 +101,13 @@
 ## Phase 4: Platform Expansion (Future)
 
 ### Web (WASM)
-- [ ] WebGPU build target
-- [ ] Touch controls for mobile browsers
+- [x] WebGL2 build target
+- [x] Touch controls for mobile browsers
+- [x] Phone battle controls: direct End turn, Next unit, Cancel and zoom; larger
+  touch targets, sprite-aware selection and safe-area layout
+- [x] Quiet translucent edge tabs and sliding command drawers; show full End turn
+  only when no units remain ready, while preserving finger-sized targets
+- [ ] Verify touch behavior on a physical iPhone in Safari and home-screen mode
 
 ### Desktop Distribution
 - [ ] Steam release preparation
@@ -100,8 +129,11 @@
 
 ### Code Quality
 - [x] Remove unused code (dead_code warnings)
-- [ ] Add unit tests for game logic (started: combat, data, commanders, movement, funds)
-- [ ] Integration tests for save/load
+- [x] Automated game-logic, map, campaign-data and save round-trip checks
+- [x] Victory-to-next-mission regression coverage (rout and HQ capture)
+- [x] Fresh-mission and replay autosaves, even with an unchanged day and unit count
+- [x] Holdout deadline coverage
+- [ ] Full save/load UI and campaign replay automation
 
 ---
 

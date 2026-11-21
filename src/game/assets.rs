@@ -29,8 +29,11 @@ impl Plugin for AssetPlugin {
 #[derive(Resource, Default)]
 pub struct SpriteAssets {
     pub unit_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
-    /// 64x64 battle-scene sprites (2-frame idle strips)
+    /// Optional 32x32 walk strips, separate from the idle art
+    pub unit_walk_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
+    /// 64x64 battle-scene idle sprites
     pub battle_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
+    pub battle_attack_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     pub terrain_tiles: HashMap<Terrain, Handle<Image>>,
     pub terrain_features: HashMap<Terrain, Handle<Image>>,
     /// Buildings in an army's colors (`terrain/features/{faction}/{id}.png`);
@@ -54,6 +57,14 @@ impl SpriteAssets {
 
     pub fn battle_sprite_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
         Self::unit_sprite_path(game_data, faction, unit_type).replacen("sprites/units/", "sprites/battle/", 1)
+    }
+
+    pub fn unit_walk_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
+        Self::unit_sprite_path(game_data, faction, unit_type).replace(".png", "-walk.png")
+    }
+
+    pub fn battle_attack_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
+        Self::battle_sprite_path(game_data, faction, unit_type).replace(".png", "-attack.png")
     }
 
     pub fn terrain_tile_path(game_data: &GameData, terrain: Terrain) -> String {
@@ -89,6 +100,21 @@ impl SpriteAssets {
         Self::ready(images, self.battle_sprites.get(&(faction, unit_type)))
     }
 
+    /// Malformed or unfinished animation exports fall back to the idle sprite.
+    fn ready_strip(images: &Assets<Image>, handle: Option<&Handle<Image>>, size: u32) -> Option<Handle<Image>> {
+        let handle = Self::ready(images, handle)?;
+        let image = images.get(&handle)?;
+        (image.height() == size && super::frame_count(image) > 1).then_some(handle)
+    }
+
+    pub fn unit_walk(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
+        Self::ready_strip(images, self.unit_walk_sprites.get(&(faction, unit_type)), 32)
+    }
+
+    pub fn battle_attack(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
+        Self::ready_strip(images, self.battle_attack_sprites.get(&(faction, unit_type)), 64)
+    }
+
     pub fn tile_sprite(&self, images: &Assets<Image>, terrain: Terrain) -> Option<Handle<Image>> {
         Self::ready(images, self.terrain_tiles.get(&terrain))
     }
@@ -119,7 +145,9 @@ impl SpriteAssets {
 
     fn all_handles(&self) -> impl Iterator<Item = &Handle<Image>> {
         self.unit_sprites.values()
+            .chain(self.unit_walk_sprites.values())
             .chain(self.battle_sprites.values())
+            .chain(self.battle_attack_sprites.values())
             .chain(self.terrain_tiles.values())
             .chain(self.terrain_features.values())
             .chain(self.owned_features.values())
@@ -154,6 +182,12 @@ fn start_asset_loading(asset_server: Res<AssetServer>, mut sprites: ResMut<Sprit
             }
             if let Some(handle) = load(SpriteAssets::battle_sprite_path(&game_data, faction, unit_type)) {
                 sprites.battle_sprites.insert((faction, unit_type), handle);
+            }
+            if let Some(handle) = load(SpriteAssets::unit_walk_path(&game_data, faction, unit_type)) {
+                sprites.unit_walk_sprites.insert((faction, unit_type), handle);
+            }
+            if let Some(handle) = load(SpriteAssets::battle_attack_path(&game_data, faction, unit_type)) {
+                sprites.battle_attack_sprites.insert((faction, unit_type), handle);
             }
         }
     }
@@ -206,4 +240,31 @@ fn check_asset_loading_state(asset_server: Res<AssetServer>, mut sprites: ResMut
     }
     sprites.loading_complete = true;
     info!("Sprite loading complete: {loaded} loaded, {failed} failed");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn action_loading_waits_for_valid_strips_and_keeps_the_idle_fallback() {
+        let mut images = Assets::<Image>::default();
+        let mut sprites = SpriteAssets::default();
+        let key = (Faction::Northern, UnitType::Scout);
+        let idle = images.add(Image::default());
+        sprites.unit_sprites.insert(key, idle.clone());
+        assert!(sprites.unit_walk(&images, key.0, key.1).is_none());
+
+        let mut image = Image::default();
+        image.resize(bevy::render::render_resource::Extent3d { width: 256, height: 32, depth_or_array_layers: 1 });
+        let walk = images.add(image);
+        sprites.unit_walk_sprites.insert(key, walk.clone());
+        assert_eq!(sprites.unit_walk(&images, key.0, key.1), Some(walk.clone()));
+        // A 2D grid export or wrong canvas size is not a horizontal walk strip.
+        images.get_mut(&walk).unwrap().resize(bevy::render::render_resource::Extent3d { width: 128, height: 64, depth_or_array_layers: 1 });
+        assert!(sprites.unit_walk(&images, key.0, key.1).is_none());
+        images.remove(walk.id());
+        assert!(sprites.unit_walk(&images, key.0, key.1).is_none());
+        assert_eq!(sprites.unit_sprite(&images, key.0, key.1), Some(idle));
+    }
 }

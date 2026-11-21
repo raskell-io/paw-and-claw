@@ -40,7 +40,7 @@ pub struct Army {
     pub facing_left: bool,
 }
 
-/// The armies in the current battle, in turn order (2 to 4)
+/// The armies in the current battle, in turn order (2 to 4; empty between battles)
 #[derive(Resource, Clone, Debug)]
 pub struct BattleConfig {
     pub armies: Vec<Army>,
@@ -642,6 +642,56 @@ mod tests {
         let result = app.world().resource::<GameResult>();
         assert!(result.game_over);
         assert_eq!((result.winner, result.victory_type), (Some(Faction::Western), VictoryType::DayLimit));
+    }
+
+    /// The holder has fewer properties and less HP than the enemy: lasting
+    /// seven days must win by the mission objective, not the skirmish tiebreaker.
+    fn holdout_on_its_last_day() -> (App, Entity) {
+        let data = GameData::load_defaults();
+        let mut config = BattleConfig::new(Faction::Western, Faction::Nether);
+        config.day_limit = Some(7);
+        config.holdout = Some(Faction::Western);
+        let mut app = App::new();
+        app.add_message::<super::super::UnitDefeated>()
+            .insert_resource(config)
+            .insert_resource(TurnState { current_faction: Faction::Western, turn_number: 7, phase: TurnPhase::Select })
+            .init_resource::<GameResult>()
+            .add_systems(Update, check_victory_condition);
+        let mut holder = Unit::new(UnitType::Scout, &data);
+        holder.hp = 10;
+        let holder = app.world_mut().spawn((holder, FactionMember { faction: Faction::Western }, GridPosition::new(0, 1))).id();
+        app.world_mut().spawn((Unit::new(UnitType::Scout, &data), FactionMember { faction: Faction::Nether }, GridPosition::new(3, 1)));
+        for (x, faction, terrain) in [(0, Faction::Western, Terrain::Base), (3, Faction::Nether, Terrain::Base),
+            (4, Faction::Nether, Terrain::Outpost)] {
+            app.world_mut().spawn(Tile {
+                terrain, position: IVec2::new(x, 0), owner: Some(faction), capture_progress: 0, capturing_faction: None,
+            });
+        }
+        app.update();
+        assert!(!app.world().resource::<GameResult>().game_over, "the whole seventh day must be played");
+        (app, holder)
+    }
+
+    #[test]
+    fn surviving_the_last_day_wins_even_when_the_enemy_holds_more_ground() {
+        let (mut app, _) = holdout_on_its_last_day();
+        app.world_mut().resource_mut::<TurnState>().turn_number = 8;
+        app.update();
+        let result = app.world().resource::<GameResult>();
+        assert!(result.game_over);
+        assert_eq!((result.winner, result.victory_type), (Some(Faction::Western), VictoryType::Holdout));
+    }
+
+    #[test]
+    fn a_routed_holder_does_not_win_when_the_deadline_arrives() {
+        let (mut app, holder) = holdout_on_its_last_day();
+        app.world_mut().despawn(holder);
+        app.world_mut().resource_mut::<TurnState>().turn_number = 8;
+        app.update();
+        let result = app.world().resource::<GameResult>();
+        assert!(result.game_over);
+        assert_eq!(result.winner, Some(Faction::Nether));
+        assert_ne!(result.victory_type, VictoryType::Holdout);
     }
 
     #[test]

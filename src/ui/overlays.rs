@@ -8,9 +8,10 @@ use super::input::MenuInput;
 use super::theme::{self, Tone};
 use super::BattleSetupState;
 use crate::game::{
-    reset_ai, AiState, BattleEntity, FactionFunds, FactionMember, FogOfWar, GameData, GameMap,
-    GameResult, GridCursor, MovementHighlights, MovementPath, PendingAction,
-    ProductionState, TurnState, Unit, VictoryType, Weather,
+    reset_ai, AiState, BattleConfig, BattleEntity, BattleMap, BattleScene, Dialogue,
+    FactionFunds, FactionMember, FogOfWar, GameData, GameMap, GameResult, GridCursor,
+    HandOver, MovementHighlights, MovementPath, PendingAction, ProductionState,
+    TurnBanner, TurnState, Unit, VictoryType, Weather,
 };
 use crate::states::GameState;
 
@@ -25,8 +26,18 @@ pub fn reset_battle(
         commands.entity(entity).despawn();
     }
     commands.insert_resource(GameMap::default());
+    commands.insert_resource(BattleMap::default());
+    // Victory checks keep running between boards. Leaving defeated armies here
+    // would recreate the old result before the next mission is spawned.
+    commands.insert_resource(BattleConfig::from_armies(Vec::new()));
     commands.insert_resource(GameResult::default());
     commands.insert_resource(TurnState::default());
+    commands.insert_resource(TurnBanner::default());
+    commands.insert_resource(HandOver::default());
+    commands.insert_resource(BattleScene::default());
+    commands.insert_resource(Dialogue::default());
+    commands.insert_resource(super::battle_controls::EndTurnConfirmation::default());
+    commands.insert_resource(super::battle_controls::BattleDock::default());
     commands.insert_resource(FactionFunds::default());
     commands.insert_resource(PendingAction::default());
     commands.insert_resource(MovementHighlights::default());
@@ -142,8 +153,9 @@ pub fn draw_game_over(
         Some(_) => vec![After::TryAgain, After::Missions, After::Title],
     };
     let mut choice = None;
+    let mut stepped = false;
     if accept_input {
-        input.step_vertical(&mut selected, options.len());
+        stepped = input.step_vertical(&mut selected, options.len());
         choice = input.confirm().then_some(*selected);
     }
     *selected = (*selected).min(options.len() - 1);
@@ -156,6 +168,8 @@ pub fn draw_game_over(
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
                 ui.set_width(420.0);
+                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 64.0)
+                    .auto_shrink([false, true]).show(ui, |ui| {
                 ui.vertical_centered(|ui| {
                     // Gentle pulse on the title
                     let pulse = 1.0 + 0.03 * (time.elapsed_secs() * 2.5).sin();
@@ -208,6 +222,7 @@ pub fn draw_game_over(
                 ui.add_space(8.0);
                 for (i, option) in options.iter().enumerate() {
                     let response = theme::menu_item(ui, option.label(), None, i == *selected, true, Tone::Normal);
+                    if stepped && i == *selected { response.scroll_to_me(Some(egui::Align::Center)); }
                     if theme::pointer_selects(ui, &response) {
                         *selected = i;
                     }
@@ -215,6 +230,7 @@ pub fn draw_game_over(
                         choice = Some(i);
                     }
                 }
+                });
             });
         });
 
@@ -235,3 +251,6 @@ pub fn draw_game_over(
         _ => None,
     };
 }
+
+#[cfg(test)]
+mod tests;

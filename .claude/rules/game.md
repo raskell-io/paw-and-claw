@@ -108,7 +108,12 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - Touch (`game/touch.rs`): a finger down hovers, lifting it without dragging is a tap (a left
   click), one-finger drag pans, pinch zooms; touches starting on egui panels belong to egui.
   Board picking reads `BoardPointer` (mouse or finger), never the window cursor directly.
-  The bottom-right menu button and tappable key hints (`theme::key_hint_button`) replace Esc
+  Translucent edge tabs (`ui/battle_controls.rs`) reveal Menu/zoom and Next unit/End turn
+  drawers. The turn drawer warns about ready units before ending; with none ready, a direct
+  End turn button appears. Cancel appears only with a selected unit. `BattleDock` is modal;
+  outside taps dismiss without acting on the board. Touch selection prefers a
+  nearby ready unit's visible sprite; exact empty workshop taps and movement destinations
+  keep their tile. Next unit sends `SelectUnitRequest` through the normal selection path
 - All gameplay should work with gamepad (portability goal)
 
 ## UI Guidelines
@@ -120,6 +125,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   layouts are designed for 1280x720 points and must still fit ~1100x540. Screen positions
   from the 3D camera (logical pixels) divide by `UiScale` before drawing in egui.
   Try other screens with `PAW_WINDOW=844x390 cargo run` (desktop only)
+- Phone targets compensate for that scale: `theme::target_height` keeps action rows at
+  least 44 logical pixels, battle controls at 48. Use `theme::screen_pixels` for screen-sized
+  controls, not Retina physical pixels. Narrow setup screens use tabs; scroll menus keep
+  Back/Close visible. Scroll to a selection only after keyboard navigation, never each frame
 - Commander art: portraits (`sprites/portraits`) everywhere, full-body figures (`sprites/figures`,
   `PortraitTextures::figure`) in the intro; both face right and are mirrored for the second army
 - The title/menu backdrop is a live skirmish diorama (`game/diorama.rs`) on Spann Island under a

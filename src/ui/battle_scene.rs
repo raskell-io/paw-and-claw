@@ -118,12 +118,19 @@ fn draw_side(
     // that's hit flashes and shakes as the blow lands
     let mut offset = egui::Vec2::ZERO;
     let mut flash = 0.0;
+    let attack = unit_textures.attack(side.faction, side.unit_type)
+        .and_then(|texture| report.attack_frame(t, is_attacker, texture.1).map(|frame| (texture, frame)));
     if let Some((strike, f)) = report.strike_at(t) {
         let local = f * STRIKE;
         let toward = if left { 1.0 } else { -1.0 };
         if strike.by_attacker == is_attacker {
-            let wind = (local / WINDUP).clamp(0.0, 1.0);
-            let push = (wind * std::f32::consts::PI).sin();
+            let push = if attack.is_some() {
+                // Keep the squad forward at contact, then draw it back as the
+                // weapon recovers. Both sides use the same strike clock.
+                if local < WINDUP { local / WINDUP } else { 1.0 - (local - WINDUP) / IMPACT }
+            } else {
+                ((local / WINDUP).clamp(0.0, 1.0) * std::f32::consts::PI).sin()
+            };
             offset.x += toward * if strike.ranged { -10.0 * push } else { 60.0 * push };
         } else if local > WINDUP && local < WINDUP + IMPACT {
             let k = (local - WINDUP) / IMPACT;
@@ -142,8 +149,13 @@ fn draw_side(
     let front_y = if flier { half.top() + half.height() * 0.5 } else { ground_top + (bar_top - ground_top) * 0.78 };
     // Front row of three toward the split, a staggered back row of two behind
     let slots: [(f32, f32); 5] = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0), (2.0, 0.0), (1.5, 1.0)];
-    let texture = unit_textures.battle(side.faction, side.unit_type);
-    let frame = ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1));
+    let (texture, frame) = match attack {
+        Some((texture, frame)) => (Some(texture), frame),
+        None => {
+            let texture = unit_textures.battle(side.faction, side.unit_type);
+            (texture, ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1)))
+        }
+    };
     let mut order: Vec<usize> = (0..figures).collect();
     // Back row drawn first, so the front row stands in front of it
     order.sort_by(|a, b| slots[*b].1.total_cmp(&slots[*a].1));

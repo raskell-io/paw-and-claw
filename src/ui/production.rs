@@ -126,7 +126,7 @@ pub fn draw_production_menu(
                 // The highlighted unit marches in place, at the board's selected-unit pace
                 let tick = (time.elapsed_secs() * 8.0) as u32;
                 // Long rosters scroll, keeping the highlighted row in view
-                egui::ScrollArea::vertical().max_height(5.5 * 58.0).auto_shrink([false, true]).show(ui, |ui| {
+                egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 210.0).min(5.5 * 58.0)).auto_shrink([false, true]).show(ui, |ui| {
                     for (i, (unit_type, cost)) in roster.iter().enumerate() {
                         let affordable = available >= *cost;
                         let sprite = unit_textures.get(faction, *unit_type)
@@ -146,6 +146,11 @@ pub fn draw_production_menu(
 
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
+                    if theme::compact(ui.ctx()) {
+                        if theme::key_hint_button(ui, "Esc", "Close", false) { close = true; }
+                        ui.label(theme::body("Tap a unit to recruit", 17.0));
+                        return;
+                    }
                     theme::key_hint(ui, "↑↓", "Choose", false);
                     theme::key_hint(ui, "Enter", "Build", false);
                     theme::key_hint(ui, "Esc", "Close", false);
@@ -192,7 +197,7 @@ fn roster_row(
     affordable: bool,
     selected: bool,
 ) -> egui::Response {
-    let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 58.0), egui::Sense::click());
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), theme::target_height(ui.ctx(), 58.0)), egui::Sense::click());
     let painter = ui.painter();
     let hot = selected || response.hovered();
     painter.rect(rect, 6, if hot { theme::GOLD_LIGHT } else { egui::Color32::TRANSPARENT },

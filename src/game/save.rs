@@ -575,6 +575,12 @@ fn autosave(
     mut saves: MessageWriter<SaveGameEvent>,
     mut last: Local<Option<(u32, Faction, usize)>>,
 ) {
+    // A new board (including replaying the same map) must save even when its
+    // day, faction and number of used units match the previous battle. Notice
+    // the replacement now, while the intro may still prevent writing a save.
+    if battle.battle_map.is_changed() {
+        *last = None;
+    }
     if !battle.can_save() {
         return;
     }
@@ -860,6 +866,46 @@ fn import_backup(json: &str) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn autosave_starts_fresh_for_a_new_mission_or_a_replay_on_the_same_day() {
+        let mut app = App::new();
+        app.add_message::<SaveGameEvent>()
+            .init_resource::<GameMap>()
+            .init_resource::<BattleMap>()
+            .init_resource::<TurnState>()
+            .init_resource::<FactionFunds>()
+            .init_resource::<Commanders>()
+            .init_resource::<Weather>()
+            .init_resource::<BattleConfig>()
+            .init_resource::<FogOfWar>()
+            .init_resource::<GameResult>()
+            .init_resource::<AiState>()
+            .init_resource::<TurnBanner>()
+            .init_resource::<PendingAction>()
+            .init_resource::<super::super::BattleScene>()
+            .add_systems(Update, autosave);
+        app.world_mut().resource_mut::<GameMap>().width = 3;
+        let saves = |app: &mut App| app.world_mut().resource_mut::<Messages<SaveGameEvent>>().drain().count();
+        app.update();
+        assert_eq!(saves(&mut app), 1);
+        app.update();
+        assert_eq!(saves(&mut app), 0, "an idle board must not save every frame");
+
+        // Both a new mission and replaying it start on Day 1 with zero units
+        // used. Reset the remembered turn even while the intro blocks saving.
+        for _ in 0..2 {
+            app.insert_resource(BattleMap { id: None, name: "Taking Stock".into(), mission: Some("taking_stock".into()) });
+            app.insert_resource(TurnBanner { faction: Some(Faction::Eastern), ..default() });
+            app.update();
+            assert_eq!(saves(&mut app), 0, "wait for the intro to finish");
+            app.insert_resource(TurnBanner::default());
+            app.update();
+            assert_eq!(saves(&mut app), 1, "a fresh board needs its own autosave");
+            app.update();
+            assert_eq!(saves(&mut app), 0);
+        }
+    }
 
     fn sample() -> SaveGame {
         SaveGame {

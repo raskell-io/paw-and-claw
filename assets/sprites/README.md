@@ -149,7 +149,9 @@ Describe the whole outfit and a pose that shows the character, and end with
 no ground, no shadow". The game mirrors them for the second army. So far:
 the Western Frontier and Northern Realm commanders; the intro skips the
 others. `manifest.py prompts --kind figures --missing` prints the rest (the
-portrait's subject, so name the pose in the prompt when pasting).
+portrait's subject plus a `figure_pose` where specified). Keep the pose in
+the manifest so `render` preserves it. Prioritize the campaign opponents:
+Wriggle, Dredge, Burrower, Cinder and Carapace.
 
 Keep every design grounded, like Root or Redwall: practical medieval clothing,
 leather, iron and cloth, no magic, glowing effects or bone armour. The Nether
@@ -230,13 +232,66 @@ Lessons from the first tests:
 ### Unit animation
 
 - A unit image whose width is a whole multiple of its height is a strip of
-  frames. All units play their frames in sync, as in Advance Wars: 3 fps at
-  rest, 8 fps when selected or moving. Finished units stand still.
+  square frames. Idle units play in sync: 3 fps at rest, 8 fps when selected.
+  Exhausted units keep the slow idle.
 - Until real frames exist, `python3 tools/sprites/idle_frames.py IN.png OUT.png`
   makes the classic 2-frame idle: the body bobs one pixel while the feet stay
-  planted. Keep the single-frame original in `anchors/`.
-- PixelLab's image-to-animation tools need a paid plan, so the trial can't
-  make frames.
+  planted. Keep the single-frame original in `originals/`.
+- Optional `units/{faction}/{id}-walk.png` strips play at 8 fps only while
+  moving. Each move starts at frame zero; stopping restores the idle sprite.
+  Without a walk strip, movement uses the existing faster idle.
+- Optional `battle/{faction}/{id}-attack.png` strips play once per strike,
+  including counterattacks. The first half winds up, the middle frame lands
+  when HP starts falling, and the second half recovers before the idle beat.
+  For eight frames, contact is frame 5 (zero-based index 4). The battle clock
+  also controls Quick mode, mirroring and skipping.
+- `manifest.json`'s `animations` list specifies the first pilot: Western
+  Militia, an eight-frame 32×32 walk and an eight-frame 64×64 sword attack.
+  **These are queued specifications, not generated artwork yet.**
+- Prepare correctly positioned, green-clothed references with
+  `python3 tools/sprites/animations.py prepare /private/tmp/paw-animation-refs`.
+  Use PixelLab's **Animate with text (New)** (API `/v2/animate-with-text-v3`),
+  transparent background, eight frames and the manifest prompt. This tool
+  preserves the first frame and meters generations; it no longer requires a
+  paid subscription merely to access it. Check the account balance and live
+  cost before generating. See the [official tool guide](https://www.pixellab.ai/docs/tools/animate-with-text-new).
+- Review the animation at native size, checking stable feet, body, palette,
+  complete weapons, loop closure and the contact frame. Save the untouched
+  horizontal strip to
+  `originals/animations/{units|battle}/{faction}/{id}-{walk|attack}.png`, then
+  run `python3 tools/sprites/animations.py build` (also run by `team_colors.py`).
+  This recolors every frame without centering frames individually or reducing
+  the strip to a bob. An army with its own static design, such as Northern
+  axe Militia, needs its own action strip; it never inherits the sword clip.
+- `python3 tools/sprites/animations.py status` reports generated clips;
+  `python3 -m unittest discover -s tools/sprites -p 'test_*.py'` checks the
+  frame-preserving builder. Missing or malformed runtime strips fall back
+  to the existing idle art.
+
+#### Import and review exports
+
+Import either a horizontal PNG strip or individual PNG frames in playback
+order. For example, the eight-frame walk export can be imported with:
+
+```sh
+python3 tools/sprites/animations.py import units western scout walk /path/to/scout-walk.png
+python3 tools/sprites/review.py /private/tmp/paw-sprite-review.html
+```
+
+The importer validates canvas dimensions, frame count and transparency before
+writing an original. It refuses to overwrite an existing original unless
+`--replace` is supplied, and never updates runtime art by itself. For separate
+frames, pass them in explicit playback order (use zero-padded filenames if
+using a shell glob). No cropping, scaling or automatic sorting is applied.
+
+Open the generated HTML review board locally. It embeds all portraits and
+available figures, puts the campaign's missing commanders first, and offers
+faction filters, native-size viewing, left-facing previews and animation
+playback/frame scrubbing. Pending clips show a labelled static reference;
+imported clips show the actual frames and sword-contact timing. This is a
+snapshot: rebuild the HTML after importing or promoting art. After reviewing
+the original, run `animations.py build` to create the faction-colored runtime
+strips, then verify them in a real battle.
 
 ## Workflow
 
@@ -278,6 +333,15 @@ python3 tools/sprites/manifest.py prompts --missing          # only what's still
 In PixelLab: paste the prompt, set the canvas size, attach the faction anchor
 as the style reference, generate, and export a transparent PNG to the listed
 path. Clean up stray pixels in Aseprite if needed.
+
+For the missing commander figures and Militia pilot, an offline API queue
+can be prepared with
+`python3 tools/sprites/pixellab_queue.py /private/tmp/paw-pixellab-queue`.
+It embeds the portrait/first-frame references in the documented v2 requests
+and lists raw and runtime destinations. It does not upload or spend anything.
+Read the live balance and price estimate before submitting, inspect the first
+figure before batching, and save every completed job's originals and usage.
+Credentials belong in the secure store, never in these request files.
 
 ### 4. Review in game
 

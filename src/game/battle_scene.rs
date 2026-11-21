@@ -145,6 +145,25 @@ impl BattleReport {
         }
         self.strikes.get(i as usize).map(|s| (s, (t - INTRO - i * STRIKE) / STRIKE))
     }
+
+    /// Play a strike once, with the middle frame landing exactly when HP starts
+    /// falling. The second half recovers; the final beat uses the idle sprite.
+    pub fn attack_frame(&self, t: f32, by_attacker: bool, frames: u32) -> Option<u32> {
+        if frames < 2 { return None; }
+        let (strike, _) = self.strike_at(t)?;
+        let start = INTRO + ((t - INTRO) / STRIKE).floor() * STRIKE;
+        let contact_time = start + WINDUP;
+        if strike.by_attacker != by_attacker || t >= contact_time + IMPACT {
+            return None;
+        }
+        let contact = frames / 2;
+        let frame = if t < contact_time {
+            ((t - start) / WINDUP * contact as f32) as u32
+        } else {
+            contact + ((t - contact_time) / IMPACT * (frames - contact) as f32) as u32
+        };
+        Some(frame.min(frames - 1))
+    }
 }
 
 /// Battles waiting to be shown, and the one on screen
@@ -260,5 +279,22 @@ mod tests {
         // After both strikes
         assert_eq!(r.hp_at(r.duration()), (85.0, 30.0));
         assert!(r.strike_at(INTRO + STRIKE + 0.1).is_some_and(|(s, _)| !s.by_attacker));
+    }
+
+    #[test]
+    fn authored_attacks_land_with_damage_and_restart_for_the_counterattack() {
+        let r = report();
+        assert_eq!(r.attack_frame(INTRO - 0.01, true, 8), None);
+        for (index, by_attacker) in [(0, true), (1, false)] {
+            let start = INTRO + index as f32 * STRIKE;
+            assert_eq!(r.attack_frame(start, by_attacker, 8), Some(0));
+            assert_eq!(r.attack_frame(start + WINDUP - 0.01, by_attacker, 8), Some(3));
+            assert_eq!(r.attack_frame(start + WINDUP, by_attacker, 8), Some(4));
+            assert_eq!(r.attack_frame(start + WINDUP + IMPACT - 0.01, by_attacker, 8), Some(7));
+            assert_eq!(r.attack_frame(start + WINDUP + IMPACT, by_attacker, 8), None);
+            assert_eq!(r.attack_frame(start + WINDUP, !by_attacker, 8), None);
+        }
+        assert_eq!(r.attack_frame(r.duration(), true, 8), None);
+        assert_eq!(r.attack_frame(INTRO, true, 1), None);
     }
 }

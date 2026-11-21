@@ -93,6 +93,10 @@ See `modding.md` for detailed documentation.
   dialogue box); the result screen offers Next mission / Try again / Mission list
 
 ### Battles and maps
+- Built-in skirmish maps: 24 total, including 15 renamed Advance Wars adaptations.
+  Six additional layouts live in `assets/data/maps/classics.ron`, embedded by
+  `game/maps/classics.rs`; provenance and terrain changes are in that directory's
+  README. Keep existing `MapId` variants stable for saves; display names can change.
 - Skirmish: 2-4 armies, each played by a person (hot seat) or the computer, free-for-all or
   2 vs 2 (armies 1 & 3 vs 2 & 4). See the Armies notes in `.claude/rules/game.md`
 - The map editor saves maps with the saves (`saves/map_<name>.json`, localStorage on the web);

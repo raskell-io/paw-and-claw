@@ -115,10 +115,12 @@ pub fn draw_save_menu(
 
     let mut confirmed = None;
     let mut back = false;
+    let mut stepped = false;
     if accept_input {
         let mut pos = usable.iter().position(|&i| i == menu.selected).unwrap_or(0);
         if !usable.is_empty() && input.step_vertical(&mut pos, usable.len()) {
             menu.armed = false;
+            stepped = true;
         }
         if let Some(&i) = usable.get(pos) {
             menu.selected = i;
@@ -143,6 +145,8 @@ pub fn draw_save_menu(
                     SaveMode::Load => (Icon::OpenBook, "Load game"),
                 };
                 theme::heading_icon(ui, Some(icon), title);
+                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 160.0)
+                    .auto_shrink([false, true]).show(ui, |ui| {
                 for (i, row) in rows.iter().enumerate() {
                     if *row == Row::Export {
                         ui.separator();
@@ -162,6 +166,7 @@ pub fn draw_save_menu(
                         Row::Import => theme::menu_item_icon(ui, Some(Icon::LoadIn), "Restore backup",
                             Some("Load slots from a backup file"), selected, true, Tone::Normal),
                     };
+                    if stepped && selected { response.scroll_to_me(Some(egui::Align::Center)); }
                     if theme::pointer_selects(ui, &response) && enabled(row) && menu.selected != i {
                         menu.selected = i;
                         menu.armed = false;
@@ -174,6 +179,7 @@ pub fn draw_save_menu(
                         confirmed = Some(i);
                     }
                 }
+                });
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     theme::key_hint(ui, "↑↓", "Choose", false);

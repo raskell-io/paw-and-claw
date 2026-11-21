@@ -146,6 +146,30 @@ fn finger_spread(fingers: &HashMap<u64, Finger>) -> f32 {
     }
 }
 
+/// Select visible sprites rather than the ground behind their heads. Each
+/// unit has at least a 44-pixel target; overlapping targets choose the nearest.
+pub fn nearest_touch_unit(pointer: Vec2, units: impl Iterator<Item = (IVec2, Vec2, f32)>) -> Option<IVec2> {
+    units.filter_map(|(tile, center, radius)| {
+        let distance = pointer.distance(center);
+        (distance <= radius.max(22.0)).then_some((tile, distance))
+    }).min_by(|a, b| a.1.total_cmp(&b.1)).map(|(tile, _)| tile)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finger_targets_choose_the_closest_sprite_and_leave_distant_ground_alone() {
+        let units = [(IVec2::new(1, 2), Vec2::new(100.0, 100.0), 10.0),
+            (IVec2::new(2, 2), Vec2::new(130.0, 100.0), 10.0)];
+        assert_eq!(nearest_touch_unit(Vec2::new(100.0, 80.0), units.into_iter()), Some(IVec2::new(1, 2)));
+        assert_eq!(nearest_touch_unit(Vec2::new(120.0, 100.0), units.into_iter()), Some(IVec2::new(2, 2)));
+        assert_eq!(nearest_touch_unit(Vec2::new(100.0, 60.0), units.into_iter()), None);
+        assert_eq!(nearest_touch_unit(Vec2::ZERO, std::iter::empty()), None);
+    }
+}
+
 /// Where a screen position meets the ground plane, as XZ
 fn ground_point(camera: &Camera, transform: &GlobalTransform, screen: Vec2) -> Option<Vec2> {
     let ray = camera.viewport_to_world(transform, screen).ok()?;

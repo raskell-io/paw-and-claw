@@ -135,15 +135,23 @@ def source_for(unit_id, faction, source=SOURCE):
     return own if faction != "western" and own.exists() else source / f"{unit_id}.png"
 
 
-def build(unit_id, faction, target, source=SOURCE, out_dir=OUT):
-    w, h, pixels = read_png(source_for(unit_id, faction, source))
-    pixels = center_horizontally(w, h, [recolor(p, target) for p in pixels])
+def prepare_frame(unit_id, w, h, pixels):
+    """Shared placement for idle art and the first frame sent to PixelLab."""
+    pixels = center_horizontally(w, h, pixels)
     rows = [y for y in range(h) if any(pixels[y * w + x][3] for x in range(w))]
+    if not rows:
+        raise ValueError(f"{unit_id}: empty sprite")
     ground_row = GROUND_ROW * h // 32
     shift = 0 if unit_id in AIR else max(0, ground_row - rows[-1])
     grounded = [(0, 0, 0, 0)] * (w * h)
     for y in range(h - shift):
         grounded[(y + shift) * w:(y + shift + 1) * w] = pixels[y * w:(y + 1) * w]
+    return grounded
+
+
+def build(unit_id, faction, target, source=SOURCE, out_dir=OUT):
+    w, h, pixels = read_png(source_for(unit_id, faction, source))
+    grounded = prepare_frame(unit_id, w, h, [recolor(p, target) for p in pixels])
     # Walkers bob above planted feet; boats and fliers bob whole
     feet = 0 if unit_id in AIR or unit_id in NAVAL else 3 * h // 32
     frames = [grounded, bob_frame(w, h, grounded, feet)]
@@ -182,6 +190,11 @@ def main():
         for unit_id in battle:
             build(unit_id, faction, colors[faction], BATTLE_SOURCE, BATTLE_OUT)
     print(f"Wrote {len(battle)} battle sprites for {', '.join(args.factions)}")
+
+    # Authored action strips keep every frame and its original registration.
+    # Never turn them into a two-frame bob or centre each frame separately.
+    from animations import build_all
+    print(f"Wrote {build_all(args.factions)} action strips")
 
     buildings = [b for b in BUILDINGS if (BUILDING_SOURCE / f"{b}.png").exists()]
     for building_id in buildings:

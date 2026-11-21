@@ -91,6 +91,10 @@ Animal kingdoms from across the world clash in strategic warfare. Each faction b
 - **Campaign** - "The Hollow Roads": six story missions, from a first skirmish to fog, a holdout and allied battles (`assets/data/campaign.ron`)
 - **Map Editor** - Create and share custom battlefields
 
+The skirmish selector includes 24 built-in battlefields, with 15 woodland
+adaptations of Advance Wars 1, 2 and Dual Strike layouts. See the
+[map catalog](assets/data/maps/README.md) for names, sources and adaptations.
+
 ## Building
 
 ### Native (Desktop)
@@ -120,6 +124,16 @@ cd web && python3 -m http.server 8080
 Then open http://localhost:8080
 
 ## Controls
+
+### Phone / Touch
+- Play in landscape; controls stay clear of the notch and home indicator.
+- Tap a unit, then its destination. The small **Turn** tab opens **Next unit** and **End turn**;
+  it shows how many units can still act before you end the turn. Once everyone has acted,
+  **End turn** appears directly at the bottom right.
+- Drag to pan; pinch to zoom, or open the **Menu** tab for zoom controls. Phones can zoom closer for easier targeting.
+- **Cancel** appears while a unit is selected; **Undo move** returns a moved unit before its action is committed.
+- **Menu → Battle menu** opens battle information, powers, options and saves.
+- Tabs keep large touch targets while their panels are hidden. Tap outside a panel or its **Close** tab to dismiss it.
 
 ### Mouse
 - **Left-click unit**: Select unit (shows movement range)

@@ -95,14 +95,31 @@ pub fn body(text: impl Into<String>, size: f32) -> RichText {
 }
 
 /// Install fonts and visuals once egui is ready
-pub fn apply_theme(mut contexts: EguiContexts, mut applied: Local<bool>) {
+pub fn apply_theme(mut contexts: EguiContexts, scale: Res<super::UiScale>, mut applied: Local<bool>) {
+    let Ok(ctx) = contexts.ctx_mut() else { return };
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("logical_ui_scale"), scale.0));
     if *applied {
         return;
     }
-    let Ok(ctx) = contexts.ctx_mut() else { return };
     ctx.set_fonts(fonts());
     ctx.all_styles_mut(style);
     *applied = true;
+}
+
+/// Convert logical screen pixels to UI points, independent of Retina density.
+/// Small-window scaling must never shrink a finger target below 44 pixels.
+pub fn screen_pixels(ctx: &egui::Context, pixels: f32) -> f32 {
+    let scale = ctx.data(|d| d.get_temp::<f32>(egui::Id::new("logical_ui_scale"))).unwrap_or(1.0);
+    pixels / scale
+}
+
+pub fn compact(ctx: &egui::Context) -> bool {
+    ctx.content_rect().height() < screen_pixels(ctx, 540.0)
+        || ctx.content_rect().width() < screen_pixels(ctx, 700.0)
+}
+
+pub fn target_height(ctx: &egui::Context, preferred: f32) -> f32 {
+    if compact(ctx) { preferred.max(screen_pixels(ctx, 44.0)) } else { preferred }
 }
 
 fn fonts() -> egui::FontDefinitions {
@@ -278,7 +295,7 @@ pub fn take_sounds(ctx: &egui::Context) -> Vec<&'static str> {
 
 /// A menu row with a pixel icon before its label
 pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label: &str, detail: Option<&str>, selected: bool, enabled: bool, tone: Tone) -> egui::Response {
-    let height = if detail.is_some() { 48.0 } else { 38.0 };
+    let height = target_height(ui.ctx(), if detail.is_some() { 48.0 } else { 38.0 });
     let width = ui.available_width();
     let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
     let (rect, response) = ui.allocate_exact_size(egui::vec2(width, height), sense);
@@ -328,11 +345,11 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
             WOOD, Stroke::NONE,
         ));
     }
-    let title_y = if detail.is_some() { rect.top() + 15.0 } else { rect.center().y };
+    let title_y = if detail.is_some() { rect.center().y - 9.0 } else { rect.center().y };
     painter.text(egui::pos2(left, title_y), egui::Align2::LEFT_CENTER, label,
         FontId::new(18.0, bold_family()), text_color);
     if let Some(detail) = detail {
-        painter.text(egui::pos2(left, rect.top() + 34.0), egui::Align2::LEFT_CENTER, detail,
+        painter.text(egui::pos2(left, rect.center().y + 10.0), egui::Align2::LEFT_CENTER, detail,
             FontId::proportional(14.0), if enabled { INK_SOFT } else { text_color });
     }
 
@@ -347,7 +364,7 @@ pub fn pointer_selects(ui: &egui::Ui, response: &egui::Response) -> bool {
 
 /// Big primary action button (wood with parchment text)
 pub fn primary_button(ui: &mut egui::Ui, label: &str, enabled: bool, focused: bool) -> egui::Response {
-    let size = egui::vec2(ui.available_width().min(260.0), 48.0);
+    let size = egui::vec2(ui.available_width().min(260.0), target_height(ui.ctx(), 48.0));
     let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
     let (rect, response) = ui.allocate_exact_size(size, sense);
     let hot = enabled && (focused || response.hovered());
@@ -380,6 +397,13 @@ pub fn key_hint(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool) {
 /// A key hint that can also be tapped or clicked, for players without that
 /// key (touch, mouse). Returns whether it was pressed.
 pub fn key_hint_button(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool) -> bool {
+    if compact(ui.ctx()) {
+        let text = if action.is_empty() { key } else { action };
+        return ui.add_sized(
+            egui::vec2(screen_pixels(ui.ctx(), 64.0), target_height(ui.ctx(), 38.0)),
+            egui::Button::new(bold(text, 17.0)).fill(PARCHMENT_DEEP),
+        ).clicked();
+    }
     let response = ui.scope(|ui| {
         ui.horizontal(|ui| key_hint(ui, key, action, on_dark));
     }).response.interact(egui::Sense::click());

@@ -16,6 +16,7 @@ mod boot;
 mod battle_scene;
 mod campaign;
 mod hud;
+mod battle_controls;
 mod icons;
 mod input;
 mod menu;
@@ -57,6 +58,7 @@ fn unload(
     let Ok((mut unit, _, _)) = units.get_mut(transport) else { return };
     if unit.cargo.len() > 1 {
         pending_action.original_position = None;
+        pending_action.original_stamina = None;
         return;
     }
     unit.exhausted = true;
@@ -243,6 +245,8 @@ impl Plugin for UiPlugin {
             .init_resource::<EguiReady>()
             .init_resource::<hud::UnitScreenPositions>()
             .init_resource::<UiScale>()
+            .init_resource::<battle_controls::EndTurnConfirmation>()
+            .init_resource::<battle_controls::BattleDock>()
             .init_resource::<PortraitTextures>()
             .init_resource::<UnitTextures>()
             .init_resource::<saves::SaveMenu>()
@@ -262,7 +266,7 @@ impl Plugin for UiPlugin {
                 hud::draw_weather_overlay.run_if(in_state(GameState::Battle)),
                 hud::draw_unit_tokens.run_if(in_state(GameState::Battle)),
                 hud::draw_hud.run_if(in_state(GameState::Battle)),
-                hud::draw_menu_button.run_if(in_state(GameState::Battle)),
+                battle_controls::draw_battle_controls.run_if(in_state(GameState::Battle)),
                 hud::draw_power_cut_in.run_if(in_state(GameState::Battle)),
                 hud::draw_turn_banner.run_if(in_state(GameState::Battle)),
                 hud::draw_hand_over.run_if(in_state(GameState::Battle)),
@@ -348,6 +352,7 @@ pub struct UnitTextures {
     textures: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32)>,
     /// The 64x64 battle-scene versions
     battle: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32)>,
+    attack: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32)>,
     registered: bool,
 }
 
@@ -359,6 +364,10 @@ impl UnitTextures {
     /// The battle-scene sprite, or the map sprite when there's none
     pub fn battle(&self, faction: crate::game::Faction, unit_type: crate::game::UnitType) -> Option<(egui::TextureId, u32)> {
         self.battle.get(&(faction, unit_type)).copied().or_else(|| self.get(faction, unit_type))
+    }
+
+    pub fn attack(&self, faction: crate::game::Faction, unit_type: crate::game::UnitType) -> Option<(egui::TextureId, u32)> {
+        self.attack.get(&(faction, unit_type)).copied()
     }
 }
 
@@ -383,6 +392,11 @@ fn register_unit_textures(
                 let texture = contexts.add_image(bevy_egui::EguiTextureHandle::Strong(handle));
                 units.battle.insert((faction, unit_type), (texture, frames));
             }
+            if let Some(handle) = sprites.battle_attack(&images, faction, unit_type) {
+                let frames = images.get(&handle).map_or(1, crate::game::frame_count);
+                let texture = contexts.add_image(bevy_egui::EguiTextureHandle::Strong(handle));
+                units.attack.insert((faction, unit_type), (texture, frames));
+            }
         }
     }
     units.registered = true;
@@ -400,10 +414,16 @@ fn update_modal_state(
     save_menu: Res<saves::SaveMenu>,
     battle_scene: Res<crate::game::BattleScene>,
     dialogue: Res<crate::game::Dialogue>,
+    end_turn: Res<battle_controls::EndTurnConfirmation>,
+    dock: Res<battle_controls::BattleDock>,
+    hand_over: Res<crate::game::HandOver>,
 ) {
     let open = *state.get() != GameState::Battle
         || save_menu.is_open()
         || dialogue.active()
+        || end_turn.faction.is_some()
+        || dock.is_open()
+        || hand_over.faction.is_some()
         || battle_scene.busy()
         || setup.needs_setup
         || production.active
@@ -510,11 +530,13 @@ fn handle_ingame_menu_input(
     mut map_menu: ResMut<crate::game::MapMenu>,
     save_menu: Res<saves::SaveMenu>,
     dialogue: Res<crate::game::Dialogue>,
+    dock: Res<battle_controls::BattleDock>,
+    end_turn: Res<battle_controls::EndTurnConfirmation>,
 ) {
     // Don't handle menu during setup or victory screen, or while another menu
     // or a mission's dialogue is open (its own Esc closes it)
     if setup_state.needs_setup || game_result.game_over || production.active || map_menu.open || save_menu.blocks_input()
-        || dialogue.active() {
+        || dialogue.active() || dock.is_open() || end_turn.faction.is_some() {
         return;
     }
 
@@ -816,10 +838,13 @@ fn draw_action_menu(
                 ui.set_width(menu_width - 28.0);
                 ui.label(theme::display(game_data.unit_name(attacker_unit.unit_type), 20.0).color(theme::WOOD_DARK));
                 ui.add_space(2.0);
+                egui::ScrollArea::vertical().max_height(screen.bottom() - pos.y - 90.0)
+                    .auto_shrink([false, true]).show(ui, |ui| {
                 let mut idx = 0usize;
                 use icons::Icon;
                 let mut row = |ui: &mut egui::Ui, icon: Icon, label: &str, detail: Option<&str>, tone: theme::Tone| -> bool {
                     let response = theme::menu_item_icon(ui, Some(icon), label, detail, idx == selected, true, tone);
+                    if idx == selected && (nav_up || nav_down) { response.scroll_to_me(Some(egui::Align::Center)); }
                     if theme::pointer_selects(ui, &response) {
                         hovered_index = Some(idx);
                     }
@@ -890,6 +915,7 @@ fn draw_action_menu(
                 if pending_action.original_position.is_some() && row(ui, Icon::Undo, "Undo move", None, theme::Tone::Normal) {
                     cancel_clicked = true;
                 }
+                });
             });
         });
     if let Some(i) = hovered_index {
@@ -1111,6 +1137,7 @@ fn draw_action_menu(
                 pending_action.can_join = false;
                 pending_action.join_target = None;
                 pending_action.original_position = None;
+                pending_action.original_stamina = None;
                 turn_state.phase = TurnPhase::Select;
             }
             MenuAction::Cancel => {
@@ -1127,6 +1154,9 @@ fn draw_action_menu(
                 unit.moved = false;
                 unit.attacked = false;
                 unit.exhausted = false;
+                if let Some(stamina) = pending_action.original_stamina {
+                    unit.stamina = stamina;
+                }
             }
             // Send event to update position (handled by separate system)
             events.cancel_move.write(CancelMoveEvent {
@@ -1145,6 +1175,7 @@ fn draw_action_menu(
         pending_action.can_join = false;
         pending_action.join_target = None;
         pending_action.original_position = None;
+        pending_action.original_stamina = None;
         turn_state.phase = TurnPhase::Select;
     }
 
@@ -1161,6 +1192,7 @@ fn draw_action_menu(
         pending_action.can_join = false;
         pending_action.join_target = None;
         pending_action.original_position = None;
+        pending_action.original_stamina = None;
         turn_state.phase = TurnPhase::Select;
     }
 }

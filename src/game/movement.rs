@@ -13,6 +13,10 @@ pub struct CancelMoveEvent {
     pub original_position: (i32, i32),
 }
 
+/// The HUD's Next unit button selects through the normal board input path.
+#[derive(Message)]
+pub struct SelectUnitRequest(pub Entity);
+
 /// Set by the UI while a modal screen (setup, pause, production, game over)
 /// owns input, so the board ignores keys and clicks meant for the menu
 #[derive(Resource, Default)]
@@ -255,6 +259,7 @@ pub struct MovementPlugin;
 impl Plugin for MovementPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<CancelMoveEvent>()
+            .add_message::<SelectUnitRequest>()
             .init_resource::<MovementHighlights>()
             .init_resource::<GridCursor>()
             .init_resource::<CursorRepeat>()
@@ -448,6 +453,7 @@ pub struct PendingAction {
     pub can_join: bool,            // Whether the unit can join another unit
     pub join_target: Option<Entity>, // The unit entity that can be joined
     pub original_position: Option<(i32, i32)>, // Where unit was before moving (for cancel)
+    pub original_stamina: Option<u32>, // Undo restores the movement cost as well
 }
 
 /// Tracks when production menu should be shown
@@ -1138,6 +1144,7 @@ fn handle_keyboard_input(
                     let faction_copy;
                     let unit_copy;
                     let original_pos;
+                    let original_stamina;
                     // Without a drawn path, walk the cheapest orthogonal route (never diagonal)
                     let fallback_route = fallback_move_route(&units, selected_entity, IVec2::from((input.cursor.x, input.cursor.y)), highlights.selected_unit_class, &map, &game_data, &game_ctx.fog, highlights.flat_cost);
                     let (hidden_enemies, friends) = hidden_enemies_and_friends(&units, selected_entity, &game_ctx.fog);
@@ -1146,6 +1153,7 @@ fn handle_keyboard_input(
                         let start_pos = transform.translation;
                         // Save original position before moving (for cancel)
                         original_pos = (grid_pos.x, grid_pos.y);
+                        original_stamina = unit.stamina;
                         grid_pos.x = input.cursor.x;
                         grid_pos.y = input.cursor.y;
 
@@ -1230,6 +1238,7 @@ fn handle_keyboard_input(
                     pending_action.can_join = can_join;
                     pending_action.join_target = join_target;
                     pending_action.original_position = Some(original_pos);
+                    pending_action.original_stamina = Some(original_stamina);
 
                     // Enter Animating phase if moving, or Action phase directly if staying in place
                     if staying_in_place {
@@ -1411,6 +1420,7 @@ fn fit_camera_to_map(
         return;
     }
     let aspect = windows.single().map(|w| w.width() / w.height().max(1.0)).unwrap_or(16.0 / 9.0);
+    let phone = windows.single().is_ok_and(|w| w.width().min(w.height()) < 540.0);
     let fov = match projection.single() {
         Ok(Projection::Perspective(p)) => p.fov,
         _ => std::f32::consts::FRAC_PI_6,
@@ -1418,7 +1428,9 @@ fn fit_camera_to_map(
     let (width, depth) = (map.width as f32, map.height as f32);
     let zoom_for = |w: f32, d: f32| fit_height(w * TILE_SIZE, d * TILE_SIZE, aspect, angle.perspective_pitch, fov) / angle.perspective_height;
     zoom.max = zoom_for(width, depth);
-    zoom.min = zoom_for(width.min(ZOOM_IN_TILES), 0.0).min(zoom.max);
+    // On a phone the desktop limit still leaves units too small for a finger.
+    let close_tiles = if phone { 7.0 } else { ZOOM_IN_TILES };
+    zoom.min = zoom_for(width.min(close_tiles), 0.0).min(zoom.max);
     if new_map {
         zoom.current = zoom.max;
         angle.look_at = Vec2::ZERO;
@@ -1653,9 +1665,11 @@ fn handle_click_input(
     game_data: Res<GameData>,
     battle_config: Res<BattleConfig>,
     ai_state: Res<AiState>,
+    mut selection: MessageReader<SelectUnitRequest>,
 ) {
+    let requested = selection.read().last().map(|r| r.0);
     // Don't process input if egui wants it (UI is being clicked)
-    if input.egui_wants_input.wants_any_pointer_input() {
+    if requested.is_none() && input.egui_wants_input.wants_any_pointer_input() {
         return;
     }
 
@@ -1709,13 +1723,40 @@ fn handle_click_input(
         return;
     }
 
-    if !(input.mouse_button.just_pressed(MouseButton::Left) || input.pointer.tapped) {
+    if requested.is_none() && !(input.mouse_button.just_pressed(MouseButton::Left) || input.pointer.tapped) {
         return;
     }
 
     let Ok((camera, camera_transform)) = cameras.single() else { return };
 
-    let Some(grid_pos) = screen_to_grid(input.pointer.position, camera, camera_transform, &map) else {
+    let requested_tile = requested.and_then(|entity| units.get(entity).ok())
+        .filter(|(_, _, _, f, u)| f.faction == turn_state.current_faction && !u.exhausted)
+        .map(|(_, p, _, _, _)| IVec2::new(p.x, p.y));
+    if requested.is_some() {
+        if requested_tile.is_none() { return; }
+        *highlights = MovementHighlights::default();
+        input.movement_path.clear();
+    }
+    // A finger lands on the visible sprite, which is above its tile. Prefer
+    // nearby ready units when selecting; movement destinations remain exact.
+    let ground_tile = screen_to_grid(input.pointer.position, camera, camera_transform, &map);
+    // Do not pull a deliberate tap off an empty workshop onto a nearby unit.
+    let ground_property = ground_tile.is_some_and(|p| {
+        !units.iter().any(|(_, pos, _, _, _)| pos.x == p.x && pos.y == p.y)
+            && tiles.iter().any(|(_, tile)| tile.position == p && tile.owner == Some(turn_state.current_faction)
+                && builds_here(tile.terrain, &game_ctx.commanders.get_bonuses(turn_state.current_faction, &game_data), &game_data))
+    });
+    let touch_tile = if input.pointer.tapped && highlights.selected_unit.is_none() && !ground_property {
+        input.pointer.position.and_then(|pointer| super::nearest_touch_unit(pointer, units.iter()
+            .filter(|(_, _, _, f, u)| f.faction == turn_state.current_faction && !u.exhausted)
+            .filter_map(|(_, p, transform, _, _)| {
+                let center = camera.world_to_viewport(camera_transform, transform.translation).ok()?;
+                let edge = camera.world_to_viewport(camera_transform,
+                    transform.translation + camera_transform.right() * super::SPRITE_WORLD_SIZE * 0.5).ok()?;
+                Some((IVec2::new(p.x, p.y), center, center.distance(edge)))
+            })))
+    } else { None };
+    let Some(grid_pos) = requested_tile.or(touch_tile).or(ground_tile) else {
         return;
     };
     let grid_x = grid_pos.x;
@@ -1871,6 +1912,7 @@ fn handle_click_input(
             let faction_copy;
             let unit_copy;
             let original_pos;
+            let original_stamina;
             // Without a drawn path, walk the cheapest orthogonal route (never diagonal)
             let fallback_route = fallback_move_route(&units, selected_entity, IVec2::from((grid_x, grid_y)), highlights.selected_unit_class, &map, &game_data, &game_ctx.fog, highlights.flat_cost);
             let (hidden_enemies, friends) = hidden_enemies_and_friends(&units, selected_entity, &game_ctx.fog);
@@ -1879,6 +1921,7 @@ fn handle_click_input(
                 let start_pos = transform.translation;
                 // Save original position before moving (for cancel)
                 original_pos = (grid_pos.x, grid_pos.y);
+                original_stamina = unit.stamina;
                 grid_pos.x = grid_x;
                 grid_pos.y = grid_y;
 
@@ -1963,6 +2006,7 @@ fn handle_click_input(
             pending_action.can_join = can_join;
             pending_action.join_target = join_target;
             pending_action.original_position = Some(original_pos);
+            pending_action.original_stamina = Some(original_stamina);
 
             // Enter Animating phase if moving, or Action phase directly if staying in place
             if staying_in_place {

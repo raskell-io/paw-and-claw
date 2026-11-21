@@ -109,8 +109,9 @@ pub fn draw_campaign(
     let mut selected = select.selected.min(missions.len() - 1);
     let mut start = false;
     let mut back = false;
+    let mut scroll_selection = !accept_input;
     if accept_input {
-        input.step_vertical(&mut selected, missions.len());
+        scroll_selection |= input.step_vertical(&mut selected, missions.len());
         start = input.confirm();
         back = input.back();
     }
@@ -129,7 +130,7 @@ pub fn draw_campaign(
         let content = screen.shrink2(egui::vec2((screen.width() - 1180.0).max(48.0) / 2.0, 20.0));
         let compact = content.height() < 640.0;
         let header_h = if compact { 50.0 } else { 92.0 };
-        let footer_h = 104.0;
+        let footer_h = if theme::compact(ctx) { 160.0 } else { 104.0 };
         let header = egui::Rect::from_min_size(content.min, egui::vec2(content.width(), header_h));
         let footer = egui::Rect::from_min_max(egui::pos2(content.left(), content.bottom() - footer_h), content.max);
         let columns = egui::Rect::from_min_max(egui::pos2(content.left(), header.bottom()), egui::pos2(content.right(), footer.top() - 12.0));
@@ -165,7 +166,7 @@ pub fn draw_campaign(
                             let icon = if best.is_some() { Icon::Star } else if open { Icon::Swords } else { Icon::Door };
                             let response = theme::menu_item_icon(ui, Some(icon), &label, Some(&detail), i == selected, true,
                                 if open { Tone::Normal } else { Tone::Muted });
-                            if i == selected {
+                            if i == selected && scroll_selection {
                                 response.scroll_to_me(None);
                             }
                             if theme::pointer_selects(ui, &response) || response.clicked() {

@@ -3,6 +3,8 @@ use serde::{Deserialize, Serialize};
 
 use super::{Faction, Terrain, UnitType};
 
+mod classics;
+
 /// Complete map definition including terrain, units, and metadata
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MapData {
@@ -148,6 +150,12 @@ pub enum MapId {
     ToilFerry,
     PointStormy,
     Crossroads,
+    LandsEnd,
+    RiversFour,
+    LongRoad,
+    HourglassIsle,
+    TrebleRidge,
+    FinalBattle,
     /// A map made in the editor (the index into `CustomMaps`)
     Custom(usize),
 }
@@ -163,16 +171,18 @@ impl MapId {
             MapId::MountainPass => "Mountain Pass",
             MapId::MarshLands => "Marsh Lands",
             MapId::AncientRuins => "Ancient Ruins",
-            MapId::SpannIsland => "Spann Island",
-            MapId::SoleHarbor => "Sole Harbor",
-            MapId::PivotIsle => "Pivot Isle",
-            MapId::RidgeIsland => "Ridge Island",
-            MapId::TwinIsle => "Twin Isle",
-            MapId::MojiIsland => "Moji Island",
-            MapId::DuoFalls => "Duo Falls",
-            MapId::ToilFerry => "Toil Ferry",
-            MapId::PointStormy => "Point Stormy",
+            MapId::SpannIsland => "Spann Isle",
+            MapId::SoleHarbor => "Sole Haven",
+            MapId::PivotIsle => "Pivot Island",
+            MapId::RidgeIsland => "Ridge Isle",
+            MapId::TwinIsle => "Twin Islets",
+            MapId::MojiIsland => "Mossy Island",
+            MapId::DuoFalls => "Duet Falls",
+            MapId::ToilFerry => "Toil Crossing",
+            MapId::PointStormy => "Stormy Point",
             MapId::Crossroads => "Crossroads",
+            MapId::LandsEnd | MapId::RiversFour | MapId::LongRoad
+                | MapId::HourglassIsle | MapId::TrebleRidge | MapId::FinalBattle => classics::name(*self),
             MapId::Custom(_) => "Custom Map",
         }
     }
@@ -188,6 +198,12 @@ impl MapId {
             MapId::DuoFalls,
             MapId::ToilFerry,
             MapId::PointStormy,
+            MapId::LandsEnd,
+            MapId::RiversFour,
+            MapId::LongRoad,
+            MapId::HourglassIsle,
+            MapId::TrebleRidge,
+            MapId::FinalBattle,
             MapId::Crossroads,
             MapId::Woodland,
             MapId::RiverCrossing,
@@ -226,6 +242,8 @@ pub fn get_builtin_map(id: MapId) -> MapData {
         MapId::ToilFerry => create_toil_ferry_map(),
         MapId::PointStormy => create_point_stormy_map(),
         MapId::Crossroads => create_crossroads_map(),
+        MapId::LandsEnd | MapId::RiversFour | MapId::LongRoad
+            | MapId::HourglassIsle | MapId::TrebleRidge | MapId::FinalBattle => classics::build(id),
         MapId::Custom(_) => create_woodland_map(), // Fallback
     };
     add_workshops_beside_hqs(&mut map);
@@ -1013,13 +1031,6 @@ fn map_from_rows(name: &str, rows: &[&str]) -> MapData {
     map
 }
 
-/// Spann Island, from the Advance Wars War Room (also in AW2 and Dual Strike).
-/// Layout follows the original tile for tile, translated to the forest floor:
-/// sea is pond, the reef is lily pads, roads are trails (and draw as plank
-/// bridges where they cross water), woods are thickets, mountains are boulders
-/// and the river is a creek. Each HQ is a base, factories are workshops and
-/// cities are storehouses. As in the original, both armies start with no
-/// units. Orange Star is the first army, Black Hole the second.
 /// Crossroads: a four-army map, one HQ in each corner of a walled meadow and
 /// a crossing of roads in the middle. Mirrored both ways so every army starts
 /// alike; it plays with two, three or four armies (empty corners stand neutral).
@@ -1050,8 +1061,15 @@ fn create_crossroads_map() -> MapData {
     map
 }
 
+/// Spann Island, from the Advance Wars War Room (also in AW2 and Dual Strike).
+/// Layout follows the original tile for tile, translated to the forest floor:
+/// sea is pond, the reef is lily pads, roads are trails (and draw as plank
+/// bridges where they cross water), woods are thickets, mountains are boulders
+/// and the river is a creek. Each HQ is a base, factories are workshops and
+/// cities are storehouses. As in the original, both armies start with no
+/// units. Orange Star is the first army, Black Hole the second.
 fn create_spann_island_map() -> MapData {
-    let mut map = map_from_rows("Spann Island", &[
+    let mut map = map_from_rows(MapId::SpannIsland.name(), &[
         "wwwwwwwwwwwwwwww",
         "wwwwwwwwwwwwwwww",
         "ww.T=====.TF.Fww",
@@ -1083,7 +1101,7 @@ fn create_spann_island_map() -> MapData {
 /// army holds the mainland in the north-west, the second the peninsula in the
 /// south-east. Both start with no units.
 fn create_sole_harbor_map() -> MapData {
-    let mut map = map_from_rows("Sole Harbor", &[
+    let mut map = map_from_rows(MapId::SoleHarbor.name(), &[
         "T.To....wwwrwwwwwwwwww",
         ".Bo...SPwwwwwwwrwwwrww",
         "S=To.Swwwwrwwwssssswww",
@@ -1118,7 +1136,7 @@ fn create_sole_harbor_map() -> MapData {
 /// roosts. The first army starts in the north-west, the second on the small
 /// south-eastern island with a roost of its own. No starting units.
 fn create_pivot_isle_map() -> MapData {
-    let mut map = map_from_rows("Pivot Isle", &[
+    let mut map = map_from_rows(MapId::PivotIsle.name(), &[
         "..T..wrwwwwrwwwwwwwww",
         ".B.FPwwwwwwwwwwwwwwrw",
         "T====wwsA======srwwww",
@@ -1151,7 +1169,7 @@ fn create_pivot_isle_map() -> MapData {
 /// terrain translated as on Spann Island. The first army starts in the south,
 /// the second in the north-east. No starting units.
 fn create_ridge_island_map() -> MapData {
-    let mut map = map_from_rows("Ridge Island", &[
+    let mut map = map_from_rows(MapId::RidgeIsland.name(), &[
         "wwwwwwwwwwwwwwwwwww",
         "wwwwwooT...TTwwwwww",
         "www.oooTSSS.TTTwwww",
@@ -1187,7 +1205,7 @@ fn create_ridge_island_map() -> MapData {
 /// Island. The first army holds the northern island, the second the southern
 /// one, which starts with eight storehouses. No starting units.
 fn create_twin_isle_map() -> MapData {
-    let mut map = map_from_rows("Twin Isle", &[
+    let mut map = map_from_rows(MapId::TwinIsle.name(), &[
         "wwwwwwwwwwwwwwwwwwwwww",
         "wT..TTTTSS.TTTT.TT.www",
         "w.B===============Twww",
@@ -1222,7 +1240,7 @@ fn create_twin_isle_map() -> MapData {
 /// northern shore, with a storehouse blocking the trail below its base; the
 /// second sits on the peninsula in the middle of the bay. No starting units.
 fn create_moji_island_map() -> MapData {
-    let mut map = map_from_rows("Moji Island", &[
+    let mut map = map_from_rows(MapId::MojiIsland.name(), &[
         "wwwwwwwwwwwwwwwwwwwwwwwwww",
         "wwwwwwww............wwwwww",
         "wwwwww................wwww",
@@ -1264,7 +1282,7 @@ fn create_moji_island_map() -> MapData {
 /// roosts. The first army starts in the west, the second in the east. No
 /// starting units.
 fn create_duo_falls_map() -> MapData {
-    let mut map = map_from_rows("Duo Falls", &[
+    let mut map = map_from_rows(MapId::DuoFalls.name(), &[
         "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
         "wwwwwww....~...wwwwww..~.T.wwwwww",
         "www..TT.SS.~.S..wwwTTSF~.STT..www",
@@ -1296,7 +1314,7 @@ fn create_duo_falls_map() -> MapData {
 /// shores, ports docks and airports roosts. The first army starts in the
 /// south-west, the second in the north-east. No starting units.
 fn create_toil_ferry_map() -> MapData {
-    let mut map = map_from_rows("Toil Ferry", &[
+    let mut map = map_from_rows(MapId::ToilFerry.name(), &[
         "T.T.TswwwwwoTTTTTTToTTT..T",
         "S.AsswwswwwwwTSSooTT...S..",
         ".PTswws.swwwwwssw.A=FBF==S",
@@ -1333,7 +1351,7 @@ fn create_toil_ferry_map() -> MapData {
 /// the second on the bay's southern shore with two docks and two roosts. No
 /// starting units.
 fn create_point_stormy_map() -> MapData {
-    let mut map = map_from_rows("Point Stormy", &[
+    let mut map = map_from_rows(MapId::PointStormy.name(), &[
         "wwwwwwwwwwwwwwwwwwwwwwwww",
         "wwwww...SS...Towwwwwwwwww",
         "wwTT.....TTTTT...wwwwwwww",
@@ -1377,8 +1395,12 @@ mod tests {
     fn builtin_maps_are_well_formed() {
         for id in MapId::all_builtin() {
             let map = get_builtin_map(id);
+            assert_eq!(map.name, id.name());
             assert_eq!(map.terrain.len() as u32, map.height, "{}", map.name);
+            assert!(map.terrain.iter().all(|row| row.len() as u32 == map.width), "{}", map.name);
+            let mut owned = std::collections::HashSet::new();
             for property in &map.properties {
+                assert!(owned.insert((property.x, property.y)), "{}: duplicate property", map.name);
                 let terrain = map.get_terrain(property.x, property.y);
                 assert!(
                     terrain.is_some_and(|t| matches!(t, Terrain::Base | Terrain::Workshop | Terrain::Dock
@@ -1516,7 +1538,8 @@ mod tests {
         let data = crate::game::GameData::load_defaults();
         for id in MapId::all_builtin() {
             let map = get_builtin_map(id);
-            for army in [Faction::Eastern, Faction::Northern] {
+            for &army in &ARMY_SLOTS[..map.army_count()] {
+                assert!(map.hq_of(army).is_some(), "{}: {:?} has no HQ", map.name, army);
                 let builds = map.properties.iter()
                     .filter(|p| p.owner == army)
                     .any(|p| map.get_terrain(p.x, p.y).is_some_and(|t| data.terrain_produces(t)));

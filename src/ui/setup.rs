@@ -172,6 +172,7 @@ pub fn draw_battle_setup(
     mut column: Local<Column>,
     mut maps: Local<(usize, Vec<(MapId, MapData, Option<String>)>)>,
     mut shown: Local<bool>,
+    mut scroll_next: Local<bool>,
 ) {
     // The campaign's mission list takes this screen's place (ui/campaign.rs)
     if !setup.needs_setup || setup.campaign {
@@ -180,6 +181,10 @@ pub fn draw_battle_setup(
     }
     // The keypress that opened this screen must not also confirm it
     let accept_input = std::mem::replace(&mut *shown, true);
+    let scroll_selection = std::mem::take(&mut *scroll_next) || !accept_input;
+    if accept_input && (input.up() || input.down() || input.left() || input.right() || input.next_section()) {
+        *scroll_next = true;
+    }
     // Built-in maps, then the player's own (rebuilt when the editor saved more)
     if maps.1.is_empty() || maps.0 != custom_maps.maps.len() {
         let builtin = MapId::all_builtin().into_iter().map(|id| (id, get_builtin_map(id), None));
@@ -272,13 +277,29 @@ pub fn draw_battle_setup(
         // columns take whatever height is left and scroll inside
         let content = screen.shrink2(egui::vec2((screen.width() - 1180.0).max(48.0) / 2.0, 20.0));
         let compact = content.height() < 640.0;
-        let header_h = if compact { 50.0 } else { 92.0 };
-        let footer_h = 104.0;
+        let single_column = screen.width() < theme::screen_pixels(ctx, 760.0);
+        let header_h = if single_column { 76.0 } else if compact { 50.0 } else { 92.0 };
+        let footer_h = if theme::compact(ctx) { 160.0 } else { 104.0 };
         let header = egui::Rect::from_min_size(content.min, egui::vec2(content.width(), header_h));
         let footer = egui::Rect::from_min_max(egui::pos2(content.left(), content.bottom() - footer_h), content.max);
         let columns = egui::Rect::from_min_max(egui::pos2(content.left(), header.bottom()), egui::pos2(content.right(), footer.top() - 12.0));
 
         ui.scope_builder(egui::UiBuilder::new().max_rect(header), |ui| {
+            if single_column {
+                ui.horizontal(|ui| {
+                    let width = (header.width() - 16.0) / 3.0;
+                    for (tab, label) in [(Column::Armies, "Armies"), (Column::Commander, "Commander"), (Column::Map, "Battlefield")] {
+                        theme::hud_card().inner_margin(0).show(ui, |ui| {
+                            ui.set_width(width);
+                            if theme::menu_item(ui, label, None, *column == tab, true, Tone::Normal).clicked() {
+                                *column = tab;
+                                *scroll_next = true;
+                            }
+                        });
+                    }
+                });
+                return;
+            }
             ui.vertical_centered(|ui| {
                 ui.label(theme::display("Skirmish", if compact { 34.0 } else { 44.0 }).color(theme::PARCHMENT));
                 // Short screens (phones) keep the title only
@@ -289,11 +310,12 @@ pub fn draw_battle_setup(
         });
 
         let gap = 16.0;
-        let col_w = (columns.width() - gap * 2.0) / 3.0;
+        let col_w = if single_column { columns.width() } else { (columns.width() - gap * 2.0) / 3.0 };
         let col_h = columns.height();
         ui.scope_builder(egui::UiBuilder::new().max_rect(columns), |ui| {
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
+                if !single_column || *column == Column::Armies {
                 column_card(ui, col_w, col_h, "Armies", *column == Column::Armies, |ui| {
                     egui::ScrollArea::vertical().id_salt("setup_armies").auto_shrink([false, false]).show(ui, |ui| {
                         for (row_index, row) in army_rows.iter().enumerate() {
@@ -314,7 +336,7 @@ pub fn draw_battle_setup(
                                     Some(if setup.teams { "Armies 1 & 3 against 2 & 4" } else { "Every army for itself" }),
                                     focused, true, Tone::Normal),
                             };
-                            if focused {
+                            if focused && scroll_selection {
                                 response.scroll_to_me(None);
                             }
                             if response.clicked() {
@@ -329,6 +351,8 @@ pub fn draw_battle_setup(
                         }
                     });
                 });
+                }
+                if !single_column || *column == Column::Commander {
                 column_card(ui, col_w, col_h, &format!("Army {} commander", selected + 1), *column == Column::Commander, |ui| {
                     egui::ScrollArea::vertical().id_salt("setup_commanders").auto_shrink([false, false]).show(ui, |ui| {
                         for row in &commander_rows {
@@ -349,7 +373,7 @@ pub fn draw_battle_setup(
                                         is_current, portraits.get(co_id))
                                 }
                             };
-                            if is_current && *column == Column::Commander {
+                            if is_current && *column == Column::Commander && scroll_selection {
                                 response.scroll_to_me(None);
                             }
                             if response.clicked() {
@@ -359,13 +383,23 @@ pub fn draw_battle_setup(
                         }
                     });
                 });
+                }
+                if !single_column || *column == Column::Map {
                 column_card(ui, col_w, col_h, "Battlefield", *column == Column::Map, |ui| {
                     let (_, map, problem) = &maps[map_index];
                     let factions: Vec<Faction> = setup.armies[..count].iter().map(|a| a.faction).collect();
-                    minimap(ui, &game_data, &map.with_armies(&factions), egui::vec2(ui.available_width(), if compact { 80.0 } else { 120.0 }));
-                    ui.add_space(2.0);
                     let note = problem.clone().unwrap_or_else(|| map.description.clone());
-                    ui.label(theme::body(note, 14.0).color(if problem.is_some() { theme::BERRY } else { theme::INK_SOFT }).italics());
+                    let note = theme::body(note, 14.0).color(if problem.is_some() { theme::BERRY } else { theme::INK_SOFT }).italics();
+                    if single_column {
+                        ui.horizontal(|ui| {
+                            minimap(ui, &game_data, &map.with_armies(&factions), egui::vec2(110.0, 64.0));
+                            ui.label(note);
+                        });
+                    } else {
+                        minimap(ui, &game_data, &map.with_armies(&factions), egui::vec2(ui.available_width(), if compact { 80.0 } else { 120.0 }));
+                        ui.add_space(2.0);
+                        ui.label(note);
+                    }
                     ui.add_space(6.0);
                     egui::ScrollArea::vertical().id_salt("setup_maps").auto_shrink([false, false]).show(ui, |ui| {
                         for (id, map, problem) in maps.iter() {
@@ -379,7 +413,7 @@ pub fn draw_battle_setup(
                             }
                             let response = theme::menu_item(ui, &map.name, Some(&detail), setup.selected_map == *id, true,
                                 if problem.is_some() { Tone::Muted } else { Tone::Normal });
-                            if setup.selected_map == *id && *column == Column::Map {
+                            if setup.selected_map == *id && *column == Column::Map && scroll_selection {
                                 response.scroll_to_me(None);
                             }
                             if response.clicked() {
@@ -389,6 +423,7 @@ pub fn draw_battle_setup(
                         }
                     });
                 });
+                }
             });
         });
 

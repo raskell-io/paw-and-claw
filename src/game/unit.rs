@@ -46,7 +46,15 @@ fn orient_unit_sprites(
 pub struct SpriteFrames {
     pub count: u32,
     shown: u32,
+    idle: Handle<Image>,
+    walk: Option<(Handle<Image>, u32)>,
+    walking: bool,
+    walk_elapsed: f32,
 }
+
+#[cfg(test)]
+#[path = "unit/animation_tests.rs"]
+mod animation_tests;
 
 /// How far a unit's visible body sits in front of its tile, toward the camera.
 /// As in Advance Wars, units always draw over terrain features and buildings,
@@ -91,8 +99,8 @@ pub fn frame_count(image: &Image) -> u32 {
     if h > 0 && w > h && w % h == 0 { w / h } else { 1 }
 }
 
-/// Advance Wars style idle: every unit steps through its frames in sync, slowly
-/// at rest and faster while selected or moving; finished units stand still
+/// Idle units step in sync. A bespoke walk starts at frame zero when movement
+/// begins, then returns to the idle texture when the path finishes.
 fn animate_unit_sprites(
     time: Res<Time>,
     highlights: Res<super::MovementHighlights>,
@@ -105,13 +113,24 @@ fn animate_unit_sprites(
     for (entity, unit, visuals, mut frames, moving) in units.iter_mut() {
         // Units that have acted are dimmed but keep marching in place
         let active = !unit.exhausted && (moving || highlights.selected_unit == Some(entity));
-        let frame = (t * if active { ACTIVE_FPS } else { IDLE_FPS }) as u32 % frames.count;
-        if frame == frames.shown {
+        let walking = moving && frames.walk.is_some();
+        let changed = walking != frames.walking;
+        frames.walk_elapsed = if changed { 0.0 } else { frames.walk_elapsed + time.delta_secs() };
+        frames.walking = walking;
+        let (texture, count, clock) = if walking {
+            let (handle, count) = frames.walk.as_ref().unwrap();
+            (handle.clone(), *count, frames.walk_elapsed * ACTIVE_FPS)
+        } else {
+            (frames.idle.clone(), frames.count, t * if active { ACTIVE_FPS } else { IDLE_FPS })
+        };
+        let frame = clock as u32 % count.max(1);
+        if frame == frames.shown && !changed {
             continue;
         }
         frames.shown = frame;
         if let Some(material) = materials.get_mut(&visuals.material_handle) {
-            material.uv_transform = frame_uv(frame, frames.count);
+            material.base_color_texture = Some(texture);
+            material.uv_transform = frame_uv(frame, count);
         }
     }
 }
@@ -640,8 +659,12 @@ pub fn spawn_unit_with_state(
     if sprite.is_some() {
         entity.insert(UnitSprite);
     }
-    if frames > 1 {
-        entity.insert(SpriteFrames { count: frames, shown: 0 });
+    if let Some(idle) = sprite.clone() {
+        let walk = sprite_assets.unit_walk(images, faction, unit_type).map(|h| {
+            let count = images.get(&h).map_or(1, frame_count);
+            (h, count)
+        });
+        entity.insert(SpriteFrames { count: frames, shown: 0, idle, walk, walking: false, walk_elapsed: 0.0 });
     }
     entity.with_children(|parent| {
         parent.spawn((
