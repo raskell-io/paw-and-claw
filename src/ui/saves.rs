@@ -264,17 +264,13 @@ fn slot_row(
         (true, false, true) => theme::PARCHMENT_DEEP,
         _ => egui::Color32::TRANSPARENT,
     };
-    painter.rect(rect, 6, fill, if selected && enabled { theme::stroke(1.5, theme::WOOD) } else { egui::Stroke::NONE },
-        egui::StrokeKind::Inside);
+    if selected && enabled { theme::pixel_panel(painter, rect, fill, theme::WOOD); }
+    else { painter.rect_filled(rect, 0, fill); }
     if selected && enabled {
-        let t = ui.input(|i| i.time) as f32;
-        let bob = ((t * 5.0).sin() * 0.5 + 0.5) * 3.0;
-        ui.ctx().request_repaint();
-        let c = egui::pos2(rect.left() + 12.0 + bob, rect.center().y);
-        painter.add(egui::Shape::convex_polygon(
-            vec![c + egui::vec2(-4.0, -6.0), c + egui::vec2(5.0, 0.0), c + egui::vec2(-4.0, 6.0)],
-            theme::WOOD, egui::Stroke::NONE,
-        ));
+        let bob = (ui.input(|i| i.time) * 3.0) as u32 % 2 * 2;
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(160));
+        let c = egui::pos2(rect.left() + 12.0 + bob as f32, rect.center().y);
+        icons::paint(painter, egui::Rect::from_center_size(c, egui::Vec2::splat(14.0)), Icon::Pointer, theme::WOOD);
     }
     let faded = egui::Color32::from_rgb(0xA8, 0x95, 0x7C);
     let icon = if slot == SaveSlot::Auto { Icon::Hourglass } else { Icon::Book };
@@ -294,12 +290,12 @@ fn slot_row(
                 egui::pos2(rect.right() - 8.0 - size * (2 - k) as f32 - 4.0 * (1 - k) as f32, rect.center().y - size / 2.0),
                 egui::vec2(size, size));
             let color = theme::faction_color(game_data, faction);
-            painter.rect_filled(frame, 4, theme::shade(color, 0.5));
+            painter.rect_filled(frame, 0, theme::shade(color, 0.5));
             if let Some(texture) = portraits.get(co) {
                 egui::Image::new((texture, frame.size())).uv(theme::portrait_uv(k == 1))
-                    .corner_radius(4).paint_at(ui, frame.shrink(2.0));
+                    .paint_at(ui, frame.shrink(2.0));
             }
-            ui.painter().rect_stroke(frame, 4, theme::stroke(2.0, color), egui::StrokeKind::Inside);
+            ui.painter().rect_stroke(frame, 0, theme::stroke(2.0, color), egui::StrokeKind::Inside);
         }
         let text_right = rect.right() - 8.0 - size * 2.0 - 16.0;
         let painter = ui.painter();

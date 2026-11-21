@@ -200,23 +200,24 @@ fn roster_row(
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), theme::target_height(ui.ctx(), 58.0)), egui::Sense::click());
     let painter = ui.painter();
     let hot = selected || response.hovered();
-    painter.rect(rect, 6, if hot { theme::GOLD_LIGHT } else { egui::Color32::TRANSPARENT },
-        theme::stroke(if selected { 1.5 } else { 0.0 }, theme::WOOD), egui::StrokeKind::Inside);
+    if hot { theme::pixel_panel(painter, rect, theme::GOLD_LIGHT, theme::WOOD); }
 
     let data = game_data.unit(unit_type);
     let stats = &data.stats;
     let token = egui::pos2(rect.left() + 28.0, rect.center().y);
     let token_color = if affordable { faction_color } else { theme::shade(faction_color, 0.5) };
     if let Some((texture, frame, frames)) = sprite {
-        // The unit's own map sprite (one frame of its strip) on a soft faction-colored disc
-        painter.circle_filled(token + egui::vec2(0.0, 8.0), 16.0, token_color.gamma_multiply(0.25));
+        // The unit's own map sprite (one frame of its strip) on a square faction tile.
+        painter.rect_filled(egui::Rect::from_center_size(token, egui::Vec2::splat(40.0)), 0,
+            theme::shade(token_color, 0.65));
         let size = 48.0; // 1.5x the 32px sprite
         let uv_width = 1.0 / frames.max(1) as f32;
         let uv = egui::Rect::from_min_max(egui::pos2(frame as f32 * uv_width, 0.0), egui::pos2((frame + 1) as f32 * uv_width, 1.0));
         let tint = if affordable { egui::Color32::WHITE } else { egui::Color32::from_gray(120) };
         painter.image(texture, egui::Rect::from_center_size(token, egui::vec2(size, size)), uv, tint);
     } else {
-        painter.circle(token, 18.0, token_color, theme::stroke(2.0, theme::shade(token_color, 0.5)));
+        theme::pixel_panel(painter, egui::Rect::from_center_size(token, egui::Vec2::splat(36.0)),
+            token_color, theme::shade(token_color, 0.5));
         painter.text(token + egui::vec2(0.0, 1.0), egui::Align2::CENTER_CENTER, data.symbol.to_string(),
             egui::FontId::new(20.0, theme::title_family()), theme::PARCHMENT);
     }

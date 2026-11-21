@@ -320,8 +320,8 @@ pub fn draw_dialogue(
                 egui::pos2(screen.center().x - width / 2.0, screen.bottom() - face - pad * 2.0 - 20.0),
                 egui::vec2(width, face + pad * 2.0),
             );
-            painter.rect_filled(panel.translate(egui::vec2(0.0, 4.0)), 10, egui::Color32::from_black_alpha(90));
-            painter.rect(panel, 10, theme::PARCHMENT, theme::stroke(3.0, theme::shade(color, 0.6)), egui::StrokeKind::Inside);
+            painter.rect_filled(panel.translate(egui::vec2(3.0, 3.0)), 0, theme::WOOD_DARK);
+            theme::pixel_panel(&painter, panel, theme::PARCHMENT, theme::shade(color, 0.6));
 
             let portrait = egui::Rect::from_min_size(
                 egui::pos2(if friend { panel.left() + pad } else { panel.right() - pad - face }, panel.top() + pad),
@@ -335,7 +335,7 @@ pub fn draw_dialogue(
                 egui::Rect::from_min_max(panel.min + egui::vec2(pad + 4.0, pad), egui::pos2(portrait.left() - 18.0, panel.bottom() - pad))
             };
             painter.text(text_rect.left_top(), egui::Align2::LEFT_TOP, &co.name,
-                egui::FontId::new(26.0, theme::title_family()), theme::shade(color, 0.7));
+                egui::FontId::new(26.0, theme::display_family()), theme::shade(color, 0.7));
             painter.text(egui::pos2(text_rect.right(), text_rect.top() + 8.0), egui::Align2::RIGHT_TOP,
                 game_data.faction_name(co.faction), egui::FontId::new(13.0, theme::bold_family()), theme::INK_SOFT);
 

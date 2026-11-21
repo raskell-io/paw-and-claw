@@ -205,10 +205,7 @@ pub fn draw_battle_controls(
         .anchor(align, egui::vec2(sign * (margin - slide), -theme::screen_pixels(ctx, 68.0)))
         .order(egui::Order::Tooltip)
         .show(ctx, |ui| {
-            ui.set_opacity(progress);
-            theme::glass_card()
-                .fill(translucent(theme::PARCHMENT, 242))
-                .stroke(theme::stroke(1.5, translucent(theme::WOOD, 190)))
+            theme::card()
                 .inner_margin(egui::Margin::same(10))
                 .show(ui, |ui| {
                     ui.set_width(theme::screen_pixels(ctx, 220.0));
@@ -263,10 +260,6 @@ pub fn draw_battle_controls(
     }
 }
 
-fn translucent(color: egui::Color32, alpha: u8) -> egui::Color32 {
-    egui::Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), alpha)
-}
-
 /// The visual tab is quiet; its hit area remains 48 logical pixels square.
 fn edge_tab(ui: &mut egui::Ui, icon: Icon, label: &str, open: bool, badge: Option<usize>) -> egui::Response {
     let px = |n| theme::screen_pixels(ui.ctx(), n);
@@ -276,16 +269,16 @@ fn edge_tab(ui: &mut egui::Ui, icon: Icon, label: &str, open: bool, badge: Optio
     let label_size = px(11.0);
     let (rect, response) = ui.allocate_exact_size(egui::Vec2::splat(size), egui::Sense::click());
     let hot = response.hovered() || response.is_pointer_button_down_on();
-    let fill = if open { theme::WOOD } else if hot { theme::GOLD_LIGHT } else { translucent(theme::PARCHMENT, 175) };
+    let fill = if open { theme::WOOD } else if hot { theme::GOLD_LIGHT } else { theme::PARCHMENT };
     let ink = if open { theme::PARCHMENT } else { theme::WOOD_DARK };
-    ui.painter().rect(rect.shrink(inset), 8, fill, theme::stroke(1.0, translucent(theme::WOOD, 150)), egui::StrokeKind::Inside);
+    theme::pixel_panel(ui.painter(), rect.shrink(inset), fill, theme::WOOD_DARK);
     icons::paint(ui.painter(), egui::Rect::from_center_size(rect.center() - egui::vec2(0.0, size * 0.1), egui::Vec2::splat(icon_size)),
         if open { Icon::Close } else { icon }, ink);
     ui.painter().text(egui::pos2(rect.center().x, rect.bottom() - size * 0.2), egui::Align2::CENTER_CENTER,
         if open { "Close" } else { label }, egui::FontId::new(label_size, theme::bold_family()), ink);
     if let Some(count) = badge.filter(|_| !open) {
         let center = rect.right_top() + egui::vec2(-size * 0.12, size * 0.13);
-        ui.painter().circle_filled(center, size * 0.17, theme::WOOD);
+        ui.painter().rect_filled(egui::Rect::from_center_size(center, egui::Vec2::splat(size * 0.34)), 0, theme::WOOD_DARK);
         ui.painter().text(center, egui::Align2::CENTER_CENTER, count.to_string(),
             egui::FontId::new(label_size, theme::bold_family()), theme::PARCHMENT);
     }
@@ -299,7 +292,7 @@ fn command_row(ui: &mut egui::Ui, icon: Icon, label: &str, detail: Option<&str>,
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), height),
         if enabled { egui::Sense::click() } else { egui::Sense::hover() });
     if enabled && (selected || response.hovered()) {
-        ui.painter().rect(rect, 6, theme::GOLD_LIGHT, theme::stroke(1.0, translucent(theme::WOOD, 110)), egui::StrokeKind::Inside);
+        theme::pixel_panel(ui.painter(), rect, theme::GOLD_LIGHT, theme::WOOD);
     }
     let ink = if enabled { theme::INK } else { theme::INK_SOFT };
     let size = theme::screen_pixels(ui.ctx(), 22.0);
@@ -336,7 +329,7 @@ fn button_with_icon(ui: &mut egui::Ui, label: &str, width: f32, primary: bool, e
         else if pressed { theme::GOLD }
         else if primary { theme::WOOD }
         else if response.hovered() { theme::GOLD_LIGHT } else { theme::PARCHMENT };
-    ui.painter().rect(rect, 8, fill, theme::stroke(2.0, theme::WOOD), egui::StrokeKind::Inside);
+    theme::pixel_panel(ui.painter(), rect, fill, theme::WOOD_DARK);
     let mut center = rect.center();
     if let Some(icon) = icon {
         let size = theme::screen_pixels(ui.ctx(), 18.0);

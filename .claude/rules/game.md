@@ -108,7 +108,7 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - Touch (`game/touch.rs`): a finger down hovers, lifting it without dragging is a tap (a left
   click), one-finger drag pans, pinch zooms; touches starting on egui panels belong to egui.
   Board picking reads `BoardPointer` (mouse or finger), never the window cursor directly.
-  Translucent edge tabs (`ui/battle_controls.rs`) reveal Menu/zoom and Next unit/End turn
+  Opaque pixel-framed edge tabs (`ui/battle_controls.rs`) reveal Menu/zoom and Next unit/End turn
   drawers. The turn drawer warns about ready units before ending; with none ready, a direct
   End turn button appears. Cancel appears only with a selected unit. `BattleDock` is modal;
   outside taps dismiss without acting on the board. Touch selection prefers a
@@ -117,8 +117,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - All gameplay should work with gamepad (portability goal)
 
 ## UI Guidelines
-- HUD: one army panel (CO, stars, funds, day, weather) for the army whose turn it is, in
-  the top corner away from the cursor; the tile/unit box below uses the see-through `glass_card`
+- HUD: one fixed 176x54 logical-pixel army panel (48px CO portrait, stars, funds, day,
+  exceptional weather badge) for the army whose turn it is, in the top corner away
+  from the cursor. The tile/unit box uses the opaque `hud_card`.
+- Interface text uses Pixel Operator (CC0); keep Alegreya for the title mark.
+  Menus use square pixel frames, hard shadows and opaque parchment backgrounds.
 - Icons come from `ui/icons.rs` (`menu_item_icon`, `heading_icon`, `icons::icon`); the UI font
   lacks most symbol glyphs, so don't use Unicode symbols as icons
 - The UI scales with the window (`ui::UiScale`, down to 0.72 on a phone in landscape), so

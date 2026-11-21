@@ -1,8 +1,9 @@
-//! Visual theme: storybook parchment-and-wood look for all egui UI.
+//! Pixel-art field menus in the game's parchment-and-wood palette.
 //!
 //! Palette follows `assets/sprites/prompts/palette.md` and the art direction
 //! ("charming woodland warfare ... storybook presentation"). Fonts are
-//! Alegreya (OFL, see `assets/fonts/`), embedded so WASM builds stay one file.
+//! Pixel Operator (CC0) for interface text, Alegreya (OFL) for the title mark.
+//! Both are embedded so WASM builds stay one file; licenses are in `assets/fonts/`.
 
 use bevy::prelude::*;
 use bevy_egui::{egui, EguiContexts};
@@ -62,9 +63,9 @@ pub fn shade(color: Color32, factor: f32) -> Color32 {
 // FONTS & STYLE
 // ============================================================================
 
-const FONT_BODY: &str = "alegreya-sans";
-const FONT_BOLD: &str = "alegreya-sans-bold";
-const FONT_DISPLAY: &str = "alegreya-sc-bold";
+const FONT_BODY: &str = "pixel-operator";
+const FONT_BOLD: &str = "pixel-operator-bold";
+const FONT_DISPLAY: &str = "pixel-operator-sc-bold";
 const FONT_TITLE: &str = "alegreya-sc-black";
 
 /// Bold body text family
@@ -127,9 +128,9 @@ fn fonts() -> egui::FontDefinitions {
     let mut add = |name: &str, bytes: &'static [u8]| {
         fonts.font_data.insert(name.to_owned(), Arc::new(egui::FontData::from_static(bytes)));
     };
-    add(FONT_BODY, include_bytes!("../../assets/fonts/AlegreyaSans-Regular.ttf"));
-    add(FONT_BOLD, include_bytes!("../../assets/fonts/AlegreyaSans-Bold.ttf"));
-    add(FONT_DISPLAY, include_bytes!("../../assets/fonts/AlegreyaSC-Bold.ttf"));
+    add(FONT_BODY, include_bytes!("../../assets/fonts/PixelOperator.ttf"));
+    add(FONT_BOLD, include_bytes!("../../assets/fonts/PixelOperator-Bold.ttf"));
+    add(FONT_DISPLAY, include_bytes!("../../assets/fonts/PixelOperatorSC-Bold.ttf"));
     add(FONT_TITLE, include_bytes!("../../assets/fonts/AlegreyaSC-Black.ttf"));
 
     // egui's default fonts stay as fallbacks for symbols and emoji
@@ -167,16 +168,16 @@ fn style(style: &mut egui::Style) {
     v.panel_fill = PARCHMENT;
     v.window_fill = PARCHMENT;
     v.window_stroke = stroke(2.0, WOOD);
-    v.window_corner_radius = CornerRadius::same(10);
-    v.window_shadow = egui::Shadow { offset: [0, 6], blur: 18, spread: 0, color: Color32::from_black_alpha(90) };
-    v.popup_shadow = egui::Shadow { offset: [0, 4], blur: 12, spread: 0, color: Color32::from_black_alpha(70) };
-    v.menu_corner_radius = CornerRadius::same(8);
+    v.window_corner_radius = CornerRadius::ZERO;
+    v.window_shadow = pixel_shadow();
+    v.popup_shadow = pixel_shadow();
+    v.menu_corner_radius = CornerRadius::ZERO;
     v.faint_bg_color = PARCHMENT_DEEP;
     v.extreme_bg_color = PARCHMENT_DEEP;
     v.selection.bg_fill = GOLD_LIGHT;
     v.selection.stroke = stroke(1.0, WOOD_DARK);
 
-    let radius = CornerRadius::same(6);
+    let radius = CornerRadius::ZERO;
     let w = &mut v.widgets;
     w.noninteractive.bg_fill = PARCHMENT;
     w.noninteractive.weak_bg_fill = PARCHMENT;
@@ -210,37 +211,43 @@ fn style(style: &mut egui::Style) {
 // FRAMES
 // ============================================================================
 
-/// Standard parchment card with a wooden border
+fn pixel_shadow() -> egui::Shadow {
+    egui::Shadow { offset: [3, 3], blur: 0, spread: 0, color: WOOD_DARK }
+}
+
+/// Shared hard-edged bevel for buttons, selection rows and portrait frames.
+pub fn pixel_panel(painter: &egui::Painter, rect: egui::Rect, fill: Color32, border: Color32) {
+    painter.rect_filled(rect, 0, border);
+    let inner = rect.shrink(2.0);
+    painter.rect_filled(inner, 0, fill);
+    let light = shade(fill, 1.12);
+    let dark = shade(fill, 0.82);
+    painter.rect_filled(egui::Rect::from_min_size(inner.min, egui::vec2(inner.width(), 1.0)), 0, light);
+    painter.rect_filled(egui::Rect::from_min_size(inner.min, egui::vec2(1.0, inner.height())), 0, light);
+    painter.rect_filled(egui::Rect::from_min_size(egui::pos2(inner.left(), inner.bottom() - 1.0), egui::vec2(inner.width(), 1.0)), 0, dark);
+    painter.rect_filled(egui::Rect::from_min_size(egui::pos2(inner.right() - 1.0, inner.top()), egui::vec2(1.0, inner.height())), 0, dark);
+}
+
+/// Opaque parchment with a pixel border and a hard offset shadow.
 pub fn card() -> egui::Frame {
     egui::Frame::new()
         .fill(PARCHMENT)
-        .stroke(stroke(2.0, WOOD))
-        .corner_radius(CornerRadius::same(10))
-        .inner_margin(Margin::same(14))
-        .shadow(egui::Shadow { offset: [0, 4], blur: 14, spread: 0, color: Color32::from_black_alpha(80) })
+        .stroke(stroke(2.0, WOOD_DARK))
+        .corner_radius(CornerRadius::ZERO)
+        .inner_margin(Margin::same(12))
+        .shadow(pixel_shadow())
 }
 
 /// Compact card for HUD elements floating over the board
 pub fn hud_card() -> egui::Frame {
-    card().inner_margin(Margin::symmetric(12, 8)).corner_radius(CornerRadius::same(8))
-}
-
-/// See-through HUD card for info that sits over the board (the tile and unit
-/// under the cursor), so the map stays visible beneath it
-pub fn glass_card() -> egui::Frame {
-    egui::Frame::new()
-        .fill(Color32::from_rgba_unmultiplied(PARCHMENT.r(), PARCHMENT.g(), PARCHMENT.b(), 175))
-        .stroke(stroke(1.5, Color32::from_rgba_unmultiplied(WOOD.r(), WOOD.g(), WOOD.b(), 110)))
-        .corner_radius(CornerRadius::same(10))
-        .inner_margin(Margin::symmetric(12, 8))
-        .shadow(egui::Shadow { offset: [0, 2], blur: 18, spread: 2, color: Color32::from_black_alpha(35) })
+    card().inner_margin(Margin::symmetric(10, 6))
 }
 
 /// Recessed well inside a card
 pub fn well() -> egui::Frame {
     egui::Frame::new()
         .fill(PARCHMENT_DEEP)
-        .corner_radius(CornerRadius::same(6))
+        .corner_radius(CornerRadius::ZERO)
         .inner_margin(Margin::same(10))
 }
 
@@ -317,8 +324,11 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
         (true, false, true) => PARCHMENT_DEEP,
         _ => Color32::TRANSPARENT,
     };
-    painter.rect(rect, CornerRadius::same(6), fill,
-        if selected && enabled { stroke(1.5, WOOD) } else { Stroke::NONE }, egui::StrokeKind::Inside);
+    if selected && enabled {
+        pixel_panel(painter, rect, fill, WOOD);
+    } else {
+        painter.rect_filled(rect, 0, fill);
+    }
 
     let text_color = match (enabled, tone) {
         (false, _) => Color32::from_rgb(0xA8, 0x95, 0x7C),
@@ -337,13 +347,10 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
     if selected && enabled {
         // Selection pip, nudging right and back like Advance Wars' pointing glove
         let t = ui.input(|i| i.time) as f32;
-        let bob = ((t * 5.0).sin() * 0.5 + 0.5) * 3.0;
-        ui.ctx().request_repaint();
+        let bob = ((t * 3.0) as u32 % 2) as f32 * 2.0;
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(160));
         let c = egui::pos2(rect.left() + 12.0 + bob, rect.center().y);
-        painter.add(egui::Shape::convex_polygon(
-            vec![c + egui::vec2(-4.0, -6.0), c + egui::vec2(5.0, 0.0), c + egui::vec2(-4.0, 6.0)],
-            WOOD, Stroke::NONE,
-        ));
+        super::icons::paint(painter, egui::Rect::from_center_size(c, egui::Vec2::splat(18.0)), super::icons::Icon::Pointer, WOOD);
     }
     let title_y = if detail.is_some() { rect.center().y - 9.0 } else { rect.center().y };
     painter.text(egui::pos2(left, title_y), egui::Align2::LEFT_CENTER, label,
@@ -374,7 +381,7 @@ pub fn primary_button(ui: &mut egui::Ui, label: &str, enabled: bool, focused: bo
         (true, false) => WOOD,
     };
     let painter = ui.painter();
-    painter.rect(rect, CornerRadius::same(8), fill, stroke(2.0, if hot { GOLD } else { WOOD_DARK }), egui::StrokeKind::Inside);
+    pixel_panel(painter, rect, fill, if hot { GOLD } else { WOOD_DARK });
     painter.text(rect.center(), egui::Align2::CENTER_CENTER, label, FontId::new(22.0, display_family()),
         if enabled { PARCHMENT } else { Color32::from_rgb(0xEC, 0xE2, 0xCC) });
     if enabled { response.on_hover_cursor(egui::CursorIcon::PointingHand) } else { response }
@@ -382,10 +389,16 @@ pub fn primary_button(ui: &mut egui::Ui, label: &str, enabled: bool, focused: bo
 
 /// Keyboard/gamepad hint: a key cap followed by what it does
 pub fn key_hint(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool) {
+    let key = match key {
+        "↑↓" => "Up/Down",
+        "←→" => "Left/Right",
+        "↑↓←→" | "←↑↓→" => "Arrows",
+        _ => key,
+    };
     let cap = egui::Frame::new()
         .fill(if on_dark { Color32::from_rgb(0xE9, 0xDB, 0xBB) } else { PARCHMENT_DEEP })
         .stroke(stroke(1.0, if on_dark { Color32::from_rgb(0x9C, 0x83, 0x5E) } else { Color32::from_rgb(0xB8, 0x98, 0x64) }))
-        .corner_radius(CornerRadius::same(4))
+        .corner_radius(CornerRadius::ZERO)
         .inner_margin(Margin::symmetric(6, 1));
     cap.show(ui, |ui| ui.add(egui::Label::new(bold(key, 13.0).color(INK)).extend()));
     if !action.is_empty() {
@@ -415,7 +428,7 @@ pub fn key_hint_button(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool
 pub fn meter(ui: &mut egui::Ui, width: f32, height: f32, fraction: f32, fill: Color32, segments: u32) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::hover());
     let painter = ui.painter();
-    let r = CornerRadius::same((height / 2.0).min(6.0) as u8);
+    let r = CornerRadius::ZERO;
     painter.rect_filled(rect, r, Color32::from_rgb(0xD8, 0xC3, 0x96));
     let mut filled = rect;
     filled.set_width(rect.width() * fraction.clamp(0.0, 1.0));
@@ -430,8 +443,6 @@ pub fn meter(ui: &mut egui::Ui, width: f32, height: f32, fraction: f32, fill: Co
     response
 }
 
-/// Round portrait in a faction-colored frame. Uses the commander's portrait
-/// sprite when there is one, otherwise their initial on a medallion.
 /// Texture coordinates for a commander portrait: art faces right, and the
 /// second army's commanders are mirrored to face left, like their units
 pub fn portrait_uv(facing_left: bool) -> egui::Rect {
@@ -446,39 +457,33 @@ pub fn portrait(ui: &mut egui::Ui, size: f32, color: Color32, name: &str, image:
     portrait_facing(ui, size, color, name, image, false)
 }
 
-/// A round portrait medallion; `facing_left` mirrors the art (second army)
+/// A square sprite portrait; `facing_left` mirrors the art (second army).
 pub fn portrait_facing(ui: &mut egui::Ui, size: f32, color: Color32, name: &str, image: Option<egui::TextureId>, facing_left: bool) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::hover());
-    let c = rect.center();
+    pixel_panel(ui.painter(), rect, color, shade(color, 0.55));
     if let Some(texture) = image {
         let inner = rect.shrink(3.0);
         egui::Image::new((texture, inner.size()))
             .uv(portrait_uv(facing_left))
-            .corner_radius(CornerRadius::same((inner.width() / 2.0) as u8))
             .paint_at(ui, inner);
-        let painter = ui.painter();
-        painter.circle_stroke(c, size / 2.0 - 1.5, stroke(3.0, shade(color, 0.55)));
-        painter.circle_stroke(c, size / 2.0 - 3.5, stroke(1.5, color));
         return response;
     }
     let painter = ui.painter();
-    painter.circle(c, size / 2.0, shade(color, 0.55), Stroke::NONE);
-    painter.circle(c, size / 2.0 - 3.0, color, stroke(1.5, shade(color, 1.25)));
     let initial: String = name.chars().next().map(|ch| ch.to_uppercase().collect()).unwrap_or_default();
-    painter.text(c + egui::vec2(0.0, 1.0), egui::Align2::CENTER_CENTER, initial,
-        FontId::new(size * 0.5, title_family()), PARCHMENT);
+    painter.text(rect.center(), egui::Align2::CENTER_CENTER, initial,
+        FontId::new(size * 0.5, bold_family()), PARCHMENT);
     response
 }
 
-/// Small pill showing a stat change, e.g. "+10% ATK"
+/// Small rectangular badge showing a stat change, e.g. "+10% ATK".
 pub fn chip(ui: &mut egui::Ui, text: &str, color: Color32) {
     // Measured before it's placed, so a wrapping row can move it to the next line
     let galley = ui.painter().layout_no_wrap(text.to_string(), FontId::new(13.0, bold_family()), shade(color, 0.8));
     let padding = egui::vec2(8.0, 2.0);
     let (rect, _) = ui.allocate_exact_size(galley.size() + padding * 2.0, egui::Sense::hover());
     let painter = ui.painter();
-    painter.rect(rect, CornerRadius::same(10), color.gamma_multiply(0.15),
-        stroke(1.0, color.gamma_multiply(0.6)), egui::StrokeKind::Inside);
+    painter.rect(rect, 0, PARCHMENT_DEEP,
+        stroke(1.0, color), egui::StrokeKind::Inside);
     painter.galley(rect.min + padding, galley, shade(color, 0.8));
 }
 

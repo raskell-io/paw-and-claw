@@ -248,8 +248,8 @@ fn unit_button(ui: &mut egui::Ui, game_data: &GameData, unit_type: UnitType, tex
     let (rect, response) = ui.allocate_exact_size(egui::vec2(118.0, 34.0), egui::Sense::click());
     let painter = ui.painter();
     let hot = selected || response.hovered();
-    painter.rect(rect, 6, if hot { theme::GOLD_LIGHT } else { theme::PARCHMENT_DEEP },
-        theme::stroke(if selected { 1.5 } else { 0.0 }, theme::WOOD), egui::StrokeKind::Inside);
+    if hot { theme::pixel_panel(painter, rect, theme::GOLD_LIGHT, theme::WOOD); }
+    else { painter.rect_filled(rect, 0, theme::PARCHMENT_DEEP); }
     let icon = egui::Rect::from_min_size(rect.min + egui::vec2(3.0, 1.0), egui::vec2(32.0, 32.0));
     if let Some((texture, frames)) = texture {
         let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0 / frames.max(1) as f32, 1.0));
@@ -267,10 +267,10 @@ fn swatch_button(ui: &mut egui::Ui, game_data: &GameData, terrain: Terrain, sele
     let (rect, response) = ui.allocate_exact_size(egui::vec2(118.0, 30.0), egui::Sense::click());
     let painter = ui.painter();
     let hot = selected || response.hovered();
-    painter.rect(rect, 6, if hot { theme::GOLD_LIGHT } else { theme::PARCHMENT_DEEP },
-        theme::stroke(if selected { 1.5 } else { 0.0 }, theme::WOOD), egui::StrokeKind::Inside);
+    if hot { theme::pixel_panel(painter, rect, theme::GOLD_LIGHT, theme::WOOD); }
+    else { painter.rect_filled(rect, 0, theme::PARCHMENT_DEEP); }
     let sw = egui::Rect::from_min_size(rect.min + egui::vec2(6.0, 6.0), egui::vec2(18.0, 18.0));
-    painter.rect(sw, 3, theme::to_egui(game_data.terrain_color(terrain)), theme::stroke(1.0, theme::WOOD_DARK), egui::StrokeKind::Inside);
+    painter.rect(sw, 0, theme::to_egui(game_data.terrain_color(terrain)), theme::stroke(1.0, theme::WOOD_DARK), egui::StrokeKind::Inside);
     painter.text(egui::pos2(sw.right() + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, game_data.terrain_name(terrain),
         egui::FontId::new(14.0, theme::bold_family()), theme::INK);
     response.on_hover_cursor(egui::CursorIcon::PointingHand)

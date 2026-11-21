@@ -236,8 +236,8 @@ pub fn draw_map_menu(
                     ui.set_width(300.0);
                     ui.vertical_centered(|ui| {
                         ui.label(theme::display(info.battle_config.day_label(info.turn_state.turn_number), 28.0).color(theme::WOOD_DARK));
-                        ui.label(theme::body(format!("{} · {} {}", info.battle_map.name,
-                            info.weather.current.icon(), info.weather.current.name()), 14.0).color(theme::INK_SOFT));
+                        ui.label(theme::body(format!("{} · {}", info.battle_map.name,
+                            info.weather.current.name()), 14.0).color(theme::INK_SOFT));
                     });
                     ui.add_space(4.0);
                     for (i, item) in main_items.iter().enumerate() {
@@ -308,8 +308,8 @@ pub fn draw_map_menu(
                 }
                 Page::Intel => {
                     ui.set_width((200.0 + 130.0 * info.armies().len() as f32).max(460.0));
-                    heading(ui, "Intel", &format!("Day {} · {} {}", info.turn_state.turn_number,
-                        info.weather.current.icon(), info.weather.current.name()));
+                    heading(ui, "Intel", &format!("Day {} · {}", info.turn_state.turn_number,
+                        info.weather.current.name()));
                     // A campaign mission says what it asks of the player
                     if let Some(mission) = info.battle_map.mission.as_deref().and_then(|key| game_data.campaign.mission(key)) {
                         ui.horizontal(|ui| {
@@ -580,7 +580,7 @@ fn commander_page(ui: &mut egui::Ui, info: &MenuInfo, commanders: &Commanders, a
     for (level, power, kind) in powers {
         ui.add_space(6.0);
         let status = if active == level { " · active" } else { "" };
-        ui.label(theme::bold(format!("★ {} · {kind}, {} stars{status}", power.name, power.stars), 15.0).color(theme::WOOD_DARK));
+        ui.label(theme::bold(format!("{} · {kind}, {} stars{status}", power.name, power.stars), 15.0).color(theme::WOOD_DARK));
         ui.label(theme::body(&power.description, 14.0).color(theme::INK_SOFT));
     }
 }

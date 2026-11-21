@@ -534,20 +534,21 @@ fn army_card(ui: &mut egui::Ui, game_data: &GameData, portraits: &PortraitTextur
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 70.0), egui::Sense::click());
     let painter = ui.painter().with_clip_rect(rect.shrink(1.0));
     let fill = if focused { theme::GOLD_LIGHT } else if selected || response.hovered() { theme::PARCHMENT_DEEP } else { egui::Color32::TRANSPARENT };
-    painter.rect(rect, 8, fill, theme::stroke(if selected { 2.0 } else { 0.0 }, theme::WOOD), egui::StrokeKind::Inside);
+    if selected || focused { theme::pixel_panel(&painter, rect, fill, theme::WOOD); }
+    else { painter.rect_filled(rect, 0, fill); }
     // Portrait (or banner when the commander is random)
     let face = egui::Rect::from_min_size(rect.min + egui::vec2(8.0, 8.0), egui::vec2(54.0, 54.0));
-    painter.rect_filled(face, 4, theme::shade(color, 0.5));
+    painter.rect_filled(face, 0, theme::shade(color, 0.5));
     match army.co.and_then(|co| portraits.get(co)) {
         Some(texture) => {
-            egui::Image::new((texture, face.size())).corner_radius(4).paint_at(ui, face.shrink(2.0));
+            egui::Image::new((texture, face.size())).paint_at(ui, face.shrink(2.0));
         }
         None => {
             painter.text(face.center(), egui::Align2::CENTER_CENTER, "?", egui::FontId::new(30.0, theme::title_family()), theme::PARCHMENT);
         }
     }
     let painter = ui.painter().with_clip_rect(rect.shrink(1.0));
-    painter.rect_stroke(face, 4, theme::stroke(2.0, color), egui::StrokeKind::Inside);
+    painter.rect_stroke(face, 0, theme::stroke(2.0, color), egui::StrokeKind::Inside);
     let x = face.right() + 10.0;
     painter.text(egui::pos2(x, rect.top() + 17.0), egui::Align2::LEFT_CENTER,
         format!("{} · {}", index + 1, game_data.faction_name(army.faction)), egui::FontId::new(17.0, theme::bold_family()), theme::shade(color, 0.7));
@@ -571,7 +572,8 @@ fn faction_heading(ui: &mut egui::Ui, game_data: &GameData, faction: Faction, de
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 46.0), egui::Sense::click());
     let painter = ui.painter();
     let fill = if selected { theme::GOLD_LIGHT } else if response.hovered() { theme::PARCHMENT_DEEP } else { egui::Color32::TRANSPARENT };
-    painter.rect(rect, 6, fill, theme::stroke(if selected { 2.0 } else { 0.0 }, theme::WOOD), egui::StrokeKind::Inside);
+    if selected { theme::pixel_panel(painter, rect, fill, theme::WOOD); }
+    else { painter.rect_filled(rect, 0, fill); }
     let banner = egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 7.0), egui::vec2(16.0, rect.height() - 14.0));
     painter.add(egui::Shape::convex_polygon(
         vec![banner.left_top(), banner.right_top(), banner.right_bottom(),
@@ -610,7 +612,7 @@ fn commander_row(ui: &mut egui::Ui, game_data: &GameData, co: &CommanderData, co
     let frame = egui::Frame::new()
         .fill(if selected { theme::GOLD_LIGHT } else { theme::PARCHMENT_DEEP })
         .stroke(theme::stroke(if selected { 2.0 } else { 0.0 }, theme::WOOD))
-        .corner_radius(8)
+        .corner_radius(0)
         .inner_margin(egui::Margin::same(10));
     let inner = frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -630,14 +632,14 @@ fn commander_row(ui: &mut egui::Ui, game_data: &GameData, co: &CommanderData, co
                         theme::chip(ui, &text, if positive { theme::LEAF } else { theme::BERRY });
                     }
                 });
-                let powers = co.power.iter().map(|p| (p, "★")).chain(std::iter::once((&co.super_power, "★★")));
+                let powers = co.power.iter().map(|p| (p, "Power")).chain(std::iter::once((&co.super_power, "Super")));
                 for (power, mark) in powers {
                     if selected {
                         ui.add_space(2.0);
-                        ui.label(theme::bold(format!("{mark} {} · {} stars", power.name, power.stars), 15.0).color(theme::WOOD_DARK));
+                        ui.label(theme::bold(format!("{mark}: {} · {} stars", power.name, power.stars), 15.0).color(theme::WOOD_DARK));
                         ui.label(theme::body(&power.description, 14.0).color(theme::INK_SOFT));
                     } else {
-                        ui.label(theme::body(format!("{mark} {} ({}★)", power.name, power.stars), 14.0).color(theme::INK_SOFT));
+                        ui.label(theme::body(format!("{mark}: {} ({} stars)", power.name, power.stars), 14.0).color(theme::INK_SOFT));
                     }
                 }
             });
@@ -689,7 +691,7 @@ pub fn passive_bonuses(co: &CommanderData, game_data: &GameData) -> Vec<(String,
         out.push((format!("{v:+} {}stamina use", who(filter)), *v < 0));
     }
     if m.attack_per_terrain_star != 0 {
-        out.push((format!("{:+}% attack per terrain ★", m.attack_per_terrain_star), true));
+        out.push((format!("{:+}% attack per terrain star", m.attack_per_terrain_star), true));
     }
     if m.capture != 0 {
         out.push((format!("{:+}% capture", m.capture), m.capture > 0));

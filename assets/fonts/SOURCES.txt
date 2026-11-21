@@ -1,0 +1,8 @@
+Pixel Operator, Pixel Operator Bold, Pixel Operator SC Bold
+Author: Jayvee Enaguas (HarvettFox96)
+License: CC0 1.0 Universal; see CC0-PixelOperator.txt.
+Release: https://www.dafont.com/pixel-operator.font
+Source: https://notabug.org/HarvettFox96/ttf-pixeloperator
+
+Alegreya SC Black remains the game title typeface.
+License: SIL Open Font License; see OFL-AlegreyaSC.txt.

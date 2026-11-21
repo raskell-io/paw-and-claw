@@ -103,77 +103,70 @@ pub fn draw_hud(
         activate = Some(PowerLevel::Super);
     }
 
+    let px = |n| theme::screen_pixels(ctx, n);
     let (align, offset) = if *panel_left {
-        (egui::Align2::LEFT_TOP, egui::vec2(16.0, 16.0))
+        (egui::Align2::LEFT_TOP, egui::vec2(px(10.0), px(10.0)))
     } else {
-        (egui::Align2::RIGHT_TOP, egui::vec2(-16.0, 16.0))
+        (egui::Align2::RIGHT_TOP, egui::vec2(-px(10.0), px(10.0)))
     };
+    let power_ready = ready(PowerLevel::Power) || ready(PowerLevel::Super);
     egui::Area::new(egui::Id::new("hud_army"))
         .anchor(align, offset)
         .order(egui::Order::Middle)
         .interactable(false)
         .show(ctx, |ui| {
-            // The portrait fills the card's left side, edge to edge, with just a
-            // divider between it and the numbers
-            let card = theme::hud_card().inner_margin(egui::Margin { left: 0, right: 12, top: 0, bottom: 0 });
-            card.show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.spacing_mut().item_spacing.x = 0.0;
-                    let color = theme::faction_color(game_data, current);
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(104.0, 104.0), egui::Sense::hover());
-                    let corners = egui::CornerRadius { nw: 7, sw: 7, ne: 0, se: 0 };
-                    match portraits.get(co_id) {
-                        Some(texture) => {
-                            egui::Image::new((texture, rect.size())).uv(theme::portrait_uv(hud.battle_config.facing_left(current)))
-                                .corner_radius(corners).paint_at(ui, rect);
-                        }
-                        None => {
-                            ui.painter().rect_filled(rect, corners, color);
-                            ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, co.name.chars().next().unwrap_or('?').to_string(),
-                                egui::FontId::new(48.0, theme::title_family()), theme::PARCHMENT);
-                        }
-                    }
-                    ui.painter().line_segment([rect.right_top(), rect.right_bottom()], theme::stroke(2.0, theme::WOOD));
-                    ui.add_space(14.0);
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing.x = 6.0;
-                        ui.add_space(6.0);
-                        ui.horizontal(|ui| {
-                            ui.label(theme::display(&co.name, 22.0).color(theme::WOOD_DARK));
-                            ui.add_space(12.0);
-                            ui.label(theme::display(hud.battle_config.day_label(turn_state.turn_number), 18.0).color(theme::shade(color, 0.7)));
-                        });
-                        star_meter(ui, charge as f32 / per_star, power_stars, co.super_power.stars, active != PowerLevel::None);
-                        ui.horizontal(|ui| {
-                            icons::icon(ui, Icon::Coin, 22.0).on_hover_text("Funds");
-                            ui.label(theme::bold(format_funds(hud.funds.get(current)), 18.0));
-                            ui.add_space(10.0);
-                            icons::icon(ui, icons::weather(hud.weather.current), 22.0);
-                            ui.label(theme::bold(hud.weather.current.name(), 15.0).color(theme::SKY));
-                            if hud.fog.enabled {
-                                theme::chip(ui, "Fog", theme::INK_SOFT);
-                            }
-                        });
-                        let powers = co.power.as_ref().map(|p| (PowerLevel::Power, p, "C"))
-                            .into_iter()
-                            .chain(std::iter::once((PowerLevel::Super, &co.super_power, "V")));
-                        for (level, power, key) in powers {
-                            if active == level {
-                                ui.label(theme::bold(format!("★ {} active!", power.name), 15.0).color(theme::WOOD));
-                            } else if current == player && ready(level) {
-                                ui.horizontal(|ui| {
-                                    ui.label(theme::bold(format!("★ {} ready", power.name), 14.0).color(theme::WOOD));
-                                    theme::key_hint(ui, key, "", false);
-                                });
-                            }
-                        }
-                        if is_ai_turn {
-                            let dots = ".".repeat((hud.time.elapsed_secs() * 2.0) as usize % 4);
-                            ui.label(theme::body(format!("{} is plotting{dots}", game_data.faction_name(current)), 14.0).color(theme::INK_SOFT));
-                        }
-                    });
-                });
-            });
+            // Like the GBA HUD: a small face, a narrow funds/day row and a
+            // power strip. Long names and power descriptions never grow it.
+            let (rect, response) = ui.allocate_exact_size(egui::vec2(px(176.0), px(54.0)), egui::Sense::hover());
+            let at = |x, y| rect.min + egui::vec2(px(x), px(y));
+            let painter = ui.painter();
+            let color = theme::faction_color(game_data, current);
+            let border = if power_ready || active != PowerLevel::None { theme::GOLD } else { theme::WOOD_DARK };
+            theme::pixel_panel(painter, rect, theme::PARCHMENT, border);
+            let face = egui::Rect::from_min_size(at(3.0, 3.0), egui::Vec2::splat(px(48.0)));
+            if let Some(texture) = portraits.get(co_id) {
+                egui::Image::new((texture, face.size()))
+                    .uv(theme::portrait_uv(hud.battle_config.facing_left(current))).paint_at(ui, face);
+            } else {
+                painter.rect_filled(face, 0, color);
+                painter.text(face.center(), egui::Align2::CENTER_CENTER, co.name.chars().next().unwrap_or('?'),
+                    egui::FontId::new(px(28.0), theme::bold_family()), theme::PARCHMENT);
+            }
+            let name_band = egui::Rect::from_min_max(at(53.0, 2.0), at(174.0, 19.0));
+            painter.rect_filled(name_band, 0, theme::shade(color, 0.6));
+            let name_right = if is_ai_turn { 151.0 } else { 171.0 };
+            painter.with_clip_rect(egui::Rect::from_min_max(at(57.0, 3.0), at(name_right, 19.0)))
+                .text(at(57.0, 10.0), egui::Align2::LEFT_CENTER, &co.name,
+                    egui::FontId::new(px(15.0), theme::bold_family()), theme::PARCHMENT);
+            if is_ai_turn {
+                painter.text(at(170.0, 10.0), egui::Align2::RIGHT_CENTER, "AI",
+                    egui::FontId::new(px(12.0), theme::bold_family()), theme::GOLD_LIGHT);
+            }
+            let day = hud.battle_config.day_label(turn_state.turn_number);
+            let day_font = egui::FontId::new(px(12.0), theme::bold_family());
+            let day_width = painter.layout_no_wrap(day.clone(), day_font.clone(), theme::INK_SOFT).size().x;
+            painter.text(at(170.0, 28.0), egui::Align2::RIGHT_CENTER, day, day_font, theme::INK_SOFT);
+            icons::paint(painter, egui::Rect::from_center_size(at(61.0, 28.0), egui::Vec2::splat(px(13.0))), Icon::Coin, theme::GOLD);
+            let funds_rect = egui::Rect::from_min_max(at(70.0, 21.0), at(166.0, 35.0) - egui::vec2(day_width, 0.0));
+            let funds = format_funds(hud.funds.get(current));
+            let funds_font = egui::FontId::new(px(15.0), theme::bold_family());
+            let funds_width = painter.layout_no_wrap(funds.clone(), funds_font, theme::INK).size().x;
+            let fit = (funds_rect.width() / funds_width.max(1.0)).min(1.0);
+            painter.with_clip_rect(funds_rect).text(funds_rect.left_center(), egui::Align2::LEFT_CENTER, funds,
+                egui::FontId::new(px((15.0 * fit).max(10.0)), theme::bold_family()), theme::INK);
+            star_meter(painter, egui::Rect::from_min_max(at(57.0, 39.0), at(170.0, 50.0)),
+                charge as f32 / per_star, power_stars, co.super_power.stars, active != PowerLevel::None, px(1.0));
+            // Clear skies need no label. Only exceptional weather occupies a badge.
+            if hud.weather.current != crate::game::WeatherType::Clear || hud.fog.enabled {
+                let weather = egui::Rect::from_min_size(at(34.0, 34.0), egui::Vec2::splat(px(17.0)));
+                painter.rect_filled(weather, 0, theme::PARCHMENT);
+                icons::paint(painter, weather.shrink(px(1.0)),
+                    if hud.fog.enabled { Icon::Eye } else { icons::weather(hud.weather.current) }, theme::SKY);
+            }
+            let status = if active != PowerLevel::None { "Power active" } else if power_ready { "Power ready — open Menu to use it" } else { "Power charging" };
+            response.on_hover_text(format!("{} · {} · {} funds\n{} · {}{}", co.name,
+                hud.battle_config.day_label(turn_state.turn_number), format_funds(hud.funds.get(current)), status,
+                hud.weather.current.name(), if hud.fog.enabled { " · Fog" } else { "" }));
         });
 
     if let Some(level) = activate {
@@ -225,7 +218,7 @@ pub fn draw_inspect_card(
         .order(egui::Order::Middle)
         .interactable(false)
         .show(ctx, |ui| {
-            theme::glass_card().show(ui, |ui| {
+            theme::hud_card().show(ui, |ui| {
                 ui.spacing_mut().item_spacing = egui::vec2(4.0, 1.0);
                 ui.horizontal_top(|ui| {
                     if let Some((unit, faction)) = unit {
@@ -314,8 +307,12 @@ fn terrain_panel(ui: &mut egui::Ui, game_data: &GameData, terrain: Terrain, owne
         let stars = game_data.terrain_defense(terrain);
         ui.horizontal(|ui| {
             icons::icon(ui, Icon::Shield, 15.0).on_hover_text(format!("Defense +{stars}"));
-            ui.label(theme::body("★".repeat(stars as usize) + &"☆".repeat(4usize.saturating_sub(stars as usize)), 14.0)
-                .color(theme::GOLD)).on_hover_text(format!("Defense +{stars}"));
+            let (rect, response) = ui.allocate_exact_size(egui::vec2(52.0, 14.0), egui::Sense::hover());
+            for i in 0..4 {
+                let star = egui::Rect::from_min_size(rect.min + egui::vec2(i as f32 * 13.0, 1.0), egui::Vec2::splat(12.0));
+                icons::paint(ui.painter(), star, Icon::Star, if i < stars { theme::GOLD } else { theme::PARCHMENT_DEEP });
+            }
+            response.on_hover_text(format!("Defense +{stars}"));
         });
         ui.horizontal(|ui| {
             let cost = game_data.movement_cost(terrain, class.unwrap_or(UnitClass::Foot));
@@ -500,27 +497,29 @@ fn pixel_badge(painter: &egui::Painter, corner: egui::Pos2, cell: f32, glyph: &G
 
 /// AW power meter: `filled` stars of charge out of `total`; the first
 /// `power_stars` are small (the CO Power), the rest big (the Super CO Power)
-fn star_meter(ui: &mut egui::Ui, filled: f32, power_stars: u32, total: u32, glowing: bool) -> egui::Response {
-    let (small, big) = (12.0, 17.0);
-    let width = power_stars as f32 * (small + 2.0) + (total - power_stars.min(total)) as f32 * (big + 2.0);
-    let (rect, response) = ui.allocate_exact_size(egui::vec2(width.max(20.0), big + 2.0), egui::Sense::hover());
-    let painter = ui.painter();
+fn star_meter(painter: &egui::Painter, rect: egui::Rect, filled: f32, power_stars: u32, total: u32, glowing: bool, pixel: f32) {
+    let small = ["..#..", "#####", ".###.", ".#.#.", "#...#"];
+    let big = ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", "##...##"];
+    let width = power_stars.min(total) * 7 + total.saturating_sub(power_stars) * 9;
+    let pixel = pixel.min(rect.width() / width.max(1) as f32);
     let mut x = rect.left();
     for i in 0..total {
-        let size = if i < power_stars { small } else { big };
+        let mask: &[&str] = if i < power_stars { &small } else { &big };
+        let size = mask.len() as f32 * pixel;
+        let top = rect.bottom() - size;
         let fill = (filled - i as f32).clamp(0.0, 1.0);
-        let center = egui::pos2(x + size / 2.0, rect.center().y + (big - size) / 2.0);
-        let empty = theme::shade(theme::PARCHMENT, 0.75);
-        painter.text(center, egui::Align2::CENTER_CENTER, "★", egui::FontId::proportional(size), empty);
-        if fill > 0.0 {
-            // Fill from the left as the star charges
-            let clip = egui::Rect::from_min_max(egui::pos2(x, rect.top()), egui::pos2(x + size * fill, rect.bottom()));
-            let color = if glowing || fill >= 1.0 { theme::GOLD } else { theme::SKY };
-            painter.with_clip_rect(clip).text(center, egui::Align2::CENTER_CENTER, "★", egui::FontId::proportional(size), color);
+        let charged = (mask.len() as f32 * fill).floor() as usize;
+        for (y, row) in mask.iter().enumerate() {
+            for (col, bit) in row.bytes().enumerate() {
+                if bit != b'#' { continue; }
+                let color = if col < charged {
+                    if glowing || fill >= 1.0 { theme::GOLD } else { theme::SKY }
+                } else { theme::INK_SOFT };
+                painter.rect_filled(egui::Rect::from_min_size(egui::pos2(x + col as f32 * pixel, top + y as f32 * pixel), egui::Vec2::splat(pixel)), 0, color);
+            }
         }
-        x += size + 2.0;
+        x += size + 2.0 * pixel;
     }
-    response
 }
 
 /// Round token with the unit's type letter

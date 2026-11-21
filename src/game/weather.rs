@@ -37,17 +37,6 @@ impl WeatherType {
         }
     }
 
-    /// Icon/emoji for weather display
-    pub fn icon(&self) -> &'static str {
-        match self {
-            WeatherType::Clear => "☀",
-            WeatherType::Rain => "🌧",
-            WeatherType::Snow => "❄",
-            WeatherType::Sandstorm => "🌪",
-            WeatherType::Fog => "🌫",
-        }
-    }
-
     /// Get all weather types for random selection
     pub fn all() -> &'static [WeatherType] {
         &[

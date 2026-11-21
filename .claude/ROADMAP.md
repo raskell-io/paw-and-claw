@@ -105,7 +105,7 @@
 - [x] Touch controls for mobile browsers
 - [x] Phone battle controls: direct End turn, Next unit, Cancel and zoom; larger
   touch targets, sprite-aware selection and safe-area layout
-- [x] Quiet translucent edge tabs and sliding command drawers; show full End turn
+- [x] Quiet opaque edge tabs and sliding command drawers; show full End turn
   only when no units remain ready, while preserving finger-sized targets
 - [ ] Verify touch behavior on a physical iPhone in Safari and home-screen mode
 

@@ -46,6 +46,7 @@ pub enum Icon {
     Bell,
     Note,
     Menu,
+    Pointer,
     Close,
     ZoomIn,
     ZoomOut,
@@ -88,6 +89,7 @@ impl Icon {
             Icon::Rain => ["..####...", ".##+###..", "#########", "#########", ".........", ".#..#..#.", ".#..#..#.", "#..#..#..", "........."],
             Icon::Snow => ["....#....", ".#..#..#.", "..#.#.#..", "...###...", "####+####", "...###...", "..#.#.#..", ".#..#..#.", "....#...."],
             Icon::Menu => [".........", "#########", "#########", ".........", "#########", "#########", ".........", "#########", "#########"],
+            Icon::Pointer => [".........", ".##......", ".####....", ".######..", ".########", ".######..", ".####....", ".##......", "........."],
             Icon::Close => [".........", ".##...##.", "..##.##..", "...###...", "....#....", "...###...", "..##.##..", ".##...##.", "........."],
             Icon::ZoomIn => [".####....", "#....#...", "#..#.#...", "#.####...", "#..#.#...", ".####....", ".....##..", "......##.", ".......##"],
             Icon::ZoomOut => [".####....", "#....#...", "#....#...", "#.####...", "#....#...", ".####....", ".....##..", "......##.", ".......##"],
@@ -113,17 +115,22 @@ impl Icon {
 /// Paint an icon into `rect` (squared to fit) in `color`
 pub fn paint(painter: &egui::Painter, rect: egui::Rect, icon: Icon, color: egui::Color32) {
     let mask = icon.mask();
-    let cell = (rect.width().min(rect.height()) / 11.0).floor().max(1.0);
+    // Snap the mask to physical pixels, including Retina and phone UI scaling.
+    let density = painter.ctx().pixels_per_point();
+    let cell = (rect.width().min(rect.height()) * density / 11.0).floor().max(1.0) / density;
     let size = cell * 11.0;
-    let origin = rect.center() - egui::vec2(size, size) / 2.0 + egui::vec2(cell, cell);
+    let origin = ((rect.center() - egui::vec2(size, size) / 2.0 + egui::vec2(cell, cell)) * density).round() / density;
     let filled = |x: i32, y: i32| (0..9).contains(&x) && (0..9).contains(&y) && mask[y as usize].as_bytes()[x as usize] != b'.';
     let at = |x: i32, y: i32| egui::Rect::from_min_size(origin + egui::vec2(x as f32 * cell, y as f32 * cell), egui::vec2(cell, cell));
     let outline = theme::shade(color, 0.35);
+    // A mesh keeps one-pixel cells solid: rectangle feathering can erase the
+    // smallest icons at phone scale and introduces seams between mask cells.
+    let mut mesh = egui::Mesh::default();
     // Outline first: every empty pixel next to a filled one
     for y in -1..10 {
         for x in -1..10 {
             if !filled(x, y) && [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(dx, dy)| filled(x + dx, y + dy)) {
-                painter.rect_filled(at(x, y), 0.0, outline);
+                mesh.add_colored_rect(at(x, y), outline);
             }
         }
     }
@@ -135,9 +142,10 @@ pub fn paint(painter: &egui::Painter, rect: egui::Rect, icon: Icon, color: egui:
                 b'+' => light,
                 _ => continue,
             };
-            painter.rect_filled(at(x as i32, y as i32), 0.0, fill);
+            mesh.add_colored_rect(at(x as i32, y as i32), fill);
         }
     }
+    painter.add(mesh);
 }
 
 /// An icon as a widget of `size` points, in its usual colour
