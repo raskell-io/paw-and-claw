@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-21",
+  "provider": "PixelLab",
+  "model": "Pro Flash",
+  "size": [
+    80,
+    144
+  ],
+  "new_originals": 17,
+  "generations_used": 120,
+  "notes": "Reviewed against each commander portrait at native and enlarged sizes. All figures are transparent and fully inside the canvas. Originals are copied unchanged to runtime paths. Existing Western and Northern figures are retained. No account URLs or credentials are stored here.",
+  "images": [
+    {
+      "commander": "wriggle",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/wriggle.png",
+      "runtime": "assets/sprites/figures/wriggle.png",
+      "reference": "assets/sprites/portraits/wriggle.png",
+      "reference_sha256": "c5233c30f9a3ec06fb8a113e7a4dd9ccc3434364c42d30ca21f5a14a4567b706",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Wriggle, a small sly shrew with a long twitchy nose and beady eyes, a hooded dark violet wool cloak and a little brass whistle, sneaky smirk. Full body, crouched in a furtive forward lean, one paw lifting the brass whistle to his mouth and the other holding his cloak closed, small leather boots visible. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "f785f208eefb636b64731d3ecd5404a98a533ece34b4a7ff1608cd806962c470",
+      "generations_used": 6
+    },
+    {
+      "commander": "dredge",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/dredge.png",
+      "runtime": "assets/sprites/figures/dredge.png",
+      "reference": "assets/sprites/portraits/dredge.png",
+      "reference_sha256": "0ad4ada90c8bf0ebef52da5deda26801b839ce3708a810b9805c2da3f92d0d2c",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Dredge, a hulking skunk brute with a bold white stripe and a broken nose, a dark violet leather jerkin with iron studs and a heavy war pick on his shoulder, reckless wild grin. Full body, broad legs planted apart, gripping a heavy iron war pick upright and close beside his right shoulder, practical leather boots and a large striped tail curled behind his legs. Compact pose; show the complete pick, both boots and the whole tail with at least three transparent pixels of margin on every side; nothing touches the canvas edge. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "6241b9b9ce897fa5f144d40a28e5cf5068827c6e95300ea60833d0abaf1766dc",
+      "generations_used": 6
+    },
+    {
+      "commander": "burrower",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/burrower.png",
+      "runtime": "assets/sprites/figures/burrower.png",
+      "reference": "assets/sprites/portraits/burrower.png",
+      "reference_sha256": "7a224877f4ebafdb47a0120b0e2e244d92d054bce7ba097783591ff4364fef14",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Burrower, a shrewd old mole field officer with velvety black fur, a pink nose, small round spectacles and big digging claws, a practical dark violet wool coat with leather straps, a battered miner's helmet and a folded paper map, sly knowing smile. Full body, hunched over an unfolded paper map held in both digging paws, a practical belt and sturdy boots under his coat. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "62cb5be9bed275fdfcd7e13ea0adedc9cd422a8c86b3354b754af7af7ac69f17",
+      "generations_used": 6
+    },
+    {
+      "commander": "cinder",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/cinder.png",
+      "runtime": "assets/sprites/figures/cinder.png",
+      "reference": "assets/sprites/portraits/cinder.png",
+      "reference_sha256": "4a172abbf47a1b33cd61e83453bd7a562f2e72a5336907dc9642dc7fce14124d",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Cinder, a soot-smudged mole marshal with a stern face, a dark violet greatcoat with brass buttons, a riding crop and a dented iron helmet, barking an order. Full body, standing rigidly with one paw pointing an order to the right and the other holding the riding crop at his side, long coat and tall boots visible. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "f6fb83dbe22848af3484e77cfb5b0fe3ca6a1e8b9f5c840fa79d070641730e1d",
+      "generations_used": 6
+    },
+    {
+      "commander": "carapace",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/carapace.png",
+      "runtime": "assets/sprites/figures/carapace.png",
+      "reference": "assets/sprites/portraits/carapace.png",
+      "reference_sha256": "e44b2447618c293b2e4cdb8037c2c37ba8b65ae8b4e657a8a1c257a0a0b8a58c",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Carapace, a grim pangolin general with overlapping brown scales like armour, a dark violet officer's coat with brass epaulettes and a long iron sabre, cold patient look. Full body, upright in a patient command stance with one claw resting on the hilt of his sheathed iron sabre, scaled tail curled behind his boots. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "909ac00745d0e3701d96271f9c0758b84e732e932d6b05074044b1d33223e233",
+      "generations_used": 6
+    },
+    {
+      "commander": "clank",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/clank.png",
+      "runtime": "assets/sprites/figures/clank.png",
+      "reference": "assets/sprites/portraits/clank.png",
+      "reference_sha256": "1b8fd9f6800fb0ac618bdc260fa1fd928015c3be972fa055c35178caa920794f",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Clank, a nervous aardvark sapper with long ears and a long snout, riveted iron plate armour over a dark violet tunic, a lit oil lamp and a coil of fuse, jittery grin. Full body, knees bent nervously, one paw holding a small oil lamp and the other gripping a coil of unlit fuse, sturdy boots and a tool belt visible. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "48759d7fc1ac4efb142f82c3e47442e06abfa96125e5f56d59a7c2ba5aa7b21e",
+      "generations_used": 6
+    },
+    {
+      "commander": "goro",
+      "faction": "eastern",
+      "raw": "assets/sprites/originals/figures/goro.png",
+      "runtime": "assets/sprites/figures/goro.png",
+      "reference": "assets/sprites/portraits/goro.png",
+      "reference_sha256": "a2d0ae62425f4d8b58d2ce61d66594b2f70d4bed1d2a85f85f49796eb2c5fddc",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Goro, a burly scarred macaque brawler with a red face, bandaged fists raised, a bright yellow sleeveless fighting jacket with dark wood trim and a gold belt knot, wild fierce grin. Full body, wide grounded fighting stance, bandaged fists raised, loose trousers and sturdy foot wraps visible. Eastern Empire faction: samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Colors: yellow #F2CC26 and dark wood #4A2C2A, with gold #F4D03F accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "14b0b18f1cd5c6ac96ae92b84018d136e4f44e3cee7a43731756e9cbe0845eac",
+      "generations_used": 6
+    },
+    {
+      "commander": "hivemind",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/hivemind.png",
+      "runtime": "assets/sprites/figures/hivemind.png",
+      "reference": "assets/sprites/portraits/hivemind.png",
+      "reference_sha256": "6aa932627aee3ef07e7e657c22346558743dad5df9bc347063668251548d6e4a",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Hivemind, a tall imperious giant anteater matriarch with a long snout and coarse grey-and-black fur, a dark violet wool mantle with brass buttons and a heavy iron chain of office, cold commanding stare. Full body, tall dignified stance with one paw raised close to her chest in a restrained commanding gesture, heavy mantle hanging over a practical long dress. Her broad furry tail curls closely behind her legs toward the right; show its complete rounded tip. Compact silhouette, every part fully inside the canvas with at least three transparent pixels of margin on every side. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "aab2781f19640db7a524e583a2fae23e6b8a1d4af2ba3160c7739ec8db4cad5a",
+      "generations_used": 6
+    },
+    {
+      "commander": "kira",
+      "faction": "eastern",
+      "raw": "assets/sprites/originals/figures/kira.png",
+      "runtime": "assets/sprites/figures/kira.png",
+      "reference": "assets/sprites/portraits/kira.png",
+      "reference_sha256": "99a1c691edc23016aae41ccb57b6f666ec8e81d4573d81f3386f3d10d6e6c468",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Kira, a proud red panda empress in bright yellow lacquered samurai armour with dark wood lacing and gold trim, a small golden crown with a cherry blossom crest, haughty confident smile. Full body, chin raised, one paw resting on the hilt of a sheathed katana and the other on her hip, layered samurai armour and practical sandals visible. Eastern Empire faction: samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Colors: yellow #F2CC26 and dark wood #4A2C2A, with gold #F4D03F accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "5be37745d4b1c5db0a8f04098fef84a4c4406c780e1e808edb61d10488a9ae40",
+      "generations_used": 6
+    },
+    {
+      "commander": "lionheart",
+      "faction": "southern",
+      "raw": "assets/sprites/originals/figures/lionheart.png",
+      "runtime": "assets/sprites/figures/lionheart.png",
+      "reference": "assets/sprites/portraits/lionheart.png",
+      "reference_sha256": "d4736eec9651c787384f5f73b73d7421a1183840a55b5e053e0328c075250919",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Lionheart, a noble lion knight with a full golden mane, polished bronze pauldrons and a bright green tabard with a golden sun emblem and warm brown leather straps, steady honourable gaze. Full body, upright noble stance, both paws resting on the pommel of a sheathed sword held vertically in front of him, bronze greaves and sturdy boots visible. Southern Pride faction: regal bronze armor with gold trim, sun emblems and savanna motifs. Colors: green #4DB34D and warm brown #8B5A2B, with sunset orange #E07B39 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "4d0bf375eadc4beafbfc06c2d7c56a7865ef74ca62e6e65c23b113794f892f61",
+      "generations_used": 6
+    },
+    {
+      "commander": "prowler",
+      "faction": "southern",
+      "raw": "assets/sprites/originals/figures/prowler.png",
+      "runtime": "assets/sprites/figures/prowler.png",
+      "reference": "assets/sprites/portraits/prowler.png",
+      "reference_sha256": "ceac4ca70f0ad84518b3f9435d23c136b8b643e6b922384aa100c021fe6033ea",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Prowler, a lean confident cheetah sky captain with spotted fur and dark tear marks, brass flying goggles pushed up on his forehead, a bright green aviator jacket with a warm brown fur collar and bronze buckles, cocky grin. Full body, leaning forward with confidence, one paw adjusting the flying goggles on his forehead and the other on his belt, practical trousers and tall boots visible. Southern Pride faction: regal bronze armor with gold trim, sun emblems and savanna motifs. Colors: green #4DB34D and warm brown #8B5A2B, with sunset orange #E07B39 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "0f93381327f8ecb7781ca36f5e88b827cd2e5ff7f15facd2e15a916dcf8505c8",
+      "generations_used": 6
+    },
+    {
+      "commander": "rumble",
+      "faction": "southern",
+      "raw": "assets/sprites/originals/figures/rumble.png",
+      "runtime": "assets/sprites/figures/rumble.png",
+      "reference": "assets/sprites/portraits/rumble.png",
+      "reference_sha256": "2d0a4ece780bf01ad79477779a116e00663c826ac140ed05addf5f635c64a783",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Rumble, a stocky battle-hardened rhino commander with a big horn and thick grey hide, heavy riveted bronze plate armour over a bright green surcoat with warm brown straps, stern determined scowl. Full body, powerful planted stance, arms folded across riveted bronze breastplate, heavy greaves and broad sturdy boots visible. Southern Pride faction: regal bronze armor with gold trim, sun emblems and savanna motifs. Colors: green #4DB34D and warm brown #8B5A2B, with sunset orange #E07B39 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "1b400475de6b330f64a12805329fa6eea8b53f9f3cac31366deece57cd36a23d",
+      "generations_used": 6
+    },
+    {
+      "commander": "sensei",
+      "faction": "eastern",
+      "raw": "assets/sprites/originals/figures/sensei.png",
+      "runtime": "assets/sprites/figures/sensei.png",
+      "reference": "assets/sprites/portraits/sensei.png",
+      "reference_sha256": "07f78bf5916b48c99ce6a1cb375892431c9777534019f61161993d3678136331",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Sensei, an old red-crowned crane master with white feathers, a long thin beard of feathers, round spectacles and bright yellow robes with dark wood trim and gold edging, calm wise smile. Full body, balanced on two slender legs, one wing-hand resting on a plain bamboo staff and the other tucked into his sleeve, long robes and simple sandals visible. Eastern Empire faction: samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Colors: yellow #F2CC26 and dark wood #4A2C2A, with gold #F4D03F accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "17510f4e266e33bf98ba428c2a3b74880a616119ab510fa681f549854d63fe63",
+      "generations_used": 6
+    },
+    {
+      "commander": "tanuki",
+      "faction": "eastern",
+      "raw": "assets/sprites/originals/figures/tanuki.png",
+      "runtime": "assets/sprites/figures/tanuki.png",
+      "reference": "assets/sprites/portraits/tanuki.png",
+      "reference_sha256": "348e59752e22ad50bbe2ec4662c8860da060133a033100660d006fccb095b013",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Tanuki, a plump sly raccoon dog trickster in a wide straw hat and a bright yellow kimono with dark wood trim and gold buttons, one eye winking, mischievous grin. Full body, a relaxed sideways stance, one paw tipping his broad straw hat and the other hiding a small coin purse behind his back, sash and sandals visible. Eastern Empire faction: samurai-inspired lacquered armor with cherry blossom and paper lantern motifs. Colors: yellow #F2CC26 and dark wood #4A2C2A, with gold #F4D03F accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "51da0abc2719b81c7c9208e8c55d04ca8f2b1c9678376f5253bd64c9ea07a143",
+      "generations_used": 6
+    },
+    {
+      "commander": "tusker",
+      "faction": "southern",
+      "raw": "assets/sprites/originals/figures/tusker.png",
+      "runtime": "assets/sprites/figures/tusker.png",
+      "reference": "assets/sprites/portraits/tusker.png",
+      "reference_sha256": "102433ccf093f54a97d09713a4672271dec9dcd52c55b8308eafd87bd7b64d28",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Tusker, a jovial old elephant admiral with grey wrinkled skin, bronze-capped tusks, a bicorne hat and a bright green naval coat with warm brown lapels and bronze buttons, hearty confident smile. Full body, broad hearty stance, arms held close to his body, one hand at his belt and the other holding a small rolled nautical chart vertically against his chest. Long naval coat with narrow closed skirt, leather belt and heavy boots visible. Compact silhouette; keep both ears, hat, coat, trunk, tusks and both boots completely inside the canvas with at least three transparent pixels of margin on every side. Southern Pride faction: regal bronze armor with gold trim, sun emblems and savanna motifs. Colors: green #4DB34D and warm brown #8B5A2B, with sunset orange #E07B39 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "c8c2243f49c839c924399967b61e472d213068150635181604e249db746a1157",
+      "generations_used": 6
+    },
+    {
+      "commander": "velvet",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/velvet.png",
+      "runtime": "assets/sprites/figures/velvet.png",
+      "reference": "assets/sprites/portraits/velvet.png",
+      "reference_sha256": "f7409eb1575e5baf8d692e36a70c302c57ae998d9215184adfc45728dfd5a9ab",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Velvet, a naked mole rat socialite with wrinkled pink skin and buck teeth, a dark violet velvet gown with a lace collar, brass jewellery and a fan, smug amused smile. Full body, one paw holding an open fan near her face and the other on her hip, elegant dark violet gown reaching her small shoes. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "09d062df6e34bfec16bfb3cdd14b6bfab35267d4c476560094b4f774a449373e",
+      "generations_used": 6
+    },
+    {
+      "commander": "vesper",
+      "faction": "nether",
+      "raw": "assets/sprites/originals/figures/vesper.png",
+      "runtime": "assets/sprites/figures/vesper.png",
+      "reference": "assets/sprites/portraits/vesper.png",
+      "reference_sha256": "f630fbbcf2d818b4b1a7ccfed389fdc981f249a542ef48541c24eee099e147b0",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Vesper, an ancient frail bat with silver-white fur, huge ears and half-closed eyes, wrapped in a heavy dark violet robe with a tarnished brass clasp, quiet unsettling smile. Full body, stooped with folded wings tucked under a heavy robe, both small hands resting on a plain wooden walking staff, tiny feet visible. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "4bcfd0146dd352d8cd47a8f094b6ae4087d2c1b168182d45b38d0799ac9d6038",
+      "generations_used": 6
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "commander": "dredge",
+      "reason": "Silhouette clipped at the left canvas edge; regenerated with a compact pose.",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Dredge, a hulking skunk brute with a bold white stripe and a broken nose, a dark violet leather jerkin with iron studs and a heavy war pick on his shoulder, reckless wild grin. Full body, broad legs planted apart, both paws resting on a heavy iron war pick across his shoulders, practical leather boots and a large striped tail visible. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "d909eb794088f918c260709ae4871e58ecba7b1e6d5752be735a52d7e49876b6",
+      "generations_used": 6
+    },
+    {
+      "commander": "hivemind",
+      "reason": "Silhouette clipped at the left canvas edge; regenerated with a compact pose.",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Hivemind, a tall imperious giant anteater matriarch with a long snout and coarse grey-and-black fur, a dark violet wool mantle with brass buttons and a heavy iron chain of office, cold commanding stare. Full body, tall dignified stance with one paw raised in a restrained commanding gesture, heavy mantle hanging over a practical long dress, broad tail behind her. Nether Dominion faction: practical dark violet wool and leather with dull iron fittings, miner's helmets and tunnelling tools. Colors: dark violet #4D385C and deep purple #3B1F4A, with tarnished brass #B08D57 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "828ed9b10e1eebfda5b15c0713a8d79031aef0db195380468faa0db960046fb9",
+      "generations_used": 6
+    },
+    {
+      "commander": "tusker",
+      "reason": "Silhouette clipped at the left canvas edge; regenerated with a compact pose.",
+      "prompt": "Pixel art full-body standing character, facing right, the whole figure from head to feet in a pose that shows their character. Tusker, a jovial old elephant admiral with grey wrinkled skin, bronze-capped tusks, a bicorne hat and a bright green naval coat with warm brown lapels and bronze buttons, hearty confident smile. Full body, broad hearty stance, one hand on his hip and the other holding a rolled nautical chart, long naval coat, leather belt and heavy boots visible. Southern Pride faction: regal bronze armor with gold trim, sun emblems and savanna motifs. Colors: green #4DB34D and warm brown #8B5A2B, with sunset orange #E07B39 accents. Grounded storybook medieval woodland setting with anthropomorphic animals (like Root or Redwall), no magic. Crisp 1px dark outline, 3-4 tone shading, light from the upper left. Same character as the style image: same face, colours and outfit. Transparent background, no text, no ground, no shadow.",
+      "sha256": "67e20d131a8fb14bd548dec7e3fee69667988c265eefeb04fa3a4224f5ac9d80",
+      "generations_used": 6
+    }
+  ]
+}

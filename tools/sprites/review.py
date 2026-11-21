@@ -77,6 +77,7 @@ TEMPLATE = '''<!doctype html>
 <h2>Militia animation pilot</h2><p class="note">Review stable feet and scale, unchanged team cloth, complete weapons, and smooth recovery. Sword contact belongs on frame 5 of 8. Northern axe Militia keeps its own design and needs a separate clip.</p><section id="animations" class="animations" aria-label="Animation review"></section></main>
 <script>
 const cards=[...document.querySelectorAll('article')], pending=document.querySelector('#pending'), faction=document.querySelector('#faction');
+if(cards.every(card=>card.dataset.state==='In game'))pending.checked=false;
 function filter(){for(const card of cards)card.hidden=(pending.checked&&card.dataset.state==='In game')||(faction.value!=='all'&&card.dataset.faction!==faction.value)}
 pending.onchange=faction.onchange=filter;filter();
 document.querySelector('#native').onchange=e=>document.body.classList.toggle('native',e.target.checked);

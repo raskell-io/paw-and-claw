@@ -7,3 +7,4 @@ screenshots/
 __pycache__/
 saves/
 dist/
+.sprite-work/

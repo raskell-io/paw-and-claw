@@ -28,10 +28,6 @@
 - Play all six campaign missions through normal victories and defeats to assess
   difficulty, AI behavior and starting funds. Scripted screen transitions are a
   smoke check, not evidence of balance.
-- Review and generate the 17 missing commander figures, starting with the five
-  Nether campaign opponents. PixelLab setup is deferred by the user; the offline
-  request queue and art review board are ready (`tools/sprites/pixellab_queue.py`
-  and `tools/sprites/review.py`).
 - Generate and review the Militia walk and attack pilot before expanding to
   other units. Playback, frame import and palette conversion are implemented;
   authored clips have not yet been generated. See `assets/sprites/README.md`.
@@ -64,7 +60,7 @@
 - [x] Unit sprites and faction colors
 - [x] Terrain tile sprites
 - [x] All 28 commander portraits
-- [ ] Finish commander full-body figures (11 of 28 present)
+- [x] All 28 commander full-body figures (completed 2026-11-21)
 - [x] Parchment UI, faction HUD and studio boot sequence
 - [x] Battle replay scenes, damage effects and animation playback
 - [ ] Authored walk and attack clips (Militia pilot first)

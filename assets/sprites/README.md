@@ -88,6 +88,7 @@ tile all have the same pixel size, and one sprite spans one tile.
 | Terrain tiles | 32×32 | top-down, seamless | opaque | `terrain/tiles/{id}.png` |
 | Terrain features | 32×32 | low top-down | transparent | `terrain/features/{id}.png` |
 | Commander portraits | 64×64 | head and shoulders | `#4E321C` | `portraits/{id}.png` |
+| Commander figures | 80×144 | full body, facing right | transparent | `figures/{id}.png` |
 
 Battle sprites are shown in the battle scenes (`ui/battle_scene.rs`); a unit
 without one falls back to its map sprite. Each faction has its own 21 map and
@@ -147,18 +148,29 @@ outline, shading and plain dark brown background". Start the description with
 "{Name} portrait." so downloads can be told apart. Changing the output size
 re-renders the form and clears the description, so pick the size first.
 
-**Commander figures** (`figures/{id}.png`) are the full-body art shown in the
+**Commander figures** (`figures/{id}.png`) are the full-body art supported by the
 intro, like Advance Wars' standing CO art: 80x144, **Remove background on**,
 facing right, made with Pro Flash using the commander's own portrait as the
 style image (all "Copy from style image" boxes on, so face and colours match).
 Describe the whole outfit and a pose that shows the character, and end with
 "Same character as the style image: same face, colours and outfit … No text,
-no ground, no shadow". The game mirrors them for the second army. So far:
-the Western Frontier and Northern Realm commanders; the intro skips the
-others. `manifest.py prompts --kind figures --missing` prints the rest (the
-portrait's subject plus a `figure_pose` where specified). Keep the pose in
-the manifest so `render` preserves it. Prioritize the campaign opponents:
-Wriggle, Dredge, Burrower, Cinder and Carapace.
+no ground, no shadow". The game mirrors them for the second army.
+All **28 figures are present**: the 17 Southern, Eastern and Nether figures
+were completed on 2026-11-21, retaining the 11 existing Western and Northern
+figures. The current opening sequence still features Western and Northern;
+all 28 figures are loaded and available to the UI.
+
+`originals/figures-generation.json` records the new prompts, portrait hashes,
+original hashes and actual usage: 120 generations including three rejected
+attempts. Dredge, Hivemind and Tusker needed more compact poses to keep their
+complete silhouettes inside the canvas. Their corrected `figure_pose` values
+are in the manifest so `render` preserves them. The accepted downloads are
+kept unchanged in both `originals/figures/` and `figures/`; they need no team
+color conversion. Every new figure was compared with its portrait and checked
+for transparency, 80×144 dimensions and clear canvas edges.
+
+`manifest.py prompts --kind figures --missing` prints any future missing
+figures (the portrait's subject plus `figure_pose` where specified).
 
 Keep every design grounded, like Root or Redwall: practical medieval clothing,
 leather, iron and cloth, no magic, glowing effects or bone armour. The Nether
@@ -388,6 +400,14 @@ and lists raw and runtime destinations. It does not upload or spend anything.
 Read the live balance and price estimate before submitting, inspect the first
 figure before batching, and save every completed job's originals and usage.
 Credentials belong in the secure store, never in these request files.
+
+For work that must survive a restart, put queues and receipts under the
+git-ignored `.sprite-work/` directory instead of `/private/tmp`, which may be
+cleared on reboot. The 2026-11-21 commander batch uses
+`.sprite-work/commanders-20261121/`: its `jobs/` contains PixelLab MCP receipts,
+`candidates/` retains every download, and `review.html` is the final local
+review board. Keep submitted requests unchanged and inspect saved job IDs
+before retrying. These MCP receipts are separate from the API client's format.
 
 ### 4. Review in game
 
