@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <!-- Fill the screen (inside the notch's safe area) and never zoom: the game
+    <!-- Fill the screen (clear of the notch) and never zoom: the game
          handles every touch itself -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#1f2b21">
@@ -30,13 +30,14 @@
             -webkit-touch-callout: none;
         }
 
-        /* Keep controls above the home indicator and clear of the notch.
-           Bevy sizes the canvas to this parent's actual, usable rectangle. */
+        /* Keep the notch clear, but draw all the way to the bottom edge.
+           The battle tabs have their own corner margins; reserving the Home
+           indicator's inset below the entire canvas leaves an empty strip. */
         #game-viewport {
             position: fixed;
             top: env(safe-area-inset-top, 0px);
             right: env(safe-area-inset-right, 0px);
-            bottom: env(safe-area-inset-bottom, 0px);
+            bottom: 0;
             left: env(safe-area-inset-left, 0px);
         }
 
