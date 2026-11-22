@@ -1,4 +1,4 @@
-//! Pixel-art field menus in the game's parchment-and-wood palette.
+//! Handheld tactics menus: ivory paper, blue enamel frames and gold cursors.
 //!
 //! Palette follows `assets/sprites/prompts/palette.md` and the art direction
 //! ("charming woodland warfare ... storybook presentation"). Fonts are
@@ -36,6 +36,11 @@ pub const LEAF: Color32 = Color32::from_rgb(0x4E, 0x7F, 0x2E);
 pub const BERRY: Color32 = Color32::from_rgb(0xB0, 0x3E, 0x2A);
 /// Informational accents
 pub const SKY: Color32 = Color32::from_rgb(0x3F, 0x72, 0x9B);
+/// GBA-style window trim, kept separate from the woodland terrain palette.
+pub const FRAME_DARK: Color32 = Color32::from_rgb(0x20, 0x30, 0x50);
+pub const FRAME_BLUE: Color32 = Color32::from_rgb(0x46, 0x65, 0x99);
+pub const FRAME_LIGHT: Color32 = Color32::from_rgb(0xA3, 0xC2, 0xDB);
+pub const IVORY: Color32 = Color32::from_rgb(0xFF, 0xF7, 0xD6);
 
 
 /// Stroke with a concrete f32 width (egui's `Stroke::new` is generic over the width)
@@ -157,17 +162,21 @@ fn style(style: &mut egui::Style) {
     ]
     .into();
 
-    style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+    style.spacing.item_spacing = egui::vec2(8.0, 4.0);
     style.spacing.button_padding = egui::vec2(14.0, 6.0);
     style.spacing.window_margin = Margin::same(16);
     style.interaction.selectable_labels = false;
+    style.spacing.scroll = egui::style::ScrollStyle::solid();
+    style.spacing.scroll.bar_width = 8.0;
+    style.spacing.scroll.handle_min_length = 24.0;
+    style.spacing.scroll.foreground_color = true;
 
     let v = &mut style.visuals;
     v.dark_mode = false;
     v.override_text_color = Some(INK);
     v.panel_fill = PARCHMENT;
     v.window_fill = PARCHMENT;
-    v.window_stroke = stroke(2.0, WOOD);
+    v.window_stroke = stroke(2.0, FRAME_DARK);
     v.window_corner_radius = CornerRadius::ZERO;
     v.window_shadow = pixel_shadow();
     v.popup_shadow = pixel_shadow();
@@ -187,7 +196,7 @@ fn style(style: &mut egui::Style) {
 
     w.inactive.bg_fill = PARCHMENT_DEEP;
     w.inactive.weak_bg_fill = PARCHMENT_DEEP;
-    w.inactive.bg_stroke = stroke(1.0, Color32::from_rgb(0xB8, 0x98, 0x64));
+    w.inactive.bg_stroke = stroke(1.0, FRAME_BLUE);
     w.inactive.fg_stroke = stroke(1.0, INK);
     w.inactive.corner_radius = radius;
 
@@ -196,7 +205,7 @@ fn style(style: &mut egui::Style) {
     w.hovered.bg_stroke = stroke(1.5, WOOD);
     w.hovered.fg_stroke = stroke(1.5, INK);
     w.hovered.corner_radius = radius;
-    w.hovered.expansion = 1.0;
+    w.hovered.expansion = 0.0;
 
     w.active.bg_fill = GOLD;
     w.active.weak_bg_fill = GOLD;
@@ -212,34 +221,77 @@ fn style(style: &mut egui::Style) {
 // ============================================================================
 
 fn pixel_shadow() -> egui::Shadow {
-    egui::Shadow { offset: [3, 3], blur: 0, spread: 0, color: WOOD_DARK }
+    egui::Shadow { offset: [3, 3], blur: 0, spread: 0, color: FRAME_DARK }
 }
 
-/// Shared hard-edged bevel for buttons, selection rows and portrait frames.
+fn stepped_rect(mesh: &mut egui::Mesh, rect: egui::Rect, cut: f32, color: Color32) {
+    if !rect.is_positive() { return; }
+    let cut = cut.min(rect.width() * 0.25).min(rect.height() * 0.25);
+    mesh.add_colored_rect(rect.shrink2(egui::vec2(cut, 0.0)), color);
+    for x in [rect.left(), rect.right() - cut] {
+        mesh.add_colored_rect(egui::Rect::from_min_size(egui::pos2(x, rect.top() + cut),
+            egui::vec2(cut, rect.height() - cut * 2.0)), color);
+    }
+}
+
+fn pixel_geometry(painter: &egui::Painter, rect: egui::Rect) -> (egui::Rect, f32) {
+    let d = painter.ctx().pixels_per_point();
+    (egui::Rect::from_min_max((rect.min * d).round() / d, (rect.max * d).round() / d),
+        (2.0 * d).round().max(1.0) / d)
+}
+
+/// Solid meshes avoid antialiasing seams between the tiny border steps.
 pub fn pixel_panel(painter: &egui::Painter, rect: egui::Rect, fill: Color32, border: Color32) {
-    painter.rect_filled(rect, 0, border);
-    let inner = rect.shrink(2.0);
-    painter.rect_filled(inner, 0, fill);
-    let light = shade(fill, 1.12);
-    let dark = shade(fill, 0.82);
-    painter.rect_filled(egui::Rect::from_min_size(inner.min, egui::vec2(inner.width(), 1.0)), 0, light);
-    painter.rect_filled(egui::Rect::from_min_size(inner.min, egui::vec2(1.0, inner.height())), 0, light);
-    painter.rect_filled(egui::Rect::from_min_size(egui::pos2(inner.left(), inner.bottom() - 1.0), egui::vec2(inner.width(), 1.0)), 0, dark);
-    painter.rect_filled(egui::Rect::from_min_size(egui::pos2(inner.right() - 1.0, inner.top()), egui::vec2(1.0, inner.height())), 0, dark);
+    let (rect, p) = pixel_geometry(painter, rect);
+    let mut mesh = egui::Mesh::default();
+    stepped_rect(&mut mesh, rect, p, border);
+    stepped_rect(&mut mesh, rect.shrink(p), p, fill.lerp_to_gamma(IVORY, 0.55));
+    stepped_rect(&mut mesh, rect.shrink(p * 2.0), 0.0, fill);
+    mesh.add_colored_rect(egui::Rect::from_min_max(rect.left_bottom() + egui::vec2(p * 2.0, -p * 2.0),
+        rect.right_bottom() - egui::vec2(p * 2.0, p)), shade(fill, 0.75));
+    painter.add(mesh);
 }
 
-/// Opaque parchment with a pixel border and a hard offset shadow.
-pub fn card() -> egui::Frame {
-    egui::Frame::new()
-        .fill(PARCHMENT)
-        .stroke(stroke(2.0, WOOD_DARK))
-        .corner_radius(CornerRadius::ZERO)
-        .inner_margin(Margin::same(12))
-        .shadow(pixel_shadow())
+/// egui lays out the content; one mesh paints a stepped, double-lined window
+/// behind it. The geometry stays the same as the old cards on small screens.
+pub struct MenuFrame {
+    layout: egui::Frame,
+    accent: Color32,
+    fill: Color32,
+}
+
+impl MenuFrame {
+    pub fn inner_margin(mut self, margin: impl Into<Margin>) -> Self {
+        self.layout = self.layout.inner_margin(margin); self
+    }
+    pub fn stroke(mut self, border: Stroke) -> Self {
+        self.accent = border.color;
+        self.layout = self.layout.stroke(stroke(border.width, Color32::TRANSPARENT)); self
+    }
+    pub fn fill(mut self, fill: Color32) -> Self { self.fill = fill; self }
+    pub fn show<R>(self, ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> egui::InnerResponse<R> {
+        let background = ui.painter().add(egui::Shape::Noop);
+        let response = self.layout.show(ui, add);
+        let (rect, p) = pixel_geometry(ui.painter(), response.response.rect);
+        let mut mesh = egui::Mesh::default();
+        stepped_rect(&mut mesh, rect.translate(egui::vec2(p * 2.0, p * 2.0)), p * 2.0, FRAME_DARK);
+        stepped_rect(&mut mesh, rect, p * 2.0, FRAME_DARK);
+        stepped_rect(&mut mesh, rect.shrink(p), p, IVORY);
+        stepped_rect(&mut mesh, rect.shrink(p * 2.0), p, self.accent);
+        stepped_rect(&mut mesh, rect.shrink(p * 3.0), 0.0, self.fill);
+        ui.painter().set(background, mesh);
+        response
+    }
+}
+
+/// Opaque ivory window with blue trim and a hard offset shadow.
+pub fn card() -> MenuFrame {
+    MenuFrame { layout: egui::Frame::new().stroke(stroke(2.0, Color32::TRANSPARENT))
+        .inner_margin(Margin::same(12)), accent: FRAME_BLUE, fill: PARCHMENT }
 }
 
 /// Compact card for HUD elements floating over the board
-pub fn hud_card() -> egui::Frame {
+pub fn hud_card() -> MenuFrame {
     card().inner_margin(Margin::symmetric(10, 6))
 }
 
@@ -260,18 +312,72 @@ pub fn heading(ui: &mut egui::Ui, text: &str) {
     heading_icon(ui, None, text);
 }
 
-/// A section heading with a pixel icon before it
+/// A compact blue title ribbon, like a handheld command window.
 pub fn heading_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, text: &str) {
-    ui.horizontal(|ui| {
-        if let Some(icon) = icon {
-            super::icons::icon(ui, icon, 24.0);
+    banner(ui, icon, text, FRAME_BLUE);
+}
+
+pub fn banner(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, text: &str, color: Color32) -> egui::Rect {
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 28.0), egui::Sense::hover());
+    let painter = ui.painter().with_clip_rect(ui.clip_rect().intersect(rect));
+    pixel_panel(&painter, rect, color, FRAME_DARK);
+    let mut x = rect.left() + 10.0;
+    if let Some(icon) = icon {
+        super::icons::paint(&painter, egui::Rect::from_center_size(egui::pos2(x + 9.0, rect.center().y),
+            egui::Vec2::splat(22.0)), icon, GOLD_LIGHT);
+        x += 26.0;
+    }
+    painter.text(egui::pos2(x + 1.0, rect.center().y + 1.0), egui::Align2::LEFT_CENTER,
+        text, FontId::new(20.0, display_family()), FRAME_DARK);
+    painter.text(egui::pos2(x, rect.center().y), egui::Align2::LEFT_CENTER,
+        text, FontId::new(20.0, display_family()), IVORY);
+    rect
+}
+
+/// Setup tabs keep their full finger target but read as tabs, not list rows.
+pub fn tab(ui: &mut egui::Ui, width: f32, label: &str, selected: bool) -> egui::Response {
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(width, target_height(ui.ctx(), 38.0)), egui::Sense::click());
+    pixel_panel(ui.painter(), rect, if selected { GOLD_LIGHT } else { FRAME_BLUE }, FRAME_DARK);
+    ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, label, FontId::new(20.0, display_family()),
+        if selected { FRAME_DARK } else { IVORY });
+    if selected {
+        ui.painter().rect_filled(egui::Rect::from_min_max(rect.left_bottom() - egui::vec2(-4.0, 5.0),
+            rect.right_bottom() - egui::vec2(4.0, 2.0)), 0, GOLD);
+    }
+    response.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+/// A shared selection bar for commands, recruits, saves and army rows.
+pub fn row_background(painter: &egui::Painter, rect: egui::Rect, selected: bool, hovered: bool) {
+    if selected {
+        pixel_panel(painter, rect, GOLD_LIGHT, WOOD);
+        let band = egui::Rect::from_min_max(rect.min + egui::vec2(4.0, 4.0), egui::pos2(rect.right() - 4.0, rect.center().y));
+        painter.rect_filled(band, 0, IVORY.gamma_multiply(0.2));
+    } else if hovered {
+        painter.rect_filled(rect.shrink(2.0), 0, PARCHMENT_DEEP);
+    }
+    if !selected {
+        painter.hline((rect.left() + 6.0)..=(rect.right() - 6.0), rect.bottom() - 1.0,
+            stroke(1.0, PARCHMENT_DEEP));
+    }
+}
+
+/// Original pixel glove. Its two-frame nudge follows keyboard, pad and touch focus.
+pub fn selection_cursor(ui: &egui::Ui, rect: egui::Rect) {
+    let bob = (ui.input(|i| i.time) * 3.0) as u32 % 2;
+    ui.ctx().request_repaint_after(std::time::Duration::from_millis(160));
+    let d = ui.ctx().pixels_per_point();
+    let cell = (1.5 * d).round().max(1.0) / d;
+    let origin = ((egui::pos2(rect.left() + 5.0 + bob as f32 * 2.0, rect.center().y) - egui::vec2(0.0, cell * 4.5)) * d).round() / d;
+    let mut mesh = egui::Mesh::default();
+    for (y, row) in [".....########...", "....#WWWWWWWW#..", "..###WWWW#####..", ".#WWWWWWWWWW#...",
+        "#CC#WWWWWWWW#...", "#CC#WWWWWWWW#...", "#CC#WWWWWWW#....", ".###SSSSSS#.....", "....######......"].iter().enumerate() {
+        for (x, c) in row.bytes().enumerate() {
+            let color = match c { b'#' => FRAME_DARK, b'W' => IVORY, b'S' => FRAME_LIGHT, b'C' => GOLD, _ => continue };
+            mesh.add_colored_rect(egui::Rect::from_min_size(origin + egui::vec2(x as f32, y as f32) * cell, egui::Vec2::splat(cell)), color);
         }
-        ui.label(display(text, 22.0).color(WOOD_DARK));
-    });
-    let rect = ui.available_rect_before_wrap();
-    let y = ui.cursor().top() - 2.0;
-    ui.painter().hline(rect.left()..=rect.right(), y, stroke(1.0, Color32::from_rgb(0xC9, 0xAE, 0x7E)));
-    ui.add_space(4.0);
+    }
+    ui.painter().add(mesh);
 }
 
 /// Visual tone of a menu row
@@ -318,17 +424,7 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
         }
     }
     let painter = ui.painter();
-    // Selection (keyboard/gamepad focus) is gold; plain hover is a softer tint
-    let fill = match (enabled, selected, response.hovered()) {
-        (true, true, _) => GOLD_LIGHT,
-        (true, false, true) => PARCHMENT_DEEP,
-        _ => Color32::TRANSPARENT,
-    };
-    if selected && enabled {
-        pixel_panel(painter, rect, fill, WOOD);
-    } else {
-        painter.rect_filled(rect, 0, fill);
-    }
+    row_background(painter, rect, selected && enabled, response.hovered() && enabled);
 
     let text_color = match (enabled, tone) {
         (false, _) => Color32::from_rgb(0xA8, 0x95, 0x7C),
@@ -336,7 +432,7 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
         (true, Tone::Normal) => INK,
         (true, Tone::Muted) => INK_SOFT,
     };
-    let mut left = rect.left() + 28.0;
+    let mut left = rect.left() + 34.0;
     if let Some(icon) = icon {
         let size = if detail.is_some() { 30.0 } else { 26.0 };
         let icon_rect = egui::Rect::from_center_size(egui::pos2(left + size / 2.0, rect.center().y), egui::vec2(size, size));
@@ -345,22 +441,26 @@ pub fn menu_item_icon(ui: &mut egui::Ui, icon: Option<super::icons::Icon>, label
         left += size + 10.0;
     }
     if selected && enabled {
-        // Selection pip, nudging right and back like Advance Wars' pointing glove
-        let t = ui.input(|i| i.time) as f32;
-        let bob = ((t * 3.0) as u32 % 2) as f32 * 2.0;
-        ui.ctx().request_repaint_after(std::time::Duration::from_millis(160));
-        let c = egui::pos2(rect.left() + 12.0 + bob, rect.center().y);
-        super::icons::paint(painter, egui::Rect::from_center_size(c, egui::Vec2::splat(18.0)), super::icons::Icon::Pointer, WOOD);
+        selection_cursor(ui, rect);
     }
     let title_y = if detail.is_some() { rect.center().y - 9.0 } else { rect.center().y };
-    painter.text(egui::pos2(left, title_y), egui::Align2::LEFT_CENTER, label,
-        FontId::new(18.0, bold_family()), text_color);
+    row_text(painter, egui::pos2(left, title_y), label, FontId::new(18.0, bold_family()), text_color, rect.right() - left - 10.0);
     if let Some(detail) = detail {
-        painter.text(egui::pos2(left, rect.center().y + 10.0), egui::Align2::LEFT_CENTER, detail,
-            FontId::proportional(14.0), if enabled { INK_SOFT } else { text_color });
+        row_text(painter, egui::pos2(left, rect.center().y + 10.0), detail,
+            FontId::proportional(14.0), if enabled { INK_SOFT } else { text_color }, rect.right() - left - 10.0);
     }
 
     if enabled { response.on_hover_cursor(egui::CursorIcon::PointingHand) } else { response }
+}
+
+/// One text line with an ellipsis rather than painting over the next column.
+pub fn row_text(painter: &egui::Painter, at: egui::Pos2, text: &str, font: FontId, color: Color32, width: f32) {
+    let mut job = egui::text::LayoutJob::simple(text.to_string(), font, color, width.max(1.0));
+    job.wrap.max_rows = 1;
+    job.wrap.break_anywhere = true;
+    let galley = painter.layout_job(job);
+    let pos = at - egui::vec2(0.0, galley.size().y / 2.0);
+    painter.galley(pos, galley, color);
 }
 
 /// Whether the mouse is actively pointing at this item. A pointer resting
@@ -369,7 +469,7 @@ pub fn pointer_selects(ui: &egui::Ui, response: &egui::Response) -> bool {
     response.hovered() && ui.input(|i| i.pointer.delta() != egui::Vec2::ZERO)
 }
 
-/// Big primary action button (wood with parchment text)
+/// Blue command button with a gold focus border.
 pub fn primary_button(ui: &mut egui::Ui, label: &str, enabled: bool, focused: bool) -> egui::Response {
     let size = egui::vec2(ui.available_width().min(260.0), target_height(ui.ctx(), 48.0));
     let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
@@ -377,13 +477,13 @@ pub fn primary_button(ui: &mut egui::Ui, label: &str, enabled: bool, focused: bo
     let hot = enabled && (focused || response.hovered());
     let fill = match (enabled, hot) {
         (false, _) => Color32::from_rgb(0xB8, 0xA6, 0x8A),
-        (true, true) => Color32::from_rgb(0x8F, 0x5E, 0x35),
-        (true, false) => WOOD,
+        (true, true) => FRAME_BLUE,
+        (true, false) => FRAME_DARK,
     };
     let painter = ui.painter();
-    pixel_panel(painter, rect, fill, if hot { GOLD } else { WOOD_DARK });
+    pixel_panel(painter, rect, fill, if hot { GOLD } else { FRAME_DARK });
     painter.text(rect.center(), egui::Align2::CENTER_CENTER, label, FontId::new(22.0, display_family()),
-        if enabled { PARCHMENT } else { Color32::from_rgb(0xEC, 0xE2, 0xCC) });
+        if enabled { IVORY } else { Color32::from_rgb(0xEC, 0xE2, 0xCC) });
     if enabled { response.on_hover_cursor(egui::CursorIcon::PointingHand) } else { response }
 }
 
@@ -412,10 +512,14 @@ pub fn key_hint(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool) {
 pub fn key_hint_button(ui: &mut egui::Ui, key: &str, action: &str, on_dark: bool) -> bool {
     if compact(ui.ctx()) {
         let text = if action.is_empty() { key } else { action };
-        return ui.add_sized(
-            egui::vec2(screen_pixels(ui.ctx(), 64.0), target_height(ui.ctx(), 38.0)),
-            egui::Button::new(bold(text, 17.0)).fill(PARCHMENT_DEEP),
-        ).clicked();
+        let font = FontId::new(18.0, bold_family());
+        let text_width = ui.painter().layout_no_wrap(text.to_string(), font.clone(), FRAME_DARK).size().x;
+        let width = screen_pixels(ui.ctx(), 64.0).max(text_width + 20.0).min(ui.available_width());
+        let (rect, response) = ui.allocate_exact_size(
+            egui::vec2(width, target_height(ui.ctx(), 38.0)), egui::Sense::click());
+        pixel_panel(ui.painter(), rect, if response.hovered() { GOLD_LIGHT } else { PARCHMENT_DEEP }, FRAME_BLUE);
+        ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, text, font, FRAME_DARK);
+        return response.on_hover_cursor(egui::CursorIcon::PointingHand).clicked();
     }
     let response = ui.scope(|ui| {
         ui.horizontal(|ui| key_hint(ui, key, action, on_dark));
@@ -516,23 +620,31 @@ pub fn forest_frame(painter: &egui::Painter, rect: egui::Rect, time: f32) {
     ]);
 }
 
-/// A smooth top-to-bottom gradient over a rectangle (one mesh, so there are
-/// no seams where bands would overlap)
+/// Eight flat colour bands keep backgrounds in the same limited palette as the art.
 fn vertical_gradient(painter: &egui::Painter, rect: egui::Rect, top: Color32, bottom: Color32) {
     let mut mesh = egui::Mesh::default();
-    mesh.colored_vertex(rect.left_top(), top);
-    mesh.colored_vertex(rect.right_top(), top);
-    mesh.colored_vertex(rect.left_bottom(), bottom);
-    mesh.colored_vertex(rect.right_bottom(), bottom);
-    mesh.add_triangle(0, 1, 2);
-    mesh.add_triangle(1, 3, 2);
+    for i in 0..8 {
+        mesh.add_colored_rect(egui::Rect::from_min_max(
+            egui::pos2(rect.left(), (rect.top() + rect.height() * i as f32 / 8.0).floor()),
+            egui::pos2(rect.right(), (rect.top() + rect.height() * (i + 1) as f32 / 8.0).floor())),
+            top.lerp_to_gamma(bottom, i as f32 / 7.0));
+    }
     painter.add(egui::Shape::mesh(mesh));
 }
 
 pub fn forest_backdrop(painter: &egui::Painter, rect: egui::Rect, time: f32) {
-    // Sky-to-forest vertical gradient: a dusky blue sky over green woods,
-    // deep enough for the parchment headings to read on it
-    vertical_gradient(painter, rect, Color32::from_rgb(0x3A, 0x6A, 0x86), Color32::from_rgb(0x24, 0x4A, 0x2E));
+    vertical_gradient(painter, rect, FRAME_DARK, Color32::from_rgb(0x30, 0x58, 0x60));
+    // A quiet tile grid evokes a tactics map beneath the menu windows.
+    let mut x = rect.left();
+    while x < rect.right() {
+        painter.vline(x, rect.y_range(), stroke(1.0, FRAME_LIGHT.gamma_multiply(0.08)));
+        x += 32.0;
+    }
+    let mut y = rect.top();
+    while y < rect.bottom() {
+        painter.hline(rect.x_range(), y, stroke(1.0, FRAME_LIGHT.gamma_multiply(0.08)));
+        y += 32.0;
+    }
 
     // Three layers of pine silhouettes, nearer layers darker and larger
     pine_layers(painter, rect, time, &[
@@ -553,20 +665,21 @@ fn pine_layers(painter: &egui::Painter, rect: egui::Rect, time: f32, layers: &[(
         while x < rect.right() + spacing {
             let h = tree_h * (0.7 + 0.3 * ((i * 1.7 + seed).sin() * 0.5 + 0.5));
             let w = h * 0.42;
-            let sway = (time * 0.6 + i + seed).sin() * 1.5;
+            let sway = ((time * 0.6 + i + seed).sin() * 1.5).round() * 2.0;
             for tier in 0..3 {
                 let tier_f = tier as f32;
                 let top = base_y - h + tier_f * h * 0.22;
                 let half = w * (0.45 + tier_f * 0.25);
-                painter.add(egui::Shape::convex_polygon(
-                    vec![
-                        egui::pos2(x + sway, top),
-                        egui::pos2(x + half, base_y - h * 0.18 * (2.0 - tier_f)),
-                        egui::pos2(x - half, base_y - h * 0.18 * (2.0 - tier_f)),
-                    ],
-                    color,
-                    Stroke::NONE,
-                ));
+                let bottom = base_y - h * 0.18 * (2.0 - tier_f);
+                let mut mesh = egui::Mesh::default();
+                let mut y = (top / 4.0).floor() * 4.0;
+                while y < bottom {
+                    let wide = (((y + 4.0 - top) / (bottom - top)).clamp(0.0, 1.0) * half / 4.0).ceil() * 4.0;
+                    let center = ((x + sway) / 4.0).round() * 4.0;
+                    mesh.add_colored_rect(egui::Rect::from_min_max(egui::pos2(center - wide, y), egui::pos2(center + wide, y + 4.0)), color);
+                    y += 4.0;
+                }
+                painter.add(mesh);
             }
             x += spacing * (0.8 + 0.4 * ((i * 2.3 + seed).cos() * 0.5 + 0.5));
             i += 1.0;
@@ -580,8 +693,9 @@ fn pine_layers(painter: &egui::Painter, rect: egui::Rect, time: f32, layers: &[(
         let py = egui::lerp(rect.top()..=rect.bottom(), 0.55 + 0.35 * ((fi * 0.377).fract()))
             + (time * 0.8 + fi).sin() * 6.0;
         let glow = ((time * 1.3 + fi * 1.9).sin() * 0.5 + 0.5) * 0.8;
-        painter.circle_filled(egui::pos2(px, py), 5.0, GOLD_LIGHT.gamma_multiply(glow * 0.25));
-        painter.circle_filled(egui::pos2(px, py), 1.8, GOLD_LIGHT.gamma_multiply(glow));
+        let at = (egui::pos2(px, py) / 2.0).round() * 2.0;
+        painter.rect_filled(egui::Rect::from_center_size(at, egui::Vec2::splat(6.0)), 0, GOLD_LIGHT.gamma_multiply(glow * 0.25));
+        painter.rect_filled(egui::Rect::from_center_size(at, egui::Vec2::splat(2.0)), 0, GOLD_LIGHT.gamma_multiply(glow));
     }
 }
 

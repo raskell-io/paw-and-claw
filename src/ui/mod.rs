@@ -841,7 +841,7 @@ fn draw_action_menu(
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
                 ui.set_width(menu_width - 28.0);
-                ui.label(theme::display(game_data.unit_name(attacker_unit.unit_type), 20.0).color(theme::WOOD_DARK));
+                theme::heading_icon(ui, Some(icons::Icon::Paw), game_data.unit_name(attacker_unit.unit_type));
                 ui.add_space(2.0);
                 egui::ScrollArea::vertical().max_height((screen.bottom() - pos.y - 90.0).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {

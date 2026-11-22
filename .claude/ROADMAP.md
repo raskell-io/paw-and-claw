@@ -68,6 +68,8 @@
 - [x] All 28 commander portraits
 - [x] All 28 commander full-body figures (completed 2026-11-21)
 - [x] Parchment UI, faction HUD and studio boot sequence
+- [x] GBA tactics menu pass: layered pixel frames, blue ribbons, glove cursor, compact
+  title commands, numbered setup tabs and consistent recruitment/save/field menus
 - [x] Battle replay scenes, damage effects and animation playback
 - [ ] Authored walk and attack clips (Militia pilot first)
 - [x] Sound effects and commander music

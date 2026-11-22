@@ -131,7 +131,7 @@ pub fn draw_battle_controls(
             .show(ctx, |ui| {
                 theme::card().show(ui, |ui| {
                     ui.set_width(theme::screen_pixels(ctx, 330.0).min(ctx.content_rect().width() - 64.0));
-                    ui.label(theme::display("End your turn?", 28.0).color(theme::WOOD_DARK));
+                    theme::heading(ui, "End your turn?");
                     let noun = if ready.len() == 1 { "unit can" } else { "units can" };
                     ui.label(theme::body(format!("{} {noun} still act.", ready.len()), 20.0));
                     ui.add_space(12.0);
@@ -210,7 +210,7 @@ pub fn draw_battle_controls(
                 .show(ui, |ui| {
                     ui.set_width(theme::screen_pixels(ctx, 220.0));
                     ui.spacing_mut().item_spacing.y = theme::screen_pixels(ctx, 4.0);
-                    ui.label(theme::display(if page == DockPage::Turn { "Your turn" } else { "Field tools" }, 24.0).color(theme::WOOD_DARK));
+                    theme::heading(ui, if page == DockPage::Turn { "Your turn" } else { "Field tools" });
                     if page == DockPage::Turn {
                         let noun = if ready.len() == 1 { "unit" } else { "units" };
                         ui.label(theme::body(format!("{} {noun} can still act", ready.len()), 17.0).color(theme::INK_SOFT));
@@ -269,9 +269,9 @@ fn edge_tab(ui: &mut egui::Ui, icon: Icon, label: &str, open: bool, badge: Optio
     let label_size = px(11.0);
     let (rect, response) = ui.allocate_exact_size(egui::Vec2::splat(size), egui::Sense::click());
     let hot = response.hovered() || response.is_pointer_button_down_on();
-    let fill = if open { theme::WOOD } else if hot { theme::GOLD_LIGHT } else { theme::PARCHMENT };
-    let ink = if open { theme::PARCHMENT } else { theme::WOOD_DARK };
-    theme::pixel_panel(ui.painter(), rect.shrink(inset), fill, theme::WOOD_DARK);
+    let fill = if open { theme::FRAME_BLUE } else if hot { theme::GOLD_LIGHT } else { theme::PARCHMENT };
+    let ink = if open { theme::IVORY } else { theme::FRAME_DARK };
+    theme::pixel_panel(ui.painter(), rect.shrink(inset), fill, theme::FRAME_DARK);
     icons::paint(ui.painter(), egui::Rect::from_center_size(rect.center() - egui::vec2(0.0, size * 0.1), egui::Vec2::splat(icon_size)),
         if open { Icon::Close } else { icon }, ink);
     ui.painter().text(egui::pos2(rect.center().x, rect.bottom() - size * 0.2), egui::Align2::CENTER_CENTER,
@@ -291,19 +291,18 @@ fn command_row(ui: &mut egui::Ui, icon: Icon, label: &str, detail: Option<&str>,
     let height = theme::screen_pixels(ui.ctx(), 48.0);
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), height),
         if enabled { egui::Sense::click() } else { egui::Sense::hover() });
-    if enabled && (selected || response.hovered()) {
-        theme::pixel_panel(ui.painter(), rect, theme::GOLD_LIGHT, theme::WOOD);
-    }
+    theme::row_background(ui.painter(), rect, enabled && selected, enabled && response.hovered());
+    if selected && enabled { theme::selection_cursor(ui, rect); }
     let ink = if enabled { theme::INK } else { theme::INK_SOFT };
     let size = theme::screen_pixels(ui.ctx(), 22.0);
-    icons::paint(ui.painter(), egui::Rect::from_center_size(egui::pos2(rect.left() + size, rect.center().y), egui::Vec2::splat(size)), icon, ink);
-    let x = rect.left() + size * 1.9;
+    icons::paint(ui.painter(), egui::Rect::from_center_size(egui::pos2(rect.left() + size + 18.0, rect.center().y), egui::Vec2::splat(size)), icon, ink);
+    let x = rect.left() + size * 1.9 + 18.0;
     let title_y = rect.center().y - if detail.is_some() { theme::screen_pixels(ui.ctx(), 8.0) } else { 0.0 };
-    ui.painter().text(egui::pos2(x, title_y), egui::Align2::LEFT_CENTER, label,
-        egui::FontId::new(theme::screen_pixels(ui.ctx(), 16.0), theme::bold_family()), ink);
+    theme::row_text(ui.painter(), egui::pos2(x, title_y), label,
+        egui::FontId::new(theme::screen_pixels(ui.ctx(), 16.0), theme::bold_family()), ink, rect.right() - x - 8.0);
     if let Some(detail) = detail {
-        ui.painter().text(egui::pos2(x, rect.center().y + theme::screen_pixels(ui.ctx(), 11.0)), egui::Align2::LEFT_CENTER, detail,
-            egui::FontId::proportional(theme::screen_pixels(ui.ctx(), 12.0)), theme::INK_SOFT);
+        theme::row_text(ui.painter(), egui::pos2(x, rect.center().y + theme::screen_pixels(ui.ctx(), 11.0)), detail,
+            egui::FontId::proportional(theme::screen_pixels(ui.ctx(), 12.0)), theme::INK_SOFT, rect.right() - x - 8.0);
     }
     response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
     if response.clicked() { theme::queue_sound(ui.ctx(), "menu_confirm"); }
@@ -327,7 +326,7 @@ fn button_with_icon(ui: &mut egui::Ui, label: &str, width: f32, primary: bool, e
     let pressed = response.is_pointer_button_down_on();
     let fill = if !enabled { theme::PARCHMENT_DEEP }
         else if pressed { theme::GOLD }
-        else if primary { theme::WOOD }
+        else if primary { theme::FRAME_BLUE }
         else if response.hovered() { theme::GOLD_LIGHT } else { theme::PARCHMENT };
     theme::pixel_panel(ui.painter(), rect, fill, theme::WOOD_DARK);
     let mut center = rect.center();

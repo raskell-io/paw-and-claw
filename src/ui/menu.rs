@@ -35,7 +35,6 @@ fn entries(continue_detail: Option<&str>, campaign_detail: String) -> Vec<MenuEn
         MenuEntry { icon: Icon::Banner, label: "Campaign", detail: campaign_detail, target: Some(MenuTarget::Campaign) },
         MenuEntry { icon: Icon::Swords, label: "Skirmish", detail: "Pick a faction, a commander and a map".into(), target: Some(MenuTarget::State(GameState::Battle)) },
         MenuEntry { icon: Icon::Quill, label: "Map Editor", detail: "Paint your own battlefield".into(), target: Some(MenuTarget::State(GameState::Editor)) },
-        MenuEntry { icon: Icon::Die, label: "Roguelike", detail: "Coming soon".into(), target: None },
     ]);
     // Browsers own the tab lifecycle, so only offer Quit on native
     if cfg!(not(target_arch = "wasm32")) {
@@ -103,10 +102,10 @@ pub fn draw_main_menu(
         // On a short landscape screen the title sits beside the menu. Keep
         // every row at finger size and let the list scroll within its card.
         let compact = theme::compact(ctx);
-        let side_by_side = compact && screen.width() > screen.height() * 1.35;
-        let card_width = 380.0_f32.min(screen.width() - 48.0);
+        let side_by_side = screen.width() > screen.height() * 1.35;
+        let card_width = 350.0_f32.min(screen.width() - 48.0);
         let title_pos = if side_by_side {
-            egui::pos2(screen.left() + (screen.width() - card_width - 48.0) / 2.0, screen.center().y - 32.0)
+            egui::pos2(screen.left() + (screen.width() - card_width - 48.0) / 2.0, screen.center().y - 48.0)
         } else {
             egui::pos2(screen.center().x, screen.top() + if compact { 64.0 } else { screen.height() * 0.2 })
         };
@@ -117,7 +116,8 @@ pub fn draw_main_menu(
         ui.painter().text(title_pos + egui::vec2(0.0, if compact { 46.0 } else { 58.0 }), egui::Align2::CENTER_CENTER,
             "Tactics of the Woodland Realms", egui::FontId::new(22.0, theme::display_family()), theme::GOLD_LIGHT);
 
-        let card_top = if side_by_side { screen.top() + 24.0 } else { title_pos.y + if compact { 82.0 } else { 110.0 } };
+        let card_top = if side_by_side { screen.top() + if compact { 24.0 } else { screen.height() * 0.28 } }
+            else { title_pos.y + if compact { 82.0 } else { 110.0 } };
         let card_left = if side_by_side { screen.right() - card_width - 24.0 } else { screen.center().x - card_width / 2.0 };
         let card_rect = egui::Rect::from_min_max(
             egui::pos2(card_left, card_top),
@@ -126,11 +126,13 @@ pub fn draw_main_menu(
         let mut card_ui = ui.new_child(egui::UiBuilder::new().max_rect(card_rect));
         theme::card().show(&mut card_ui, |ui| {
             ui.set_width(card_width - 28.0);
+            theme::heading_icon(ui, Some(Icon::Menu), "Main menu");
             egui::ScrollArea::vertical().id_salt("main_menu_entries")
-                .max_height((card_rect.height() - 28.0).max(0.0))
+                .max_height((card_rect.height() - 60.0).max(0.0))
                 .min_scrolled_height(0.0).auto_shrink([false, true]).show(ui, |ui| {
                 for (i, entry) in entries.iter().enumerate() {
-                    let response = theme::menu_item_icon(ui, Some(entry.icon), entry.label, Some(&entry.detail), i == *selected,
+                    let response = theme::menu_item_icon(ui, Some(entry.icon), entry.label,
+                        if side_by_side { None } else { Some(&entry.detail) }, i == *selected,
                         entry.target.is_some(), Tone::Normal);
                     if i == *selected && (moved_selection || !accept_input) {
                         response.scroll_to_me(Some(egui::Align::Center));
@@ -144,6 +146,24 @@ pub fn draw_main_menu(
                 }
             });
         });
+
+        // A separate help window keeps the command list short and readable.
+        // Narrow portrait layouts retain the descriptions directly below it.
+        if side_by_side {
+            let width = (card_left - screen.left() - 64.0).min(480.0);
+            let help_rect = egui::Rect::from_min_size(
+                egui::pos2(title_pos.x - width / 2.0, title_pos.y + if compact { 78.0 } else { 96.0 }),
+                egui::vec2(width, 70.0));
+            ui.scope_builder(egui::UiBuilder::new().max_rect(help_rect), |ui| {
+                theme::hud_card().show(ui, |ui| {
+                    ui.set_width(width - 24.0);
+                    let mut job = egui::text::LayoutJob::simple(entries[*selected].detail.clone(),
+                        egui::FontId::proportional(17.0), theme::INK, ui.available_width());
+                    job.wrap.max_rows = 2;
+                    ui.label(ui.painter().layout_job(job));
+                });
+            });
+        }
 
         // Controls hint along the bottom
         let hint_width = if side_by_side { card_left - screen.left() - 48.0 } else { screen.width() - 48.0 };

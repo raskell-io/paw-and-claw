@@ -234,11 +234,9 @@ pub fn draw_map_menu(
                     .auto_shrink([false, true]).show(ui, |ui| match nav.page {
                 Page::Main => {
                     ui.set_width(300.0);
-                    ui.vertical_centered(|ui| {
-                        ui.label(theme::display(info.battle_config.day_label(info.turn_state.turn_number), 28.0).color(theme::WOOD_DARK));
-                        ui.label(theme::body(format!("{} · {}", info.battle_map.name,
-                            info.weather.current.name()), 14.0).color(theme::INK_SOFT));
-                    });
+                    theme::heading_icon(ui, Some(Icon::Menu), &info.battle_config.day_label(info.turn_state.turn_number));
+                    ui.label(theme::body(format!("{} · {}", info.battle_map.name,
+                        info.weather.current.name()), 14.0).color(theme::INK_SOFT));
                     ui.add_space(4.0);
                     for (i, item) in main_items.iter().enumerate() {
                         let ready_units = my_units.iter().filter(|(u, _)| !u.exhausted).count();
@@ -472,13 +470,10 @@ fn step_volume(volume: f32, step: f32, wrap: bool) -> f32 {
 }
 
 fn heading(ui: &mut egui::Ui, title: &str, detail: &str) {
-    ui.vertical_centered(|ui| {
-        ui.label(theme::display(title, 28.0).color(theme::WOOD_DARK));
-        if !detail.is_empty() {
-            ui.label(theme::body(detail, 14.0).color(theme::INK_SOFT));
-        }
-    });
-    ui.add_space(4.0);
+    theme::heading(ui, title);
+    if !detail.is_empty() {
+        ui.label(theme::body(detail, 14.0).color(theme::INK_SOFT));
+    }
 }
 
 /// The key hints under a page, tappable for touch and mouse players; returns

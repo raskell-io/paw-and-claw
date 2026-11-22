@@ -109,7 +109,6 @@ pub fn draw_game_over(
     entities: Query<Entity, With<BattleEntity>>,
     mut context: ResultContext,
     input: MenuInput,
-    time: Res<Time>,
     mut selected: Local<usize>,
     mut shown: Local<bool>,
 ) {
@@ -175,10 +174,8 @@ pub fn draw_game_over(
                     .min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                 ui.vertical_centered(|ui| {
-                    // Gentle pulse on the title
-                    let pulse = 1.0 + 0.03 * (time.elapsed_secs() * 2.5).sin();
                     let (title, color) = if draw { ("Draw", theme::WOOD) } else if won { ("Victory!", theme::LEAF) } else { ("Defeat", theme::BERRY) };
-                    ui.label(egui::RichText::new(title).font(egui::FontId::new(56.0 * pulse, theme::title_family())).color(color));
+                    ui.label(theme::display(title, 48.0).color(color));
                     if let Some(i) = mission {
                         ui.label(theme::bold(format!("Mission {} · {}", i + 1, campaign.missions[i].name), 16.0).color(theme::WOOD_DARK));
                     }

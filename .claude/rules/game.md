@@ -130,7 +130,13 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   exceptional weather badge) for the army whose turn it is, in the top corner away
   from the cursor. The tile/unit box uses the opaque `hud_card`.
 - Interface text uses Pixel Operator (CC0); keep Alegreya for the title mark.
-  Menus use square pixel frames, hard shadows and opaque parchment backgrounds.
+  Menus follow the user's GBA Advance Wars / Fire Emblem direction: stepped blue-and-ivory
+  double frames, hard shadows, opaque parchment, blue title ribbons, gold focus bars and an
+  original pixel glove cursor. `theme::MenuFrame` owns layout-preserving frame painting;
+  `row_background`, `selection_cursor` and `row_text` keep custom rows consistent.
+  The main menu separates its command list from contextual help on landscape screens;
+  numbered setup tabs and faction portrait frames carry the same design into Skirmish.
+  See `.claude/ui-style.md` for the visual review and implementation notes
 - Icons come from `ui/icons.rs` (`menu_item_icon`, `heading_icon`, `icons::icon`); the UI font
   lacks most symbol glyphs, so don't use Unicode symbols as icons
 - The UI scales with the window (`ui::UiScale`, down to 0.72 on a phone in landscape), so

@@ -290,14 +290,11 @@ pub fn draw_battle_setup(
             if single_column {
                 ui.horizontal(|ui| {
                     let width = (header.width() - 16.0) / 3.0;
-                    for (tab, label) in [(Column::Armies, "Armies"), (Column::Commander, "Commander"), (Column::Map, "Battlefield")] {
-                        theme::hud_card().inner_margin(0).show(ui, |ui| {
-                            ui.set_width(width);
-                            if theme::menu_item(ui, label, None, *column == tab, true, Tone::Normal).clicked() {
-                                *column = tab;
-                                *scroll_next = true;
-                            }
-                        });
+                    for (tab, label) in [(Column::Armies, "1  Armies"), (Column::Commander, "2  Commander"), (Column::Map, "3  Battlefield")] {
+                        if theme::tab(ui, width, label, *column == tab).clicked() {
+                            *column = tab;
+                            *scroll_next = true;
+                        }
                     }
                 });
                 return;
@@ -583,12 +580,10 @@ fn army_card(ui: &mut egui::Ui, game_data: &GameData, portraits: &PortraitTextur
     let color = theme::faction_color(game_data, army.faction);
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 70.0), egui::Sense::click());
     let painter = ui.painter().with_clip_rect(rect.shrink(1.0));
-    let fill = if focused { theme::GOLD_LIGHT } else if selected || response.hovered() { theme::PARCHMENT_DEEP } else { egui::Color32::TRANSPARENT };
-    if selected || focused { theme::pixel_panel(&painter, rect, fill, theme::WOOD); }
-    else { painter.rect_filled(rect, 0, fill); }
+    theme::row_background(&painter, rect, focused, selected || response.hovered());
     // Portrait (or banner when the commander is random)
     let face = egui::Rect::from_min_size(rect.min + egui::vec2(8.0, 8.0), egui::vec2(54.0, 54.0));
-    painter.rect_filled(face, 0, theme::shade(color, 0.5));
+    theme::pixel_panel(&painter, face, theme::shade(color, 0.5), theme::FRAME_DARK);
     match army.co.and_then(|co| portraits.get(co)) {
         Some(texture) => {
             egui::Image::new((texture, face.size())).paint_at(ui, face.shrink(2.0));
@@ -621,15 +616,9 @@ fn faction_heading(ui: &mut egui::Ui, game_data: &GameData, faction: Faction, de
     let color = theme::faction_color(game_data, faction);
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), theme::target_height(ui.ctx(), 46.0)), egui::Sense::click());
     let painter = ui.painter();
-    let fill = if selected { theme::GOLD_LIGHT } else if response.hovered() { theme::PARCHMENT_DEEP } else { egui::Color32::TRANSPARENT };
-    if selected { theme::pixel_panel(painter, rect, fill, theme::WOOD); }
-    else { painter.rect_filled(rect, 0, fill); }
-    let banner = egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 7.0), egui::vec2(16.0, rect.height() - 14.0));
-    painter.add(egui::Shape::convex_polygon(
-        vec![banner.left_top(), banner.right_top(), banner.right_bottom(),
-             egui::pos2(banner.center().x, banner.bottom() - 6.0), banner.left_bottom()],
-        color, theme::stroke(1.0, theme::shade(color, 0.6)),
-    ));
+    theme::row_background(painter, rect, selected, response.hovered());
+    let banner = egui::Rect::from_center_size(egui::pos2(rect.left() + 19.0, rect.center().y), egui::Vec2::splat(30.0));
+    super::icons::paint(painter, banner, Icon::Banner, color);
     painter.text(egui::pos2(banner.right() + 10.0, rect.top() + 15.0), egui::Align2::LEFT_CENTER, game_data.faction_name(faction),
         egui::FontId::new(18.0, theme::display_family()), theme::shade(color, 0.7));
     painter.text(egui::pos2(banner.right() + 10.0, rect.top() + 33.0), egui::Align2::LEFT_CENTER, detail,
@@ -649,7 +638,7 @@ fn column_card_inner(ui: &mut egui::Ui, width: f32, height: f32, title: &str, fo
         "Battlefield" => Some(Icon::Flag),
         _ => None,
     };
-    let frame = theme::card().stroke(theme::stroke(if focused { 3.0 } else { 2.0 }, if focused { theme::GOLD } else { theme::WOOD }));
+    let frame = theme::card().stroke(theme::stroke(if focused { 3.0 } else { 2.0 }, if focused { theme::GOLD } else { theme::FRAME_BLUE }));
     frame.show(ui, |ui| {
         // Fixed size whatever the content: long text wraps and lists scroll
         ui.set_width(width - 32.0);
@@ -668,10 +657,9 @@ fn column_card_inner(ui: &mut egui::Ui, width: f32, height: f32, title: &str, fo
 }
 
 fn commander_row(ui: &mut egui::Ui, game_data: &GameData, co: &CommanderData, color: egui::Color32, selected: bool, image: Option<egui::TextureId>) -> egui::Response {
-    let frame = egui::Frame::new()
+    let frame = theme::card()
         .fill(if selected { theme::GOLD_LIGHT } else { theme::PARCHMENT_DEEP })
-        .stroke(theme::stroke(if selected { 2.0 } else { 0.0 }, theme::WOOD))
-        .corner_radius(0)
+        .stroke(theme::stroke(2.0, if selected { theme::GOLD } else { color }))
         .inner_margin(egui::Margin::same(10));
     let inner = frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
@@ -697,8 +685,6 @@ fn commander_row(ui: &mut egui::Ui, game_data: &GameData, co: &CommanderData, co
                         ui.add_space(2.0);
                         ui.label(theme::bold(format!("{mark}: {} · {} stars", power.name, power.stars), 15.0).color(theme::WOOD_DARK));
                         ui.label(theme::body(&power.description, 14.0).color(theme::INK_SOFT));
-                    } else {
-                        ui.label(theme::body(format!("{mark}: {} ({} stars)", power.name, power.stars), 14.0).color(theme::INK_SOFT));
                     }
                 }
             });

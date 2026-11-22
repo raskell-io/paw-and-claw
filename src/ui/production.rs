@@ -107,13 +107,9 @@ pub fn draw_production_menu(
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
                 ui.set_width(440.0);
-                ui.horizontal(|ui| {
-                    ui.label(theme::display("Muster Troops", 26.0).color(theme::WOOD_DARK));
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.label(theme::bold(format_funds(available), 19.0));
-                        ui.label(theme::body("Funds", 15.0).color(theme::INK_SOFT));
-                    });
-                });
+                let header = theme::banner(ui, Some(Icon::Banner), "Muster troops", theme::FRAME_BLUE);
+                ui.painter().text(egui::pos2(header.right() - 10.0, header.center().y), egui::Align2::RIGHT_CENTER,
+                    format!("{} funds", format_funds(available)), egui::FontId::new(18.0, theme::bold_family()), theme::IVORY);
                 if let Some(missing) = *shortfall {
                     theme::chip(ui, &format!("Need {} more funds", format_funds(missing)), theme::BERRY);
                 }
@@ -202,12 +198,12 @@ fn roster_row(
 ) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), theme::target_height(ui.ctx(), 58.0)), egui::Sense::click());
     let painter = ui.painter();
-    let hot = selected || response.hovered();
-    if hot { theme::pixel_panel(painter, rect, theme::GOLD_LIGHT, theme::WOOD); }
+    theme::row_background(painter, rect, selected, response.hovered());
+    if selected { theme::selection_cursor(ui, rect); }
 
     let data = game_data.unit(unit_type);
     let stats = &data.stats;
-    let token = egui::pos2(rect.left() + 28.0, rect.center().y);
+    let token = egui::pos2(rect.left() + 50.0, rect.center().y);
     let token_color = if affordable { faction_color } else { theme::shade(faction_color, 0.5) };
     if let Some((texture, frame, frames)) = sprite {
         // The unit's own map sprite (one frame of its strip) on a square faction tile.
@@ -226,9 +222,9 @@ fn roster_row(
     }
 
     let ink = if affordable { theme::INK } else { theme::INK_SOFT };
-    let x = rect.left() + 56.0;
-    painter.text(egui::pos2(x, rect.top() + 18.0), egui::Align2::LEFT_CENTER, &data.name,
-        egui::FontId::new(18.0, theme::bold_family()), ink);
+    let x = rect.left() + 78.0;
+    theme::row_text(painter, egui::pos2(x, rect.top() + 18.0), &data.name,
+        egui::FontId::new(18.0, theme::bold_family()), ink, rect.right() - x - 104.0);
     let (min_r, max_r) = stats.attack_range;
     let range = if min_r == max_r { format!("{min_r}") } else { format!("{min_r}–{max_r}") };
     // Move and range as icons, then the description, clear of the price column
@@ -242,8 +238,8 @@ fn roster_row(
             egui::FontId::new(14.0, theme::bold_family()), ink);
         cx = text.right() + 10.0;
     }
-    clipped.text(egui::pos2(cx, line_y), egui::Align2::LEFT_CENTER, &data.description,
-        egui::FontId::proportional(14.0), theme::INK_SOFT);
+    theme::row_text(&clipped, egui::pos2(cx, line_y), &data.description,
+        egui::FontId::proportional(14.0), theme::INK_SOFT, text_clip.right() - cx);
 
     let price = painter.text(egui::pos2(rect.right() - 12.0, rect.center().y), egui::Align2::RIGHT_CENTER, format_funds(cost),
         egui::FontId::new(18.0, theme::bold_family()), if affordable { theme::WOOD_DARK } else { theme::BERRY });

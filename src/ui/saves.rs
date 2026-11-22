@@ -182,7 +182,8 @@ pub fn draw_save_menu(
                 });
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
-                    theme::key_hint(ui, "↑↓", "Choose", false);
+                    if theme::compact(ctx) { ui.label(theme::body("Choose a slot", 16.0)); }
+                    else { theme::key_hint(ui, "↑↓", "Choose", false); }
                     if theme::key_hint_button(ui, "Enter", if mode == SaveMode::Save { "Save" } else { "Load" }, false) {
                         hint = Some("Enter");
                     }
@@ -259,18 +260,9 @@ fn slot_row(
         }
     }
     let painter = ui.painter();
-    let fill = match (enabled, selected, response.hovered()) {
-        (true, true, _) => theme::GOLD_LIGHT,
-        (true, false, true) => theme::PARCHMENT_DEEP,
-        _ => egui::Color32::TRANSPARENT,
-    };
-    if selected && enabled { theme::pixel_panel(painter, rect, fill, theme::WOOD); }
-    else { painter.rect_filled(rect, 0, fill); }
+    theme::row_background(painter, rect, selected && enabled, response.hovered() && enabled);
     if selected && enabled {
-        let bob = (ui.input(|i| i.time) * 3.0) as u32 % 2 * 2;
-        ui.ctx().request_repaint_after(std::time::Duration::from_millis(160));
-        let c = egui::pos2(rect.left() + 12.0 + bob as f32, rect.center().y);
-        icons::paint(painter, egui::Rect::from_center_size(c, egui::Vec2::splat(14.0)), Icon::Pointer, theme::WOOD);
+        theme::selection_cursor(ui, rect);
     }
     let faded = egui::Color32::from_rgb(0xA8, 0x95, 0x7C);
     let icon = if slot == SaveSlot::Auto { Icon::Hourglass } else { Icon::Book };
@@ -305,11 +297,11 @@ fn slot_row(
             Some(text) => text.to_string(),
             None => format!("Day {} · {}", summary.day, summary.map),
         };
-        painter.text(egui::pos2(left, rect.top() + 36.0), egui::Align2::LEFT_CENTER, line,
-            egui::FontId::new(15.0, theme::bold_family()), if warning.is_some() { theme::BERRY } else { theme::WOOD_DARK });
+        theme::row_text(painter, egui::pos2(left, rect.top() + 36.0), &line,
+            egui::FontId::new(15.0, theme::bold_family()), if warning.is_some() { theme::BERRY } else { theme::WOOD_DARK }, text_right - left);
         let names: Vec<&str> = summary.armies.iter().map(|&(_, co)| game_data.commander(co).name.as_str()).collect();
-        painter.text(egui::pos2(left, rect.top() + 53.0), egui::Align2::LEFT_CENTER, names.join(" vs "),
-            egui::FontId::proportional(13.0), theme::INK_SOFT);
+        theme::row_text(painter, egui::pos2(left, rect.top() + 53.0), &names.join(" vs "),
+            egui::FontId::proportional(13.0), theme::INK_SOFT, text_right - left);
     } else {
         let text = match (slot, warning) {
             (_, Some(text)) => text,
