@@ -1,18 +1,20 @@
-//! Draws the Advance Wars battle scene (`game::battle_scene` runs the clock):
-//! a widescreen panel split down the middle, each side on a backdrop of the
-//! ground its unit stands on, with a squad of figures sized to its HP. The
-//! army facing right stands on the left. Strikes lunge (melee) or send a
+//! Draws a duel over the dimmed board (`game::battle_scene` runs the clock):
+//! one fighter per side on a small patch of its tile terrain, with transparent
+//! space around them. Health changes the bar, never the number of fighters.
+//! The army facing right stands on the left. Strikes lunge (melee) or send a
 //! volley across (ranged); the side that's hit flashes and shakes while its
-//! HP counts down and figures fall. Any button or tap skips.
+//! HP counts down. Any button or tap skips.
 
 use bevy::prelude::*;
 use bevy_egui::{egui, EguiContexts};
+
+mod backdrop;
 
 use super::input::MenuInput;
 use super::theme;
 use super::UnitTextures;
 use crate::game::{
-    BattleConfig, BattleReport, BattleScene, Combatant, GameData, Terrain, UnitClass, UnitType, INTRO, IMPACT, OUTRO,
+    BattleConfig, BattleReport, BattleScene, Combatant, GameData, UnitClass, UnitType, INTRO, IMPACT, OUTRO,
     STRIKE, WINDUP,
 };
 
@@ -48,28 +50,32 @@ pub fn draw_battle_scene(
         .interactable(false)
         .show(ctx, |ui| {
             let painter = ui.painter().clone();
-            painter.rect_filled(screen, 0, egui::Color32::from_black_alpha((170.0 * fade) as u8));
+            painter.rect_filled(screen, 0, egui::Color32::from_rgba_unmultiplied(12, 18, 26, (205.0 * fade) as u8));
             let width = (screen.width() - 32.0).min(1000.0);
             let height = (screen.height() * 0.66).min(440.0);
             let panel = egui::Rect::from_center_size(screen.center(), egui::vec2(width, height));
             let slide = (1.0 - ease(t / INTRO)) * screen.width() * 0.6;
+            let half_rect = |left| {
+                if left {
+                    egui::Rect::from_min_max(panel.min, egui::pos2(panel.center().x, panel.max.y)).translate(egui::vec2(-slide, 0.0))
+                } else {
+                    egui::Rect::from_min_max(egui::pos2(panel.center().x, panel.min.y), panel.max).translate(egui::vec2(slide, 0.0))
+                }
+            };
+
+            // Both ground patches go down first, so a later background draw
+            // cannot cover the other fighter's lunge across the center.
+            for left in [true, false] {
+                let side = if left == attacker_left { &report.attacker } else { &report.defender };
+                let half = half_rect(left);
+                backdrop::draw(&painter.with_clip_rect(half), half, side.terrain, &game_data, map.homeworld, left, t, fade);
+            }
 
             for left in [true, false] {
                 let is_attacker = left == attacker_left;
                 let (side, hp) = if is_attacker { (&report.attacker, hp_attacker) } else { (&report.defender, hp_defender) };
-                let half = if left {
-                    egui::Rect::from_min_max(panel.min, egui::pos2(panel.center().x, panel.max.y)).translate(egui::vec2(-slide, 0.0))
-                } else {
-                    egui::Rect::from_min_max(egui::pos2(panel.center().x, panel.min.y), panel.max).translate(egui::vec2(slide, 0.0))
-                };
-                draw_side(ui, &painter, &game_data, map.homeworld, &unit_textures, &report, side, hp, is_attacker, left, half, t, fade);
+                draw_side(ui, &painter, &game_data, &unit_textures, &report, side, hp, is_attacker, left, half_rect(left), t, fade);
             }
-            // The split down the middle
-            let mid = panel.center().x;
-            painter.line_segment([egui::pos2(mid, panel.top()), egui::pos2(mid, panel.bottom())],
-                theme::stroke(4.0, theme::WOOD_DARK.gamma_multiply(fade)));
-            painter.rect_stroke(panel, 6, theme::stroke(3.0, theme::WOOD_DARK.gamma_multiply(fade)), egui::StrokeKind::Outside);
-
             // Volleys fly across the split
             if let Some((strike, f)) = report.strike_at(t) {
                 if strike.ranged {
@@ -95,13 +101,12 @@ pub fn draw_battle_scene(
         });
 }
 
-/// One side: backdrop, squad, strike motion and the HP bar
+/// One side: terrain stage, fighter, strike motion and the HP bar
 #[allow(clippy::too_many_arguments)]
 fn draw_side(
     ui: &egui::Ui,
     painter: &egui::Painter,
     game_data: &GameData,
-    world: crate::game::Homeworld,
     unit_textures: &UnitTextures,
     report: &BattleReport,
     side: &Combatant,
@@ -112,9 +117,16 @@ fn draw_side(
     t: f32,
     fade: f32,
 ) {
-    let painter = painter.with_clip_rect(half);
     let ground_top = half.top() + half.height() * 0.58;
-    backdrop(&painter, half, ground_top, side.terrain, game_data.homeworld(world), world, fade);
+    // Once the entrance finishes, melee weapons can cross the middle of the
+    // shared stage instead of being cut off at an invisible panel boundary.
+    let fighter_clip = if t < INTRO { half } else {
+        egui::Rect::from_min_max(
+            half.min - egui::vec2(if left { 0.0 } else { half.width() * 0.2 }, 0.0),
+            half.max + egui::vec2(if left { half.width() * 0.2 } else { 0.0 }, 0.0),
+        )
+    };
+    let painter = painter.with_clip_rect(fighter_clip);
 
     // Motion: the striking side lunges (melee) or recoils (ranged); the side
     // that's hit flashes and shakes as the blow lands
@@ -126,31 +138,22 @@ fn draw_side(
         let local = f * STRIKE;
         let toward = if left { 1.0 } else { -1.0 };
         if strike.by_attacker == is_attacker {
-            let push = if attack.is_some() {
-                // Keep the squad forward at contact, then draw it back as the
-                // weapon recovers. Both sides use the same strike clock.
-                if local < WINDUP { local / WINDUP } else { 1.0 - (local - WINDUP) / IMPACT }
-            } else {
-                ((local / WINDUP).clamp(0.0, 1.0) * std::f32::consts::PI).sin()
-            };
-            offset.x += toward * if strike.ranged { -10.0 * push } else { 60.0 * push };
+            let push = strike_motion(local);
+            offset.x += toward * if strike.ranged { -10.0 * push } else { (half.width() * 0.2).min(88.0) * push };
         } else if local > WINDUP && local < WINDUP + IMPACT {
             let k = (local - WINDUP) / IMPACT;
             flash = (1.0 - k).powi(2);
-            offset.x += (t * 70.0).sin() * 6.0 * (1.0 - k);
+            offset.x += -toward * 12.0 * (k * std::f32::consts::PI).sin()
+                + (t * 70.0).sin() * 6.0 * (1.0 - k);
         }
     }
 
-    // The squad: one figure per two HP (five at most), big units fewer
-    let (max_figures, per) = if big(game_data, side.unit_type) { (2, 5.0) } else { (5, 2.0) };
+    // Each board unit is one combatant, regardless of its remaining HP.
     let shown_hp = (hp / 10.0).ceil();
-    let figures = ((shown_hp / per).ceil() as usize).min(max_figures);
     let bar_top = half.bottom() - 46.0;
-    let size = (half.height() * if big(game_data, side.unit_type) { 0.4 } else { 0.3 }).min(160.0);
+    let size = (half.height() * if big(game_data, side.unit_type) { 0.58 } else { 0.52 }).min(230.0);
     let flier = matches!(game_data.unit_class(side.unit_type), UnitClass::Air | UnitClass::AirTransport);
-    let front_y = if flier { half.top() + half.height() * 0.5 } else { ground_top + (bar_top - ground_top) * 0.78 };
-    // Front row of three toward the split, a staggered back row of two behind
-    let slots: [(f32, f32); 5] = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0), (2.0, 0.0), (1.5, 1.0)];
+    let front_y = if flier { half.top() + half.height() * 0.62 } else { ground_top + (bar_top - ground_top) * 0.78 };
     let (texture, frame) = match attack {
         Some((texture, frame)) => (Some(texture), frame),
         None => {
@@ -158,16 +161,10 @@ fn draw_side(
             (texture, ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1)))
         }
     };
-    let mut order: Vec<usize> = (0..figures).collect();
-    // Back row drawn first, so the front row stands in front of it
-    order.sort_by(|a, b| slots[*b].1.total_cmp(&slots[*a].1));
-    for i in order {
-        let (col, row) = slots[i];
-        let x_from_split = 30.0 + size * 0.5 + col * size * 0.72;
-        let x = if left { half.right() - x_from_split } else { half.left() + x_from_split };
-        let y = front_y - row * size * 0.3;
-        let scale = 1.0 - row * 0.1;
-        let rect = egui::Rect::from_center_size(egui::pos2(x, y - size * 0.45), egui::vec2(size, size) * scale).translate(offset);
+    if hp > 0.0 {
+        let toward = if left { 1.0 } else { -1.0 };
+        let x = half.center().x + toward * half.width() * 0.25;
+        let rect = egui::Rect::from_center_size(egui::pos2(x, front_y - size * 0.45), egui::vec2(size, size)).translate(offset);
         match texture {
             Some((texture, frames)) => {
                 let w = 1.0 / frames.max(1) as f32;
@@ -187,12 +184,24 @@ fn draw_side(
                 painter.circle_filled(rect.center(), size * 0.3, theme::faction_color(game_data, side.faction).gamma_multiply(fade));
             }
         }
+        if flash > 0.3 {
+            // A short contact spark, placed on the side facing the opponent.
+            // It begins with damage, never during the anticipatory wind-up.
+            let center = rect.center() + egui::vec2(toward * size * 0.26, size * 0.03);
+            let radius = size * 0.16 * flash;
+            for vertical in [false, true] {
+                let points = [(-1.0, 0.0), (0.0, -0.28), (1.0, 0.0), (0.0, 0.28)]
+                    .map(|(x, y)| center + if vertical { egui::vec2(y, x) } else { egui::vec2(x, y) } * radius).to_vec();
+                painter.add(egui::Shape::convex_polygon(points, theme::GOLD_LIGHT.gamma_multiply(flash * fade), egui::Stroke::NONE));
+            }
+            painter.circle_filled(center, radius * 0.22, theme::PARCHMENT.gamma_multiply(flash * fade));
+        }
     }
 
     // Name and HP along the bottom
     let bar = egui::Rect::from_min_max(egui::pos2(half.left(), half.bottom() - 46.0), half.max);
     let color = theme::faction_color(game_data, side.faction);
-    painter.rect_filled(bar, 0, theme::shade(color, 0.55).gamma_multiply(0.92 * fade));
+    painter.rect_filled(bar, 0, theme::shade(color, 0.48).gamma_multiply(fade));
     let (name_x, align) = if left { (bar.left() + 16.0, egui::Align2::LEFT_CENTER) } else { (bar.right() - 16.0, egui::Align2::RIGHT_CENTER) };
     painter.text(egui::pos2(name_x, bar.center().y), align, game_data.unit_name(side.unit_type),
         egui::FontId::new(20.0, theme::display_family()), theme::PARCHMENT.gamma_multiply(fade));
@@ -211,57 +220,40 @@ fn draw_side(
     let _ = ui;
 }
 
-/// Big units (the Colossus, boats, transports) show at most two figures
+/// Large mounts, boats and transports get a little more room in the scene
 fn big(game_data: &GameData, unit_type: UnitType) -> bool {
     unit_type == UnitType::Behemoth
         || matches!(game_data.unit_class(unit_type), UnitClass::Naval | UnitClass::NavalTransport | UnitClass::Transport | UnitClass::AirTransport)
 }
 
-/// Sky and the ground the unit stands on
-fn backdrop(painter: &egui::Painter, half: egui::Rect, ground_top: f32, terrain: Terrain, env: &crate::game::HomeworldData, world: crate::game::Homeworld, fade: f32) {
-    let c = |r: u8, g: u8, b: u8| egui::Color32::from_rgb(r, g, b).gamma_multiply(fade);
-    // Sky in bands, lighter toward the horizon
-    let rgb = |p: [u8; 3]| c(p[0], p[1], p[2]);
-    let bands = [0.0, 0.13, 0.26, 0.39].map(|blend| {
-        rgb(env.sky.map(|v| (v as f32 + (245.0 - v as f32) * blend) as u8))
-    });
-    let band_h = (ground_top - half.top()) / bands.len() as f32;
-    for (i, color) in bands.iter().enumerate() {
-        let r = egui::Rect::from_min_max(egui::pos2(half.left(), half.top() + i as f32 * band_h),
-            egui::pos2(half.right(), half.top() + (i + 1) as f32 * band_h + 1.0));
-        painter.rect_filled(r, 0, *color);
+/// Anticipate, reach contact exactly as damage starts, hold briefly, recover.
+/// Idle-only sprites and authored clips share this clock.
+fn strike_motion(local: f32) -> f32 {
+    const ANTICIPATION: f32 = 0.12;
+    const CONTACT_HOLD: f32 = 0.08;
+    if local < ANTICIPATION {
+        -0.10 * (local.max(0.0) / ANTICIPATION * std::f32::consts::PI).sin()
+    } else if local < WINDUP {
+        let k = (local - ANTICIPATION) / (WINDUP - ANTICIPATION);
+        1.0 - (1.0 - k).powi(2)
+    } else {
+        let k = ((local - WINDUP - CONTACT_HOLD) / (IMPACT - CONTACT_HOLD)).clamp(0.0, 1.0);
+        1.0 - k * k * (3.0 - 2.0 * k)
     }
-    // Far treeline
-    let mut x = half.left() - 10.0;
-    let mut k = 0;
-    while x < half.right() + 10.0 {
-        let h = 26.0 + ((k * 37) % 17) as f32;
-        painter.add(egui::Shape::convex_polygon(
-            if world.0 == crate::game::Faction::Nether {
-                vec![egui::pos2(x, half.top()), egui::pos2(x + 14.0, half.top() + h), egui::pos2(x + 28.0, half.top())]
-            } else {
-                vec![egui::pos2(x, ground_top), egui::pos2(x + 14.0, ground_top - h), egui::pos2(x + 28.0, ground_top)]
-            },
-            rgb(env.cover), egui::Stroke::NONE));
-        x += 22.0;
-        k += 1;
-    }
-    let ground = egui::Rect::from_min_max(egui::pos2(half.left(), ground_top), half.max);
-    let palette = env.terrain_palette(terrain);
-    let (main, dark) = (rgb(palette[0]), rgb(palette[1]));
-    painter.rect_filled(ground, 0, main);
-    // A few strokes of texture: ripples, tufts or flagstone seams
-    for i in 0..14 {
-        let gx = half.left() + ((i * 71) % 100) as f32 / 100.0 * half.width();
-        let gy = ground_top + 8.0 + ((i * 43) % 100) as f32 / 100.0 * (ground.height() - 60.0);
-        painter.line_segment([egui::pos2(gx, gy), egui::pos2(gx + 18.0, gy)], theme::stroke(3.0, dark));
-    }
-    // Bushes stand around units in thickets (AW forest)
-    if matches!(terrain, Terrain::Thicket | Terrain::TallGrass) {
-        for i in 0..5 {
-            let bx = half.left() + (i as f32 + 0.3) * half.width() / 5.0;
-            painter.circle_filled(egui::pos2(bx, ground_top + 6.0), 22.0, rgb(env.cover));
-            painter.circle_filled(egui::pos2(bx + 14.0, ground_top - 2.0), 16.0, rgb(env.cover.map(|v| v.saturating_add(20))));
-        }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fighters_reach_contact_when_damage_starts_and_recover_after_impact() {
+        assert_eq!(strike_motion(0.0), 0.0);
+        assert!(strike_motion(0.06) < 0.0, "small wind-up before the forward rush");
+        assert_eq!(strike_motion(WINDUP), 1.0);
+        assert_eq!(strike_motion(WINDUP + 0.04), 1.0, "hold the contact pose");
+        assert!(strike_motion(WINDUP + IMPACT / 2.0) > 0.0);
+        assert_eq!(strike_motion(WINDUP + IMPACT), 0.0);
+        assert_eq!(strike_motion(STRIKE), 0.0);
     }
 }

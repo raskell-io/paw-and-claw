@@ -150,7 +150,14 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   charge and damage earnings apply only when the scene ends or is skipped; Off applies them
   immediately. Attack requests queue and scenes play after the attacker's walk; the board,
   AI, turn changes and saving wait while `BattleScene::busy()`. Full/Quick/Off in map menu Options
-  (`DisplaySettings`, saved); any button skips. Units use their 64x64 battle sprites
+  (`DisplaySettings`, saved); any button skips. Units use their 64x64 battle sprites.
+  Presentation follows the user's Fire Emblem preference: one visible combatant per board
+  unit, with a transparent backdrop over the dimmed board and a small terrain patch for each
+  side. HP changes the bar, never the number of figures. The patch uses that unit's
+  destination tile and the map's
+  homeworld palette; keep large scenery and repeated squad figures out of the scene.
+  Melee motion, contact sparks and impact sounds land when HP starts falling. Board HUD
+  and save notifications stay hidden during the duel
 - Saves: open `saves::SaveMenu` (never write save files from UI code); anything new that a battle
   needs to resume belongs in `SaveGame` (bump `SaveGame::VERSION` if old saves can't carry it)
 - Everything spawned for a battle gets `BattleEntity` (required by `Unit`, `Tile`, ...)
@@ -159,8 +166,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 ## Screenshots
 Drive the real game and capture screens with the dev script, e.g.:
 `PAW_SCRIPT="wait 90; key Enter; wait 30; shot setup; quit" cargo run`
-(steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose, quit;
-output goes to `screenshots/`, which is gitignored). Captures land a few frames after
+Steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose, quit.
+`battle TERRAIN TERRAIN HOMEWORLD [SECONDS]` freezes a visual battle preview using terrain
+asset keys and the homeworld faction folder. It changes no live units or combat results.
+Output goes to `screenshots/`, which is gitignored. Captures land a few frames after
 `shot`, so wait before sending the next input.
 `PAW_BARE=1` hides the title screen's UI, leaving only the diorama (website hero shots):
 `PAW_BARE=1 PAW_SCRIPT="until menu; wait 90; shot diorama; quit" cargo run`

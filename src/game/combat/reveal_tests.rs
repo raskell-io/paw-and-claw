@@ -63,6 +63,36 @@ fn hp_ammo(app: &App, entity: Entity) -> (i32, u32) {
 }
 
 #[test]
+fn battle_scenery_uses_each_units_destination_tile() {
+    let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
+    // The attacker has just walked onto a property. Use its destination, not
+    // the tile it started on; each side keeps its own ground for the scene.
+    app.world_mut().get_mut::<GridPosition>(attacker).unwrap().x = 2;
+    app.world_mut().get_mut::<GridPosition>(defender).unwrap().x = 3;
+    app.world_mut().resource_mut::<GameMap>().tiles[0] = vec![Terrain::Grass, Terrain::Grass, Terrain::Base, Terrain::Thicket];
+    step(&mut app, 0.1);
+    let report = &app.world().resource::<BattleScene>().current.as_ref().unwrap().0;
+    assert_eq!(report.attacker.terrain, Terrain::Base);
+    assert_eq!(report.defender.terrain, Terrain::Thicket);
+}
+
+#[test]
+fn melee_sound_lands_with_damage_not_before_contact() {
+    let (mut app, _, _) = battle(BattleAnimation::Full, (100, 100));
+    step(&mut app, 0.0);
+    app.world_mut().resource_mut::<Messages<PlaySfx>>().clear(); // Opening cue.
+    step(&mut app, INTRO + WINDUP - 0.01);
+    assert_eq!(app.world().resource::<Messages<PlaySfx>>().len(), 0);
+    let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
+    assert_eq!(report.hp_at(*t).1, 100.0);
+    step(&mut app, 0.02);
+    let sounds: Vec<_> = app.world_mut().resource_mut::<Messages<PlaySfx>>().drain().map(|s| s.0).collect();
+    assert_eq!(sounds, vec!["hit"]);
+    let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
+    assert!(report.hp_at(*t).1 < 100.0);
+}
+
+#[test]
 fn walking_intro_and_impacts_keep_board_and_meters_private() {
     for mode in [BattleAnimation::Full, BattleAnimation::Quick] {
         let (mut app, attacker, defender) = battle(mode, (100, 100));

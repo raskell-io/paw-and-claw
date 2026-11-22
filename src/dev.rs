@@ -20,6 +20,7 @@
 //! - `boot STAGE SECS` - jump the opening sequence (disclaimer|studio|intro|title|menu)
 //! - `shot NAME`  - save `NAME.png` into `PAW_SHOT_DIR` (default `screenshots/`)
 //! - `unit X Y FIELD VALUE` - set the unit on tile (X, Y)'s `hp` (0-100), `ammo` or `stamina`
+//! - `battle TERRAIN TERRAIN HOMEWORLD [SECONDS]` - hold a battle preview (terrain asset keys, faction folder)
 //! - `charge`     - fill the player's CO power meter
 //! - `gameover win|lose` - end the current battle immediately
 //! - `quit`       - exit the app
@@ -88,6 +89,7 @@ enum Step {
     Move(f32, f32),
     Shot(String),
     SetUnit(i32, i32, String, i32),
+    BattlePreview(String, String, String, f32),
     Charge,
     GameOver(bool),
     /// Give the player's army this commander (by data key, e.g. `dusty`)
@@ -155,6 +157,8 @@ fn parse(script: &str) -> VecDeque<Step> {
                 }
                 "shot" => Step::Shot(parts[1].to_string()),
                 "unit" => Step::SetUnit(num(1) as i32, num(2) as i32, parts[3].to_string(), num(4) as i32),
+                "battle" => Step::BattlePreview(parts[1].to_string(), parts[2].to_string(), parts[3].to_string(),
+                    parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds"))),
                 "charge" => Step::Charge,
                 "co" => Step::Commander(parts[1].to_string()),
                 "gameover" => Step::GameOver(parts.get(1) == Some(&"win")),
@@ -301,6 +305,9 @@ fn run_script(
                 .unwrap_or_else(|| panic!("unknown commander '{key}' in dev script"));
             commanders.set_commander(battle_config.player_faction, id);
         }
+        Step::BattlePreview(left, right, homeworld, seconds) => {
+            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds));
+        }
         Step::SetUnit(x, y, field, value) => {
             for (pos, mut unit) in units.iter_mut().filter(|(p, _)| p.x == x && p.y == y) {
                 match field.as_str() {
@@ -323,6 +330,33 @@ fn run_script(
             commands.write_message(AppExit::Success);
         }
     }
+}
+
+/// A frozen visual fixture; it never changes live unit HP or rolls combat.
+fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32) {
+    use crate::game::*;
+    let data = world.resource::<GameData>();
+    let terrain = |key| *Terrain::all().iter().find(|&&t| data.terrain(t).asset_name == key)
+        .unwrap_or_else(|| panic!("unknown terrain '{key}' in battle preview"));
+    let world_id = Homeworld(*Faction::all().iter().find(|&&f| data.faction(f).asset_folder == homeworld)
+        .unwrap_or_else(|| panic!("unknown homeworld '{homeworld}' in battle preview")));
+    let combatant = |terrain, faction| Combatant {
+        faction, terrain, hp: 100,
+        unit_type: match terrain {
+            Terrain::Pond | Terrain::LilyPads | Terrain::Dock => UnitType::Frigate,
+            Terrain::Roost => UnitType::Skywing,
+            _ => UnitType::Scout,
+        },
+    };
+    let report = BattleReport {
+        attacker: combatant(terrain(left), Faction::Western),
+        defender: combatant(terrain(right), Faction::Nether),
+        strikes: vec![Strike { by_attacker: true, target_hp_after: 50, ranged: false }],
+    };
+    world.resource_mut::<GameMap>().homeworld = world_id;
+    let mut scene = BattleScene::default();
+    scene.current = Some((report, seconds.max(0.0)));
+    world.insert_resource(scene);
 }
 
 fn key_message(key_code: KeyCode, state: ButtonState, window: Entity) -> KeyboardInput {

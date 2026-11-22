@@ -323,8 +323,8 @@ fn slot_row(
 }
 
 /// "Saved to Slot 1" and friends, low in the middle of the screen
-pub fn draw_save_notice(mut contexts: EguiContexts, notice: Res<SaveNotice>) {
-    if !notice.visible() {
+pub fn draw_save_notice(mut contexts: EguiContexts, notice: Res<SaveNotice>, scene: Res<crate::game::BattleScene>) {
+    if !notice.visible() || scene.current.is_some() {
         return;
     }
     let Ok(ctx) = contexts.ctx_mut() else { return };

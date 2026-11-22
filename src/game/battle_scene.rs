@@ -230,7 +230,8 @@ pub(super) fn tick_battle_scene(
     for (i, strike) in report.strikes.iter().enumerate() {
         let start = INTRO + i as f32 * STRIKE;
         let shooter = if strike.by_attacker { report.attacker.unit_type } else { report.defender.unit_type };
-        if before < start + WINDUP * 0.5 && now >= start + WINDUP * 0.5 {
+        let sound_at = start + if strike.ranged { WINDUP * 0.5 } else { WINDUP };
+        if before < sound_at && now >= sound_at {
             play.write(PlaySfx(strike_sound(&game_data, shooter)));
         }
         if before < start + WINDUP + IMPACT && now >= start + WINDUP + IMPACT && strike.target_hp_after <= 0 {

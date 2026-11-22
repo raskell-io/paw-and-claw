@@ -30,12 +30,13 @@ pub struct HudContext<'w> {
     pub fog: Res<'w, FogOfWar>,
     pub time: Res<'w, Time>,
     pub turn: Res<'w, TurnState>,
+    pub battle_scene: Res<'w, crate::game::BattleScene>,
 }
 
 impl HudContext<'_> {
-    /// Whether the battlefield is live (not in setup, not over)
+    /// Whether board HUD belongs on screen (not setup, game over, or a duel).
     pub fn battle_active(&self) -> bool {
-        !self.setup.needs_setup && !self.game_result.game_over
+        !self.setup.needs_setup && !self.game_result.game_over && self.battle_scene.current.is_none()
     }
 
     pub fn is_ai_turn(&self, turn_state: &TurnState) -> bool {
