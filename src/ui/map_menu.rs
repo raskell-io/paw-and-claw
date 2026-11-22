@@ -230,7 +230,7 @@ pub fn draw_map_menu(
                 };
                 ui.set_width(width);
                 let footer = if compact { theme::screen_pixels(ctx, 52.0) } else { 0.0 };
-                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 64.0 - footer)
+                egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 64.0 - footer).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| match nav.page {
                 Page::Main => {
                     ui.set_width(300.0);

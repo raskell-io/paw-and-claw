@@ -113,11 +113,13 @@ pub fn draw_game_over(
     mut selected: Local<usize>,
     mut shown: Local<bool>,
 ) {
-    let (true, Some(winner)) = (game_result.game_over, game_result.winner) else {
+    if !game_result.game_over {
         *selected = 0;
         *shown = false;
         return;
-    };
+    }
+    let winner = game_result.winner;
+    let draw = winner.is_none();
     // A mission's closing lines come first
     if context.dialogue.active() {
         *shown = false;
@@ -127,10 +129,10 @@ pub fn draw_game_over(
     let accept_input = std::mem::replace(&mut *shown, true);
     // The winning side (allies win together); it's a victory when a person
     // is on it, or when only the computer was playing
-    let winners: Vec<_> = battle_config.armies.iter().map(|a| a.faction).filter(|&f| battle_config.allied(f, winner)).collect();
+    let winners: Vec<_> = battle_config.armies.iter().map(|a| a.faction).filter(|&f| winner.is_some_and(|w| battle_config.allied(f, w))).collect();
     let anyone_playing = battle_config.armies.iter().any(|a| !a.ai);
-    let won = !anyone_playing || winners.iter().any(|&f| !battle_config.is_ai_faction(f));
-    let message = match (game_result.victory_type, won) {
+    let won = !draw && (!anyone_playing || winners.iter().any(|&f| !battle_config.is_ai_faction(f)));
+    let message = if draw { "Neither side takes the field. Rally again for a rematch." } else { match (game_result.victory_type, won) {
         (VictoryType::Elimination, true) => "Every enemy unit has been routed.",
         (VictoryType::Elimination, false) => "Your forces have been scattered to the winds.",
         (VictoryType::HQCapture, true) => "Your banner flies over the enemy headquarters.",
@@ -140,7 +142,7 @@ pub fn draw_game_over(
         (VictoryType::Holdout, true) => "The last day has passed, and the line still stands.",
         (VictoryType::Holdout, false) => "The enemy held out to the last day.",
         (VictoryType::None, _) => "",
-    };
+    }};
     let survivors = |faction| units.iter().filter(|(_, f)| f.faction == faction).count();
 
     // A campaign mission leads on to the next one (or back for another try)
@@ -168,20 +170,23 @@ pub fn draw_game_over(
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
                 ui.set_width(420.0);
-                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 64.0)
+                let buttons_height = options.len() as f32 * (theme::target_height(ctx, 38.0) + ui.spacing().item_spacing.y) + 12.0;
+                egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 64.0 - buttons_height).max(0.0))
+                    .min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                 ui.vertical_centered(|ui| {
                     // Gentle pulse on the title
                     let pulse = 1.0 + 0.03 * (time.elapsed_secs() * 2.5).sin();
-                    let (title, color) = if won { ("Victory!", theme::LEAF) } else { ("Defeat", theme::BERRY) };
+                    let (title, color) = if draw { ("Draw", theme::WOOD) } else if won { ("Victory!", theme::LEAF) } else { ("Defeat", theme::BERRY) };
                     ui.label(egui::RichText::new(title).font(egui::FontId::new(56.0 * pulse, theme::title_family())).color(color));
                     if let Some(i) = mission {
                         ui.label(theme::bold(format!("Mission {} · {}", i + 1, campaign.missions[i].name), 16.0).color(theme::WOOD_DARK));
                     }
                     let names: Vec<&str> = winners.iter().map(|&f| game_data.faction_name(f)).collect();
                     let verb = if names.len() > 1 { "prevail" } else { "prevails" };
-                    ui.label(theme::display(format!("{} {verb}", names.join(" & ")), 22.0)
-                        .color(theme::shade(theme::faction_color(&game_data, winner), 0.75)));
+                    let result_label = if draw { "Evenly matched".to_string() } else { format!("{} {verb}", names.join(" & ")) };
+                    ui.label(theme::display(result_label, 22.0)
+                        .color(winner.map_or(theme::WOOD, |w| theme::shade(theme::faction_color(&game_data, w), 0.75))));
                     ui.add_space(4.0);
                     ui.label(theme::body(message, 17.0).color(theme::INK_SOFT).italics());
                     if won && mission.is_some_and(|i| i + 1 == campaign.missions.len()) {
@@ -219,6 +224,7 @@ pub fn draw_game_over(
                         }
                     });
                 });
+                });
                 ui.add_space(8.0);
                 for (i, option) in options.iter().enumerate() {
                     let response = theme::menu_item(ui, option.label(), None, i == *selected, true, Tone::Normal);
@@ -230,7 +236,6 @@ pub fn draw_game_over(
                         choice = Some(i);
                     }
                 }
-                });
             });
         });
 

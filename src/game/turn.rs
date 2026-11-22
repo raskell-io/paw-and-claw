@@ -443,16 +443,23 @@ pub(super) fn check_victory_condition(
             return;
         }
         let mut best: Option<(u8, (usize, u32), Faction)> = None;
+        let mut tied = false;
+        let mut scored = Vec::new();
         for army in battle_config.alive() {
+            if scored.contains(&army.team) { continue; }
+            scored.push(army.team);
             let team: Vec<Faction> = battle_config.alive().filter(|a| a.team == army.team).map(|a| a.faction).collect();
             let properties = tiles.iter().filter(|t| t.owner.is_some_and(|o| team.contains(&o))).count();
             let value: u32 = units.iter().filter(|(_, _, m, _)| team.contains(&m.faction)).map(|(_, u, _, _)| u.hp.max(0) as u32).sum();
             if best.is_none_or(|(_, score, _)| (properties, value) > score) {
                 best = Some((army.team, (properties, value), army.faction));
+                tied = false;
+            } else if best.is_some_and(|(_, score, _)| (properties, value) == score) {
+                tied = true;
             }
         }
         game_result.game_over = true;
-        game_result.winner = best.map(|(_, _, faction)| faction);
+        game_result.winner = best.filter(|_| !tied).map(|(_, _, faction)| faction);
         game_result.victory_type = VictoryType::DayLimit;
         info!("Day limit reached: {:?} wins on properties", game_result.winner);
         return;
@@ -611,6 +618,27 @@ mod tests {
         assert_eq!(config.viewer(Faction::Northern), Faction::Western);
         assert_eq!(config.viewer(Faction::Eastern), Faction::Southern);
         assert_eq!(config.viewer(Faction::Southern), Faction::Southern);
+    }
+
+    #[test]
+    fn an_exact_day_limit_tie_is_a_draw_instead_of_a_first_army_win() {
+        let data = GameData::load_defaults();
+        let mut config = BattleConfig::new(Faction::Western, Faction::Southern);
+        config.day_limit = Some(1);
+        let mut app = App::new();
+        app.add_message::<super::super::UnitDefeated>().insert_resource(config)
+            .insert_resource(TurnState { current_faction: Faction::Western, turn_number: 2, phase: TurnPhase::Select })
+            .init_resource::<GameResult>().add_systems(Update, check_victory_condition);
+        for (x, faction) in [(0, Faction::Western), (3, Faction::Southern)] {
+            app.world_mut().spawn(Tile { terrain: Terrain::Base, position: IVec2::new(x, 0), owner: Some(faction),
+                capture_progress: 0, capturing_faction: None });
+            app.world_mut().spawn((Unit::new(UnitType::Scout, &data), FactionMember { faction }, GridPosition::new(x, 1)));
+        }
+        app.update();
+        let result = app.world().resource::<GameResult>();
+        assert!(result.game_over);
+        assert_eq!(result.winner, None);
+        assert_eq!(result.victory_type, VictoryType::DayLimit);
     }
 
     #[test]

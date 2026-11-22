@@ -145,7 +145,7 @@ pub fn draw_save_menu(
                     SaveMode::Load => (Icon::OpenBook, "Load game"),
                 };
                 theme::heading_icon(ui, Some(icon), title);
-                egui::ScrollArea::vertical().max_height(ctx.content_rect().height() - 160.0)
+                egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 160.0).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                 for (i, row) in rows.iter().enumerate() {
                     if *row == Row::Export {

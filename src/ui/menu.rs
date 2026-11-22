@@ -146,10 +146,11 @@ pub fn draw_main_menu(
         });
 
         // Controls hint along the bottom
-        let hint_rect = egui::Rect::from_min_size(egui::pos2(screen.left() + 24.0, screen.bottom() - 40.0), egui::vec2(screen.width(), 30.0));
+        let hint_width = if side_by_side { card_left - screen.left() - 48.0 } else { screen.width() - 48.0 };
+        let hint_rect = egui::Rect::from_min_size(egui::pos2(screen.left() + 24.0, screen.bottom() - 58.0), egui::vec2(hint_width, 30.0));
         ui.scope_builder(egui::UiBuilder::new().max_rect(hint_rect), |ui| {
             if compact {
-                ui.label(theme::body("Tap to choose · swipe the menu to scroll", 16.0).color(theme::PARCHMENT));
+                ui.label(theme::body("Tap to choose · swipe to scroll", 16.0).color(theme::PARCHMENT));
                 return;
             }
             ui.horizontal(|ui| {

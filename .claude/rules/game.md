@@ -73,13 +73,22 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   for whose eyes the board is seen through, `facing_left()` for art direction. Never assume one
   opponent; `rival()` is only for screens that show a single one
 - Day limit (setup, `BattleConfig::day_limit`): after the last day the team holding the most
-  properties wins (unit HP breaks a tie), `VictoryType::DayLimit`; the HUD shows "Day N / limit"
+  properties wins (unit HP breaks a tie), `VictoryType::DayLimit`; an exact team tie is a draw
+  (`GameResult::winner == None`). The HUD shows "Day N / limit"
 - An army is out when routed or its HQ falls; HQ capture hands its properties to the captor,
   its units leave the field. The battle ends when one team is left
 - Hot seat: several people take turns on one device; with fog, `HandOver` covers the board
   before each person's turn, and computer turns show the last person's view
 - Maps mark army slots with placeholder factions (`ARMY_SLOTS`: Eastern, Northern, Western,
   Southern); `MapData::with_armies` hands them to the factions playing, unused slots go neutral
+- Fresh Skirmishes default to Twin Bases, with equal opening income, muster sites and troop
+  value. Setup reports uneven opening resources and offers Swap starting sides for two armies.
+  Resource equality is not a claim of terrain or commander balance; preserve asymmetric scenarios
+- AI uses `FogOfWar::update_for` with its own army and allied vision. Planning uses expected
+  damage with actual commander bonuses; only combat rolls luck. Revalidate each action against
+  the current board, replan stale targets, and use the human movement trap rule for hidden blockers.
+  Recruitment considers every combat unit a building supports, including specialist counters.
+  `game/ai/tests.rs` contains a real-system match fixture and the opt-in catalog sweep
 - Turns end only through `EndTurnRequest` (handled by `turn::pass_turn`): from the map menu
   or the AI. The map menu (`ui/map_menu.rs`, Esc / right click / Start, or confirm on a tile
   with nothing to do) follows AW: Units, Intel, Commanders, powers, Options, End turn. Each turn opens with
@@ -132,6 +141,9 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   least 44 logical pixels, battle controls at 48. Use `theme::screen_pixels` for screen-sized
   controls, not Retina physical pixels. Narrow setup screens use tabs; scroll menus keep
   Back/Close visible. Scroll to a selection only after keyboard navigation, never each frame
+- Short phone layouts reserve footer space before sizing scroll areas, including notices.
+  Results scroll their statistics separately from rematch/title buttons. The web canvas uses
+  dynamic viewport height and both top and bottom safe-area insets
 - Commander art: portraits (`sprites/portraits`) everywhere, full-body figures (`sprites/figures`,
   `PortraitTextures::figure`) in the intro; both face right and are mirrored for the second army
 - The title/menu backdrop is a live skirmish diorama (`game/diorama.rs`) on Spann Island under a
@@ -156,7 +168,9 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   side. HP changes the bar, never the number of figures. The patch uses that unit's
   destination tile and the map's
   homeworld palette; keep large scenery and repeated squad figures out of the scene.
-  Melee motion, contact sparks and impact sounds land when HP starts falling. Board HUD
+  Melee motion, ranged arrival, contact sparks and impact sounds land when HP starts falling.
+  Counter/first-strike captions appear during their windup; defeated fighters retreat and fade
+  only after HP reaches zero. Board HUD
   and save notifications stay hidden during the duel
 - Saves: open `saves::SaveMenu` (never write save files from UI code); anything new that a battle
   needs to resume belongs in `SaveGame` (bump `SaveGame::VERSION` if old saves can't carry it)
@@ -166,9 +180,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 ## Screenshots
 Drive the real game and capture screens with the dev script, e.g.:
 `PAW_SCRIPT="wait 90; key Enter; wait 30; shot setup; quit" cargo run`
-Steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose, quit.
-`battle TERRAIN TERRAIN HOMEWORLD [SECONDS]` freezes a visual battle preview using terrain
+Steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose|draw, quit.
+`battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [hit|counter|defeat|ranged]` freezes a visual battle preview using terrain
 asset keys and the homeworld faction folder. It changes no live units or combat results.
+Wait 15 frames before the first preview screenshot to let the egui area's opening fade finish.
 Output goes to `screenshots/`, which is gitignored. Captures land a few frames after
 `shot`, so wait before sending the next input.
 `PAW_BARE=1` hides the title screen's UI, leaving only the diorama (website hero shots):

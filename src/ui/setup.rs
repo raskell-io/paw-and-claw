@@ -45,6 +45,7 @@ enum ArmyRow {
     Teams,
     DayLimit,
     Homeworld,
+    SwapSides,
 }
 
 /// Day limits offered in setup
@@ -205,6 +206,7 @@ pub fn draw_battle_setup(
     let army_rows: Vec<ArmyRow> = (0..count).map(ArmyRow::Army)
         .chain((max_armies > 2).then_some(ArmyRow::Count))
         .chain((count == 4).then_some(ArmyRow::Teams))
+        .chain((count == 2).then_some(ArmyRow::SwapSides))
         .chain([ArmyRow::DayLimit, ArmyRow::Homeworld])
         .collect();
     let commander_rows: Vec<CommanderRow> = PLAYABLE.iter()
@@ -275,11 +277,11 @@ pub fn draw_battle_setup(
 
         // Header, three columns and the footer always fit the window: the
         // columns take whatever height is left and scroll inside
-        let content = screen.shrink2(egui::vec2((screen.width() - 1180.0).max(48.0) / 2.0, 20.0));
+        let content = screen.shrink2(egui::vec2((screen.width() - 1180.0).max(48.0) / 2.0, if theme::compact(ctx) { 12.0 } else { 20.0 }));
         let compact = content.height() < 640.0;
         let single_column = screen.width() < theme::screen_pixels(ctx, 760.0);
-        let header_h = if single_column { 76.0 } else if compact { 50.0 } else { 92.0 };
-        let footer_h = if theme::compact(ctx) { 100.0 } else { 104.0 };
+        let header_h = if single_column { theme::target_height(ctx, 38.0) + 4.0 } else if compact { 50.0 } else { 92.0 };
+        let footer_h = if theme::compact(ctx) { theme::target_height(ctx, 48.0) + 30.0 } else { 104.0 };
         let header = egui::Rect::from_min_size(content.min, egui::vec2(content.width(), header_h));
         let footer = egui::Rect::from_min_max(egui::pos2(content.left(), content.bottom() - footer_h), content.max);
         let columns = egui::Rect::from_min_max(egui::pos2(content.left(), header.bottom()), egui::pos2(content.right(), footer.top() - 12.0));
@@ -316,7 +318,7 @@ pub fn draw_battle_setup(
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 if !single_column || *column == Column::Armies {
-                column_card(ui, col_w, col_h, "Armies", *column == Column::Armies, |ui| {
+                column_card_inner(ui, col_w, col_h, "Armies", *column == Column::Armies, !single_column, |ui| {
                     for (row_index, row) in army_rows.iter().enumerate() {
                         let focused = *column == Column::Armies && row_index == army_row;
                         let response = match *row {
@@ -330,6 +332,8 @@ pub fn draw_battle_setup(
                                 &match setup.day_limit { Some(d) => format!("Day limit: {d}"), None => "Day limit: off".to_string() },
                                 Some(if setup.day_limit.is_some() { "Most properties wins when time runs out" } else { "Play until an army falls" }),
                                 focused, true, Tone::Normal),
+                            ArmyRow::SwapSides => theme::menu_item_icon(ui, Some(Icon::Banner), "Swap starting sides",
+                                Some("Keep commanders and players; exchange map positions"), focused, true, Tone::Normal),
                             ArmyRow::Homeworld => {
                                 let world = game_data.homeworld(setup.homeworld.unwrap_or(maps[map_index].1.homeworld));
                                 theme::menu_item(ui, &format!("Homeworld: {}", world.name),
@@ -357,7 +361,7 @@ pub fn draw_battle_setup(
                 });
                 }
                 if !single_column || *column == Column::Commander {
-                column_card(ui, col_w, col_h, &format!("Army {} commander", selected + 1), *column == Column::Commander, |ui| {
+                column_card_inner(ui, col_w, col_h, &format!("Army {} commander", selected + 1), *column == Column::Commander, !single_column, |ui| {
                     for row in &commander_rows {
                         let is_current = *row == current_commander_row;
                         let response = match *row {
@@ -387,7 +391,7 @@ pub fn draw_battle_setup(
                 });
                 }
                 if !single_column || *column == Column::Map {
-                column_card(ui, col_w, col_h, "Battlefield", *column == Column::Map, |ui| {
+                column_card_inner(ui, col_w, col_h, "Battlefield", *column == Column::Map, !single_column, |ui| {
                     let (_, source, problem) = &maps[map_index];
                     let mut map = source.clone();
                     map.homeworld = setup.homeworld.unwrap_or(map.homeworld);
@@ -406,10 +410,21 @@ pub fn draw_battle_setup(
                         ui.add_space(2.0);
                         ui.label(note);
                     }
+                    let opening = map.opening_resources(count, &game_data);
+                    let equal = opening.windows(2).all(|pair| pair[0] == pair[1]);
+                    ui.label(theme::bold(if equal { "Even starting resources" } else { "Uneven starting resources" }, 15.0)
+                        .color(if equal { theme::LEAF } else { theme::BERRY }));
+                    if !equal {
+                        for (i, (income, factories, value)) in opening.iter().enumerate() {
+                            ui.label(theme::body(format!("Army {}: {income}/day · {factories} muster sites · {value} in troops", i + 1), 14.0));
+                        }
+                    }
                     ui.add_space(6.0);
                     for (id, map, problem) in maps.iter() {
                         let armies = map.army_count();
                         let mut detail = format!("{} × {}", map.width, map.height);
+                        let opening = map.opening_resources(count.min(armies), &game_data);
+                        if opening.windows(2).any(|p| p[0] != p[1]) { detail.push_str(" · uneven start"); }
                         if armies > 2 {
                             detail.push_str(&format!(" · up to {armies} armies"));
                         }
@@ -505,6 +520,10 @@ pub fn draw_battle_setup(
             };
         }
         Some(ArmyRow::Teams) => setup.teams = !setup.teams,
+        Some(ArmyRow::SwapSides) => {
+            setup.armies.swap(0, 1);
+            setup.selected_army = 1 - setup.selected_army.min(1);
+        }
         Some(ArmyRow::DayLimit) => {
             let i = DAY_LIMITS.iter().position(|&d| d == setup.day_limit).unwrap_or(0);
             setup.day_limit = DAY_LIMITS[(i + 1) % DAY_LIMITS.len()];
@@ -600,7 +619,7 @@ fn army_card(ui: &mut egui::Ui, game_data: &GameData, portraits: &PortraitTextur
 /// A faction's heading in the Commander column (picks it with a random commander)
 fn faction_heading(ui: &mut egui::Ui, game_data: &GameData, faction: Faction, detail: &str, selected: bool) -> egui::Response {
     let color = theme::faction_color(game_data, faction);
-    let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 46.0), egui::Sense::click());
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), theme::target_height(ui.ctx(), 46.0)), egui::Sense::click());
     let painter = ui.painter();
     let fill = if selected { theme::GOLD_LIGHT } else if response.hovered() { theme::PARCHMENT_DEEP } else { egui::Color32::TRANSPARENT };
     if selected { theme::pixel_panel(painter, rect, fill, theme::WOOD); }
@@ -620,6 +639,10 @@ fn faction_heading(ui: &mut egui::Ui, game_data: &GameData, faction: Faction, de
 
 /// A titled card for one setup column; gold border when it has input focus
 pub fn column_card(ui: &mut egui::Ui, width: f32, height: f32, title: &str, focused: bool, add: impl FnOnce(&mut egui::Ui)) {
+    column_card_inner(ui, width, height, title, focused, true, add);
+}
+
+fn column_card_inner(ui: &mut egui::Ui, width: f32, height: f32, title: &str, focused: bool, heading: bool, add: impl FnOnce(&mut egui::Ui)) {
     let icon = match title {
         "Armies" => Some(Icon::Banner),
         t if t.ends_with("commander") => Some(Icon::Crown),
@@ -633,7 +656,7 @@ pub fn column_card(ui: &mut egui::Ui, width: f32, height: f32, title: &str, focu
         ui.set_height((height - 32.0).max(0.0));
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
         ui.vertical(|ui| {
-            theme::heading_icon(ui, icon, title);
+            if heading { theme::heading_icon(ui, icon, title); }
             // Scroll the whole body, including previews and descriptions.
             // A list-only scroller can push the card past its footer when
             // those fixed elements already fill a short phone viewport.

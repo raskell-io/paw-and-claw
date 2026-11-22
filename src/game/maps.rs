@@ -38,6 +38,18 @@ pub struct PropertyOwnership {
 }
 
 impl MapData {
+    /// Starting resources by slot, before any commander changes income/costs.
+    /// Equal numbers describe the opening only, not a claim of map balance.
+    pub fn opening_resources(&self, count: usize, data: &super::GameData) -> Vec<(u32, usize, u32)> {
+        ARMY_SLOTS.iter().take(count).map(|&f| {
+            let properties: Vec<_> = self.properties.iter().filter(|p| p.owner == f)
+                .filter_map(|p| self.get_terrain(p.x, p.y)).collect();
+            (properties.iter().map(|&t| data.terrain_income(t)).sum(),
+                properties.iter().filter(|&&t| data.terrain_produces(t)).count(),
+                self.units.iter().filter(|u| u.faction == f).map(|u| data.unit_stats(u.unit_type).cost).sum())
+        }).collect()
+    }
+
     /// Create a new empty map filled with grass
     pub fn new(name: &str, width: u32, height: u32) -> Self {
         Self {

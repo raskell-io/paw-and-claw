@@ -78,20 +78,38 @@ pub fn draw_battle_scene(
             }
             // Volleys fly across the split
             if let Some((strike, f)) = report.strike_at(t) {
+                if f * STRIKE < WINDUP {
+                    let caption = if t >= INTRO + STRIKE { Some("Counterattack!") }
+                        else if !strike.by_attacker { Some("First strike!") } else { None };
+                    if let Some(caption) = caption {
+                        let pos = egui::pos2(panel.center().x, panel.top() + 8.0);
+                        painter.text(pos + egui::vec2(1.0, 2.0), egui::Align2::CENTER_CENTER, caption,
+                            egui::FontId::new(24.0, theme::display_family()), theme::WOOD_DARK.gamma_multiply(fade));
+                        painter.text(pos, egui::Align2::CENTER_CENTER, caption,
+                            egui::FontId::new(24.0, theme::display_family()), theme::GOLD_LIGHT.gamma_multiply(fade));
+                    }
+                }
                 if strike.ranged {
                     let shooter_left = strike.by_attacker == attacker_left;
-                    let k = ((f * STRIKE - WINDUP * 0.5) / (WINDUP * 0.5 + IMPACT * 0.25)).clamp(0.0, 1.0);
+                    // Release halfway through the wind-up, arrive on contact.
+                    let k = ((f * STRIKE - WINDUP * 0.5) / (WINDUP * 0.5)).clamp(0.0, 1.0);
                     if k > 0.0 && k < 1.0 {
-                        let ground = panel.top() + panel.height() * 0.62;
+                        let ground = panel.top() + panel.height() * 0.49;
                         let (from, to) = if shooter_left {
-                            (egui::pos2(panel.left() + width * 0.3, ground), egui::pos2(panel.right() - width * 0.25, ground))
+                            (egui::pos2(panel.left() + width * 0.375, ground), egui::pos2(panel.right() - width * 0.375, ground))
                         } else {
-                            (egui::pos2(panel.right() - width * 0.3, ground), egui::pos2(panel.left() + width * 0.25, ground))
+                            (egui::pos2(panel.right() - width * 0.375, ground), egui::pos2(panel.left() + width * 0.375, ground))
                         };
-                        for n in 0..4 {
-                            let kk = (k - n as f32 * 0.06).clamp(0.0, 1.0);
-                            let p = from + (to - from) * kk - egui::vec2(0.0, (kk * std::f32::consts::PI).sin() * height * 0.45);
-                            painter.circle_filled(p + egui::vec2(0.0, n as f32 * 9.0), 4.5, theme::INK.gamma_multiply(fade));
+                        for n in 0..3 {
+                            let kk = k;
+                            let p = from + (to - from) * kk - egui::vec2(0.0, (kk * std::f32::consts::PI).sin() * height * 0.20)
+                                + egui::vec2(0.0, n as f32 * 7.0);
+                            let direction = if shooter_left { 1.0 } else { -1.0 };
+                            painter.line_segment([p - egui::vec2(direction * 12.0, 0.0), p],
+                                egui::Stroke::new(3.0_f32, theme::GOLD_LIGHT.gamma_multiply(fade)));
+                            painter.add(egui::Shape::convex_polygon(vec![p + egui::vec2(direction * 3.0, 0.0),
+                                p - egui::vec2(direction * 4.0, 3.0), p - egui::vec2(direction * 4.0, -3.0)],
+                                theme::PARCHMENT.gamma_multiply(fade), egui::Stroke::NONE));
                         }
                     }
                 }
@@ -161,8 +179,12 @@ fn draw_side(
             (texture, ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1)))
         }
     };
-    if hp > 0.0 {
+    let defeat = report.defeat_progress(t, is_attacker);
+    if hp > 0.0 || defeat.is_some_and(|p| p < 1.0) {
         let toward = if left { 1.0 } else { -1.0 };
+        let fall = defeat.unwrap_or(0.0);
+        offset += egui::vec2(-toward * size * 0.22 * fall, size * 0.12 * fall);
+        let fighter_fade = fade * (1.0 - fall);
         let x = half.center().x + toward * half.width() * 0.25;
         let rect = egui::Rect::from_center_size(egui::pos2(x, front_y - size * 0.45), egui::vec2(size, size)).translate(offset);
         match texture {
@@ -175,13 +197,13 @@ fn draw_side(
                 } else {
                     egui::Rect::from_min_max(egui::pos2(u1, 0.0), egui::pos2(u0, 1.0))
                 };
-                painter.image(texture, rect, uv, egui::Color32::WHITE.gamma_multiply(fade));
+                painter.image(texture, rect, uv, egui::Color32::WHITE.gamma_multiply(fighter_fade));
                 if flash > 0.0 {
                     painter.image(texture, rect, uv, egui::Color32::from_white_alpha((flash * 200.0 * fade) as u8));
                 }
             }
             None => {
-                painter.circle_filled(rect.center(), size * 0.3, theme::faction_color(game_data, side.faction).gamma_multiply(fade));
+                painter.circle_filled(rect.center(), size * 0.3, theme::faction_color(game_data, side.faction).gamma_multiply(fighter_fade));
             }
         }
         if flash > 0.3 {
@@ -195,6 +217,15 @@ fn draw_side(
                 painter.add(egui::Shape::convex_polygon(points, theme::GOLD_LIGHT.gamma_multiply(flash * fade), egui::Stroke::NONE));
             }
             painter.circle_filled(center, radius * 0.22, theme::PARCHMENT.gamma_multiply(flash * fade));
+        }
+    }
+    if let Some(fall) = defeat {
+        let x = half.center().x + if left { half.width() * 0.25 } else { -half.width() * 0.25 };
+        for n in 0..7 {
+            let spread = (n as f32 - 3.0) * size * 0.045 * (0.3 + fall);
+            let pos = egui::pos2(x + spread, front_y - size * 0.08 * (n % 3) as f32 * fall);
+            painter.rect_filled(egui::Rect::from_center_size(pos, egui::Vec2::splat(size * 0.035)), 0,
+                theme::PARCHMENT.gamma_multiply((1.0 - fall) * fade * 0.7));
         }
     }
 

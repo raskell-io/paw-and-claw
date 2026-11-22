@@ -133,49 +133,61 @@ fn update_fog_of_war(
         return;
     }
 
-    // Update dimensions if needed
-    if fog.width != map.width || fog.height != map.height {
-        fog.set_dimensions(map.width, map.height);
-    }
+    fog.update_for(battle_config.viewer(turn_state.current_faction), &map, &battle_config,
+        &commanders, &weather, &game_data, units.iter(), tiles.iter());
+}
 
-    // Clear current visibility
-    fog.clear_visibility();
+impl FogOfWar {
+    /// Recompute sight for either a human or computer army, including allied
+    /// scouts, commander vision, hidden terrain and submerged units.
+    pub(super) fn update_for<'a>(
+        &mut self, viewer: Faction, map: &GameMap, battle_config: &BattleConfig,
+        commanders: &Commanders, weather: &Weather, game_data: &GameData,
+        units: impl Iterator<Item = (&'a GridPosition, &'a Unit, &'a FactionMember)> + Clone,
+        tiles: impl Iterator<Item = &'a Tile>,
+    ) {
+        // Update dimensions if needed
+        if self.width != map.width || self.height != map.height {
+            self.set_dimensions(map.width, map.height);
+        }
 
-    // The board is seen through the eyes of the person playing (or playing
-    // next); allies share what they see
-    let viewer = battle_config.viewer(turn_state.current_faction);
-    let friendly = |f: Faction| battle_config.allied(f, viewer);
+        // Clear current visibility
+        self.clear_visibility();
 
-    // Add vision from all friendly units
-    for (pos, unit, faction) in units.iter() {
-        if friendly(faction.faction) {
-            let co_bonuses = commanders.get_bonuses(faction.faction, &game_data);
-            let mut vision = co_bonuses.total_vision(unit.unit_type, &weather, &game_data);
+        // Human and computer armies use their own scouts; allies share sight
+        let friendly = |f: Faction| battle_config.allied(f, viewer);
 
-            // AW: foot soldiers on a mountain see 3 further
-            let on_foot = matches!(game_data.unit_class(unit.unit_type), super::UnitClass::Foot | super::UnitClass::Mech);
-            if on_foot && matches!(map.get(pos.x, pos.y), Some(Terrain::Boulder | Terrain::Brambles)) {
-                vision += 3;
+        // Add vision from all friendly units
+        for (pos, unit, faction) in units.clone() {
+            if friendly(faction.faction) {
+                let co_bonuses = commanders.get_bonuses(faction.faction, game_data);
+                let mut vision = co_bonuses.total_vision(unit.unit_type, weather, game_data);
+
+                // AW: foot soldiers on a mountain see 3 further
+                let on_foot = matches!(game_data.unit_class(unit.unit_type), super::UnitClass::Foot | super::UnitClass::Mech);
+                if on_foot && matches!(map.get(pos.x, pos.y), Some(Terrain::Boulder | Terrain::Brambles)) {
+                    vision += 3;
+                }
+                self.add_vision_seeing(pos.x, pos.y, vision, map, co_bonuses.mods.see_hidden);
             }
-            fog.add_vision_seeing(pos.x, pos.y, vision, &map, co_bonuses.mods.see_hidden);
         }
-    }
 
-    // AW: a submerged diver stays hidden unless one of our units is next to it
-    let ours: Vec<(i32, i32)> = units.iter().filter(|(_, _, f)| friendly(f.faction)).map(|(p, _, _)| (p.x, p.y)).collect();
-    for (pos, unit, faction) in units.iter() {
-        if !friendly(faction.faction) && unit.submerged
-            && !ours.iter().any(|&(x, y)| (x - pos.x).abs() + (y - pos.y).abs() <= 1)
-        {
-            fog.concealed.insert((pos.x, pos.y));
+        // AW: a submerged diver stays hidden unless one of our units is next to it
+        let ours: Vec<(i32, i32)> = units.clone().filter(|(_, _, f)| friendly(f.faction)).map(|(p, _, _)| (p.x, p.y)).collect();
+        for (pos, unit, faction) in units.clone() {
+            if !friendly(faction.faction) && unit.submerged
+                && !ours.iter().any(|&(x, y)| (x - pos.x).abs() + (y - pos.y).abs() <= 1)
+            {
+                self.concealed.insert((pos.x, pos.y));
+            }
         }
-    }
 
-    // AW: properties we own reveal their own tile only
-    for tile in tiles.iter() {
-        if tile.owner.is_some_and(friendly) {
-            fog.visibility.insert((tile.position.x, tile.position.y));
-            fog.explored.insert((tile.position.x, tile.position.y));
+        // AW: properties we own reveal their own tile only
+        for tile in tiles {
+            if tile.owner.is_some_and(friendly) {
+                self.visibility.insert((tile.position.x, tile.position.y));
+                self.explored.insert((tile.position.x, tile.position.y));
+            }
         }
     }
 }

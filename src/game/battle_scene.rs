@@ -118,6 +118,16 @@ pub const STRIKE: f32 = WINDUP + IMPACT + BEAT;
 pub const OUTRO: f32 = 0.5;
 
 impl BattleReport {
+    /// A defeat is revealed only after that strike's HP countdown reaches zero.
+    /// Keep the fighter visible for a short retreat/fade instead of popping away.
+    pub fn defeat_progress(&self, t: f32, attacker: bool) -> Option<f32> {
+        self.strikes.iter().enumerate().find_map(|(i, strike)| {
+            let at = INTRO + i as f32 * STRIKE + WINDUP + IMPACT;
+            (strike.by_attacker != attacker && strike.target_hp_after <= 0 && t >= at)
+                .then(|| ((t - at) / 0.38).clamp(0.0, 1.0))
+        })
+    }
+
     pub fn duration(&self) -> f32 {
         INTRO + self.strikes.len() as f32 * STRIKE + OUTRO
     }
@@ -234,6 +244,9 @@ pub(super) fn tick_battle_scene(
         if before < sound_at && now >= sound_at {
             play.write(PlaySfx(strike_sound(&game_data, shooter)));
         }
+        if strike.ranged && before < start + WINDUP && now >= start + WINDUP {
+            play.write(PlaySfx("hit"));
+        }
         if before < start + WINDUP + IMPACT && now >= start + WINDUP + IMPACT && strike.target_hp_after <= 0 {
             play.write(PlaySfx("defeat"));
         }
@@ -257,6 +270,19 @@ mod tests {
                 Strike { by_attacker: false, target_hp_after: 85, ranged: false },
             ],
         }
+    }
+
+    #[test]
+    fn defeat_is_revealed_only_after_the_lethal_strike_finishes() {
+        let mut r = report();
+        r.strikes[0].target_hp_after = 0;
+        r.strikes.truncate(1);
+        let at = INTRO + WINDUP + IMPACT;
+        assert_eq!(r.defeat_progress(at - 0.01, false), None);
+        assert_eq!(r.defeat_progress(at, false), Some(0.0));
+        assert!(r.defeat_progress(at + 0.19, false).unwrap() > 0.4);
+        assert_eq!(r.defeat_progress(r.duration(), false), Some(1.0));
+        assert_eq!(r.defeat_progress(r.duration(), true), None);
     }
 
     #[test]

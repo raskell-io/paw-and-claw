@@ -74,7 +74,7 @@ impl Plugin for DevScriptPlugin {
             Ok("launch") => {}
             Ok(_) => { app.insert_resource(crate::states::BootSequence::default()); }
         }
-        app.insert_resource(DevScript { steps, wait: 0, release: None, held: None, out_dir })
+        app.insert_resource(DevScript { steps, wait: 0, until_armed: false, release: None, held: None, out_dir })
             .add_systems(First, run_script);
     }
 }
@@ -89,9 +89,9 @@ enum Step {
     Move(f32, f32),
     Shot(String),
     SetUnit(i32, i32, String, i32),
-    BattlePreview(String, String, String, f32),
+    BattlePreview(String, String, String, f32, String),
     Charge,
-    GameOver(bool),
+    GameOver(Option<bool>),
     /// Give the player's army this commander (by data key, e.g. `dusty`)
     Commander(String),
     /// Jump the opening sequence to a stage and time: `boot intro 19.5`
@@ -105,6 +105,8 @@ enum Step {
 struct DevScript {
     steps: VecDeque<Step>,
     wait: u32,
+    /// Let the preceding input reach Update before testing the next screen.
+    until_armed: bool,
     /// Key or mouse button to release on the next frame
     release: Option<Release>,
     /// Key held down by `hold`, released once its wait runs out
@@ -158,10 +160,11 @@ fn parse(script: &str) -> VecDeque<Step> {
                 "shot" => Step::Shot(parts[1].to_string()),
                 "unit" => Step::SetUnit(num(1) as i32, num(2) as i32, parts[3].to_string(), num(4) as i32),
                 "battle" => Step::BattlePreview(parts[1].to_string(), parts[2].to_string(), parts[3].to_string(),
-                    parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds"))),
+                    parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds")),
+                    parts.get(5).copied().unwrap_or("hit").to_string()),
                 "charge" => Step::Charge,
                 "co" => Step::Commander(parts[1].to_string()),
-                "gameover" => Step::GameOver(parts.get(1) == Some(&"win")),
+                "gameover" => Step::GameOver(if parts.get(1) == Some(&"draw") { None } else { Some(parts.get(1) == Some(&"win")) }),
                 "quit" => Step::Quit,
                 other => panic!("unknown dev script step '{other}'"),
             }
@@ -243,6 +246,11 @@ fn run_script(
 
     // `until` holds the script until the screen it names is up
     if let Some(Step::Until(screen)) = script.steps.front() {
+        if !script.until_armed {
+            script.until_armed = true;
+            script.wait = 10;
+            return;
+        }
         use crate::states::GameState;
         let ready = match screen.as_str() {
             "menu" => *state.get() == GameState::Menu && sprites.loading_complete,
@@ -254,6 +262,7 @@ fn run_script(
         };
         if ready {
             script.steps.pop_front();
+            script.until_armed = false;
             script.wait = 10;
         }
         return;
@@ -305,8 +314,8 @@ fn run_script(
                 .unwrap_or_else(|| panic!("unknown commander '{key}' in dev script"));
             commanders.set_commander(battle_config.player_faction, id);
         }
-        Step::BattlePreview(left, right, homeworld, seconds) => {
-            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds));
+        Step::BattlePreview(left, right, homeworld, seconds, variant) => {
+            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds, &variant));
         }
         Step::SetUnit(x, y, field, value) => {
             for (pos, mut unit) in units.iter_mut().filter(|(p, _)| p.x == x && p.y == y) {
@@ -322,7 +331,7 @@ fn run_script(
         Step::GameOver(win) => {
             let player = battle_config.player_faction;
             game_result.game_over = true;
-            game_result.winner = Some(if win { player } else { battle_config.next_faction(player) });
+            game_result.winner = win.map(|win| if win { player } else { battle_config.next_faction(player) });
             game_result.victory_type = crate::game::VictoryType::Elimination;
         }
         Step::Quit => {
@@ -333,7 +342,7 @@ fn run_script(
 }
 
 /// A frozen visual fixture; it never changes live unit HP or rolls combat.
-fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32) {
+fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32, variant: &str) {
     use crate::game::*;
     let data = world.resource::<GameData>();
     let terrain = |key| *Terrain::all().iter().find(|&&t| data.terrain(t).asset_name == key)
@@ -348,11 +357,12 @@ fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, s
             _ => UnitType::Scout,
         },
     };
-    let report = BattleReport {
+    let mut report = BattleReport {
         attacker: combatant(terrain(left), Faction::Western),
         defender: combatant(terrain(right), Faction::Nether),
-        strikes: vec![Strike { by_attacker: true, target_hp_after: 50, ranged: false }],
+        strikes: vec![Strike { by_attacker: true, target_hp_after: if variant == "defeat" { 0 } else { 50 }, ranged: variant == "ranged" }],
     };
+    if variant == "counter" { report.strikes.push(Strike { by_attacker: false, target_hp_after: 65, ranged: false }); }
     world.resource_mut::<GameMap>().homeworld = world_id;
     let mut scene = BattleScene::default();
     scene.current = Some((report, seconds.max(0.0)));

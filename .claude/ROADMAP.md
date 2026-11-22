@@ -28,6 +28,8 @@
 - Prioritize Skirmish polish and phone playtesting before further Campaign work
   (2026-11-22). Combat must reveal its outcome in the battle animation before
   updating the tiled board; preserve the existing damage formula and luck rules.
+  The phone usability, battle drama, match flow and initial fairness pass is implemented;
+  see `skirmish-review.md` for verification and remaining playtest limits.
 - Generate and review the Militia walk and attack pilot before expanding to
   other units. Playback, frame import and palette conversion are implemented;
   authored clips have not yet been generated. See `assets/sprites/README.md`.
@@ -71,6 +73,8 @@
 - [x] Sound effects and commander music
 
 ### Gameplay Refinement
+- [x] Initial Skirmish fairness pass: own-army AI fog, commander-aware estimates and movement,
+  specialist recruitment, even default opening, side swapping and exact-tie draws
 - [ ] Balance pass on all units
 - [ ] Balance pass on all commanders
 - [x] Additional maps
@@ -81,6 +85,8 @@
 - [x] Undo move (before confirming action)
 - [x] Quick save/load and autosave
 - [x] Battle scene options: Full, Quick, Off
+- [x] Short-screen menus, fixed result actions, defeat fades and counterattack cues
+- [x] Native Skirmish recruitment, capture/save/resume, HQ victory and rematch checks
 - [ ] Accessibility options
 
 ---

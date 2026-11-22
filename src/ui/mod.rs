@@ -149,7 +149,9 @@ impl Default for BattleSetupState {
             ],
             army_count: 2,
             teams: false,
-            selected_map: MapId::default(),
+            // An even opening with troops already on the field. Asymmetric
+            // scenario layouts remain available in the battlefield list.
+            selected_map: MapId::TwinBases,
             homeworld: None,
             selected_army: 0,
             armies_cursor: None,
@@ -841,7 +843,7 @@ fn draw_action_menu(
                 ui.set_width(menu_width - 28.0);
                 ui.label(theme::display(game_data.unit_name(attacker_unit.unit_type), 20.0).color(theme::WOOD_DARK));
                 ui.add_space(2.0);
-                egui::ScrollArea::vertical().max_height(screen.bottom() - pos.y - 90.0)
+                egui::ScrollArea::vertical().max_height((screen.bottom() - pos.y - 90.0).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                 let mut idx = 0usize;
                 use icons::Icon;

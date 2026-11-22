@@ -30,16 +30,15 @@
             -webkit-touch-callout: none;
         }
 
-        /* Keep the notch clear, but draw all the way to the bottom edge.
-           The battle tabs have their own corner margins; reserving the Home
-           indicator's inset below the entire canvas leaves an empty strip. */
+        /* Every screen, including scrolling menus, stays clear of the notch
+           and Home indicator. Dynamic height follows Safari's toolbars. */
         #game-viewport {
             position: fixed;
             top: env(safe-area-inset-top, 0px);
             right: env(safe-area-inset-right, 0px);
             /* Follow Safari's visible height as its toolbars open/close. */
-            height: calc(100% - env(safe-area-inset-top, 0px));
-            height: calc(100dvh - env(safe-area-inset-top, 0px));
+            height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+            height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
             left: env(safe-area-inset-left, 0px);
         }
 

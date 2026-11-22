@@ -5,11 +5,14 @@ use std::collections::{HashMap, HashSet};
 use super::{
     Faction, FactionMember, Unit, UnitType, GridPosition, GameMap, Tile, Terrain,
     TurnState, TurnPhase, FactionFunds, AttackEvent, CaptureEvent, GameResult,
-    calculate_movement_range, calculate_damage, spawn_unit, CoBonuses,
+    calculate_movement_range, estimate_damage, spawn_unit, CoBonuses,
     Commanders, PowerActivatedEvent, Weather, WeatherType, SpriteAssetsParam,
     UnitAnimation, effective_movement, GameData, BattleConfig, EndTurnRequest, TurnBanner,
     find_path, route_waypoints,
 };
+
+#[cfg(test)]
+mod tests;
 
 /// Bundled AI-related resources to stay under Bevy's system parameter limit
 #[derive(SystemParam)]
@@ -22,6 +25,7 @@ struct AiResources<'w> {
     weather: Res<'w, Weather>,
     banner: Res<'w, TurnBanner>,
     battle_scene: Res<'w, super::BattleScene>,
+    fog: Res<'w, super::FogOfWar>,
 }
 
 pub struct AiPlugin;
@@ -273,37 +277,27 @@ fn build_influence_maps(
             continue;
         }
 
-        // Skip enemies with no ammo if they need it
-        if stats.max_ammo > 0 && enemy.unit.ammo == 0 {
-            continue; // No threat without ammo
-        }
-
-        // Calculate all positions this enemy could attack from (limited by stamina)
         let actual_movement = effective_movement(stats.movement, enemy.unit.stamina);
-        let moves = calculate_movement_range(
-            &enemy.pos,
-            actual_movement,
-            map,
-            &analysis.blockers_for_enemies(),
-            stats.class,
-            game_data,
-        );
-
+        let (moves, _) = super::calculate_movement_range_with_rules(&enemy.pos, actual_movement,
+            map, &analysis.blockers_for_enemies(), stats.class, enemy.co.mods.flat_terrain_cost, game_data);
+        let (min_r, max_r) = stats.attack_range;
+        let max_r = if min_r > 1 { (max_r as i32 + enemy.co.range(enemy.unit_type, game_data)).max(min_r as i32) as u32 } else { max_r };
+        let armed = UnitType::all().iter().any(|&kind| game_data.weapon_vs(enemy.unit_type, enemy.unit.ammo, kind, false).is_some());
+        if !armed { continue; }
+        let mut threatened = HashSet::new();
         for (mx, my) in moves {
-            let (min_r, max_r) = stats.attack_range;
+            if min_r > 1 && (mx, my) != (enemy.pos.x, enemy.pos.y) { continue; }
             for dx in -(max_r as i32)..=(max_r as i32) {
                 for dy in -(max_r as i32)..=(max_r as i32) {
                     let dist = (dx.abs() + dy.abs()) as u32;
-                    if dist >= min_r && dist <= max_r {
-                        let tx = mx + dx;
-                        let ty = my + dy;
-                        if tx >= 0 && tx < map.width as i32 && ty >= 0 && ty < map.height as i32 {
-                            let threat = stats.attack as f32 * enemy.hp_percent;
-                            *maps.enemy_threat.entry((tx, ty)).or_insert(0.0) += threat;
-                        }
-                    }
+                    let tile = (mx + dx, my + dy);
+                    if dist >= min_r && dist <= max_r && map.get(tile.0, tile.1).is_some() { threatened.insert(tile); }
                 }
             }
+        }
+        // A unit can attack a tile once, however many routes reach it.
+        for tile in threatened {
+            *maps.enemy_threat.entry(tile).or_insert(0.0) += stats.attack as f32 * enemy.hp_percent;
         }
     }
 
@@ -325,7 +319,10 @@ fn build_influence_maps(
 
         // Capturable properties are valuable
         if game_data.terrain_capturable(tile.terrain) {
-            let base_value = game_data.terrain_income(tile.terrain) as f32 * 2.0;
+            // Income is in funds, while tactical scores use hundreds of
+            // funds. Raw income made sitting on a property worth hundreds
+            // more points than advancing or attacking, so armies camped.
+            let base_value = game_data.terrain_income(tile.terrain) as f32 / 100.0 * 2.0;
             let ownership_bonus = match tile.owner {
                 Some(f) if f == ai_faction => 5.0,  // Defend our stuff
                 Some(_) => 15.0,                     // Enemy property = high value target
@@ -748,7 +745,7 @@ fn predict_enemy_actions(
         };
 
         // Check if enemy has ammo (if they need it)
-        let can_attack = stats.attack > 0 && (stats.max_ammo == 0 || enemy.unit.ammo > 0);
+        let can_attack = stats.attack > 0;
 
         for (mx, my) in &moves {
             let mut score = 0.0;
@@ -758,14 +755,16 @@ fn predict_enemy_actions(
                 for ai_unit in &analysis.ai_units {
                     let dist = ((mx - ai_unit.pos.x).abs() + (my - ai_unit.pos.y).abs()) as u32;
                     let (min_r, max_r) = stats.attack_range;
+                    let max_r = if min_r > 1 { (max_r as i32 + enemy.co.range(enemy.unit_type, game_data)).max(min_r as i32) as u32 } else { max_r };
+                    if min_r > 1 && (*mx, *my) != (enemy.pos.x, enemy.pos.y) { continue; }
+                    if game_data.weapon_vs(enemy.unit_type, enemy.unit.ammo, ai_unit.unit_type, ai_unit.unit.submerged).is_none() { continue; }
 
                     if dist >= min_r && dist <= max_r {
-                        // They can attack us! (use neutral bonuses for prediction)
-                        let no_bonus = CoBonuses::none();
+                        // Estimate with both commanders' actual strengths.
                         let clear_weather = Weather::new(WeatherType::Clear);
-                        let damage = calculate_damage(&enemy.unit, map.get(*mx, *my).unwrap_or(Terrain::Grass), &ai_unit.unit,
+                        let damage = expected_damage(&enemy.unit, map.get(*mx, *my).unwrap_or(Terrain::Grass), &ai_unit.unit,
                             map.get(ai_unit.pos.x, ai_unit.pos.y).unwrap_or(Terrain::Grass),
-                            &no_bonus, &no_bonus, &clear_weather, game_data);
+                            &enemy.co, &ai_unit.co, &clear_weather, game_data);
 
                         // Players tend to go for kills
                         if damage >= ai_unit.unit.hp {
@@ -868,6 +867,7 @@ struct UnitInfo {
     hp_percent: f32,
     value: u32,
     is_indirect: bool,
+    co: CoBonuses,
 }
 
 #[derive(Clone)]
@@ -899,12 +899,17 @@ fn analyze_game_state(
     ai_faction: Faction,
     battle_config: &BattleConfig,
     game_data: &GameData,
+    commanders: &Commanders,
+    vision: &super::FogOfWar,
 ) -> GameAnalysis {
     let mut ai_units = Vec::new();
     let mut enemy_units = Vec::new();
     let mut unit_positions = HashMap::new();
 
     for (entity, pos, faction, unit) in units {
+        if !battle_config.allied(faction.faction, ai_faction) && !vision.is_visible(pos.x, pos.y) {
+            continue;
+        }
         unit_positions.insert((pos.x, pos.y), *entity);
 
         let stats = game_data.unit_stats(unit.unit_type);
@@ -916,6 +921,7 @@ fn analyze_game_state(
             hp_percent: unit.hp_percentage(game_data),
             value: unit_value(unit.unit_type, game_data),
             is_indirect: stats.attack_range.0 > 1,
+            co: commanders.get_bonuses(faction.faction, game_data),
         };
 
         if faction.faction == ai_faction {
@@ -972,6 +978,15 @@ fn unit_value(unit_type: UnitType, game_data: &GameData) -> u32 {
 // ADVANCED SCORING WITH ALL SYSTEMS
 // ============================================================================
 
+/// Expected damage is a planning estimate; only actual combat rolls luck.
+#[allow(clippy::too_many_arguments)]
+fn expected_damage(attacker: &Unit, attacker_terrain: Terrain, defender: &Unit, defender_terrain: Terrain,
+    attacker_co: &CoBonuses, defender_co: &CoBonuses, weather: &Weather, data: &GameData) -> i32 {
+    let (low, high) = estimate_damage(attacker, attacker_terrain, defender, defender_terrain,
+        attacker_co, defender_co, weather, data);
+    (low + high) / 2
+}
+
 fn score_action(
     unit: &UnitInfo,
     action: &AiAction,
@@ -1019,19 +1034,14 @@ fn score_attack_action(
         None => return -1000.0,
     };
 
-    // Check ammo - can't attack without ammo if unit uses ammo
-    let attacker_stats = game_data.unit_stats(attacker.unit.unit_type);
-    if attacker_stats.max_ammo > 0 && attacker.unit.ammo == 0 {
-        return -1000.0; // No ammo, can't attack
+    if game_data.weapon_vs(attacker.unit_type, attacker.unit.ammo, target_unit.unit_type, target_unit.unit.submerged).is_none() {
+        return -1000.0;
     }
-
-    // Use neutral bonuses for AI prediction (actual combat uses real CO bonuses)
-    let no_bonus = CoBonuses::none();
     let clear_weather = Weather::new(WeatherType::Clear);
 
     let defender_terrain = map.get(target_unit.pos.x, target_unit.pos.y).unwrap_or(Terrain::Grass);
     let attacker_terrain = map.get(move_to.0, move_to.1).unwrap_or(Terrain::Grass);
-    let damage = calculate_damage(&attacker.unit, attacker_terrain, &target_unit.unit, defender_terrain, &no_bonus, &no_bonus, &clear_weather, game_data);
+    let damage = expected_damage(&attacker.unit, attacker_terrain, &target_unit.unit, defender_terrain, &attacker.co, &target_unit.co, &clear_weather, game_data);
 
     // === BASE DAMAGE UTILITY ===
     // Apply personality attack preference
@@ -1044,10 +1054,10 @@ fn score_attack_action(
     // === COUNTER-ATTACK RISK ===
     // Apply personality risk tolerance (lower = ignores risk more)
     let target_stats = game_data.unit_stats(target_unit.unit.unit_type);
-    if target_stats.attack > 0 && target_stats.attack_range.0 == 1 && target_unit.unit.hp > damage {
+    if !attacker.is_indirect && target_stats.attack_range.0 == 1 && target_unit.unit.hp > damage {
         let mut temp_target = target_unit.unit.clone();
         temp_target.hp -= damage;
-        let counter = calculate_damage(&temp_target, defender_terrain, &attacker.unit, attacker_terrain, &no_bonus, &no_bonus, &clear_weather, game_data);
+        let counter = expected_damage(&temp_target, defender_terrain, &attacker.unit, attacker_terrain, &target_unit.co, &attacker.co, &clear_weather, game_data);
         score += UtilityCurves::risk_utility(counter, attacker.unit.hp, attacker.value)
             * config.risk_tolerance();
     }
@@ -1350,9 +1360,13 @@ fn score_move_action(
     // === STRATEGIC GOAL ALIGNMENT ===
     match goal {
         StrategicGoal::Attack { priority } => {
-            // Move toward enemies
+            // Scout toward known enemy holdings when no troops are in sight.
+            // A synthetic distance of 100 made every move worse than waiting
+            // whenever fog hid the opposing army.
             let dist_to_enemy = analysis.enemy_units.iter()
-                .map(|e| ((move_to.0 - e.pos.x).abs() + (move_to.1 - e.pos.y).abs()) as f32)
+                .map(|e| (e.pos.x, e.pos.y))
+                .chain(analysis.enemy_properties.iter().map(|p| (p.pos.x, p.pos.y)))
+                .map(|(x, y)| ((move_to.0 - x).abs() + (move_to.1 - y).abs()) as f32)
                 .min_by(|a, b| a.partial_cmp(b).unwrap())
                 .unwrap_or(100.0);
             score += (30.0 - dist_to_enemy * 2.0) * (priority / 100.0);
@@ -1502,7 +1516,7 @@ fn plan_turn_advanced(
     let blockers = analysis.blockers_for_us();
 
     for ai_unit in &analysis.ai_units {
-        if ai_unit.unit.moved {
+        if ai_unit.unit.moved || ai_unit.unit.exhausted {
             continue;
         }
 
@@ -1511,13 +1525,9 @@ fn plan_turn_advanced(
         let actual_movement = effective_movement(co.total_movement(ai_unit.unit.unit_type, weather, game_data), ai_unit.unit.stamina);
         // Units pass through their own army, as a player's do; only other
         // armies' units block the way (no tile can be shared at the end)
-        let moves = calculate_movement_range(
-            &ai_unit.pos,
-            actual_movement,
-            map,
-            &blockers,
-            stats.class,
-            game_data,
+        let (moves, _) = super::calculate_movement_range_with_rules(
+            &ai_unit.pos, actual_movement, map, &blockers, stats.class,
+            co.mods.flat_terrain_cost, game_data,
         );
         // Our workshops, docks and roosts stay free to build, unless the unit
         // needs the repair and supplies they give
@@ -1540,6 +1550,7 @@ fn plan_turn_advanced(
                 for enemy in &analysis.enemy_units {
                     let dist = move_pos.distance_to(&enemy.pos);
                     let (min_r, max_r) = stats.attack_range;
+                    let max_r = if min_r > 1 { (max_r as i32 + co.range(ai_unit.unit_type, game_data)).max(min_r as i32) as u32 } else { max_r };
                     // Indirect units fire only from where they start the turn
                     let moves = (*mx, *my) != (ai_unit.pos.x, ai_unit.pos.y);
                     if min_r > 1 && moves {
@@ -1651,19 +1662,15 @@ fn smart_production(
     map: &GameMap,
     sprite_param: &mut SpriteAssetsParam,
     goals: &[StrategicGoal],
-    co_cost_modifier: f32,
+    co: &CoBonuses,
+    occupied: &HashSet<(i32, i32)>,
     game_data: &GameData,
 ) {
-    let unit_positions: HashSet<(i32, i32)> = analysis.ai_units.iter()
-        .map(|u| (u.pos.x, u.pos.y))
-        .chain(analysis.enemy_units.iter().map(|u| (u.pos.x, u.pos.y)))
-        .collect();
-
     let empty_bases: Vec<_> = tiles.iter()
         .filter(|(_, t)| {
-            game_data.terrain_produces(t.terrain)
+            super::builds_here(t.terrain, co, game_data)
                 && t.owner == Some(faction)
-                && !unit_positions.contains(&(t.position.x, t.position.y))
+                && !occupied.contains(&(t.position.x, t.position.y))
         })
         .map(|(_, t)| (t.position.x, t.position.y, t.terrain))
         .collect();
@@ -1814,28 +1821,59 @@ fn smart_production(
     }
     build_list.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
 
+    let mut built = HashMap::new();
     for (x, y, terrain) in empty_bases {
-        // The strategy's picks this building can make; docks and roosts (whose
-        // units the strategies don't name) build the strongest unit they can afford
-        let mut picks: Vec<UnitType> = build_list.iter().map(|(u, _)| *u)
-            .filter(|&u| game_data.terrain_builds(terrain, u))
-            .collect();
-        if picks.is_empty() {
-            picks = game_data.buildable_units(terrain).into_iter()
-                .filter(|&u| game_data.unit_stats(u).attack > 0)
-                .rev()
-                .collect();
-        }
-        for unit_type in &picks {
-            let cost = game_data.production_cost(*unit_type, co_cost_modifier);
+        let building = if terrain == Terrain::Storehouse && co.mods.build_on_cities { Terrain::Workshop } else { terrain };
+        let picks = production_candidates(building, &build_list, analysis, co, &built, game_data);
+        for unit_type in picks {
+            let cost = game_data.production_cost(unit_type, co.cost());
             if funds.spend(faction, cost) {
-                spawn_unit(commands, map, &mut sprite_param.meshes, &mut sprite_param.materials, &sprite_param.assets, &sprite_param.images, game_data, faction, *unit_type, x, y);
-                info!("AI ({:?}/{:?}) built {:?} at ({}, {})",
-                    config.strategy, config.personality, unit_type, x, y);
+                spawn_unit(commands, map, &mut sprite_param.meshes, &mut sprite_param.materials, &sprite_param.assets, &sprite_param.images, game_data, faction, unit_type, x, y);
+                *built.entry(unit_type).or_insert(0usize) += 1;
+                info!("AI ({:?}/{:?}) built {:?} at ({}, {})", config.strategy, config.personality, unit_type, x, y);
                 break;
             }
         }
     }
+}
+
+/// Rank every combat unit a building can make. Specialist counters must not
+/// disappear because a strategy's short shopping list only names ground troops.
+fn production_candidates(terrain: Terrain, priorities: &[(UnitType, f32)], analysis: &GameAnalysis,
+    co: &CoBonuses, built: &HashMap<UnitType, usize>, data: &GameData) -> Vec<UnitType> {
+    let mut choices: Vec<_> = data.buildable_units(terrain).into_iter().filter_map(|kind| {
+        let stats = data.unit_stats(kind);
+        if stats.attack == 0 { return None; }
+        let candidate = Unit::new(kind, data);
+        let mut score = priorities.iter().filter(|(u, _)| *u == kind).map(|(_, s)| *s)
+            .reduce(f32::max).unwrap_or(35.0);
+        let owned = analysis.ai_units.iter().filter(|u| u.unit_type == kind).count();
+        if !priorities.iter().any(|(u, _)| *u == kind) { score -= owned as f32 * 9.0; }
+        score -= built.get(&kind).copied().unwrap_or(0) as f32 * 18.0;
+        score += (co.attack(kind, Terrain::Grass, data) - 1.0) * 35.0;
+        let mut best_counter = 0.0_f32;
+        let mut can_hit = false;
+        for enemy in &analysis.enemy_units {
+            let (damage, _) = estimate_damage(&candidate, Terrain::Grass, &enemy.unit, Terrain::Grass,
+                co, &enemy.co, &Weather::default(), data);
+            if damage == 0 { continue; }
+            can_hit = true;
+            // A threat with no effective answer deserves a specialist purchase.
+            let covered = analysis.ai_units.iter().filter(|ours| {
+                data.weapon_vs(ours.unit_type, ours.unit.ammo, enemy.unit_type, enemy.unit.submerged)
+                    .is_some_and(|(base, _)| base >= 50)
+            }).count();
+            let value = (data.unit_stats(enemy.unit_type).cost as f32 / stats.cost.max(1) as f32).sqrt().min(2.0);
+            best_counter = best_counter.max((damage as f32 * value * 0.65).min(90.0) / (1.0 + covered as f32));
+        }
+        score += best_counter;
+        if !analysis.enemy_units.is_empty() && !can_hit && !stats.can_capture { score -= 80.0; }
+        // With no known air targets, ground-capable fliers make a useful patrol.
+        if analysis.enemy_units.is_empty() && kind == UnitType::Raptor { score -= 25.0; }
+        Some((kind, score))
+    }).collect();
+    choices.sort_by(|a, b| b.1.total_cmp(&a.1));
+    choices.into_iter().map(|(kind, _)| kind).collect()
 }
 
 // ============================================================================
@@ -1913,12 +1951,20 @@ fn ai_turn_system(
 
     let game_data: &GameData = &ai_res.game_data;
 
+    let all_units: Vec<_> = units.iter().map(|(e, p, _, f, u)| (e, *p, f.clone(), u.clone())).collect();
+    let all_tiles: Vec<_> = tiles.iter().map(|(e, t)| (e, t.clone())).collect();
+    let mut vision = super::FogOfWar::default();
+    vision.enabled = ai_res.fog.enabled;
+    vision.update_for(ai_faction, &map, &ai_res.battle_config, &commanders, &ai_res.weather, game_data,
+        all_units.iter().map(|(_, p, f, u)| (p, u, f)), all_tiles.iter().map(|(_, t)| t));
+
     // Get AI config from CO personality
     let co = game_data.commander(commanders.get_active(ai_faction));
     // Go for the HQ when well ahead (army value), or more and more after day 12
     let value = |mine: bool| -> f32 {
         units.iter()
             .filter(|(_, _, _, f, _)| if mine { f.faction == ai_faction } else { !ai_res.battle_config.allied(f.faction, ai_faction) })
+            .filter(|(_, p, _, f, _)| f.faction == ai_faction || vision.is_visible(p.x, p.y))
             .map(|(_, _, _, _, u)| game_data.unit_stats(u.unit_type).cost as f32 * u.display_hp() as f32 / 10.0)
             .sum()
     };
@@ -1953,16 +1999,8 @@ fn ai_turn_system(
                 }
             }
 
-            let all_units: Vec<_> = units.iter()
-                .map(|(e, p, _, f, u)| (e, p.clone(), f.clone(), u.clone()))
-                .collect();
-
-            let all_tiles: Vec<_> = tiles.iter()
-                .map(|(e, t)| (e, t.clone()))
-                .collect();
-
             // Full analysis pipeline
-            let analysis = analyze_game_state(&all_units, &all_tiles, ai_faction, &ai_res.battle_config, game_data);
+            let analysis = analyze_game_state(&all_units, &all_tiles, ai_faction, &ai_res.battle_config, game_data, &commanders, &vision);
             let influence = build_influence_maps(&analysis, &map, &all_tiles, game_data, ai_faction);
             let goals = determine_strategic_goals(&analysis, &influence, &ai_res.memory, &config, game_data);
             let predictions = predict_enemy_actions(&analysis, &influence, &ai_res.memory, &map, game_data);
@@ -1989,18 +2027,26 @@ fn ai_turn_system(
             }
 
             let planned = &ai_res.turn_plan.actions[ai_res.turn_plan.current_index];
-            execute_action(
+            let completed = execute_action(
                 &mut commands,
                 planned.action.clone(),
                 planned.unit,
                 &mut units,
                 &map,
                 &ai_res.game_data,
-                commanders.get_bonuses(ai_faction, &ai_res.game_data).mods.flat_terrain_cost,
+                &commanders.get_bonuses(ai_faction, &ai_res.game_data),
+                &ai_res.weather,
+                &vision,
                 &mut attack_events,
                 &mut capture_events,
             );
 
+            if !completed {
+                // A previous strike removed a target or exposed a blocker.
+                // Replan the remaining ready units on the current board.
+                ai_res.ai_state.phase = AiTurnPhase::Planning;
+                return;
+            }
             ai_res.turn_plan.current_index += 1;
             // Wait for animation to complete before next action
             ai_res.ai_state.phase = AiTurnPhase::WaitingForAnimation;
@@ -2016,15 +2062,7 @@ fn ai_turn_system(
         }
 
         AiTurnPhase::Production => {
-            let all_units: Vec<_> = units.iter()
-                .map(|(e, p, _, f, u)| (e, p.clone(), f.clone(), u.clone()))
-                .collect();
-
-            let all_tiles: Vec<_> = tiles.iter()
-                .map(|(e, t)| (e, t.clone()))
-                .collect();
-
-            let analysis = analyze_game_state(&all_units, &all_tiles, ai_faction, &ai_res.battle_config, game_data);
+            let analysis = analyze_game_state(&all_units, &all_tiles, ai_faction, &ai_res.battle_config, game_data, &commanders, &vision);
             let influence = build_influence_maps(&analysis, &map, &all_tiles, game_data, ai_faction);
             let goals = determine_strategic_goals(&analysis, &influence, &ai_res.memory, &config, game_data);
 
@@ -2039,7 +2077,8 @@ fn ai_turn_system(
                 &map,
                 &mut sprite_param,
                 &goals,
-                co_bonuses.cost(),
+                &co_bonuses,
+                &all_units.iter().map(|(_, p, _, _)| (p.x, p.y)).collect(),
                 game_data,
             );
 
@@ -2086,6 +2125,7 @@ fn update_memory(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn execute_action(
     commands: &mut Commands,
     action: AiAction,
@@ -2093,87 +2133,71 @@ fn execute_action(
     units: &mut Query<(Entity, &mut GridPosition, &Transform, &FactionMember, &mut Unit)>,
     map: &GameMap,
     game_data: &GameData,
-    flat_cost: bool,
+    co: &CoBonuses,
+    weather: &Weather,
+    vision: &super::FogOfWar,
     attack_events: &mut MessageWriter<AttackEvent>,
     capture_events: &mut MessageWriter<CaptureEvent>,
-) {
-    // Walk the unit tile by tile along the cheapest orthogonal route, like a player move
-    // Only enemy units block the way; friendly ones can be passed
-    let side = units.get(entity).map(|(_, _, _, f, _)| f.faction).ok();
-    let occupied: HashSet<(i32, i32)> = units.iter()
-        .filter(|(_, _, _, f, _)| Some(f.faction) != side)
-        .map(|(_, p, ..)| (p.x, p.y))
-        .collect();
-    // Returns the walk animation and the stamina it costs (AW fuel)
-    let walk = |pos: &GridPosition, unit: &Unit, transform: &Transform, to: (i32, i32)| {
-        let (start, goal) = (IVec2::new(pos.x, pos.y), IVec2::from(to));
-        let class = game_data.unit_class(unit.unit_type);
-        let route = find_path(start, goal, map, &occupied, class, flat_cost, game_data);
-        let cost: u32 = route.iter().flatten().skip(1)
-            .filter_map(|p| map.get(p.x, p.y))
-            .map(|t| game_data.step_cost(t, class, flat_cost))
-            .sum();
-        (UnitAnimation::from_path(route_waypoints(route, start, goal, transform.translation.y, map)), cost)
-    };
-    match action {
+) -> bool {
+    let Ok((_, start, transform, faction, unit)) = units.get(entity) else { return true };
+    if unit.exhausted { return true; }
+    let start = *start;
+    let faction = faction.faction;
+    let unit = unit.clone();
+    let height = transform.translation.y;
+    let to = match action {
         AiAction::Attack { move_to, target } => {
-            if let Ok((_, mut pos, transform, _, mut unit)) = units.get_mut(entity) {
-                info!("AI: {:?} ({},{}) -> ({},{}) attacks",
-                    unit.unit_type, pos.x, pos.y, move_to.0, move_to.1);
-                let (animation, cost) = walk(&pos, &unit, transform, move_to);
-                commands.entity(entity).insert(animation);
-                unit.stamina = unit.stamina.saturating_sub(cost);
-                pos.x = move_to.0;
-                pos.y = move_to.1;
-                unit.moved = true;
-                unit.attacked = true;
-                unit.exhausted = true;
+            let Ok((_, pos, _, member, defender)) = units.get(target) else { return false };
+            if !vision.is_visible(pos.x, pos.y) || !super::can_attack(&unit, &GridPosition::new(move_to.0, move_to.1),
+                &FactionMember { faction }, defender, pos, member, co.range(unit.unit_type, game_data), game_data) {
+                return false;
             }
-            attack_events.write(AttackEvent { attacker: entity, defender: target });
+            move_to
         }
-        AiAction::Capture { move_to, tile } => {
-            if let Ok((_, mut pos, transform, _, mut unit)) = units.get_mut(entity) {
-                info!("AI: {:?} captures at ({},{})", unit.unit_type, move_to.0, move_to.1);
-                let (animation, cost) = walk(&pos, &unit, transform, move_to);
-                commands.entity(entity).insert(animation);
-                unit.stamina = unit.stamina.saturating_sub(cost);
-                pos.x = move_to.0;
-                pos.y = move_to.1;
-                unit.moved = true;
-                unit.attacked = true;
-                unit.exhausted = true;
-            }
-            capture_events.write(CaptureEvent { unit: entity, tile });
-        }
-        AiAction::Move { move_to } => {
-            if let Ok((_, mut pos, transform, _, mut unit)) = units.get_mut(entity) {
-                info!("AI: {:?} ({},{}) -> ({},{})",
-                    unit.unit_type, pos.x, pos.y, move_to.0, move_to.1);
-                let (animation, cost) = walk(&pos, &unit, transform, move_to);
-                commands.entity(entity).insert(animation);
-                unit.stamina = unit.stamina.saturating_sub(cost);
-                pos.x = move_to.0;
-                pos.y = move_to.1;
-                unit.moved = true;
-                unit.exhausted = true;
-            }
-        }
-        AiAction::Wait => {
-            if let Ok((_, _, _, _, mut unit)) = units.get_mut(entity) {
-                info!("AI: {:?} waits", unit.unit_type);
-                unit.exhausted = true;
-            }
-        }
+        AiAction::Capture { move_to, .. } | AiAction::Move { move_to } => move_to,
+        AiAction::Wait => (start.x, start.y),
+    };
+    let occupied: HashMap<_, _> = units.iter().filter(|(e, ..)| *e != entity)
+        .map(|(_, p, _, f, _)| ((p.x, p.y), f.faction)).collect();
+    if occupied.get(&to).is_some_and(|&f| f == faction || vision.is_visible(to.0, to.1)) {
+        return false;
     }
-    // Divers stay under while they have stamina for a few days of it, and come
-    // up to save it when they run low
-    if let Ok((_, _, _, _, mut unit)) = units.get_mut(entity) {
+    let known_blockers = occupied.iter()
+        .filter(|(p, f)| **f != faction && vision.is_visible(p.0, p.1)).map(|(p, _)| *p).collect();
+    let class = game_data.unit_class(unit.unit_type);
+    let Some(mut route) = find_path(IVec2::new(start.x, start.y), IVec2::from(to), map, &known_blockers,
+        class, co.mods.flat_terrain_cost, game_data) else { return false };
+    // Unknown enemies spring the same trap as on a human turn. Stop before
+    // their tile, pay only the travelled route, and spend this unit's action.
+    let hidden = occupied.iter().filter(|(p, f)| **f != faction && !vision.is_visible(p.0, p.1))
+        .map(|(p, _)| *p).collect();
+    let friends = occupied.iter().filter(|(_, f)| **f == faction).map(|(p, _)| *p).collect();
+    let trapped = super::movement::spring_trap(&mut route, &hidden, &friends);
+    let cost: u32 = route.iter().skip(1).map(|p| game_data.step_cost(map.get(p.x, p.y).unwrap(), class, co.mods.flat_terrain_cost)).sum();
+    let budget = effective_movement(co.total_movement(unit.unit_type, weather, game_data), unit.stamina);
+    if cost > budget { return false; }
+    let goal = *route.last().unwrap();
+    let travelled = route;
+    if travelled.len() > 1 {
+        commands.entity(entity).insert(UnitAnimation::from_path(route_waypoints(Some(travelled),
+            IVec2::new(start.x, start.y), goal, height, map)));
+    }
+    if let Ok((_, mut pos, _, _, mut unit)) = units.get_mut(entity) {
+        pos.x = goal.x;
+        pos.y = goal.y;
+        unit.stamina -= cost;
+        unit.moved = true;
+        unit.exhausted = true;
+        unit.attacked = !trapped && matches!(action, AiAction::Attack { .. } | AiAction::Capture { .. });
         let dive = game_data.unit_stats(unit.unit_type).dive_stamina;
-        if dive > 0 {
-            let submerge = unit.stamina > dive * 4;
-            if unit.submerged != submerge {
-                unit.submerged = submerge;
-            }
+        if dive > 0 { unit.submerged = unit.stamina > dive * 4; }
+    }
+    if !trapped {
+        match action {
+            AiAction::Attack { target, .. } => { attack_events.write(AttackEvent { attacker: entity, defender: target }); }
+            AiAction::Capture { tile, .. } => { capture_events.write(CaptureEvent { unit: entity, tile }); }
+            _ => {}
         }
     }
+    true
 }

@@ -126,7 +126,10 @@ pub fn draw_production_menu(
                 // The highlighted unit marches in place, at the board's selected-unit pace
                 let tick = (time.elapsed_secs() * 8.0) as u32;
                 // Long rosters scroll, keeping the highlighted row in view
-                egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 210.0).min(5.5 * 58.0)).auto_shrink([false, true]).show(ui, |ui| {
+                let notices = usize::from(shortfall.is_some()) + usize::from(co_cost < 1.0);
+                let list_height = (ctx.content_rect().height() - 180.0 - notices as f32 * 28.0).clamp(0.0, 5.5 * 58.0);
+                egui::ScrollArea::vertical().max_height(list_height).min_scrolled_height(0.0)
+                    .auto_shrink([false, true]).show(ui, |ui| {
                     for (i, (unit_type, cost)) in roster.iter().enumerate() {
                         let affordable = available >= *cost;
                         let sprite = unit_textures.get(faction, *unit_type)

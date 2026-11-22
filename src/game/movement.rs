@@ -567,6 +567,19 @@ pub fn calculate_movement_range_with_costs(
     unit_class: UnitClass,
     game_data: &GameData,
 ) -> (HashSet<(i32, i32)>, HashMap<(i32, i32), u32>) {
+    calculate_movement_range_with_rules(start, movement, map, units, unit_class, false, game_data)
+}
+
+/// Shared movement budget for AI planning and ordinary terrain-cost searches.
+pub fn calculate_movement_range_with_rules(
+    start: &GridPosition,
+    movement: u32,
+    map: &GameMap,
+    units: &HashMap<(i32, i32), Entity>,
+    unit_class: UnitClass,
+    flat_cost: bool,
+    game_data: &GameData,
+) -> (HashSet<(i32, i32)>, HashMap<(i32, i32), u32>) {
     let mut reachable = HashSet::new();
     let mut visited = HashMap::new();
     let mut queue = VecDeque::new();
@@ -587,7 +600,7 @@ pub fn calculate_movement_range_with_costs(
 
             if let Some(terrain) = map.get(nx, ny) {
                 // Use GameData for movement cost based on unit class
-                let move_cost = game_data.movement_cost(terrain, unit_class);
+                let move_cost = game_data.step_cost(terrain, unit_class, flat_cost);
                 let new_cost = cost + move_cost;
 
                 // Can't move through units (but can stop on friendly same-type for joining)
@@ -703,7 +716,7 @@ fn planned_route(path: &MovementPath, fallback: Option<Vec<IVec2>>, start: IVec2
 
 /// Advance Wars trap: a route into an enemy hidden in fog stops on the last
 /// free tile before it, and the unit's turn ends. Returns whether it sprang.
-fn spring_trap(route: &mut Vec<IVec2>, hidden_enemies: &HashSet<(i32, i32)>, friends: &HashSet<(i32, i32)>) -> bool {
+pub(super) fn spring_trap(route: &mut Vec<IVec2>, hidden_enemies: &HashSet<(i32, i32)>, friends: &HashSet<(i32, i32)>) -> bool {
     let Some(hit) = route.iter().position(|p| hidden_enemies.contains(&(p.x, p.y))) else { return false };
     route.truncate(hit.max(1));
     while route.len() > 1 && route.last().is_some_and(|p| friends.contains(&(p.x, p.y))) {
