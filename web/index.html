@@ -37,7 +37,9 @@
             position: fixed;
             top: env(safe-area-inset-top, 0px);
             right: env(safe-area-inset-right, 0px);
-            bottom: 0;
+            /* Follow Safari's visible height as its toolbars open/close. */
+            height: calc(100% - env(safe-area-inset-top, 0px));
+            height: calc(100dvh - env(safe-area-inset-top, 0px));
             left: env(safe-area-inset-left, 0px);
         }
 

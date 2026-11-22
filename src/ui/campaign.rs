@@ -130,7 +130,7 @@ pub fn draw_campaign(
         let content = screen.shrink2(egui::vec2((screen.width() - 1180.0).max(48.0) / 2.0, 20.0));
         let compact = content.height() < 640.0;
         let header_h = if compact { 50.0 } else { 92.0 };
-        let footer_h = if theme::compact(ctx) { 160.0 } else { 104.0 };
+        let footer_h = if theme::compact(ctx) { 100.0 } else { 104.0 };
         let header = egui::Rect::from_min_size(content.min, egui::vec2(content.width(), header_h));
         let footer = egui::Rect::from_min_max(egui::pos2(content.left(), content.bottom() - footer_h), content.max);
         let columns = egui::Rect::from_min_max(egui::pos2(content.left(), header.bottom()), egui::pos2(content.right(), footer.top() - 12.0));
@@ -152,28 +152,26 @@ pub fn draw_campaign(
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 column_card(ui, list_w, col_h, "Missions", true, |ui| {
-                    egui::ScrollArea::vertical().id_salt("campaign_missions").auto_shrink([false, false]).show(ui, |ui| {
-                        for (i, row) in missions.iter().enumerate() {
-                            let open = progress.unlocked(campaign, i);
-                            let best = progress.best(&row.key);
-                            let label = if open { format!("{}. {}", i + 1, row.name) } else { format!("{}. ???", i + 1) };
-                            let detail = match (best, open) {
-                                (Some(1), _) => "Cleared in 1 day".to_string(),
-                                (Some(days), _) => format!("Cleared in {days} days"),
-                                (None, true) => "Not yet cleared".to_string(),
-                                (None, false) => "Locked".to_string(),
-                            };
-                            let icon = if best.is_some() { Icon::Star } else if open { Icon::Swords } else { Icon::Door };
-                            let response = theme::menu_item_icon(ui, Some(icon), &label, Some(&detail), i == selected, true,
-                                if open { Tone::Normal } else { Tone::Muted });
-                            if i == selected && scroll_selection {
-                                response.scroll_to_me(None);
-                            }
-                            if theme::pointer_selects(ui, &response) || response.clicked() {
-                                pick = Some(i);
-                            }
+                    for (i, row) in missions.iter().enumerate() {
+                        let open = progress.unlocked(campaign, i);
+                        let best = progress.best(&row.key);
+                        let label = if open { format!("{}. {}", i + 1, row.name) } else { format!("{}. ???", i + 1) };
+                        let detail = match (best, open) {
+                            (Some(1), _) => "Cleared in 1 day".to_string(),
+                            (Some(days), _) => format!("Cleared in {days} days"),
+                            (None, true) => "Not yet cleared".to_string(),
+                            (None, false) => "Locked".to_string(),
+                        };
+                        let icon = if best.is_some() { Icon::Star } else if open { Icon::Swords } else { Icon::Door };
+                        let response = theme::menu_item_icon(ui, Some(icon), &label, Some(&detail), i == selected, true,
+                            if open { Tone::Normal } else { Tone::Muted });
+                        if i == selected && scroll_selection {
+                            response.scroll_to_me(None);
                         }
-                    });
+                        if theme::pointer_selects(ui, &response) || response.clicked() {
+                            pick = Some(i);
+                        }
+                    }
                 });
                 column_card(ui, detail_w, col_h, &format!("Mission {}", selected + 1), false, |ui| {
                     if !unlocked {
@@ -198,18 +196,35 @@ pub fn draw_campaign(
                     });
                     ui.add_space(6.0);
                     if let Some(map) = &maps[selected] {
-                        let height = (ui.available_height() - if compact { 70.0 } else { 110.0 }).clamp(70.0, 230.0);
+                        let height = (col_h - if compact { 140.0 } else { 180.0 }).clamp(70.0, 230.0);
                         minimap(ui, &game_data, map, egui::vec2(ui.available_width(), height));
                     }
                     ui.add_space(6.0);
-                    egui::ScrollArea::vertical().id_salt("campaign_summary").auto_shrink([false, false]).show(ui, |ui| {
-                        ui.label(theme::body(&mission.summary, 16.0).color(theme::INK));
-                    });
+                    ui.label(theme::body(&mission.summary, 16.0).color(theme::INK));
                 });
             });
         });
 
         ui.scope_builder(egui::UiBuilder::new().max_rect(footer), |ui| {
+            if theme::compact(ctx) {
+                theme::card().show(ui, |ui| {
+                    ui.set_width(footer.width() - 28.0);
+                    ui.horizontal(|ui| {
+                        if theme::key_hint_button(ui, "Esc", "Back", false) {
+                            back = true;
+                        }
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            let label = if !unlocked { "Locked" } else if !sprites_ready { "Loading art…" } else { "Begin Mission" };
+                            if theme::primary_button(ui, label, ready, true).clicked() {
+                                start = true;
+                            }
+                            let name = if unlocked { mission.name.as_str() } else { "Locked mission" };
+                            ui.add(egui::Label::new(theme::body(name, 18.0)).truncate());
+                        });
+                    });
+                });
+                return;
+            }
             theme::card().show(ui, |ui| {
                 ui.set_width(footer.width() - 28.0);
                 ui.horizontal(|ui| {

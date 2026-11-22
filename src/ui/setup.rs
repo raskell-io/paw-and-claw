@@ -279,7 +279,7 @@ pub fn draw_battle_setup(
         let compact = content.height() < 640.0;
         let single_column = screen.width() < theme::screen_pixels(ctx, 760.0);
         let header_h = if single_column { 76.0 } else if compact { 50.0 } else { 92.0 };
-        let footer_h = if theme::compact(ctx) { 160.0 } else { 104.0 };
+        let footer_h = if theme::compact(ctx) { 100.0 } else { 104.0 };
         let header = egui::Rect::from_min_size(content.min, egui::vec2(content.width(), header_h));
         let footer = egui::Rect::from_min_max(egui::pos2(content.left(), content.bottom() - footer_h), content.max);
         let columns = egui::Rect::from_min_max(egui::pos2(content.left(), header.bottom()), egui::pos2(content.right(), footer.top() - 12.0));
@@ -317,71 +317,67 @@ pub fn draw_battle_setup(
                 ui.spacing_mut().item_spacing.x = gap;
                 if !single_column || *column == Column::Armies {
                 column_card(ui, col_w, col_h, "Armies", *column == Column::Armies, |ui| {
-                    egui::ScrollArea::vertical().id_salt("setup_armies").auto_shrink([false, false]).show(ui, |ui| {
-                        for (row_index, row) in army_rows.iter().enumerate() {
-                            let focused = *column == Column::Armies && row_index == army_row;
-                            let response = match *row {
-                                ArmyRow::Army(i) => {
-                                    let team = setup.teams.then_some((i % 2) as u8);
-                                    army_card(ui, &game_data, &portraits, &setup.armies, i, team, i == setup.selected_army, focused)
-                                }
-                                ArmyRow::Count => theme::menu_item_icon(ui, Some(Icon::Banner), &format!("Armies: {count}"),
-                                    Some(&format!("This map holds up to {max_armies}")), focused, true, Tone::Normal),
-                                ArmyRow::DayLimit => theme::menu_item_icon(ui, Some(Icon::Hourglass),
-                                    &match setup.day_limit { Some(d) => format!("Day limit: {d}"), None => "Day limit: off".to_string() },
-                                    Some(if setup.day_limit.is_some() { "Most properties wins when time runs out" } else { "Play until an army falls" }),
-                                    focused, true, Tone::Normal),
-                                ArmyRow::Teams => theme::menu_item_icon(ui, Some(Icon::Swords),
-                                    if setup.teams { "Teams: 2 vs 2" } else { "Teams: free for all" },
-                                    Some(if setup.teams { "Armies 1 & 3 against 2 & 4" } else { "Every army for itself" }),
-                                    focused, true, Tone::Normal),
-                            };
-                            if focused && scroll_selection {
-                                response.scroll_to_me(None);
+                    for (row_index, row) in army_rows.iter().enumerate() {
+                        let focused = *column == Column::Armies && row_index == army_row;
+                        let response = match *row {
+                            ArmyRow::Army(i) => {
+                                let team = setup.teams.then_some((i % 2) as u8);
+                                army_card(ui, &game_data, &portraits, &setup.armies, i, team, i == setup.selected_army, focused)
                             }
-                            if response.clicked() {
-                                *column = Column::Armies;
-                                army_row = row_index;
-                                // A tap on an army selects it; tapping it again changes who plays it
-                                match *row {
-                                    ArmyRow::Army(i) if i != setup.selected_army => setup.selected_army = i,
-                                    other => army_action = Some(other),
-                                }
+                            ArmyRow::Count => theme::menu_item_icon(ui, Some(Icon::Banner), &format!("Armies: {count}"),
+                                Some(&format!("This map holds up to {max_armies}")), focused, true, Tone::Normal),
+                            ArmyRow::DayLimit => theme::menu_item_icon(ui, Some(Icon::Hourglass),
+                                &match setup.day_limit { Some(d) => format!("Day limit: {d}"), None => "Day limit: off".to_string() },
+                                Some(if setup.day_limit.is_some() { "Most properties wins when time runs out" } else { "Play until an army falls" }),
+                                focused, true, Tone::Normal),
+                            ArmyRow::Teams => theme::menu_item_icon(ui, Some(Icon::Swords),
+                                if setup.teams { "Teams: 2 vs 2" } else { "Teams: free for all" },
+                                Some(if setup.teams { "Armies 1 & 3 against 2 & 4" } else { "Every army for itself" }),
+                                focused, true, Tone::Normal),
+                        };
+                        if focused && scroll_selection {
+                            response.scroll_to_me(None);
+                        }
+                        if response.clicked() {
+                            *column = Column::Armies;
+                            army_row = row_index;
+                            // A tap on an army selects it; tapping it again changes who plays it
+                            match *row {
+                                ArmyRow::Army(i) if i != setup.selected_army => setup.selected_army = i,
+                                other => army_action = Some(other),
                             }
                         }
-                    });
+                    }
                 });
                 }
                 if !single_column || *column == Column::Commander {
                 column_card(ui, col_w, col_h, &format!("Army {} commander", selected + 1), *column == Column::Commander, |ui| {
-                    egui::ScrollArea::vertical().id_salt("setup_commanders").auto_shrink([false, false]).show(ui, |ui| {
-                        for row in &commander_rows {
-                            let is_current = *row == current_commander_row;
-                            let response = match *row {
-                                CommanderRow::Random(faction) => {
-                                    ui.add_space(4.0);
-                                    let taken = setup.armies[..count].iter().position(|a| a.faction == faction).filter(|&i| i != selected);
-                                    let detail = match taken {
-                                        Some(i) => format!("Random commander · swaps with army {}", i + 1),
-                                        None => "Random commander".to_string(),
-                                    };
-                                    faction_heading(ui, &game_data, faction, &detail, is_current)
-                                }
-                                CommanderRow::Pick(co_id) => {
-                                    let co = game_data.commander(co_id);
-                                    commander_row(ui, &game_data, co, theme::faction_color(&game_data, co.faction),
-                                        is_current, portraits.get(co_id))
-                                }
-                            };
-                            if is_current && *column == Column::Commander && scroll_selection {
-                                response.scroll_to_me(None);
+                    for row in &commander_rows {
+                        let is_current = *row == current_commander_row;
+                        let response = match *row {
+                            CommanderRow::Random(faction) => {
+                                ui.add_space(4.0);
+                                let taken = setup.armies[..count].iter().position(|a| a.faction == faction).filter(|&i| i != selected);
+                                let detail = match taken {
+                                    Some(i) => format!("Random commander · swaps with army {}", i + 1),
+                                    None => "Random commander".to_string(),
+                                };
+                                faction_heading(ui, &game_data, faction, &detail, is_current)
                             }
-                            if response.clicked() {
-                                pick = Some(*row);
-                                *column = Column::Commander;
+                            CommanderRow::Pick(co_id) => {
+                                let co = game_data.commander(co_id);
+                                commander_row(ui, &game_data, co, theme::faction_color(&game_data, co.faction),
+                                    is_current, portraits.get(co_id))
                             }
+                        };
+                        if is_current && *column == Column::Commander && scroll_selection {
+                            response.scroll_to_me(None);
                         }
-                    });
+                        if response.clicked() {
+                            pick = Some(*row);
+                            *column = Column::Commander;
+                        }
+                    }
                 });
                 }
                 if !single_column || *column == Column::Map {
@@ -401,33 +397,49 @@ pub fn draw_battle_setup(
                         ui.label(note);
                     }
                     ui.add_space(6.0);
-                    egui::ScrollArea::vertical().id_salt("setup_maps").auto_shrink([false, false]).show(ui, |ui| {
-                        for (id, map, problem) in maps.iter() {
-                            let armies = map.army_count();
-                            let mut detail = format!("{} × {}", map.width, map.height);
-                            if armies > 2 {
-                                detail.push_str(&format!(" · up to {armies} armies"));
-                            }
-                            if matches!(id, MapId::Custom(_)) {
-                                detail.push_str(if problem.is_some() { " · can't be played yet" } else { " · your map" });
-                            }
-                            let response = theme::menu_item(ui, &map.name, Some(&detail), setup.selected_map == *id, true,
-                                if problem.is_some() { Tone::Muted } else { Tone::Normal });
-                            if setup.selected_map == *id && *column == Column::Map && scroll_selection {
-                                response.scroll_to_me(None);
-                            }
-                            if response.clicked() {
-                                pick_map = Some(*id);
-                                *column = Column::Map;
-                            }
+                    for (id, map, problem) in maps.iter() {
+                        let armies = map.army_count();
+                        let mut detail = format!("{} × {}", map.width, map.height);
+                        if armies > 2 {
+                            detail.push_str(&format!(" · up to {armies} armies"));
                         }
-                    });
+                        if matches!(id, MapId::Custom(_)) {
+                            detail.push_str(if problem.is_some() { " · can't be played yet" } else { " · your map" });
+                        }
+                        let response = theme::menu_item(ui, &map.name, Some(&detail), setup.selected_map == *id, true,
+                            if problem.is_some() { Tone::Muted } else { Tone::Normal });
+                        if setup.selected_map == *id && *column == Column::Map && scroll_selection {
+                            response.scroll_to_me(None);
+                        }
+                        if response.clicked() {
+                            pick_map = Some(*id);
+                            *column = Column::Map;
+                        }
+                    }
                 });
                 }
             });
         });
 
         ui.scope_builder(egui::UiBuilder::new().max_rect(footer), |ui| {
+            if theme::compact(ctx) {
+                theme::card().show(ui, |ui| {
+                    ui.set_width(footer.width() - 28.0);
+                    ui.horizontal(|ui| {
+                        if theme::key_hint_button(ui, "Esc", "Back", false) {
+                            back_to_title = true;
+                        }
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            let label = if !sprites_ready { "Loading art…" } else if map_ok { "Begin Battle" } else { "Map not ready" };
+                            if theme::primary_button(ui, label, sprites_ready && map_ok, true).clicked() {
+                                start = true;
+                            }
+                            ui.add(egui::Label::new(theme::body(format!("{count} armies · {}", maps[map_index].1.name), 18.0)).truncate());
+                        });
+                    });
+                });
+                return;
+            }
             // Matchup banner and start button
             theme::card().show(ui, |ui| {
                 ui.set_width(footer.width() - 28.0);
@@ -599,11 +611,16 @@ pub fn column_card(ui: &mut egui::Ui, width: f32, height: f32, title: &str, focu
     frame.show(ui, |ui| {
         // Fixed size whatever the content: long text wraps and lists scroll
         ui.set_width(width - 32.0);
-        ui.set_height(height - 32.0);
+        ui.set_height((height - 32.0).max(0.0));
         ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
         ui.vertical(|ui| {
             theme::heading_icon(ui, icon, title);
-            add(ui);
+            // Scroll the whole body, including previews and descriptions.
+            // A list-only scroller can push the card past its footer when
+            // those fixed elements already fill a short phone viewport.
+            egui::ScrollArea::vertical().id_salt(("column_body", title))
+                .max_height(ui.available_height().max(0.0)).min_scrolled_height(0.0)
+                .auto_shrink([false, false]).show(ui, add);
         });
     });
 }
