@@ -25,15 +25,18 @@
 
 ## Next Work
 
-- Play all six campaign missions through normal victories and defeats to assess
-  difficulty, AI behavior and starting funds. Scripted screen transitions are a
-  smoke check, not evidence of balance.
+- Prioritize Skirmish polish and phone playtesting before further Campaign work
+  (2026-11-22). Combat must reveal its outcome in the battle animation before
+  updating the tiled board; preserve the existing damage formula and luck rules.
 - Generate and review the Militia walk and attack pilot before expanding to
   other units. Playback, frame import and palette conversion are implemented;
   authored clips have not yet been generated. See `assets/sprites/README.md`.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
+- After Skirmish is polished, play all six campaign missions through normal
+  victories and defeats to assess difficulty, AI behavior and starting funds.
+  Scripted screen transitions are a smoke check, not evidence of balance.
 
 ---
 

@@ -18,6 +18,7 @@ fn a_finished_battle_cannot_win_again_during_setup_or_in_the_next_mission() {
             .init_resource::<Dialogue>()
             .init_resource::<GridCursor>()
             .init_resource::<MovementHighlights>()
+            .init_resource::<BattleScene>()
             .add_message::<UnitDefeated>()
             .add_plugins(TurnPlugin)
             .insert_resource(BattleConfig::new(Faction::Western, Faction::Nether));

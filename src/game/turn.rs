@@ -16,8 +16,8 @@ impl Plugin for TurnPlugin {
             .add_message::<TurnStartEvent>()
             .add_message::<EndTurnRequest>()
             .add_systems(Update, (
-                check_victory_condition,
-                pass_turn,
+                check_victory_condition.after(super::CombatSet),
+                pass_turn.after(super::CombatSet).after(check_victory_condition),
                 (generate_income, resupply_units).chain(),
                 (start_turn_banner, tick_turn_banner).chain(),
             ));
@@ -185,9 +185,10 @@ pub fn pass_turn(
     game_result: Res<GameResult>,
     mut units: Query<(&mut Unit, &FactionMember)>,
     mut turn_start: MessageWriter<TurnStartEvent>,
+    scene: Res<super::BattleScene>,
 ) {
     // Several requests in one frame still end only one turn
-    if requests.read().count() == 0 || game_result.game_over {
+    if requests.read().count() == 0 || game_result.game_over || scene.busy() {
         return;
     }
     for (mut unit, faction) in units.iter_mut() {
@@ -362,7 +363,7 @@ pub enum TurnPhase {
 impl TurnState {
 }
 
-fn check_victory_condition(
+pub(super) fn check_victory_condition(
     turn_state: Res<TurnState>,
     mut commands: Commands,
     units: Query<(Entity, &Unit, &FactionMember, &GridPosition)>,
@@ -424,7 +425,7 @@ fn check_victory_condition(
         }
         for (entity, _, member, pos) in units.iter() {
             if member.faction == faction {
-                defeated_units.write(super::UnitDefeated { position: *pos });
+                defeated_units.write(super::UnitDefeated { position: *pos, silent: false });
                 commands.entity(entity).despawn();
             }
         }
@@ -571,7 +572,7 @@ fn resupply_units(
                 unit.stamina = unit.stamina.saturating_sub(daily);
                 if unit.stamina == 0 {
                     info!("{} ran out of stamina and was lost", game_data.unit_name(unit.unit_type));
-                    defeated.write(super::UnitDefeated { position: *pos });
+                    defeated.write(super::UnitDefeated { position: *pos, silent: false });
                     commands.entity(entity).despawn();
                 }
             }
@@ -704,6 +705,7 @@ mod tests {
             .insert_resource(TurnState { current_faction: Faction::Western, turn_number: 1, phase: TurnPhase::Select })
             .init_resource::<MovementHighlights>()
             .init_resource::<GameResult>()
+            .init_resource::<super::super::BattleScene>()
             .add_systems(Update, pass_turn);
         let mut unit = Unit::new(UnitType::Scout, &data);
         unit.moved = true;

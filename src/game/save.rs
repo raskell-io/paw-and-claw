@@ -43,7 +43,9 @@ impl Plugin for SavePlugin {
                 handle_load_game,
                 apply_pending_load.run_if(in_state(GameState::Battle)),
                 restore_captures,
-                (autosave, handle_save_game).chain().run_if(in_state(GameState::Battle)),
+                (autosave, handle_save_game).chain()
+                    .after(super::CombatSet).after(super::check_victory_condition)
+                    .run_if(in_state(GameState::Battle)),
                 poll_import,
                 tick_notice,
             ));

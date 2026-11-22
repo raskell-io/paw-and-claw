@@ -3,7 +3,15 @@ use rand::Rng;
 
 use super::{GridPosition, Unit, FactionMember, Terrain, Tile, GameMap, Commanders, CoBonuses, Weather, UnitType, CargoUnit, spawn_unit_with_state, SpriteAssets, GameData, UnitClass};
 
+#[cfg(test)]
+#[path = "combat/reveal_tests.rs"]
+mod reveal_tests;
+
 pub struct CombatPlugin;
+
+/// Resolve, animate, then publish combat before saving or checking victory.
+#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+pub struct CombatSet;
 
 impl Plugin for CombatPlugin {
     fn build(&self, app: &mut App) {
@@ -13,13 +21,14 @@ impl Plugin for CombatPlugin {
             .add_message::<ResupplyEvent>()
             .add_message::<LoadEvent>()
             .add_message::<UnloadEvent>()
-            .add_systems(Update, (process_attacks, process_captures, process_joins, process_resupply, process_load, process_unload))
+            .add_systems(Update, (process_attacks, super::tick_battle_scene, apply_combat_outcome).chain().in_set(CombatSet))
+            .add_systems(Update, (process_captures, process_joins, process_resupply, process_load, process_unload))
             .add_systems(Update, abandon_interrupted_captures);
     }
 }
 
 /// Event fired when a unit attacks another
-#[derive(Message)]
+#[derive(Message, Clone, Copy)]
 pub struct AttackEvent {
     pub attacker: Entity,
     pub defender: Entity,
@@ -206,23 +215,27 @@ pub fn power_charge(hp_lost: i32, unit_type: UnitType, game_data: &GameData) -> 
 
 fn process_attacks(
     mut events: MessageReader<AttackEvent>,
-    mut commands: Commands,
-    mut units: Query<(&mut Unit, &GridPosition, &FactionMember)>,
+    units: Query<(&Unit, &GridPosition, &FactionMember)>,
     map: Res<GameMap>,
-    mut commanders: ResMut<Commanders>,
-    mut funds: ResMut<super::FactionFunds>,
+    commanders: Res<Commanders>,
     weather: Res<Weather>,
     game_data: Res<GameData>,
     battle_config: Res<super::BattleConfig>,
-    mut defeated: MessageWriter<super::UnitDefeated>,
-    mut reports: MessageWriter<super::BattleReport>,
+    mut scene: ResMut<super::BattleScene>,
 ) {
-    for event in events.read() {
-        let Ok([(mut attacker_unit, attacker_pos, attacker_faction),
-               (mut defender_unit, defender_pos, defender_faction)])
-            = units.get_many_mut([event.attacker, event.defender]) else {
+    scene.attacks.extend(events.read().copied());
+    // Keep requests, not precomputed outcomes: a later attack must use the
+    // preceding battle's final HP, ammo and surviving entities.
+    if scene.pending.is_some() {
+        return;
+    }
+    while let Some(event) = scene.attacks.pop_front() {
+        let Ok([(attacker_unit, attacker_pos, attacker_faction),
+               (defender_unit, defender_pos, defender_faction)])
+            = units.get_many([event.attacker, event.defender]) else {
             continue;
         };
+        let (mut attacker_unit, mut defender_unit) = (attacker_unit.clone(), defender_unit.clone());
         let attacker_co = commanders.get_bonuses(attacker_faction.faction, &game_data);
         let defender_co = commanders.get_bonuses(defender_faction.faction, &game_data);
         let attacker_range = attacker_co.range(attacker_unit.unit_type, &game_data);
@@ -248,6 +261,7 @@ fn process_attacks(
             defender: combatant(&defender_unit, defender_faction, defender_terrain),
             strikes: Vec::new(),
         };
+        let mut rewards = Vec::new();
         let ranged = attacker_pos.distance_to(defender_pos) > 1;
         let can_counter = |defender: &Unit, attacker: &Unit| {
             defender.hp > 0 && can_attack(defender, defender_pos, defender_faction, attacker, attacker_pos,
@@ -258,31 +272,75 @@ fn process_attacks(
         let counter_first = defender_co.mods.counter_first && can_counter(&defender_unit, &attacker_unit);
         if counter_first {
             strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
-                &mut commanders, &mut funds, &weather, &game_data);
+                &mut rewards, &weather, &game_data);
             report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged });
         }
         if attacker_unit.hp > 0 {
             strike(&mut attacker_unit, attacker_side, &mut defender_unit, defender_side, 1.0,
-                &mut commanders, &mut funds, &weather, &game_data);
+                &mut rewards, &weather, &game_data);
             report.strikes.push(super::Strike { by_attacker: true, target_hp_after: defender_unit.hp.max(0), ranged });
             attacker_unit.attacked = true;
             // Counter-attack: the defender survived and can reach the attacker
             // (indirect units never can: they can't fire at adjacent units)
             if !counter_first && can_counter(&defender_unit, &attacker_unit) {
                 strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
-                    &mut commanders, &mut funds, &weather, &game_data);
+                    &mut rewards, &weather, &game_data);
                 report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged });
             }
         }
-        reports.write(report);
+        scene.pending = Some(CombatOutcome {
+            report,
+            units: [(event.attacker, attacker_unit), (event.defender, defender_unit)],
+            rewards,
+        });
+        break;
+    }
+}
 
-        for (unit, pos, entity) in [(&defender_unit, defender_pos, event.defender), (&attacker_unit, attacker_pos, event.attacker)] {
-            if unit.hp <= 0 {
-                info!("{} destroyed!", game_data.unit_name(unit.unit_type));
-                defeated.write(super::UnitDefeated { position: *pos });
-                commands.entity(entity).despawn();
-            }
+/// Rolled once on copies. Nothing on the board reveals these results until
+/// the scene finishes (or the player skips / disables it).
+pub(super) struct CombatOutcome {
+    pub report: super::BattleReport,
+    units: [(Entity, Unit); 2],
+    rewards: Vec<CombatReward>,
+}
+
+struct CombatReward {
+    faction: super::Faction,
+    charge: u32,
+    funds: u32,
+}
+
+fn apply_combat_outcome(
+    mut scene: ResMut<super::BattleScene>,
+    mut units: Query<(&mut Unit, &GridPosition)>,
+    mut commands: Commands,
+    mut commanders: ResMut<Commanders>,
+    mut funds: ResMut<super::FactionFunds>,
+    game_data: Res<GameData>,
+    mut defeated: MessageWriter<super::UnitDefeated>,
+) {
+    if !std::mem::take(&mut scene.finished) {
+        return;
+    }
+    let Some(outcome) = scene.pending.take() else { return };
+    let animated = scene.current.take().is_some();
+    scene.skip = false;
+    for (entity, result) in outcome.units {
+        let Ok((mut unit, pos)) = units.get_mut(entity) else { continue };
+        // Movement/action state may have advanced while walking to the fight.
+        unit.hp = result.hp;
+        unit.ammo = result.ammo;
+        unit.attacked |= result.attacked;
+        if unit.hp <= 0 {
+            info!("{} destroyed!", game_data.unit_name(unit.unit_type));
+            defeated.write(super::UnitDefeated { position: *pos, silent: animated });
+            commands.entity(entity).despawn();
         }
+    }
+    for reward in outcome.rewards {
+        commanders.charge(reward.faction, reward.charge, &game_data);
+        funds.add(reward.faction, reward.funds);
     }
 }
 
@@ -294,8 +352,7 @@ fn strike(
     target: &mut Unit,
     (target_terrain, target_co, target_army): (Terrain, &CoBonuses, super::Faction),
     multiplier: f32,
-    commanders: &mut Commanders,
-    funds: &mut super::FactionFunds,
+    rewards: &mut Vec<CombatReward>,
     weather: &Weather,
     game_data: &GameData,
 ) {
@@ -314,14 +371,14 @@ fn strike(
 
     // The side that was hit charges fully, the shooter half
     let charge = power_charge(lost, target.unit_type, game_data);
-    commanders.charge(target_army, charge, game_data);
-    commanders.charge(shooter_army, charge / 2, game_data);
+    rewards.push(CombatReward { faction: target_army, charge, funds: 0 });
 
     // AW Sasha's War Bonds: funds worth part of the damage dealt
-    if shooter_co.mods.funds_from_damage > 0 {
+    let funds = if shooter_co.mods.funds_from_damage > 0 {
         let value = lost.max(0) as u32 * game_data.unit_stats(target.unit_type).cost / 10;
-        funds.add(shooter_army, value * shooter_co.mods.funds_from_damage as u32 / 100);
-    }
+        value * shooter_co.mods.funds_from_damage as u32 / 100
+    } else { 0 };
+    rewards.push(CombatReward { faction: shooter_army, charge: charge / 2, funds });
 }
 
 fn process_captures(

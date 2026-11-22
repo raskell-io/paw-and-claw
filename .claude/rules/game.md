@@ -146,8 +146,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - A screen opened by a keypress must ignore input on its first frame
 - Modals set `ModalOpen` (via `update_modal_state`) so the board ignores their input
 - Battle scenes (`game/battle_scene.rs` runs them, `ui/battle_scene.rs` draws them): combat
-  resolves at once and sends a `BattleReport`; reports queue and play after the attacker's walk,
-  the board/AI/saving wait while `BattleScene::busy()`. Full/Quick/Off in map menu Options
+  rolls once on copies and reveals HP during the strikes. Live HP/ammo, casualties, power
+  charge and damage earnings apply only when the scene ends or is skipped; Off applies them
+  immediately. Attack requests queue and scenes play after the attacker's walk; the board,
+  AI, turn changes and saving wait while `BattleScene::busy()`. Full/Quick/Off in map menu Options
   (`DisplaySettings`, saved); any button skips. Units use their 64x64 battle sprites
 - Saves: open `saves::SaveMenu` (never write save files from UI code); anything new that a battle
   needs to resume belongs in `SaveGame` (bump `SaveGame::VERSION` if old saves can't carry it)

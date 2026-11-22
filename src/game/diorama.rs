@@ -147,7 +147,7 @@ fn skirmish(
         if let Ok((_, mut unit, faction, mut pos, mut _t)) = units.get_mut(target) {
             unit.hp -= 25 + (diorama.turn as i32 * 7) % 20;
             if unit.hp <= 10 {
-                defeats.write(UnitDefeated { position: *pos });
+                defeats.write(UnitDefeated { position: *pos, silent: false });
                 unit.hp = game_data.unit_stats(unit.unit_type).max_hp;
                 let back = if faction.faction == ARMIES[0] { 0 } else { 1 };
                 let free = diorama.starts[back].iter().copied()

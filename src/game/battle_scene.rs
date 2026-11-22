@@ -1,7 +1,6 @@
 //! Advance Wars battle scenes: each attack is replayed as a short side-view
-//! clash after it resolves. Combat (`combat::process_attacks`) does the maths
-//! at once and sends a `BattleReport`: both units, the ground they stand on,
-//! their starting HP and every strike in order. The reports queue here and
+//! clash. Combat (`combat::process_attacks`) rolls damage once on copies,
+//! keeping the outcome private until the scene ends. Requests queue here and
 //! play one at a time; while one plays the board and the AI wait. The UI
 //! draws the scene from `BattleScene::current` (`ui/battle_scene.rs`).
 //!
@@ -17,10 +16,8 @@ pub struct BattleScenePlugin;
 
 impl Plugin for BattleScenePlugin {
     fn build(&self, app: &mut App) {
-        app.add_message::<BattleReport>()
-            .init_resource::<BattleScene>()
+        app.init_resource::<BattleScene>()
             .init_resource::<DisplaySettings>()
-            .add_systems(Update, (queue_reports, tick_battle_scene).chain())
             .add_systems(Update, save_display_settings);
     }
 }
@@ -45,7 +42,7 @@ pub struct Strike {
 }
 
 /// A resolved attack, for the battle scene to replay
-#[derive(Message, Clone, Debug)]
+#[derive(Clone, Debug)]
 pub struct BattleReport {
     pub attacker: Combatant,
     pub defender: Combatant,
@@ -169,7 +166,9 @@ impl BattleReport {
 /// Battles waiting to be shown, and the one on screen
 #[derive(Resource, Default)]
 pub struct BattleScene {
-    queue: VecDeque<BattleReport>,
+    pub(super) attacks: VecDeque<super::AttackEvent>,
+    pub(super) pending: Option<super::combat::CombatOutcome>,
+    pub(super) finished: bool,
     /// The scene playing and its time in seconds (at Full speed)
     pub current: Option<(BattleReport, f32)>,
     /// Ask to end the current scene (any button)
@@ -179,20 +178,7 @@ pub struct BattleScene {
 impl BattleScene {
     /// A battle is on screen or about to be: the board and the AI wait
     pub fn busy(&self) -> bool {
-        self.current.is_some() || !self.queue.is_empty()
-    }
-}
-
-fn queue_reports(
-    mut reports: MessageReader<BattleReport>,
-    mut scene: ResMut<BattleScene>,
-    settings: Res<DisplaySettings>,
-) {
-    for report in reports.read() {
-        debug!("Battle report queued ({} strikes, scenes {:?})", report.strikes.len(), settings.battle);
-        if settings.battle != BattleAnimation::Off {
-            scene.queue.push_back(report.clone());
-        }
+        self.pending.is_some() || !self.attacks.is_empty() || self.current.is_some()
     }
 }
 
@@ -207,7 +193,7 @@ pub fn strike_sound(game_data: &super::GameData, unit_type: UnitType) -> &'stati
     }
 }
 
-fn tick_battle_scene(
+pub(super) fn tick_battle_scene(
     time: Res<Time>,
     mut scene: ResMut<BattleScene>,
     settings: Res<DisplaySettings>,
@@ -215,9 +201,12 @@ fn tick_battle_scene(
     game_data: Res<super::GameData>,
     mut play: MessageWriter<PlaySfx>,
 ) {
+    let Some(pending) = scene.pending.as_ref() else { return };
     if settings.battle == BattleAnimation::Off {
-        scene.queue.clear();
-        scene.current = None;
+        if scene.current.is_none() {
+            play.write(PlaySfx(strike_sound(&game_data, pending.report.attacker.unit_type)));
+        }
+        scene.finished = true;
         return;
     }
     // A scene starts once the attacker has walked to its spot
@@ -225,7 +214,7 @@ fn tick_battle_scene(
         if !walking.is_empty() {
             return;
         }
-        let Some(report) = scene.queue.pop_front() else { return };
+        let report = pending.report.clone();
         debug!("Battle scene: {:?} attacks {:?}", report.attacker.unit_type, report.defender.unit_type);
         scene.current = Some((report, 0.0));
         scene.skip = false;
@@ -249,7 +238,7 @@ fn tick_battle_scene(
         }
     }
     if skip || now >= report.duration() {
-        scene.current = None;
+        scene.finished = true;
     }
 }
 

@@ -22,8 +22,8 @@ pub struct SelectUnitRequest(pub Entity);
 #[derive(Resource, Default)]
 pub struct ModalOpen(pub bool);
 
-fn board_input_allowed(modal: Res<ModalOpen>) -> bool {
-    !modal.0
+fn board_input_allowed(modal: Res<ModalOpen>, scene: Res<super::BattleScene>) -> bool {
+    !modal.0 && !scene.busy()
 }
 
 /// Bundled read-only game state for systems with many parameters
@@ -282,7 +282,7 @@ impl Plugin for MovementPlugin {
                 handle_camera_angle_toggle,
             ).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
             // Input handling - registered separately due to parameter count limits
-            .add_systems(Update, handle_keyboard_input.run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
+            .add_systems(Update, handle_keyboard_input.before(super::CombatSet).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
             .add_systems(Update, handle_keyboard_path_drawing.run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
             .add_systems(Update, keep_cursor_in_view
                 .after(handle_keyboard_input)
@@ -293,7 +293,7 @@ impl Plugin for MovementPlugin {
                 handle_click_input,
                 handle_path_drawing,
                 update_cursor_from_mouse,
-            ).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
+            ).before(super::CombatSet).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
             .add_systems(Update, (
                 spawn_movement_highlight_meshes,
                 spawn_path_indicator_meshes,

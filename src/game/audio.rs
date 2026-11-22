@@ -9,7 +9,7 @@ use bevy::audio::Volume;
 use bevy::prelude::*;
 
 use super::{
-    AttackEvent, EffectKind, EndTurnRequest, GameData, GridCursor, JoinEvent, LoadEvent, MovementHighlights,
+    EffectKind, EndTurnRequest, GameData, GridCursor, JoinEvent, LoadEvent, MovementHighlights,
     PlayEffect, PowerActivatedEvent, TurnBanner, Unit, UnitAnimation, UnitClass, UnitDefeated, UnloadEvent,
     MATCH_INTRO_SECS,
 };
@@ -206,29 +206,14 @@ fn unit_sounds(
 /// Strikes (siege engines boom, other ranged units shoot, the rest hit),
 /// units falling, and power effects in step with their animations
 fn combat_sounds(
-    mut attacks: MessageReader<AttackEvent>,
-    mut reports: MessageReader<super::BattleReport>,
-    display: Res<super::DisplaySettings>,
     mut defeated: MessageReader<UnitDefeated>,
     mut effects: MessageReader<PlayEffect>,
     mut powers: MessageReader<PowerActivatedEvent>,
-    units: Query<&Unit>,
-    game_data: Res<GameData>,
     mut queue: ResMut<DelayedSounds>,
     mut play: MessageWriter<PlaySfx>,
 ) {
-    // With battle scenes on, the scene plays the strikes and losses in step
-    // with its animation instead
-    let scenes = display.battle != super::BattleAnimation::Off;
-    let in_battle = reports.read().count() > 0;
-    for attack in attacks.read() {
-        let Ok(unit) = units.get(attack.attacker) else { continue };
-        if !scenes {
-            play.write(PlaySfx(super::strike_sound(&game_data, unit.unit_type)));
-        }
-    }
-    for _ in defeated.read() {
-        if !(scenes && in_battle) {
+    for loss in defeated.read() {
+        if !loss.silent {
             queue.0.push((0.15, "defeat"));
         }
     }

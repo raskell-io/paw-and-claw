@@ -31,7 +31,7 @@ impl Plugin for AiPlugin {
         app.init_resource::<AiState>()
             .init_resource::<AiTurnPlan>()
             .init_resource::<AiMemory>()
-            .add_systems(Update, ai_turn_system.before(super::pass_turn));
+            .add_systems(Update, ai_turn_system.before(super::CombatSet).before(super::pass_turn));
     }
 }
 

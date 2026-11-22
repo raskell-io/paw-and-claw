@@ -19,6 +19,8 @@ impl Plugin for EffectsPlugin {
 #[derive(Message)]
 pub struct UnitDefeated {
     pub position: GridPosition,
+    /// Its loss was already presented by a battle scene (including a skip).
+    pub silent: bool,
 }
 
 /// The effect sheets in `assets/sprites/effects/` (tools/sprites/effects.py)
