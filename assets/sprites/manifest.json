@@ -104,6 +104,40 @@
         "remove_background": true,
         "style_image": "the commander's own portrait (assets/sprites/portraits/{id}.png), with every Copy from style image box ticked"
       }
+    },
+    "homeworld_features": {
+      "size": [
+        32,
+        32
+      ],
+      "prefix": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale",
+      "suffix": "One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "pixellab": {
+        "model": "Pro Flash",
+        "style_image": "assets/sprites/terrain/features/thicket.png",
+        "copy_from_style": [
+          "Outline",
+          "Detail",
+          "Shading"
+        ],
+        "remove_background": true
+      }
+    },
+    "homeworld_tiles": {
+      "size": [
+        32,
+        32
+      ],
+      "prefix": "Procedural 32px ground tile atlas for Paw and Claw",
+      "suffix": "Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required.",
+      "pixellab": {
+        "model": "Pixen",
+        "transparent_background": false,
+        "direction": "None",
+        "view": "High top-down",
+        "detail": "Low detail",
+        "outline": "Lineless"
+      }
     }
   },
   "factions": {
@@ -1365,5 +1399,1498 @@
       "frames": 8,
       "prompt": "One right-facing sword attack in 8 frames, starting and ending in the reference ready stance. Frames 1-4: raise the short sword and wind up. Frame 5: one decisive forward sword slash at full reach. Frames 6-8: recover to the ready stance. Keep the raccoon, equipment, green team tabard, pixel outline, size, camera and planted feet consistent. Animate in place on transparent background. Keep the whole sword inside the canvas. No opponent, turning, magic, trails, flashes, text or ground shadow."
     }
-  ]
+  ],
+  "homeworlds": {
+    "western": {
+      "name": "Western Woodlands",
+      "description": "Leafy woodland, mossy pebbles and winding dirt trails.",
+      "ground": [
+        168,
+        117,
+        69
+      ],
+      "cover": [
+        74,
+        150,
+        64
+      ],
+      "sky": [
+        156,
+        207,
+        232
+      ],
+      "palettes": {
+        "PLAINS": [
+          [
+            124,
+            200,
+            90
+          ],
+          [
+            110,
+            184,
+            78
+          ],
+          [
+            152,
+            220,
+            110
+          ]
+        ],
+        "SAND": [
+          [
+            236,
+            214,
+            140
+          ],
+          [
+            214,
+            190,
+            116
+          ],
+          [
+            248,
+            232,
+            176
+          ]
+        ],
+        "RIVER": [
+          [
+            84,
+            160,
+            232
+          ],
+          [
+            64,
+            136,
+            212
+          ],
+          [
+            170,
+            214,
+            248
+          ]
+        ],
+        "SEA": [
+          [
+            58,
+            120,
+            214
+          ],
+          [
+            46,
+            100,
+            190
+          ],
+          [
+            140,
+            190,
+            244
+          ]
+        ],
+        "FLAGSTONE": [
+          [
+            200,
+            190,
+            170
+          ],
+          [
+            168,
+            156,
+            136
+          ],
+          [
+            224,
+            216,
+            200
+          ]
+        ],
+        "TRAIL": [
+          [
+            206,
+            168,
+            108
+          ],
+          [
+            178,
+            140,
+            86
+          ],
+          [
+            226,
+            194,
+            138
+          ]
+        ],
+        "PETALS": [
+          [
+            250,
+            248,
+            236
+          ],
+          [
+            252,
+            220,
+            96
+          ],
+          [
+            236,
+            160,
+            196
+          ]
+        ],
+        "PAD": [
+          [
+            46,
+            120,
+            62
+          ],
+          [
+            78,
+            160,
+            74
+          ],
+          [
+            124,
+            196,
+            96
+          ]
+        ],
+        "PLANK": [
+          [
+            150,
+            102,
+            62
+          ],
+          [
+            186,
+            134,
+            84
+          ],
+          [
+            214,
+            170,
+            116
+          ]
+        ]
+      },
+      "trail_edge": [
+        150,
+        132,
+        70
+      ],
+      "clover": [
+        96,
+        170,
+        72
+      ],
+      "rail": [
+        112,
+        72,
+        46
+      ],
+      "features": [],
+      "tiles": []
+    },
+    "northern": {
+      "name": "Northern Pinewoods",
+      "description": "Snow-dusted pine scrub, cold streams and pale granite.",
+      "ground": [
+        142,
+        155,
+        170
+      ],
+      "cover": [
+        58,
+        110,
+        102
+      ],
+      "sky": [
+        171,
+        195,
+        216
+      ],
+      "palettes": {
+        "PLAINS": [
+          [
+            220,
+            233,
+            231
+          ],
+          [
+            193,
+            211,
+            215
+          ],
+          [
+            244,
+            248,
+            241
+          ]
+        ],
+        "SAND": [
+          [
+            205,
+            218,
+            220
+          ],
+          [
+            176,
+            197,
+            205
+          ],
+          [
+            236,
+            242,
+            239
+          ]
+        ],
+        "RIVER": [
+          [
+            95,
+            166,
+            201
+          ],
+          [
+            65,
+            137,
+            179
+          ],
+          [
+            193,
+            229,
+            242
+          ]
+        ],
+        "SEA": [
+          [
+            62,
+            125,
+            175
+          ],
+          [
+            46,
+            100,
+            151
+          ],
+          [
+            157,
+            205,
+            228
+          ]
+        ],
+        "FLAGSTONE": [
+          [
+            200,
+            190,
+            170
+          ],
+          [
+            168,
+            156,
+            136
+          ],
+          [
+            224,
+            216,
+            200
+          ]
+        ],
+        "TRAIL": [
+          [
+            164,
+            162,
+            151
+          ],
+          [
+            139,
+            140,
+            137
+          ],
+          [
+            193,
+            194,
+            181
+          ]
+        ],
+        "PETALS": [
+          [
+            239,
+            245,
+            238
+          ],
+          [
+            169,
+            188,
+            184
+          ],
+          [
+            210,
+            223,
+            220
+          ]
+        ],
+        "PAD": [
+          [
+            45,
+            100,
+            89
+          ],
+          [
+            77,
+            134,
+            107
+          ],
+          [
+            156,
+            184,
+            144
+          ]
+        ],
+        "PLANK": [
+          [
+            150,
+            102,
+            62
+          ],
+          [
+            186,
+            134,
+            84
+          ],
+          [
+            214,
+            170,
+            116
+          ]
+        ]
+      },
+      "trail_edge": [
+        139,
+        140,
+        137
+      ],
+      "clover": [
+        193,
+        211,
+        215
+      ],
+      "rail": [
+        112,
+        72,
+        46
+      ],
+      "features": [
+        {
+          "id": "tall_grass",
+          "subject": "a compact tuft of dry straw-colored winter grasses with a little powder snow on the tips",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact tuft of dry straw-colored winter grasses with a little powder snow on the tips. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "thicket",
+          "subject": "a dense low dwarf-pine shrub with broad tiers of dark blue-green needles and patches of white snow, no tall tree trunk",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low dwarf-pine shrub with broad tiers of dark blue-green needles and patches of white snow, no tall tree trunk. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "brambles",
+          "subject": "a tangled low thorn bush with bare brown twigs, red berries and small snow caps",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A tangled low thorn bush with bare brown twigs, red berries and small snow caps. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "log",
+          "subject": "a fallen pine twig with dark bark and a light cap of snow, lying sideways",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen pine twig with dark bark and a light cap of snow, lying sideways. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "boulder",
+          "subject": "a squat angular pale blue-grey granite pebble with a small cap of white snow",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A squat angular pale blue-grey granite pebble with a small cap of white snow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "hollow",
+          "subject": "a hollow weathered pine stump with a dark round burrow opening and snow on its rim",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A hollow weathered pine stump with a dark round burrow opening and snow on its rim. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        }
+      ],
+      "tiles": [
+        {
+          "id": "grass",
+          "subject": "Northern Pinewoods: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "tall_grass",
+          "subject": "Northern Pinewoods: tall swaying grass tufts",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: tall swaying grass tufts. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "thicket",
+          "subject": "Northern Pinewoods: dark forest floor with moss, leaf litter and roots",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: dark forest floor with moss, leaf litter and roots. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "brambles",
+          "subject": "Northern Pinewoods: tangled undergrowth with dark leaves and thorny stems",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: tangled undergrowth with dark leaves and thorny stems. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "log",
+          "subject": "Northern Pinewoods: packed dirt trail with wood chips",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: packed dirt trail with wood chips. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "boulder",
+          "subject": "Northern Pinewoods: rocky ground with gravel and lichen",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: rocky ground with gravel and lichen. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "hollow",
+          "subject": "Northern Pinewoods: dark earth with exposed roots and loose burrow soil",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: dark earth with exposed roots and loose burrow soil. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "creek",
+          "subject": "Northern Pinewoods: shallow clear stream water with pebbles visible and gentle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: shallow clear stream water with pebbles visible and gentle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "pond",
+          "subject": "Northern Pinewoods: deep blue pond water with subtle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: deep blue pond water with subtle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "lily_pads",
+          "subject": "Northern Pinewoods: deep pond water with floating lily pads and a pink water lily",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: deep pond water with floating lily pads and a pink water lily. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "shore",
+          "subject": "Northern Pinewoods: sandy riverbank with pebbles and wet sand",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: sandy riverbank with pebbles and wet sand. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "base",
+          "subject": "Northern Pinewoods: trampled earth courtyard with flagstones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: trampled earth courtyard with flagstones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "workshop",
+          "subject": "Northern Pinewoods: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "dock",
+          "subject": "Northern Pinewoods: sand with a plank boardwalk",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: sand with a plank boardwalk. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "roost",
+          "subject": "Northern Pinewoods: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "outpost",
+          "subject": "Northern Pinewoods: packed dirt with scattered stones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: packed dirt with scattered stones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "storehouse",
+          "subject": "Northern Pinewoods: wooden plank floor with loose straw",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Northern Pinewoods: wooden plank floor with loose straw. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        }
+      ]
+    },
+    "southern": {
+      "name": "Southern Savanna",
+      "description": "Golden grasses, thorn scrub, red earth and warm riverbanks.",
+      "ground": [
+        180,
+        112,
+        67
+      ],
+      "cover": [
+        116,
+        139,
+        55
+      ],
+      "sky": [
+        218,
+        207,
+        162
+      ],
+      "palettes": {
+        "PLAINS": [
+          [
+            209,
+            188,
+            101
+          ],
+          [
+            186,
+            159,
+            79
+          ],
+          [
+            234,
+            213,
+            127
+          ]
+        ],
+        "SAND": [
+          [
+            231,
+            183,
+            117
+          ],
+          [
+            203,
+            153,
+            93
+          ],
+          [
+            247,
+            211,
+            153
+          ]
+        ],
+        "RIVER": [
+          [
+            97,
+            177,
+            172
+          ],
+          [
+            68,
+            146,
+            144
+          ],
+          [
+            178,
+            223,
+            201
+          ]
+        ],
+        "SEA": [
+          [
+            65,
+            140,
+            153
+          ],
+          [
+            47,
+            112,
+            131
+          ],
+          [
+            149,
+            203,
+            203
+          ]
+        ],
+        "FLAGSTONE": [
+          [
+            200,
+            190,
+            170
+          ],
+          [
+            168,
+            156,
+            136
+          ],
+          [
+            224,
+            216,
+            200
+          ]
+        ],
+        "TRAIL": [
+          [
+            194,
+            128,
+            79
+          ],
+          [
+            163,
+            100,
+            62
+          ],
+          [
+            221,
+            160,
+            105
+          ]
+        ],
+        "PETALS": [
+          [
+            245,
+            221,
+            155
+          ],
+          [
+            231,
+            147,
+            69
+          ],
+          [
+            242,
+            199,
+            116
+          ]
+        ],
+        "PAD": [
+          [
+            46,
+            120,
+            62
+          ],
+          [
+            78,
+            160,
+            74
+          ],
+          [
+            124,
+            196,
+            96
+          ]
+        ],
+        "PLANK": [
+          [
+            150,
+            102,
+            62
+          ],
+          [
+            186,
+            134,
+            84
+          ],
+          [
+            214,
+            170,
+            116
+          ]
+        ]
+      },
+      "trail_edge": [
+        163,
+        100,
+        62
+      ],
+      "clover": [
+        186,
+        159,
+        79
+      ],
+      "rail": [
+        112,
+        72,
+        46
+      ],
+      "features": [
+        {
+          "id": "tall_grass",
+          "subject": "a fan-shaped tuft of tall golden savanna grass with a few rust-colored seed heads",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fan-shaped tuft of tall golden savanna grass with a few rust-colored seed heads. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "thicket",
+          "subject": "a dense low acacia thorn shrub with a flat spreading olive-green crown and short brown branches, no tall tree trunk",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low acacia thorn shrub with a flat spreading olive-green crown and short brown branches, no tall tree trunk. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "brambles",
+          "subject": "a compact tangled dry thorn scrub with hooked brown twigs and tiny olive leaves",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact tangled dry thorn scrub with hooked brown twigs and tiny olive leaves. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "log",
+          "subject": "a sun-bleached fallen dry branch lying sideways, warm tan cracked wood",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A sun-bleached fallen dry branch lying sideways, warm tan cracked wood. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "boulder",
+          "subject": "a broad rounded red sandstone pebble with warm orange layers and one small ochre chip",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A broad rounded red sandstone pebble with warm orange layers and one small ochre chip. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "hollow",
+          "subject": "a compact squat hollow sun-bleached baobab root stump with a dark round burrow entrance, thick pale bark and short stubby roots held close to the trunk. Narrow silhouette with at least three transparent pixels on the left and right, every root tip fully inside the canvas",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact squat hollow sun-bleached baobab root stump with a dark round burrow entrance, thick pale bark and short stubby roots held close to the trunk. Narrow silhouette with at least three transparent pixels on the left and right, every root tip fully inside the canvas. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        }
+      ],
+      "tiles": [
+        {
+          "id": "grass",
+          "subject": "Southern Savanna: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "tall_grass",
+          "subject": "Southern Savanna: tall swaying grass tufts",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: tall swaying grass tufts. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "thicket",
+          "subject": "Southern Savanna: dark forest floor with moss, leaf litter and roots",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: dark forest floor with moss, leaf litter and roots. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "brambles",
+          "subject": "Southern Savanna: tangled undergrowth with dark leaves and thorny stems",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: tangled undergrowth with dark leaves and thorny stems. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "log",
+          "subject": "Southern Savanna: packed dirt trail with wood chips",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: packed dirt trail with wood chips. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "boulder",
+          "subject": "Southern Savanna: rocky ground with gravel and lichen",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: rocky ground with gravel and lichen. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "hollow",
+          "subject": "Southern Savanna: dark earth with exposed roots and loose burrow soil",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: dark earth with exposed roots and loose burrow soil. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "creek",
+          "subject": "Southern Savanna: shallow clear stream water with pebbles visible and gentle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: shallow clear stream water with pebbles visible and gentle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "pond",
+          "subject": "Southern Savanna: deep blue pond water with subtle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: deep blue pond water with subtle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "lily_pads",
+          "subject": "Southern Savanna: deep pond water with floating lily pads and a pink water lily",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: deep pond water with floating lily pads and a pink water lily. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "shore",
+          "subject": "Southern Savanna: sandy riverbank with pebbles and wet sand",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: sandy riverbank with pebbles and wet sand. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "base",
+          "subject": "Southern Savanna: trampled earth courtyard with flagstones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: trampled earth courtyard with flagstones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "workshop",
+          "subject": "Southern Savanna: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "dock",
+          "subject": "Southern Savanna: sand with a plank boardwalk",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: sand with a plank boardwalk. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "roost",
+          "subject": "Southern Savanna: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "outpost",
+          "subject": "Southern Savanna: packed dirt with scattered stones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: packed dirt with scattered stones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "storehouse",
+          "subject": "Southern Savanna: wooden plank floor with loose straw",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Southern Savanna: wooden plank floor with loose straw. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        }
+      ]
+    },
+    "eastern": {
+      "name": "Eastern Groves",
+      "description": "Bamboo, blossom shrubs, jade streams and worn stone paths.",
+      "ground": [
+        153,
+        123,
+        81
+      ],
+      "cover": [
+        53,
+        133,
+        91
+      ],
+      "sky": [
+        168,
+        218,
+        211
+      ],
+      "palettes": {
+        "PLAINS": [
+          [
+            137,
+            193,
+            120
+          ],
+          [
+            110,
+            165,
+            103
+          ],
+          [
+            171,
+            218,
+            149
+          ]
+        ],
+        "SAND": [
+          [
+            218,
+            209,
+            165
+          ],
+          [
+            186,
+            184,
+            143
+          ],
+          [
+            238,
+            228,
+            193
+          ]
+        ],
+        "RIVER": [
+          [
+            89,
+            178,
+            170
+          ],
+          [
+            61,
+            151,
+            148
+          ],
+          [
+            182,
+            225,
+            208
+          ]
+        ],
+        "SEA": [
+          [
+            54,
+            140,
+            155
+          ],
+          [
+            40,
+            114,
+            137
+          ],
+          [
+            143,
+            205,
+            204
+          ]
+        ],
+        "FLAGSTONE": [
+          [
+            186,
+            194,
+            174
+          ],
+          [
+            152,
+            165,
+            151
+          ],
+          [
+            221,
+            226,
+            202
+          ]
+        ],
+        "TRAIL": [
+          [
+            179,
+            180,
+            158
+          ],
+          [
+            148,
+            153,
+            134
+          ],
+          [
+            207,
+            209,
+            184
+          ]
+        ],
+        "PETALS": [
+          [
+            251,
+            213,
+            225
+          ],
+          [
+            253,
+            236,
+            222
+          ],
+          [
+            231,
+            163,
+            192
+          ]
+        ],
+        "PAD": [
+          [
+            46,
+            120,
+            62
+          ],
+          [
+            78,
+            160,
+            74
+          ],
+          [
+            124,
+            196,
+            96
+          ]
+        ],
+        "PLANK": [
+          [
+            150,
+            102,
+            62
+          ],
+          [
+            186,
+            134,
+            84
+          ],
+          [
+            214,
+            170,
+            116
+          ]
+        ]
+      },
+      "trail_edge": [
+        148,
+        153,
+        134
+      ],
+      "clover": [
+        110,
+        165,
+        103
+      ],
+      "rail": [
+        112,
+        72,
+        46
+      ],
+      "features": [
+        {
+          "id": "tall_grass",
+          "subject": "a compact fan of long fine deep green sedge leaves with two pale seed heads",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact fan of long fine deep green sedge leaves with two pale seed heads. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "thicket",
+          "subject": "a dense low bamboo clump with five short jade-green jointed stalks and layered pointed leaves, no tall trees",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low bamboo clump with five short jade-green jointed stalks and layered pointed leaves, no tall trees. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "brambles",
+          "subject": "a low tangled thorn shrub with dark brown twigs and clusters of small pink blossoms",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A low tangled thorn shrub with dark brown twigs and clusters of small pink blossoms. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "log",
+          "subject": "a fallen hollow bamboo stem lying sideways, pale green segmented wood with a visible cut end",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen hollow bamboo stem lying sideways, pale green segmented wood with a visible cut end. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "boulder",
+          "subject": "a smooth grey-green river pebble with a broad dark moss patch on top",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A smooth grey-green river pebble with a broad dark moss patch on top. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "hollow",
+          "subject": "a hollow old gnarled cherry root stump with a round burrow entrance and a tiny pink blossom sprig",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A hollow old gnarled cherry root stump with a round burrow entrance and a tiny pink blossom sprig. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        }
+      ],
+      "tiles": [
+        {
+          "id": "grass",
+          "subject": "Eastern Groves: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "tall_grass",
+          "subject": "Eastern Groves: tall swaying grass tufts",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: tall swaying grass tufts. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "thicket",
+          "subject": "Eastern Groves: dark forest floor with moss, leaf litter and roots",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: dark forest floor with moss, leaf litter and roots. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "brambles",
+          "subject": "Eastern Groves: tangled undergrowth with dark leaves and thorny stems",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: tangled undergrowth with dark leaves and thorny stems. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "log",
+          "subject": "Eastern Groves: packed dirt trail with wood chips",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: packed dirt trail with wood chips. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "boulder",
+          "subject": "Eastern Groves: rocky ground with gravel and lichen",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: rocky ground with gravel and lichen. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "hollow",
+          "subject": "Eastern Groves: dark earth with exposed roots and loose burrow soil",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: dark earth with exposed roots and loose burrow soil. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "creek",
+          "subject": "Eastern Groves: shallow clear stream water with pebbles visible and gentle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: shallow clear stream water with pebbles visible and gentle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "pond",
+          "subject": "Eastern Groves: deep blue pond water with subtle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: deep blue pond water with subtle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "lily_pads",
+          "subject": "Eastern Groves: deep pond water with floating lily pads and a pink water lily",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: deep pond water with floating lily pads and a pink water lily. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "shore",
+          "subject": "Eastern Groves: sandy riverbank with pebbles and wet sand",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: sandy riverbank with pebbles and wet sand. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "base",
+          "subject": "Eastern Groves: trampled earth courtyard with flagstones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: trampled earth courtyard with flagstones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "workshop",
+          "subject": "Eastern Groves: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "dock",
+          "subject": "Eastern Groves: sand with a plank boardwalk",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: sand with a plank boardwalk. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "roost",
+          "subject": "Eastern Groves: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "outpost",
+          "subject": "Eastern Groves: packed dirt with scattered stones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: packed dirt with scattered stones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "storehouse",
+          "subject": "Eastern Groves: wooden plank floor with loose straw",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Eastern Groves: wooden plank floor with loose straw. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        }
+      ]
+    },
+    "nether": {
+      "name": "Nether Hollows",
+      "description": "Earthen caverns, roots, mushrooms and underground pools.",
+      "ground": [
+        100,
+        82,
+        72
+      ],
+      "cover": [
+        139,
+        101,
+        83
+      ],
+      "sky": [
+        105,
+        99,
+        116
+      ],
+      "palettes": {
+        "PLAINS": [
+          [
+            154,
+            139,
+            124
+          ],
+          [
+            130,
+            116,
+            105
+          ],
+          [
+            184,
+            166,
+            145
+          ]
+        ],
+        "SAND": [
+          [
+            184,
+            166,
+            140
+          ],
+          [
+            157,
+            138,
+            120
+          ],
+          [
+            209,
+            193,
+            166
+          ]
+        ],
+        "RIVER": [
+          [
+            104,
+            151,
+            164
+          ],
+          [
+            76,
+            121,
+            137
+          ],
+          [
+            168,
+            199,
+            199
+          ]
+        ],
+        "SEA": [
+          [
+            77,
+            116,
+            143
+          ],
+          [
+            57,
+            91,
+            119
+          ],
+          [
+            139,
+            173,
+            190
+          ]
+        ],
+        "FLAGSTONE": [
+          [
+            162,
+            151,
+            139
+          ],
+          [
+            128,
+            121,
+            117
+          ],
+          [
+            193,
+            180,
+            159
+          ]
+        ],
+        "TRAIL": [
+          [
+            180,
+            152,
+            120
+          ],
+          [
+            151,
+            121,
+            95
+          ],
+          [
+            209,
+            181,
+            142
+          ]
+        ],
+        "PETALS": [
+          [
+            205,
+            184,
+            146
+          ],
+          [
+            161,
+            137,
+            116
+          ],
+          [
+            190,
+            164,
+            131
+          ]
+        ],
+        "PAD": [
+          [
+            67,
+            104,
+            103
+          ],
+          [
+            95,
+            133,
+            124
+          ],
+          [
+            142,
+            169,
+            145
+          ]
+        ],
+        "PLANK": [
+          [
+            150,
+            102,
+            62
+          ],
+          [
+            186,
+            134,
+            84
+          ],
+          [
+            214,
+            170,
+            116
+          ]
+        ]
+      },
+      "trail_edge": [
+        151,
+        121,
+        95
+      ],
+      "clover": [
+        130,
+        116,
+        105
+      ],
+      "rail": [
+        112,
+        72,
+        46
+      ],
+      "features": [
+        {
+          "id": "tall_grass",
+          "subject": "a tight cluster of upright short tan cave fungi with slender stems and small beige caps, natural mushrooms without glow",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A tight cluster of upright short tan cave fungi with slender stems and small beige caps, natural mushrooms without glow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "thicket",
+          "subject": "a dense low clump of overlapping broad chestnut and cream mushrooms, rounded caps on short stout stems, natural fungi without glow",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low clump of overlapping broad chestnut and cream mushrooms, rounded caps on short stout stems, natural fungi without glow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "brambles",
+          "subject": "a low dense tangle of dark brown exposed roots with sharp snapped ends and a few tiny pale mushrooms",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A low dense tangle of dark brown exposed roots with sharp snapped ends and a few tiny pale mushrooms. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "log",
+          "subject": "a fallen dark gnarled root lying sideways with two small cream shelf fungi",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen dark gnarled root lying sideways with two small cream shelf fungi. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "boulder",
+          "subject": "a squat irregular limestone pebble with two blunt little stalagmite knobs, grey taupe layered stone without crystals",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A squat irregular limestone pebble with two blunt little stalagmite knobs, grey taupe layered stone without crystals. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        },
+        {
+          "id": "hollow",
+          "subject": "a compact earth-and-stone burrow mound with a dark round tunnel entrance and exposed thick roots around its arch",
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact earth-and-stone burrow mound with a dark round tunnel entrance and exposed thick roots around its arch. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background."
+        }
+      ],
+      "tiles": [
+        {
+          "id": "grass",
+          "subject": "Nether Hollows: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "tall_grass",
+          "subject": "Nether Hollows: tall swaying grass tufts",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: tall swaying grass tufts. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "thicket",
+          "subject": "Nether Hollows: dark forest floor with moss, leaf litter and roots",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: dark forest floor with moss, leaf litter and roots. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "brambles",
+          "subject": "Nether Hollows: tangled undergrowth with dark leaves and thorny stems",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: tangled undergrowth with dark leaves and thorny stems. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "log",
+          "subject": "Nether Hollows: packed dirt trail with wood chips",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: packed dirt trail with wood chips. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "boulder",
+          "subject": "Nether Hollows: rocky ground with gravel and lichen",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: rocky ground with gravel and lichen. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "hollow",
+          "subject": "Nether Hollows: dark earth with exposed roots and loose burrow soil",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: dark earth with exposed roots and loose burrow soil. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "creek",
+          "subject": "Nether Hollows: shallow clear stream water with pebbles visible and gentle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: shallow clear stream water with pebbles visible and gentle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "pond",
+          "subject": "Nether Hollows: deep blue pond water with subtle ripples",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: deep blue pond water with subtle ripples. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "lily_pads",
+          "subject": "Nether Hollows: deep pond water with floating lily pads and a pink water lily",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: deep pond water with floating lily pads and a pink water lily. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "shore",
+          "subject": "Nether Hollows: sandy riverbank with pebbles and wet sand",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: sandy riverbank with pebbles and wet sand. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "base",
+          "subject": "Nether Hollows: trampled earth courtyard with flagstones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: trampled earth courtyard with flagstones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "workshop",
+          "subject": "Nether Hollows: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "dock",
+          "subject": "Nether Hollows: sand with a plank boardwalk",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: sand with a plank boardwalk. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "roost",
+          "subject": "Nether Hollows: short green meadow grass with tiny clover",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: short green meadow grass with tiny clover. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "outpost",
+          "subject": "Nether Hollows: packed dirt with scattered stones",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: packed dirt with scattered stones. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        },
+        {
+          "id": "storehouse",
+          "subject": "Nether Hollows: wooden plank floor with loose straw",
+          "method": "procedural",
+          "prompt": "Procedural 32px ground tile atlas for Paw and Claw. Nether Hollows: wooden plank floor with loose straw. Built by tools/sprites/homeworlds.py from the homeworld palette, using connected trails, banks and bridges. No image generation required."
+        }
+      ]
+    }
+  }
 }

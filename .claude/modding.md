@@ -270,3 +270,15 @@ A balance tweak to one matchup only needs that cell:
 // mods/my-balance-mod/damage_tables.ron
 (tables: { "scout": { "ironclad": 15 } })
 ```
+
+## Homeworlds
+
+`homeworlds.ron` supplies the name, description, earth/sky/cover colors and
+three-tone ground palettes for each faction's home region. Mods replace entries
+by faction key. Terrain rules remain in `terrain.ron` and `movement_costs.ron`.
+A campaign mission can set `homeworld: Northern` (also Western, Southern, Eastern
+or Nether). A custom map's JSON stores the same enum as `"homeworld":"Northern"`.
+Omitted homeworlds use Western for compatibility with older maps and saves.
+Runtime regional art lives in `sprites/terrain/homeworlds/{faction}/`; missing
+regional files fall back to the original woodland art. Buildings keep their
+owner-color variants from `sprites/terrain/features/{faction}/`.

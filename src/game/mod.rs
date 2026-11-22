@@ -1,6 +1,7 @@
 use bevy::prelude::*;
 
 mod map;
+mod homeworld;
 mod maps;
 mod unit;
 mod faction;
@@ -24,6 +25,7 @@ mod diorama;
 mod campaign;
 
 pub use map::*;
+pub use homeworld::*;
 pub use maps::*;
 pub use unit::*;
 pub use faction::*;

@@ -121,8 +121,9 @@ def clover(img, rng, count):
                 put(img, x + dx, y + dy, CLOVER)
 
 
-def meadow(rng, variant, palette=PLAINS, tuft_count=4):
+def meadow(rng, variant, palette=None, tuft_count=4):
     """Plain grass; variants add clover, then flowers, so fields look picked, not stamped."""
+    palette = PLAINS if palette is None else palette
     img = blank(palette[0])
     speckle(img, rng, palette[1], 18)
     tufts(img, rng, palette, tuft_count)

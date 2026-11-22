@@ -34,6 +34,8 @@ pub struct SpriteAssets {
     /// 64x64 battle-scene idle sprites
     pub battle_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     pub battle_attack_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
+    pub homeworld_tiles: HashMap<(super::Homeworld, Terrain), Handle<Image>>,
+    pub homeworld_features: HashMap<(super::Homeworld, Terrain), Handle<Image>>,
     pub terrain_tiles: HashMap<Terrain, Handle<Image>>,
     pub terrain_features: HashMap<Terrain, Handle<Image>>,
     /// Buildings in an army's colors (`terrain/features/{faction}/{id}.png`);
@@ -115,19 +117,21 @@ impl SpriteAssets {
         Self::ready_strip(images, self.battle_attack_sprites.get(&(faction, unit_type)), 64)
     }
 
-    pub fn tile_sprite(&self, images: &Assets<Image>, terrain: Terrain) -> Option<Handle<Image>> {
-        Self::ready(images, self.terrain_tiles.get(&terrain))
+    pub fn tile_sprite(&self, images: &Assets<Image>, terrain: Terrain, world: super::Homeworld) -> Option<Handle<Image>> {
+        Self::ready(images, self.homeworld_tiles.get(&(world, terrain)))
+            .or_else(|| Self::ready(images, self.terrain_tiles.get(&terrain)))
     }
 
-    pub fn feature_sprite(&self, images: &Assets<Image>, terrain: Terrain) -> Option<Handle<Image>> {
-        Self::ready(images, self.terrain_features.get(&terrain))
+    pub fn feature_sprite(&self, images: &Assets<Image>, terrain: Terrain, world: super::Homeworld) -> Option<Handle<Image>> {
+        Self::ready(images, self.homeworld_features.get(&(world, terrain)))
+            .or_else(|| Self::ready(images, self.terrain_features.get(&terrain)))
     }
 
     /// A building in its owner's colors, or the neutral sprite when unowned
     /// (or when there's no colored version)
-    pub fn owned_feature_sprite(&self, images: &Assets<Image>, terrain: Terrain, owner: Option<Faction>) -> Option<Handle<Image>> {
+    pub fn owned_feature_sprite(&self, images: &Assets<Image>, terrain: Terrain, owner: Option<Faction>, world: super::Homeworld) -> Option<Handle<Image>> {
         owner.and_then(|faction| Self::ready(images, self.owned_features.get(&(terrain, faction))))
-            .or_else(|| self.feature_sprite(images, terrain))
+            .or_else(|| self.feature_sprite(images, terrain, world))
     }
 
     /// Whether this building has versions in army colors (then it needs no pennant)
@@ -148,6 +152,8 @@ impl SpriteAssets {
             .chain(self.unit_walk_sprites.values())
             .chain(self.battle_sprites.values())
             .chain(self.battle_attack_sprites.values())
+            .chain(self.homeworld_tiles.values())
+            .chain(self.homeworld_features.values())
             .chain(self.terrain_tiles.values())
             .chain(self.terrain_features.values())
             .chain(self.owned_features.values())
@@ -192,6 +198,16 @@ fn start_asset_loading(asset_server: Res<AssetServer>, mut sprites: ResMut<Sprit
         }
     }
     for &terrain in Terrain::all() {
+        for world in super::Homeworld::ALL {
+            let folder = super::faction_to_key(world.0);
+            let name = &game_data.terrain(terrain).asset_name;
+            if let Some(handle) = load(format!("sprites/terrain/homeworlds/{folder}/tiles/{name}.png")) {
+                sprites.homeworld_tiles.insert((world, terrain), handle);
+            }
+            if let Some(handle) = load(format!("sprites/terrain/homeworlds/{folder}/features/{name}.png")) {
+                sprites.homeworld_features.insert((world, terrain), handle);
+            }
+        }
         if let Some(handle) = load(SpriteAssets::terrain_tile_path(&game_data, terrain)) {
             sprites.terrain_tiles.insert(terrain, handle);
         }

@@ -4,32 +4,6 @@ use serde::{Deserialize, Serialize};
 use super::{Faction, GameData, spawn_unit};
 use super::maps::MapData;
 
-/// Tileset theme affects the foundation/ground color
-// Only Woodland is selectable so far; other themes await a theme picker
-#[allow(dead_code)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Resource)]
-pub enum TilesetTheme {
-    #[default]
-    Woodland,   // Forest/temperate - brown earth
-    Steppe,     // Grassland/plains - tan/yellow soil
-    Desert,     // Arid - sandy beige
-    Tundra,     // Cold/arctic - gray permafrost
-    Swamp,      // Wetland - dark muddy brown
-}
-
-impl TilesetTheme {
-    pub fn ground_color(&self) -> Color {
-        match self {
-            // Warm, sunlit earth like the cliff edges of AW maps, not shadowed soil
-            TilesetTheme::Woodland => Color::srgb(0.66, 0.46, 0.27),
-            TilesetTheme::Steppe => Color::srgb(0.76, 0.62, 0.40),
-            TilesetTheme::Desert => Color::srgb(0.86, 0.72, 0.48),
-            TilesetTheme::Tundra => Color::srgb(0.66, 0.68, 0.74),
-            TilesetTheme::Swamp => Color::srgb(0.50, 0.40, 0.28),
-        }
-    }
-}
-
 /// Depth of the foundation layer beneath tiles
 pub const FOUNDATION_DEPTH: f32 = 12.0;
 
@@ -37,8 +11,7 @@ pub struct MapPlugin;
 
 impl Plugin for MapPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<GameMap>()
-            .init_resource::<TilesetTheme>();
+        app.init_resource::<GameMap>();
     }
 }
 
@@ -52,9 +25,11 @@ pub fn spawn_map_from_data(
     images: &mut Assets<Image>,
     game_data: &GameData,
     map_data: &MapData,
-    tileset_theme: TilesetTheme,
 ) {
     // Update GameMap resource
+    game_map.homeworld = map_data.homeworld;
+    let environment = game_data.homeworld(map_data.homeworld);
+    commands.insert_resource(ClearColor(Color::srgb_u8(environment.sky[0], environment.sky[1], environment.sky[2])));
     game_map.width = map_data.width;
     game_map.height = map_data.height;
     game_map.tiles = map_data.terrain.clone();
@@ -78,7 +53,7 @@ pub fn spawn_map_from_data(
     commands.spawn((
         Mesh3d(foundation_mesh),
         MeshMaterial3d(materials.add(StandardMaterial {
-            base_color: tileset_theme.ground_color(),
+            base_color: Color::srgb_u8(environment.ground[0], environment.ground[1], environment.ground[2]),
             unlit: true,
             ..default()
         })),
@@ -102,13 +77,13 @@ pub fn spawn_map_from_data(
 
             let owner = property_owners.get(&(x as i32, y as i32)).copied();
 
-            let mut texture = sprite_assets.tile_sprite(images, terrain);
+            let mut texture = sprite_assets.tile_sprite(images, terrain, map_data.homeworld);
             if let Some(base) = texture.clone().filter(|_| is_water(terrain)) {
                 let mask = shore_mask(x as i32, y as i32, &terrain_at);
                 if mask != 0 {
                     texture = shore_cache
                         .entry((terrain, mask))
-                        .or_insert_with(|| shoreline_texture(images, &base, mask))
+                        .or_insert_with(|| shoreline_texture(images, &base, mask, environment.shore))
                         .clone()
                         .or(texture);
                 }
@@ -160,7 +135,7 @@ pub fn spawn_map_from_data(
             // Trees, rocks and buildings stand on their tile when there's a sprite for them.
             // A log that's part of a trail is just the trail; only a lone one lies there.
             let lone = terrain != Terrain::Log || (trail == 0 && bridge.is_none());
-            if let Some(feature) = sprite_assets.owned_feature_sprite(images, terrain, owner).filter(|_| lone) {
+            if let Some(feature) = sprite_assets.owned_feature_sprite(images, terrain, owner, map_data.homeworld).filter(|_| lone) {
                 let pennant = !sprite_assets.has_owned_features(terrain);
                 super::spawn_terrain_feature(commands, meshes, materials, game_data, feature,
                     x, y, tile_height, terrain, owner, pennant, offset_x, offset_z);
@@ -257,15 +232,15 @@ fn shore_mask(x: i32, y: i32, terrain_at: &impl Fn(i32, i32) -> Option<Terrain>)
 
 /// Copy a water texture and paint an Advance Wars style shore along the masked
 /// edges: a strip of sand meeting the water with a light foam line
-fn shoreline_texture(images: &mut Assets<Image>, base: &Handle<Image>, mask: u8) -> Option<Handle<Image>> {
+fn shoreline_texture(images: &mut Assets<Image>, base: &Handle<Image>, mask: u8, shore: [[u8; 3]; 3]) -> Option<Handle<Image>> {
     let mut image = images.get(base)?.clone();
     let (w, h) = (image.width() as i32, image.height() as i32);
     let data = image.data.as_mut()?;
     if data.len() != (w * h * 4) as usize {
         return None; // not RGBA8
     }
-    const SAND: [u8; 4] = [236, 214, 140, 255];
-    const SAND_SHADE: [u8; 4] = [214, 190, 116, 255];
+    let sand = [shore[0][0], shore[0][1], shore[0][2], 255];
+    let sand_shade = [shore[1][0], shore[1][1], shore[1][2], 255];
     const FOAM: [u8; 4] = [236, 246, 255, 255];
     let band = (w / 16).max(1); // sand width scales with the tile (2px at 32px)
 
@@ -286,9 +261,9 @@ fn shoreline_texture(images: &mut Assets<Image>, base: &Handle<Image>, mask: u8)
         for x in 0..w {
             let d = distance(x, y);
             let color = if d < band - 1 || (d == band - 1 && (x + y) % 3 != 0) {
-                Some(if d == 0 { SAND } else { SAND_SHADE })
+                Some(if d == 0 { sand } else { sand_shade })
             } else if d < band {
-                Some(SAND)
+                Some(sand)
             } else if d == band {
                 Some(FOAM)
             } else {
@@ -465,6 +440,8 @@ pub struct Tile {
 /// The game map resource
 #[derive(Resource, Default, Serialize, Deserialize)]
 pub struct GameMap {
+    #[serde(default)]
+    pub homeworld: super::Homeworld,
     pub width: u32,
     pub height: u32,
     pub tiles: Vec<Vec<Terrain>>,

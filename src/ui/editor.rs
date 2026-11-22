@@ -89,6 +89,15 @@ fn tools_panel(ui: &mut egui::Ui, editor: &mut EditorState, next_state: &mut Nex
     });
     ui.add_space(8.0);
 
+    theme::heading(ui, "Homeworld");
+    egui::ComboBox::from_id_salt("editor_homeworld")
+        .selected_text(&game_data.homeworld(editor.map.homeworld).name)
+        .show_ui(ui, |ui| {
+            for world in crate::game::Homeworld::ALL {
+                ui.selectable_value(&mut editor.map.homeworld, world, &game_data.homeworld(world).name);
+            }
+        });
+    ui.add_space(8.0);
     theme::heading(ui, "Brush");
     ui.horizontal(|ui| {
         for (mode, label) in [(EditorMode::Terrain, "Terrain"), (EditorMode::Units, "Units"), (EditorMode::Properties, "Owners")] {
@@ -104,7 +113,7 @@ fn tools_panel(ui: &mut egui::Ui, editor: &mut EditorState, next_state: &mut Nex
             egui::Grid::new("palette").num_columns(2).spacing([6.0, 4.0]).show(ui, |ui| {
                 for (i, terrain) in PALETTE.iter().enumerate() {
                     let selected = editor.selected_terrain == *terrain;
-                    if swatch_button(ui, game_data, *terrain, selected).clicked() {
+                    if swatch_button(ui, game_data, editor.map.homeworld, *terrain, selected).clicked() {
                         editor.selected_terrain = *terrain;
                     }
                     if i % 2 == 1 {
@@ -263,14 +272,14 @@ fn unit_button(ui: &mut egui::Ui, game_data: &GameData, unit_type: UnitType, tex
     response.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
-fn swatch_button(ui: &mut egui::Ui, game_data: &GameData, terrain: Terrain, selected: bool) -> egui::Response {
+fn swatch_button(ui: &mut egui::Ui, game_data: &GameData, world: crate::game::Homeworld, terrain: Terrain, selected: bool) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(egui::vec2(118.0, 30.0), egui::Sense::click());
     let painter = ui.painter();
     let hot = selected || response.hovered();
     if hot { theme::pixel_panel(painter, rect, theme::GOLD_LIGHT, theme::WOOD); }
     else { painter.rect_filled(rect, 0, theme::PARCHMENT_DEEP); }
     let sw = egui::Rect::from_min_size(rect.min + egui::vec2(6.0, 6.0), egui::vec2(18.0, 18.0));
-    painter.rect(sw, 0, theme::to_egui(game_data.terrain_color(terrain)), theme::stroke(1.0, theme::WOOD_DARK), egui::StrokeKind::Inside);
+    painter.rect(sw, 0, theme::to_egui(game_data.homeworld(world).terrain_color(terrain)), theme::stroke(1.0, theme::WOOD_DARK), egui::StrokeKind::Inside);
     painter.text(egui::pos2(sw.right() + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, game_data.terrain_name(terrain),
         egui::FontId::new(14.0, theme::bold_family()), theme::INK);
     response.on_hover_cursor(egui::CursorIcon::PointingHand)
@@ -306,7 +315,7 @@ fn canvas(ui: &mut egui::Ui, editor: &mut EditorState, game_data: &GameData) {
         for x in 0..editor.map.width {
             let terrain = editor.map.terrain[y as usize][x as usize];
             let r = egui::Rect::from_min_size(board.min + egui::vec2(x as f32 * cell, y as f32 * cell), egui::vec2(cell, cell));
-            painter.rect_filled(r.shrink(0.5), 2, theme::to_egui(game_data.terrain_color(terrain)));
+            painter.rect_filled(r.shrink(0.5), 2, theme::to_egui(game_data.homeworld(editor.map.homeworld).terrain_color(terrain)));
             if game_data.terrain_has_feature(terrain) && cell >= 24.0 {
                 // Small glyph so features read at a glance
                 let glyph = match terrain {
@@ -377,6 +386,7 @@ fn apply_brush(editor: &mut EditorState, game_data: &GameData, x: i32, y: i32, e
 fn resized(map: &MapData, width: u32, height: u32) -> MapData {
     let mut new = MapData::new(&map.name, width, height);
     new.description = map.description.clone();
+    new.homeworld = map.homeworld;
     for y in 0..height.min(map.height) {
         for x in 0..width.min(map.width) {
             new.terrain[y as usize][x as usize] = map.terrain[y as usize][x as usize];

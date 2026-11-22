@@ -11,7 +11,7 @@ use bevy::prelude::*;
 
 use super::{
     get_builtin_map, spawn_map_from_data, spawn_unit, BattleConfig, BattleEntity, EffectKind, Faction, GameData,
-    GameMap, GameResult, GridPosition, MapId, PlayEffect, SpriteAssets, TilesetTheme, Unit, UnitAnimation, UnitDefeated,
+    GameMap, GameResult, GridPosition, MapId, PlayEffect, SpriteAssets, Unit, UnitAnimation, UnitDefeated,
     UnitType, IMPASSABLE, TILE_SIZE,
 };
 use crate::states::GameState;
@@ -59,7 +59,7 @@ fn spawn_diorama(
     diorama.spawned = true;
     let map_data = get_builtin_map(MapId::SpannIsland).with_factions(ARMIES[0], ARMIES[1]);
     spawn_map_from_data(&mut commands, &mut game_map, &mut meshes, &mut materials, &sprites, &mut images,
-        &game_data, &map_data, TilesetTheme::default());
+        &game_data, &map_data);
     // The first army faces right and the second left, like in battle
     commands.insert_resource(BattleConfig::new(ARMIES[0], ARMIES[1]));
 

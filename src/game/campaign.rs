@@ -52,6 +52,8 @@ pub struct MissionData {
     pub armies: Vec<MissionArmy>,
     pub map: MissionMap,
     #[serde(default)]
+    pub homeworld: super::Homeworld,
+    #[serde(default)]
     pub objective: Objective,
     #[serde(default)]
     pub fog: bool,
@@ -161,6 +163,7 @@ impl MissionData {
             MissionMap::Builtin(id) => get_builtin_map(*id),
             MissionMap::Layout { rows, units } => parse_layout(rows, units)?,
         };
+        map.homeworld = self.homeworld;
         map.name = self.name.clone();
         map.description = self.summary.clone();
         Ok(map)

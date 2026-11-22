@@ -8,6 +8,8 @@ mod classics;
 /// Complete map definition including terrain, units, and metadata
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MapData {
+    #[serde(default)]
+    pub homeworld: super::Homeworld,
     pub name: String,
     pub description: String,
     pub width: u32,
@@ -39,6 +41,7 @@ impl MapData {
     /// Create a new empty map filled with grass
     pub fn new(name: &str, width: u32, height: u32) -> Self {
         Self {
+            homeworld: super::Homeworld::default(),
             name: name.to_string(),
             description: String::new(),
             width,
@@ -246,6 +249,14 @@ pub fn get_builtin_map(id: MapId) -> MapData {
             | MapId::HourglassIsle | MapId::TrebleRidge | MapId::FinalBattle => classics::build(id),
         MapId::Custom(_) => create_woodland_map(), // Fallback
     };
+    // Representative skirmish maps for each homeland; setup can override this.
+    map.homeworld = super::Homeworld(match id {
+        MapId::MountainPass => Faction::Northern,
+        MapId::TwinBases => Faction::Southern,
+        MapId::AncientRuins => Faction::Eastern,
+        MapId::Fortress => Faction::Nether,
+        _ => Faction::Western,
+    });
     add_workshops_beside_hqs(&mut map);
     map
 }

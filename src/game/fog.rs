@@ -289,7 +289,7 @@ mod tests {
 
     #[test]
     fn forests_hide_units_from_all_but_neighbours() {
-        let map = GameMap {
+        let map = GameMap { homeworld: crate::game::Homeworld::default(),
             width: 5,
             height: 1,
             tiles: vec![vec![Terrain::Grass, Terrain::Thicket, Terrain::Grass, Terrain::Thicket, Terrain::Grass]],

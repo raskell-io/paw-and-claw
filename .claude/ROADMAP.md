@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-21, working branch)
+## Current State (2026-11-22)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -59,6 +59,7 @@
 ### Visual Polish
 - [x] Unit sprites and faction colors
 - [x] Terrain tile sprites
+- [x] Five selectable homeworld environments: 68 regional tile atlases and 24 natural features
 - [x] All 28 commander portraits
 - [x] All 28 commander full-body figures (completed 2026-11-21)
 - [x] Parchment UI, faction HUD and studio boot sequence

@@ -134,11 +134,12 @@ fn sync_property_flags(
     mut materials: ResMut<Assets<StandardMaterial>>,
     game_data: Res<GameData>,
     sprites: Res<super::SpriteAssets>,
+    map: Res<super::GameMap>,
     images: Res<Assets<Image>>,
 ) {
     for tile in tiles.iter() {
         let Some((_, feature_material, children)) = features.iter().find(|(f, _, _)| f.grid_position == tile.position) else { continue };
-        if let Some(texture) = sprites.owned_feature_sprite(&images, tile.terrain, tile.owner) {
+        if let Some(texture) = sprites.owned_feature_sprite(&images, tile.terrain, tile.owner, map.homeworld) {
             if let Some(material) = materials.get_mut(&feature_material.0) {
                 if material.base_color_texture.as_ref() != Some(&texture) {
                     material.base_color_texture = Some(texture);

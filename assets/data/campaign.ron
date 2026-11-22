@@ -151,6 +151,7 @@
         // ------------------------------------------------------------------
         (
             key: "creekside_stand",
+            homeworld: Northern,
             name: "Creekside Stand",
             summary: "Hollis must hold the creek crossings until help arrives. Last seven days against Dredge's horde: the two bridges are the only way across for anything on wheels.",
             armies: [

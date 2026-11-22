@@ -461,3 +461,47 @@ manifest and this README in the same commit so the set can be regenerated.
   a recoloring mask; fur, armor and other materials keep their own palettes.
 - `prompts/` keeps the original art direction and palette notes. The old
   per-unit prompt files were replaced by the manifest.
+
+## Homeworld terrain
+
+Each faction has a home region, independent of the armies fighting there:
+
+| Region | Environment | Example skirmish map |
+|---|---|---|
+| Western Woodlands | Leafy bushes, moss, pebbles and dirt trails | Woodland |
+| Northern Pinewoods | Snowy pine scrub, winter grass and granite | Mountain Pass |
+| Southern Savanna | Golden grass, acacia scrub and red sandstone | Twin Bases |
+| Eastern Groves | Bamboo, pink blossoms and mossy river stones | Ancient Ruins |
+| Nether Hollows | Roots, natural mushrooms, limestone and burrows | The Fortress |
+
+Skirmish setup's **Armies → Homeworld** row cycles the map setting and the five
+regions; it works by touch, keyboard and gamepad. The map editor also stores a
+homeworld. A battle's environment survives saving and loading. Maps and saves
+without this field retain the original Western woodland. `homeworld: Northern`
+in `campaign.ron` sets a mission's location; Creekside Stand uses the Northern
+pinewoods, while the rest of The Hollow Roads remains in the Western Frontier.
+
+This is an art expansion, with the existing 17 terrain roles and movement,
+cover and capture rules. A snowy stream remains water, and a mushroom thicket
+provides the same cover as a leafy one. Field-camp buildings retain their
+recognizable silhouettes and owner colors in every region.
+
+Western uses the existing tiles and features. The other four regions add
+**68 ground atlases and 24 natural feature sprites** under
+`terrain/homeworlds/{faction}/{tiles|features}/`. Terrain metadata and preview,
+shore and battle-scene colors live in `assets/data/homeworlds.ron`; the sprite
+manifest records the same palettes and the feature subjects. `manifest.py check`
+checks that these agree, and `status` includes every regional asset.
+
+- Run `python3 tools/sprites/homeworlds.py` to rebuild the deterministic ground
+  atlases. These reuse the existing 32px trails, banks and bridges, with snow
+  drifts or cavern gravel in place of flowers where appropriate.
+- Features are 32×32 transparent Pro Flash images, referenced to the existing
+  Western thicket. Copy outline, detail and shading; leave color palette off.
+  Each is a distinct regional object at woodland-animal scale.
+- Reviewed raw downloads stay in `originals/terrain/{faction}/`. Run
+  `python3 tools/sprites/homeworlds.py --features` to rebuild ground and align
+  features to the tile floor, preserving their nontransparent pixels.
+- `originals/homeworlds-generation.json` records prompts, raw hashes, reference
+  hash and usage, including the rejected wide Southern stump. Work receipts
+  and the comparison board remain in ignored `.sprite-work/homeworlds-20261122/`.

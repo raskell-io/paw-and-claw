@@ -20,6 +20,7 @@ pub fn draw_battle_scene(
     mut contexts: EguiContexts,
     mut scene: ResMut<BattleScene>,
     game_data: Res<GameData>,
+    map: Res<crate::game::GameMap>,
     battle_config: Res<BattleConfig>,
     unit_textures: Res<UnitTextures>,
     input: MenuInput,
@@ -61,7 +62,7 @@ pub fn draw_battle_scene(
                 } else {
                     egui::Rect::from_min_max(egui::pos2(panel.center().x, panel.min.y), panel.max).translate(egui::vec2(slide, 0.0))
                 };
-                draw_side(ui, &painter, &game_data, &unit_textures, &report, side, hp, is_attacker, left, half, t, fade);
+                draw_side(ui, &painter, &game_data, map.homeworld, &unit_textures, &report, side, hp, is_attacker, left, half, t, fade);
             }
             // The split down the middle
             let mid = panel.center().x;
@@ -100,6 +101,7 @@ fn draw_side(
     ui: &egui::Ui,
     painter: &egui::Painter,
     game_data: &GameData,
+    world: crate::game::Homeworld,
     unit_textures: &UnitTextures,
     report: &BattleReport,
     side: &Combatant,
@@ -112,7 +114,7 @@ fn draw_side(
 ) {
     let painter = painter.with_clip_rect(half);
     let ground_top = half.top() + half.height() * 0.58;
-    backdrop(&painter, half, ground_top, side.terrain, fade);
+    backdrop(&painter, half, ground_top, side.terrain, game_data.homeworld(world), world, fade);
 
     // Motion: the striking side lunges (melee) or recoils (ranged); the side
     // that's hit flashes and shakes as the blow lands
@@ -216,10 +218,13 @@ fn big(game_data: &GameData, unit_type: UnitType) -> bool {
 }
 
 /// Sky and the ground the unit stands on
-fn backdrop(painter: &egui::Painter, half: egui::Rect, ground_top: f32, terrain: Terrain, fade: f32) {
+fn backdrop(painter: &egui::Painter, half: egui::Rect, ground_top: f32, terrain: Terrain, env: &crate::game::HomeworldData, world: crate::game::Homeworld, fade: f32) {
     let c = |r: u8, g: u8, b: u8| egui::Color32::from_rgb(r, g, b).gamma_multiply(fade);
     // Sky in bands, lighter toward the horizon
-    let bands = [c(0x9C, 0xCF, 0xE8), c(0xAF, 0xDA, 0xEC), c(0xC4, 0xE4, 0xEE), c(0xD9, 0xEE, 0xEE)];
+    let rgb = |p: [u8; 3]| c(p[0], p[1], p[2]);
+    let bands = [0.0, 0.13, 0.26, 0.39].map(|blend| {
+        rgb(env.sky.map(|v| (v as f32 + (245.0 - v as f32) * blend) as u8))
+    });
     let band_h = (ground_top - half.top()) / bands.len() as f32;
     for (i, color) in bands.iter().enumerate() {
         let r = egui::Rect::from_min_max(egui::pos2(half.left(), half.top() + i as f32 * band_h),
@@ -232,21 +237,18 @@ fn backdrop(painter: &egui::Painter, half: egui::Rect, ground_top: f32, terrain:
     while x < half.right() + 10.0 {
         let h = 26.0 + ((k * 37) % 17) as f32;
         painter.add(egui::Shape::convex_polygon(
-            vec![egui::pos2(x, ground_top), egui::pos2(x + 14.0, ground_top - h), egui::pos2(x + 28.0, ground_top)],
-            c(0x5E, 0x8C, 0x5A), egui::Stroke::NONE));
+            if world.0 == crate::game::Faction::Nether {
+                vec![egui::pos2(x, half.top()), egui::pos2(x + 14.0, half.top() + h), egui::pos2(x + 28.0, half.top())]
+            } else {
+                vec![egui::pos2(x, ground_top), egui::pos2(x + 14.0, ground_top - h), egui::pos2(x + 28.0, ground_top)]
+            },
+            rgb(env.cover), egui::Stroke::NONE));
         x += 22.0;
         k += 1;
     }
     let ground = egui::Rect::from_min_max(egui::pos2(half.left(), ground_top), half.max);
-    let (main, dark) = match terrain {
-        Terrain::Pond | Terrain::Creek | Terrain::LilyPads => (c(0x4F, 0x8F, 0xC9), c(0x3D, 0x74, 0xA8)),
-        Terrain::Shore => (c(0xE6, 0xD3, 0x9A), c(0xC9, 0xB4, 0x78)),
-        Terrain::Boulder | Terrain::Brambles | Terrain::Hollow => (c(0x8E, 0x8A, 0x6E), c(0x6E, 0x6A, 0x52)),
-        Terrain::Log => (c(0xC9, 0xA4, 0x6B), c(0xA8, 0x84, 0x52)),
-        Terrain::Base | Terrain::Workshop | Terrain::Dock | Terrain::Roost | Terrain::Outpost | Terrain::Storehouse =>
-            (c(0xB7, 0xB2, 0xA4), c(0x93, 0x8E, 0x80)),
-        _ => (c(0x7C, 0xC0, 0x5A), c(0x62, 0xA2, 0x46)),
-    };
+    let palette = env.terrain_palette(terrain);
+    let (main, dark) = (rgb(palette[0]), rgb(palette[1]));
     painter.rect_filled(ground, 0, main);
     // A few strokes of texture: ripples, tufts or flagstone seams
     for i in 0..14 {
@@ -258,8 +260,8 @@ fn backdrop(painter: &egui::Painter, half: egui::Rect, ground_top: f32, terrain:
     if matches!(terrain, Terrain::Thicket | Terrain::TallGrass) {
         for i in 0..5 {
             let bx = half.left() + (i as f32 + 0.3) * half.width() / 5.0;
-            painter.circle_filled(egui::pos2(bx, ground_top + 6.0), 22.0, c(0x3F, 0x7A, 0x38));
-            painter.circle_filled(egui::pos2(bx + 14.0, ground_top - 2.0), 16.0, c(0x4C, 0x8E, 0x42));
+            painter.circle_filled(egui::pos2(bx, ground_top + 6.0), 22.0, rgb(env.cover));
+            painter.circle_filled(egui::pos2(bx + 14.0, ground_top - 2.0), 16.0, rgb(env.cover.map(|v| v.saturating_add(20))));
         }
     }
 }

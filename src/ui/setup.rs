@@ -13,7 +13,7 @@ use super::{ArmySetup, BattleSetupState, PortraitTextures};
 use crate::game::{
     get_builtin_map, map_problem, spawn_map_from_data, spawn_units_from_data, Army, BattleConfig, BattleMap, CommanderData,
     CommanderId, Commanders, CustomMaps, Faction, FactionFunds, GameData, GameMap, MapData, MapId, SpriteAssets,
-    TilesetTheme, TurnPhase, TurnStartEvent, TurnState,
+    Homeworld, TurnPhase, TurnStartEvent, TurnState,
 };
 use crate::states::GameState;
 
@@ -44,6 +44,7 @@ enum ArmyRow {
     Count,
     Teams,
     DayLimit,
+    Homeworld,
 }
 
 /// Day limits offered in setup
@@ -66,7 +67,6 @@ pub struct BattleSpawner<'w, 's> {
     materials: ResMut<'w, Assets<StandardMaterial>>,
     sprite_assets: Res<'w, SpriteAssets>,
     images: ResMut<'w, Assets<Image>>,
-    tileset_theme: Res<'w, TilesetTheme>,
     turn_start_events: MessageWriter<'w, TurnStartEvent>,
 }
 
@@ -114,7 +114,7 @@ impl BattleSpawner<'_, '_> {
         self.commands.insert_resource(FactionFunds::default());
 
         spawn_map_from_data(&mut self.commands, &mut self.game_map, &mut self.meshes, &mut self.materials,
-            &self.sprite_assets, &mut self.images, game_data, &map_data, *self.tileset_theme);
+            &self.sprite_assets, &mut self.images, game_data, &map_data);
         spawn_units_from_data(&mut self.commands, &self.game_map, &mut self.meshes, &mut self.materials,
             &self.sprite_assets, &self.images, game_data, &map_data);
 
@@ -205,7 +205,7 @@ pub fn draw_battle_setup(
     let army_rows: Vec<ArmyRow> = (0..count).map(ArmyRow::Army)
         .chain((max_armies > 2).then_some(ArmyRow::Count))
         .chain((count == 4).then_some(ArmyRow::Teams))
-        .chain(std::iter::once(ArmyRow::DayLimit))
+        .chain([ArmyRow::DayLimit, ArmyRow::Homeworld])
         .collect();
     let commander_rows: Vec<CommanderRow> = PLAYABLE.iter()
         .flat_map(|&f| std::iter::once(CommanderRow::Random(f))
@@ -330,6 +330,12 @@ pub fn draw_battle_setup(
                                 &match setup.day_limit { Some(d) => format!("Day limit: {d}"), None => "Day limit: off".to_string() },
                                 Some(if setup.day_limit.is_some() { "Most properties wins when time runs out" } else { "Play until an army falls" }),
                                 focused, true, Tone::Normal),
+                            ArmyRow::Homeworld => {
+                                let world = game_data.homeworld(setup.homeworld.unwrap_or(maps[map_index].1.homeworld));
+                                theme::menu_item(ui, &format!("Homeworld: {}", world.name),
+                                    Some(if setup.homeworld.is_none() { "Map setting · change to override" } else { "Change homeworld" }),
+                                    focused, true, Tone::Normal)
+                            },
                             ArmyRow::Teams => theme::menu_item_icon(ui, Some(Icon::Swords),
                                 if setup.teams { "Teams: 2 vs 2" } else { "Teams: free for all" },
                                 Some(if setup.teams { "Armies 1 & 3 against 2 & 4" } else { "Every army for itself" }),
@@ -382,7 +388,11 @@ pub fn draw_battle_setup(
                 }
                 if !single_column || *column == Column::Map {
                 column_card(ui, col_w, col_h, "Battlefield", *column == Column::Map, |ui| {
-                    let (_, map, problem) = &maps[map_index];
+                    let (_, source, problem) = &maps[map_index];
+                    let mut map = source.clone();
+                    map.homeworld = setup.homeworld.unwrap_or(map.homeworld);
+                    let world = game_data.homeworld(map.homeworld);
+                    theme::chip(ui, &world.name, theme::LEAF);
                     let factions: Vec<Faction> = setup.armies[..count].iter().map(|a| a.faction).collect();
                     let note = problem.clone().unwrap_or_else(|| map.description.clone());
                     let note = theme::body(note, 14.0).color(if problem.is_some() { theme::BERRY } else { theme::INK_SOFT }).italics();
@@ -487,6 +497,13 @@ pub fn draw_battle_setup(
         Some(ArmyRow::Count) => {
             setup.army_count = if setup.army_count >= max_armies { 2 } else { setup.army_count + 1 };
         }
+        Some(ArmyRow::Homeworld) => {
+            setup.homeworld = match setup.homeworld {
+                None => Some(Homeworld::ALL[0]),
+                Some(world) => Homeworld::ALL.iter().position(|&w| w == world)
+                    .and_then(|i| Homeworld::ALL.get(i + 1).copied()),
+            };
+        }
         Some(ArmyRow::Teams) => setup.teams = !setup.teams,
         Some(ArmyRow::DayLimit) => {
             let i = DAY_LIMITS.iter().position(|&d| d == setup.day_limit).unwrap_or(0);
@@ -533,7 +550,9 @@ pub fn draw_battle_setup(
             human: army.human,
             team: if setup.teams { (i % 2) as u8 } else { i as u8 },
         }).collect();
-        spawner.start(&game_data, &armies, setup.day_limit, None, map, battle_map);
+        let mut map = map.clone();
+        map.homeworld = setup.homeworld.unwrap_or(map.homeworld);
+        spawner.start(&game_data, &armies, setup.day_limit, None, &map, battle_map);
         setup.needs_setup = false;
     }
 }
@@ -771,7 +790,7 @@ pub fn minimap(ui: &mut egui::Ui, game_data: &GameData, map: &MapData, max: egui
         for x in 0..map.width {
             let terrain = map.terrain[y as usize][x as usize];
             let r = egui::Rect::from_min_size(rect.min + egui::vec2(x as f32 * cell, y as f32 * cell), egui::vec2(cell, cell));
-            painter.rect_filled(r, 0.0, theme::to_egui(game_data.terrain_color(terrain)));
+            painter.rect_filled(r, 0.0, theme::to_egui(game_data.homeworld(map.homeworld).terrain_color(terrain)));
         }
     }
     for p in &map.properties {

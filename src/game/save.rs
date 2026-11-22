@@ -22,7 +22,7 @@ use super::{
     reset_ai, spawn_map_from_data, Army, spawn_unit_with_state, AiState, BattleConfig, BattleEntity, CargoUnit,
     CommanderId, Commanders, Faction, FactionFunds, FactionMember, FogOfWar, GameData, GameMap, GameResult,
     GridCursor, GridPosition, MapData, MapId, MapMenu, MovementHighlights, MovementPath, PendingAction,
-    PowerLevel, ProductionState, PropertyOwnership, SpriteAssets, Terrain, Tile, TilesetTheme, TurnBanner,
+    PowerLevel, ProductionState, PropertyOwnership, SpriteAssets, Terrain, Tile, Homeworld, TurnBanner,
     TurnPhase, TurnState, Unit, UnitAnimation, UnitType, Weather, WeatherType,
 };
 use crate::states::GameState;
@@ -192,6 +192,8 @@ pub struct SaveGame {
     pub version: u32,
     pub summary: SaveSummary,
     pub map_id: Option<MapId>,
+    #[serde(default)]
+    pub homeworld: Homeworld,
     /// Terrain rows, `[y][x]`
     pub terrain: Vec<Vec<Terrain>>,
     /// Properties that are owned or half captured
@@ -477,6 +479,7 @@ impl BattleSnapshot<'_, '_> {
                 armies: self.config.armies.iter().map(|a| (a.faction, self.commanders.get_active(a.faction))).collect(),
             },
             map_id: self.battle_map.id,
+            homeworld: self.map.homeworld,
             terrain: self.map.tiles.clone(),
             tiles: self.tiles.iter()
                 .filter(|t| t.owner.is_some() || t.capture_progress > 0 || game_data.terrain_capturable(t.terrain))
@@ -640,7 +643,6 @@ fn apply_pending_load(
     mut images: ResMut<Assets<Image>>,
     sprites: Res<SpriteAssets>,
     game_data: Res<GameData>,
-    theme: Res<TilesetTheme>,
     ai: Res<AiState>,
     entities: Query<Entity, With<BattleEntity>>,
     mut loaded: MessageWriter<GameLoadedEvent>,
@@ -658,6 +660,7 @@ fn apply_pending_load(
     let height = save.terrain.len() as u32;
     let width = save.terrain.first().map_or(0, |row| row.len() as u32);
     let map_data = MapData {
+        homeworld: save.homeworld,
         name: save.summary.map.clone(),
         description: String::new(),
         width,
@@ -669,7 +672,7 @@ fn apply_pending_load(
             .collect(),
     };
     spawn_map_from_data(&mut commands, &mut game_map, &mut meshes, &mut materials, &sprites, &mut images,
-        &game_data, &map_data, *theme);
+        &game_data, &map_data);
     for saved in &save.units {
         let mut unit = Unit::new(saved.unit_type, &game_data);
         unit.hp = saved.hp;
@@ -913,6 +916,7 @@ mod tests {
             summary: SaveSummary { saved_at: 1.0, map: "Spann Island".into(), day: 4,
                 armies: vec![(Faction::Western, CommanderId::Kira), (Faction::Northern, CommanderId::Grimjaw)] },
             map_id: Some(MapId::SpannIsland),
+            homeworld: Homeworld(Faction::Northern),
             terrain: vec![vec![Terrain::Grass; 3]; 2],
             tiles: vec![SavedTile { x: 1, y: 0, owner: Some(Faction::Western), capture_progress: 8, capturing_faction: Some(Faction::Northern) }],
             units: vec![SavedUnit { unit_type: UnitType::Scout, faction: Faction::Northern, x: 1, y: 0, hp: 60, stamina: 50,
@@ -943,6 +947,7 @@ mod tests {
         let json = serde_json::to_string(&sample()).unwrap();
         let save = parse_save(&json).unwrap();
         assert_eq!(save.summary, sample().summary);
+        assert_eq!(save.homeworld, Homeworld(Faction::Northern));
         assert_eq!(save.tiles[0].capture_progress, 8);
         assert!(save.units[0].exhausted);
         assert_eq!(save.funds[&Faction::Western], 4000);
@@ -956,6 +961,13 @@ mod tests {
         old["version"] = 1.into();
         assert!(parse_save(&old.to_string()).err().unwrap().contains("older"));
         assert!(parse_save("{not json").is_err());
+    }
+
+    #[test]
+    fn saves_before_homeworlds_keep_the_original_woodland() {
+        let mut old = serde_json::to_value(sample()).unwrap();
+        old.as_object_mut().unwrap().remove("homeworld");
+        assert_eq!(parse_save(&old.to_string()).unwrap().homeworld, Homeworld::default());
     }
 
     #[test]

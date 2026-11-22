@@ -749,7 +749,7 @@ mod tests {
             .insert_resource(super::super::BattleConfig::new(Faction::Western, Faction::Northern))
             .insert_resource(FactionFunds::default())
             .insert_resource(Weather::new(WeatherType::Clear))
-            .insert_resource(GameMap { width: 8, height: 8, tiles: vec![vec![Terrain::Grass; 8]; 8] })
+            .insert_resource(GameMap { homeworld: crate::game::Homeworld::default(), width: 8, height: 8, tiles: vec![vec![Terrain::Grass; 8]; 8] })
             .insert_resource(SpriteAssets::default())
             .insert_resource(Assets::<Image>::default())
             .insert_resource(Assets::<Mesh>::default())

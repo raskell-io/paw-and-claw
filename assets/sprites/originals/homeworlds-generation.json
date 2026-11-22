@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-22",
+  "tool": "PixelLab Pro Flash",
+  "size": [
+    32,
+    32
+  ],
+  "transparent": true,
+  "style_reference": "assets/sprites/terrain/features/thicket.png",
+  "style_sha256": "3c3ca5f99fa724093f5161fb77de9e0505ef3ae17000486d20397d015bd919f0",
+  "style_options": {
+    "color_palette": false,
+    "outline": true,
+    "detail": true,
+    "shading": true
+  },
+  "postprocess": "Shift down to the bottom row; preserve all nontransparent pixels.",
+  "total_charged_generations": 125,
+  "features": [
+    {
+      "homeworld": "northern",
+      "terrain": "tall_grass",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact tuft of dry straw-colored winter grasses with a little powder snow on the tips. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/tall_grass.png",
+      "raw_sha256": "2496d861abe933e67587b030061e0ce0fc84730a673c50cb50959e468045350a",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/tall_grass.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "northern",
+      "terrain": "thicket",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low dwarf-pine shrub with broad tiers of dark blue-green needles and patches of white snow, no tall tree trunk. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/thicket.png",
+      "raw_sha256": "83f645703efb171536f4d9e5e9f08807941e12cd5ce3440aecb2ddb0f85ef1ad",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/thicket.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "northern",
+      "terrain": "brambles",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A tangled low thorn bush with bare brown twigs, red berries and small snow caps. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/brambles.png",
+      "raw_sha256": "dca968abd53c01f7570462ec4356a2cb8475f5fb1ad3a2a169e080f1b5541918",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/brambles.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "northern",
+      "terrain": "log",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen pine twig with dark bark and a light cap of snow, lying sideways. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/log.png",
+      "raw_sha256": "f6fff3b69bdd33704f2bcb462792a1512247698da3e19f24c81bd75690198563",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/log.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "northern",
+      "terrain": "boulder",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A squat angular pale blue-grey granite pebble with a small cap of white snow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/boulder.png",
+      "raw_sha256": "fae6fd472fbf4cec4ac9c6651eb2d8516526a2316d9ed3b01fd0694c935b0e74",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/boulder.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "northern",
+      "terrain": "hollow",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A hollow weathered pine stump with a dark round burrow opening and snow on its rim. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/northern/hollow.png",
+      "raw_sha256": "e694674c544fb8a2b9eea248099c2bb197b35debd4fcef13c555155a06f7fd55",
+      "runtime": "assets/sprites/terrain/homeworlds/northern/features/hollow.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "tall_grass",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fan-shaped tuft of tall golden savanna grass with a few rust-colored seed heads. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/tall_grass.png",
+      "raw_sha256": "fdba21df983598d8d4e9113b69ab2c18eb2eea33ac0cf51a7658db40fe27980c",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/tall_grass.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "thicket",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low acacia thorn shrub with a flat spreading olive-green crown and short brown branches, no tall tree trunk. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/thicket.png",
+      "raw_sha256": "7a10eede60c3b7b1e38e3be9d44e80423a2beb9ddd7cf06a36d5023f924cf2bd",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/thicket.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "brambles",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact tangled dry thorn scrub with hooked brown twigs and tiny olive leaves. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/brambles.png",
+      "raw_sha256": "57202f248dbfd9145a549e680b4d81dca76cc55b9b063f85f4c077b43a35537f",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/brambles.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "log",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A sun-bleached fallen dry branch lying sideways, warm tan cracked wood. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/log.png",
+      "raw_sha256": "f7afff57f192ae7cdef934fb1eb3342a4e16485d08bee70b3320e81f0d754b95",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/log.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "boulder",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A broad rounded red sandstone pebble with warm orange layers and one small ochre chip. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/boulder.png",
+      "raw_sha256": "9d3ee4d6f07b10cae4c4d96d41ceb667b6f5ac6da0005ba89f8c242b63fadea6",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/boulder.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "southern",
+      "terrain": "hollow",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact squat hollow sun-bleached baobab root stump with a dark round burrow entrance, thick pale bark and short stubby roots held close to the trunk. Narrow silhouette with at least three transparent pixels on the left and right, every root tip fully inside the canvas. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/southern/hollow.png",
+      "raw_sha256": "e3755aea8e6ba319c75b47c695933db56649784944cb937c6c2986edf5993036",
+      "runtime": "assets/sprites/terrain/homeworlds/southern/features/hollow.png",
+      "charged_generations": 5,
+      "rejected_attempts": [
+        {
+          "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A hollow sun-bleached baobab root stump with a dark round burrow entrance and thick pale bark. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+          "sha256": "60dedd432fc94517c581b8f82b43eda129929d83efd8de865f845828b81278dd",
+          "charged_generations": 5,
+          "reason": "Roots touched both side edges; regenerated with a compact silhouette."
+        }
+      ]
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "tall_grass",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact fan of long fine deep green sedge leaves with two pale seed heads. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/tall_grass.png",
+      "raw_sha256": "e3dacb3d931cf94fcdbd60be38b266f015b89862c25112ad1543394dc78248e5",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/tall_grass.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "thicket",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low bamboo clump with five short jade-green jointed stalks and layered pointed leaves, no tall trees. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/thicket.png",
+      "raw_sha256": "2734fef6f9727ccbb87ed21c65b6018b805079a87021916e3daa91e52f244a97",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/thicket.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "brambles",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A low tangled thorn shrub with dark brown twigs and clusters of small pink blossoms. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/brambles.png",
+      "raw_sha256": "4c3c738ac35525a69438fc9a4dab1ce1c96228f42c77bfc89f07d34e2e9b1005",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/brambles.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "log",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen hollow bamboo stem lying sideways, pale green segmented wood with a visible cut end. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/log.png",
+      "raw_sha256": "80598a6f38892bcd9651ca05bfa59218d06ea5f71c47aa6b54fd211a21088b4e",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/log.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "boulder",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A smooth grey-green river pebble with a broad dark moss patch on top. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/boulder.png",
+      "raw_sha256": "75137a222fdb7db4f3f10f42908b8542bf05dda21563d13a945a90645360bf5a",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/boulder.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "eastern",
+      "terrain": "hollow",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A hollow old gnarled cherry root stump with a round burrow entrance and a tiny pink blossom sprig. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/eastern/hollow.png",
+      "raw_sha256": "87000c1495c1954c370ec1f63b52b8ba63813ae8f78a775e5451894f85ff06f6",
+      "runtime": "assets/sprites/terrain/homeworlds/eastern/features/hollow.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "tall_grass",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A tight cluster of upright short tan cave fungi with slender stems and small beige caps, natural mushrooms without glow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/tall_grass.png",
+      "raw_sha256": "565cbef205e05b581dd81b3c8b5c7446916d1e0600621e4b7ceb49d3c0bcf8b0",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/tall_grass.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "thicket",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A dense low clump of overlapping broad chestnut and cream mushrooms, rounded caps on short stout stems, natural fungi without glow. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/thicket.png",
+      "raw_sha256": "11e1ee68d8ec04b1eab6f79e435f1b9208745a56a9aff275fd840b85e696bc74",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/thicket.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "brambles",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A low dense tangle of dark brown exposed roots with sharp snapped ends and a few tiny pale mushrooms. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/brambles.png",
+      "raw_sha256": "6d4fedc4953e2736f20372fd3e606f340cf53355b5e3a35b2dfdc7c3253e551e",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/brambles.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "log",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A fallen dark gnarled root lying sideways with two small cream shelf fungi. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/log.png",
+      "raw_sha256": "55d75c4bce0781a6c02ec8cc4c88af6969604a6afcf8b49b45ada6f7b1b47908",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/log.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "boulder",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A squat irregular limestone pebble with two blunt little stalagmite knobs, grey taupe layered stone without crystals. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/boulder.png",
+      "raw_sha256": "a5b31a06c31fac5137358c2affa06ed3f3a16b7a691bcdb66400df8b41af14a4",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/boulder.png",
+      "charged_generations": 5
+    },
+    {
+      "homeworld": "nether",
+      "terrain": "hollow",
+      "prompt": "Small terrain feature sprite for Paw and Claw, in the established Advance Wars Dual Strike pixel style at woodland-animal scale. A compact earth-and-stone burrow mound with a dark round tunnel entrance and exposed thick roots around its arch. One isolated compact object, low front three-quarter view. Soft colored one-pixel outline, three-tone shading, light from upper left, chunky readable silhouette. Match the style image in pixel density, outline and shading. Keep the entire object inside the canvas with transparent margins. No landscape, platform, ground patch, cast shadow, text, glow or magic. Transparent background.",
+      "raw": "assets/sprites/originals/terrain/nether/hollow.png",
+      "raw_sha256": "db0a37bfa104d96cdf922f8ee44a7ba30fb0b4fdbde439bf5fc9830019187e15",
+      "runtime": "assets/sprites/terrain/homeworlds/nether/features/hollow.png",
+      "charged_generations": 5
+    }
+  ]
+}

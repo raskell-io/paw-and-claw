@@ -17,6 +17,7 @@ Standard library only. Run from anywhere: paths are resolved from the repo root.
 """
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -69,6 +70,11 @@ def entries(manifest):
         yield "tiles", tile["id"], None, tile, styles["tiles"], ASSETS / "sprites" / "terrain" / "tiles" / f"{tile['id']}.png"
     for feature in manifest["terrain"]["features"]:
         yield "features", feature["id"], None, feature, styles["features"], ASSETS / "sprites" / "terrain" / "features" / f"{feature['id']}.png"
+    for world, spec in manifest.get("homeworlds", {}).items():
+        for tile in spec["tiles"]:
+            yield "homeworld_tiles", tile["id"], world, tile, styles["homeworld_tiles"], ASSETS / "sprites" / "terrain" / "homeworlds" / world / "tiles" / f"{tile['id']}.png"
+        for feature in spec["features"]:
+            yield "homeworld_features", feature["id"], world, feature, styles["homeworld_features"], ASSETS / "sprites" / "terrain" / "homeworlds" / world / "features" / f"{feature['id']}.png"
     for co in manifest["commanders"]:
         yield "portraits", co["id"], co["faction"], co, styles["portraits"], ASSETS / "sprites" / "portraits" / f"{co['id']}.png"
         # The full-body intro art: the same subject, styled by the commander's own portrait
@@ -80,7 +86,7 @@ def prompt_field(kind):
 
 
 def expected_prompt(manifest, kind, fkey, entry, style):
-    faction = manifest["factions"][fkey] if fkey else None
+    faction = manifest["factions"][fkey] if fkey and not kind.startswith("homeworld_") else None
     subject = entry["subject"]
     if kind == "figures" and entry.get("figure_pose"):
         subject += ". " + entry["figure_pose"]
@@ -168,6 +174,28 @@ def cmd_check(_args):
     if feature_ids != with_features:
         problems.append(f"terrain features differ from terrain.ron feature_height > 0: {sorted(feature_ids ^ with_features)}")
 
+    worlds = manifest.get("homeworlds", {})
+    if set(worlds) != set(factions):
+        problems.append("homeworlds must cover every faction")
+    worlds_ron = ron_entries("homeworlds.ron", "homeworlds")
+    for world, spec in worlds.items():
+        if world != "western":
+            if {t["id"] for t in spec["tiles"]} != tile_ids:
+                problems.append(f"{world}: incomplete homeworld tiles")
+            if {f["id"] for f in spec["features"]} != {"tall_grass", "thicket", "brambles", "log", "boulder", "hollow"}:
+                problems.append(f"{world}: incomplete natural features")
+        ron = worlds_ron.get(world, "")
+        for field in ("name", "description"):
+            if ron_field(ron, field) != spec[field]:
+                problems.append(f"{world}: {field} differs from homeworlds.ron")
+        expected = {k: spec[k] for k in ("ground", "cover", "sky")}
+        expected.update({k: spec["palettes"][v] for k, v in
+            {"plains": "PLAINS", "shore": "SAND", "river": "RIVER", "sea": "SEA", "trail": "TRAIL", "stone": "FLAGSTONE"}.items()})
+        for field, value in expected.items():
+            match = re.search(rf"\b{field}: (.+),", ron)
+            if not match or json.loads(json.dumps(ast.literal_eval(match[1]))) != value:
+                problems.append(f"{world}: {field} palette differs from homeworlds.ron")
+
     co_ids = {c["id"] for c in manifest["commanders"]}
     if co_ids != set(commanders_ron):
         problems.append(f"commanders differ: {sorted(co_ids ^ set(commanders_ron))}")
@@ -215,7 +243,7 @@ def cmd_status(args):
     totals = {}
     missing = []
     for kind, key, fkey, entry, style, path in selected(manifest, args):
-        group = f"{kind}/{fkey}" if kind in ("units", "battle") else kind
+        group = f"{kind}/{fkey}" if kind in ("units", "battle", "homeworld_tiles", "homeworld_features") else kind
         have, total = totals.get(group, (0, 0))
         exists = path.exists()
         totals[group] = (have + exists, total + 1)
@@ -253,12 +281,12 @@ def main():
     sub.add_parser("check").set_defaults(func=cmd_check)
     status = sub.add_parser("status")
     status.add_argument("--faction")
-    status.add_argument("--kind", choices=["units", "battle", "tiles", "features", "portraits", "figures"])
+    status.add_argument("--kind", choices=["units", "battle", "tiles", "features", "portraits", "figures", "homeworld_tiles", "homeworld_features"])
     status.add_argument("-v", "--verbose", action="store_true", help="list missing files")
     status.set_defaults(func=cmd_status)
     prompts = sub.add_parser("prompts")
     prompts.add_argument("--faction")
-    prompts.add_argument("--kind", choices=["units", "battle", "tiles", "features", "portraits", "figures"])
+    prompts.add_argument("--kind", choices=["units", "battle", "tiles", "features", "portraits", "figures", "homeworld_tiles", "homeworld_features"])
     prompts.add_argument("--missing", action="store_true", help="only sprites without a file yet")
     prompts.set_defaults(func=cmd_prompts)
     args = parser.parse_args()

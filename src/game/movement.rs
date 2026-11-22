@@ -2766,7 +2766,7 @@ mod tests {
     use super::*;
 
     fn map_from_rows(rows: &[&[Terrain]]) -> GameMap {
-        GameMap {
+        GameMap { homeworld: crate::game::Homeworld::default(),
             width: rows[0].len() as u32,
             height: rows.len() as u32,
             tiles: rows.iter().map(|r| r.to_vec()).collect(),

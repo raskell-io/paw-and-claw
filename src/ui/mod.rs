@@ -124,6 +124,8 @@ pub struct BattleSetupState {
     /// Two teams (armies 1 & 3 against 2 & 4), with four armies
     pub teams: bool,
     pub selected_map: MapId,
+    /// None uses the map's own environment; otherwise a skirmish override.
+    pub homeworld: Option<crate::game::Homeworld>,
     /// The army whose commander the Commander column shows
     pub selected_army: usize,
     /// The highlighted row in the Armies column
@@ -148,6 +150,7 @@ impl Default for BattleSetupState {
             army_count: 2,
             teams: false,
             selected_map: MapId::default(),
+            homeworld: None,
             selected_army: 0,
             armies_cursor: None,
             day_limit: None,

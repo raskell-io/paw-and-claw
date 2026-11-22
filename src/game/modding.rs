@@ -276,6 +276,7 @@ pub struct AudioRegistry {
 /// Central resource containing all loaded game data
 #[derive(Resource)]
 pub struct GameData {
+    pub homeworlds: super::HomeworldsRegistry,
     pub factions: FactionsRegistry,
     pub units: UnitsRegistry,
     pub terrain: TerrainRegistry,
@@ -307,6 +308,8 @@ impl GameData {
             .expect("Failed to parse embedded campaign.ron");
 
         Self {
+            homeworlds: ron::from_str(include_str!("../../assets/data/homeworlds.ron"))
+                .expect("Failed to parse embedded homeworlds.ron"),
             factions,
             units,
             terrain,
@@ -344,6 +347,9 @@ impl GameData {
             let mod_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("unknown");
             info!("Loading mod: {}", mod_name);
 
+            merge_mod_file(&path.join("homeworlds.ron"), |r: super::HomeworldsRegistry| {
+                self.homeworlds.homeworlds.extend(r.homeworlds)
+            });
             merge_mod_file(&path.join("factions.ron"), |r: FactionsRegistry| {
                 self.factions.factions.extend(r.factions)
             });
@@ -390,6 +396,9 @@ impl GameData {
     pub fn validate(&self) -> Result<(), Vec<String>> {
         let mut problems = Vec::new();
         for &faction in Faction::all() {
+            if !self.homeworlds.homeworlds.contains_key(faction_to_key(faction)) {
+                problems.push(format!("missing homeworld for '{}'", faction_to_key(faction)));
+            }
             if !self.factions.factions.contains_key(faction_to_key(faction)) {
                 problems.push(format!("missing faction '{}'", faction_to_key(faction)));
             }
@@ -442,6 +451,10 @@ impl GameData {
     // ========================================================================
     // Every enum variant is guaranteed to have data once `validate()` has
     // passed (enforced by ModdingPlugin), so these lookups never fail.
+
+    pub fn homeworld(&self, world: super::Homeworld) -> &super::HomeworldData {
+        &self.homeworlds.homeworlds[faction_to_key(world.0)]
+    }
 
     pub fn faction(&self, faction: Faction) -> &FactionData {
         &self.factions.factions[faction_to_key(faction)]
@@ -652,7 +665,7 @@ fn merge_mod_file<T: serde::de::DeserializeOwned>(path: &std::path::Path, merge:
 // ENUM TO KEY CONVERSIONS
 // ============================================================================
 
-fn faction_to_key(faction: Faction) -> &'static str {
+pub(crate) fn faction_to_key(faction: Faction) -> &'static str {
     match faction {
         Faction::Eastern => "eastern",
         Faction::Northern => "northern",

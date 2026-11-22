@@ -60,6 +60,8 @@ pub struct DevScriptPlugin;
 impl Plugin for DevScriptPlugin {
     fn build(&self, app: &mut App) {
         let Ok(script) = std::env::var("PAW_SCRIPT") else { return };
+        // Scripted captures keep ticking when another window takes focus.
+        app.insert_resource(bevy::winit::WinitSettings::continuous());
         let steps = parse(&script);
         let out_dir = PathBuf::from(std::env::var("PAW_SHOT_DIR").unwrap_or_else(|_| "screenshots".into()));
         std::fs::create_dir_all(&out_dir).expect("create screenshot dir");
@@ -317,6 +319,7 @@ fn run_script(
             game_result.victory_type = crate::game::VictoryType::Elimination;
         }
         Step::Quit => {
+            info!("Dev script finished");
             commands.write_message(AppExit::Success);
         }
     }
