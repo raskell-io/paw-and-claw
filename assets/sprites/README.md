@@ -33,7 +33,8 @@ manifest.json ──render──▶ prompts ──generate (PixelLab)──▶ P
   a small, chunky **map sprite** (32×32, few colors, bold outline) for the board,
   and a detailed **battle sprite** (64×64) for battle scenes. Both come from the
   same subject in the manifest.
-- Units face **right** in a low top-down view. The game mirrors them as needed.
+- Idle units face **right** in a low top-down view and mirror for their army.
+  Authored walking views face north, south, east or west along the map route.
 
 ## Scale: the forest floor
 
@@ -104,8 +105,8 @@ Militia references were derived from Western's established pixel style.
 Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
-These are distinct unit designs with procedural idle frames; authored walk
-and attack animations remain a separate task below.
+These are distinct unit designs with procedural idle frames. Western Militia
+has the first authored walk and attack clips; the other designs still need theirs.
 
 ### PixelLab settings
 
@@ -259,14 +260,26 @@ Lessons from the first tests:
 - Optional `units/{faction}/{id}-walk.png` strips play at 8 fps only while
   moving. Each move starts at frame zero; stopping restores the idle sprite.
   Without a walk strip, movement uses the existing faster idle.
+- Directional strips use `{id}-walk-{north|south|east|west}.png` and take
+  precedence over the legacy side view. Grid Y maps to world Z: north is
+  negative, south positive. Turning changes the view without restarting the
+  stride, and authored directions are never mirrored for the opposing army.
+  Movement maintains a steady pace through tile boundaries. At rest the
+  ordinary idle texture, size and army facing return.
+- The directional pilot has 44×44 frames: native 32px art with six pixels of
+  padding on each side for the stride, tail and weapons. The renderer enlarges
+  only the visible quad by 44/32, preserving world size per pixel and the
+  original ground line. Keep that padding; do not crop or recenter each frame.
 - Optional `battle/{faction}/{id}-attack.png` strips play once per strike,
   including counterattacks. The first half winds up, the middle frame lands
   when HP starts falling, and the second half recovers before the idle beat.
   For eight frames, contact is frame 5 (zero-based index 4). The battle clock
   also controls Quick mode, mirroring and skipping.
 - `manifest.json`'s `animations` list specifies the first pilot: Western
-  Militia, an eight-frame 32×32 walk and an eight-frame 64×64 sword attack.
-  **These are queued specifications, not generated artwork yet.**
+  Militia, four eight-frame walking views and an eight-frame 64×64 sword attack.
+  **Generated and integrated on 2026-11-23.** Other units and factions retain
+  their own idle art until their clips are authored. Provenance and selected
+  export indices: `originals/militia-animation-generation.json`.
 - Prepare correctly positioned, green-clothed references with
   `python3 tools/sprites/animations.py prepare /private/tmp/paw-animation-refs`.
   Use PixelLab's **Animate with text (New)** (API `/v2/animate-with-text-v3`),
@@ -282,6 +295,10 @@ Lessons from the first tests:
   This recolors every frame without centering frames individually or reducing
   the strip to a bob. An army with its own static design, such as Northern
   axe Militia, needs its own action strip; it never inherits the sword clip.
+  Directional strips append `-{direction}` before `.png`; their 32×32 rotation
+  references live in `originals/directions/units/{faction}/`. PixelLab's
+  character V3 exporter prepends a static reference to eight generated frames;
+  the walking pilot imports generated indices 1–8 to avoid a pause each loop.
 - `python3 tools/sprites/animations.py status` reports generated clips;
   `python3 -m unittest discover -s tools/sprites -p 'test_*.py'` checks the
   frame-preserving builder. Missing or malformed runtime strips fall back
@@ -293,7 +310,7 @@ Import either a horizontal PNG strip or individual PNG frames in playback
 order. For example, the eight-frame walk export can be imported with:
 
 ```sh
-python3 tools/sprites/animations.py import units western scout walk /path/to/scout-walk.png
+python3 tools/sprites/animations.py import units western scout walk --direction north /path/to/scout-walk-north.png
 python3 tools/sprites/review.py /private/tmp/paw-sprite-review.html
 ```
 

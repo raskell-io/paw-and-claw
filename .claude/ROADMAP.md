@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-22)
+## Current State (2026-11-23)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -30,9 +30,10 @@
   updating the tiled board; preserve the existing damage formula and luck rules.
   The phone usability, battle drama, match flow and initial fairness pass is implemented;
   see `skirmish-review.md` for verification and remaining playtest limits.
-- Generate and review the Militia walk and attack pilot before expanding to
-  other units. Playback, frame import and palette conversion are implemented;
-  authored clips have not yet been generated. See `assets/sprites/README.md`.
+- Playtest the Western Militia animation pilot before expanding to other units:
+  four authored walking views follow the route without resetting at corners,
+  and an authored sword attack uses the existing contact timing. Other roster
+  designs still use procedural idle frames. See `assets/sprites/README.md`.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -71,7 +72,8 @@
 - [x] GBA tactics menu pass: layered pixel frames, blue ribbons, glove cursor, compact
   title commands, numbered setup tabs and consistent recruitment/save/field menus
 - [x] Battle replay scenes, damage effects and animation playback
-- [ ] Authored walk and attack clips (Militia pilot first)
+- [x] Western Militia pilot: four directional walks and sword attack
+- [ ] Authored walk and attack clips for the remaining roster
 - [x] Sound effects and commander music
 
 ### Gameplay Refinement

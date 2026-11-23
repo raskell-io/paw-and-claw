@@ -135,7 +135,7 @@ def export(destination):
         raw = animations.raw_path(spec)
         if raw.exists():
             continue
-        name = f"{spec['kind']}-{spec['faction']}-{spec['unit']}-{spec['action']}"
+        name = f"{spec['kind']}-{spec['faction']}-{Path(animations.filename(spec)).stem}"
         write(name, "/animate-with-text-v3", {
             "first_frame": encoded(references / f"{name}.png"),
             "action": spec["prompt"], "frame_count": spec["frames"], "no_background": True,

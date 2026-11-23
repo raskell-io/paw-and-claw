@@ -47,6 +47,16 @@ class ActionStripTests(unittest.TestCase):
         northern, _ = self.make_strip("northern")
         self.assertEqual(animations.source_for(self.spec, "northern"), northern)
 
+    def test_cardinal_exports_stay_separate_and_keep_their_frames(self):
+        for direction in ("north", "south", "east", "west"):
+            self.spec["direction"] = direction
+            source, pixels = self.make_strip()
+            with patch.object(animations, "specs", return_value=[dict(self.spec)]):
+                self.assertEqual(animations.build_all(["western"]), 1)
+            output = self.root / "units" / "western" / f"scout-walk-{direction}.png"
+            self.assertTrue(source.name.endswith(f"-{direction}.png"))
+            self.assertEqual([p[3] for p in read_png(output)[2]], [p[3] for p in pixels])
+
     def test_rejects_wrong_dimensions_and_empty_frames_before_writing(self):
         path, pixels = self.make_strip()
         write_png(path, 32, 32, pixels[:1024])

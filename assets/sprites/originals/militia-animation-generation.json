@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-23",
+  "provider": "PixelLab",
+  "scope": "Western Militia pilot: four map walking views and one sword attack",
+  "walk": {
+    "character_id": "b661b918-b8dd-4591-9723-d7809434342a",
+    "animation_group_id": "3b6f5356-20bb-422b-9ca8-b86b7532a5e2",
+    "mode": "v3",
+    "prompt": "A seamless walking cycle in place in the existing direction, with clearly alternating left and right footsteps. Keep the torso mostly stable, a subtle one-pixel body bob, modest shield sway and sword held steady. Preserve the exact raccoon, striped tail, feathered green cap, pure green team tabard, wooden round shield, short sword, pixel outline, scale and palette. Fixed camera, feet near the same ground line, no turning or sliding across the canvas, no effects, particles, shadows or additional objects. End by returning smoothly to the first pose. All eight frames form one complete left-right stride.",
+    "canvas": 44,
+    "native_reference_canvas": 32,
+    "padding": 6,
+    "exported_frames": 9,
+    "selected_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "processing": "Eight generated frames, untouched positions and pixels; prepended static reference excluded. Runtime palette swap only; renderer compensates for canvas padding.",
+    "rotation_prompt": "The exact existing raccoon militia in the reference: gray-brown fur, dark raccoon eye mask and striped tail, green feathered cap and bright pure green team tabard, round wooden shield and short sword. Preserve its compact 32-pixel proportions, one-pixel dark outline, limited palette, equipment, and low top-down GBA tactics view. Four cardinal views of the same character standing ready, including front, back, left and right. No redesign, ground, shadow or new accessories."
+  },
+  "attack": {
+    "job_id": "896b4666-dc18-4871-a771-e60bd67bc8a7",
+    "mode": "animate_image",
+    "seed": 231123,
+    "canvas": 64,
+    "exported_frames": 9,
+    "selected_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "contact_frame_index": 4,
+    "processing": "Keep contact at index 4 and pinned ready stance at the end. Runtime palette swap only.",
+    "prompt": "One decisive right-facing sword strike in place. Raise the sword in a readable anticipation for the first half, then slash forward with full reach at the middle frame, then recover to exactly the ready stance. The shield remains on the same arm; feet stay planted. Keep the same raccoon, cap, green tabard, shield, sword, pixel palette and scale. Fixed camera, transparent background. No opponent, projectile, slash trail, flash, shadow or travel. Keep the entire sword inside the canvas."
+  },
+  "subscription_generations": {
+    "rotations": 10,
+    "walk": 4,
+    "attack": 1
+  },
+  "sources": {
+    "originals/animations/battle/western/scout-attack.png": "e792b262c85165f53552153723d886db05a07083db8d826675cb314db9c598bb",
+    "originals/animations/units/western/scout-walk-east.png": "76cda0f9c7d7207aec5d04d737d9ed4b10c503151c64c06854fffc89fa8852c0",
+    "originals/animations/units/western/scout-walk-north.png": "d3997e6325308872601280d90f2d281bbf8c6279c74ca52495f6fbcf3b7959d0",
+    "originals/animations/units/western/scout-walk-south.png": "f86e679442d01043a181772f9166c588ab68658eb52a1fedbb88b5806d46e54e",
+    "originals/animations/units/western/scout-walk-west.png": "d1b468d767db158596e34e2fa88b7c47c33d8228104b6e3cf0921c44070b72d0",
+    "originals/directions/units/western/scout-east.png": "55b64197d53085a9656223bd35b558989965e944354dac3b08056f84cfb164e6",
+    "originals/directions/units/western/scout-north.png": "2c6a82bf7925f95b7f3dfd5c139066585fd382f74003e330c98d6178ea12f008",
+    "originals/directions/units/western/scout-south.png": "8428c0719507fe691dd3dcdf8db2f3468faa32961ff1791eece7df73a56da2f9",
+    "originals/directions/units/western/scout-west.png": "74f2bf13cd2b95b810f1acf79a8b2afa819fb3cd21539cf75af3d56443b84d1d",
+    "generation-reference/units-western-scout-walk.png": "87bbd9c4da66c978d3696fed91103cf936c7f17b9af9f7f4e246bb29cc78265d",
+    "generation-reference/battle-western-scout-attack.png": "4b3844583f46d8d3b1587d34f2c35bb0584d08d49615b13acc4dec38ba35d76d"
+  }
+}

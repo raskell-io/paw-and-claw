@@ -48,7 +48,8 @@ def export(output):
     animation_data = []
     for spec in specs():
         raw = raw_path(spec)
-        source = raw if raw.exists() else SPRITES / "originals" / spec["kind"] / spec["faction"] / f"{spec['unit']}.png"
+        reference = SPRITES / spec["reference"] if spec.get("reference") else SPRITES / "originals" / spec["kind"] / spec["faction"] / f"{spec['unit']}.png"
+        source = raw if raw.exists() else reference
         frames = 1
         if raw.exists():
             w, h, _ = validate_strip(raw, spec)
@@ -85,7 +86,7 @@ document.querySelector('#mirror').onchange=e=>document.body.classList.toggle('mi
 const data=__ANIMATIONS__;
 for(const spec of data){
  const section=document.createElement('section');section.className='animation';
- const title=document.createElement('h3');title.textContent=`Militia · ${spec.action}`;section.append(title);
+ const title=document.createElement('h3');title.textContent=`Militia · ${spec.action}${spec.direction?' · '+spec.direction:''}`;section.append(title);
  const status=document.createElement('p');status.textContent=spec.available?'Raw candidate — review before building':'Queued — static reference only';section.append(status);
  const canvas=document.createElement('canvas');canvas.width=canvas.height=spec.size;section.append(canvas);const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
  const controls=document.createElement('div');controls.className='controls';section.append(controls);

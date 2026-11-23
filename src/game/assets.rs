@@ -31,6 +31,7 @@ pub struct SpriteAssets {
     pub unit_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     /// Optional 32x32 walk strips, separate from the idle art
     pub unit_walk_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
+    pub unit_directional_walk_sprites: HashMap<(Faction, UnitType, super::WalkDirection), Handle<Image>>,
     /// 64x64 battle-scene idle sprites
     pub battle_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     pub battle_attack_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
@@ -63,6 +64,10 @@ impl SpriteAssets {
 
     pub fn unit_walk_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
         Self::unit_sprite_path(game_data, faction, unit_type).replace(".png", "-walk.png")
+    }
+
+    pub fn unit_directional_walk_path(game_data: &GameData, faction: Faction, unit_type: UnitType, direction: super::WalkDirection) -> String {
+        Self::unit_sprite_path(game_data, faction, unit_type).replace(".png", &format!("-walk-{}.png", direction.key()))
     }
 
     pub fn battle_attack_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
@@ -113,6 +118,11 @@ impl SpriteAssets {
         Self::ready_strip(images, self.unit_walk_sprites.get(&(faction, unit_type)), 32)
     }
 
+    pub fn unit_directional_walk(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType, direction: super::WalkDirection) -> Option<Handle<Image>> {
+        let candidate = self.unit_directional_walk_sprites.get(&(faction, unit_type, direction));
+        Self::ready_strip(images, candidate, 32).or_else(|| Self::ready_strip(images, candidate, 44))
+    }
+
     pub fn battle_attack(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
         Self::ready_strip(images, self.battle_attack_sprites.get(&(faction, unit_type)), 64)
     }
@@ -150,6 +160,7 @@ impl SpriteAssets {
     fn all_handles(&self) -> impl Iterator<Item = &Handle<Image>> {
         self.unit_sprites.values()
             .chain(self.unit_walk_sprites.values())
+            .chain(self.unit_directional_walk_sprites.values())
             .chain(self.battle_sprites.values())
             .chain(self.battle_attack_sprites.values())
             .chain(self.homeworld_tiles.values())
@@ -191,6 +202,11 @@ fn start_asset_loading(asset_server: Res<AssetServer>, mut sprites: ResMut<Sprit
             }
             if let Some(handle) = load(SpriteAssets::unit_walk_path(&game_data, faction, unit_type)) {
                 sprites.unit_walk_sprites.insert((faction, unit_type), handle);
+            }
+            for direction in super::WalkDirection::ALL {
+                if let Some(handle) = load(SpriteAssets::unit_directional_walk_path(&game_data, faction, unit_type, direction)) {
+                    sprites.unit_directional_walk_sprites.insert((faction, unit_type, direction), handle);
+                }
             }
             if let Some(handle) = load(SpriteAssets::battle_attack_path(&game_data, faction, unit_type)) {
                 sprites.battle_attack_sprites.insert((faction, unit_type), handle);
@@ -282,5 +298,13 @@ mod tests {
         images.remove(walk.id());
         assert!(sprites.unit_walk(&images, key.0, key.1).is_none());
         assert_eq!(sprites.unit_sprite(&images, key.0, key.1), Some(idle));
+        // Directional exports add equal padding around the native 32px art.
+        let direction = super::super::WalkDirection::North;
+        let mut padded = Image::default();
+        padded.resize(bevy::render::render_resource::Extent3d { width: 352, height: 44, depth_or_array_layers: 1 });
+        let padded = images.add(padded);
+        sprites.unit_directional_walk_sprites.insert((key.0, key.1, direction), padded.clone());
+        assert_eq!(sprites.unit_directional_walk(&images, key.0, key.1, direction), Some(padded));
+        assert!(sprites.unit_directional_walk(&images, key.0, key.1, super::super::WalkDirection::South).is_none());
     }
 }

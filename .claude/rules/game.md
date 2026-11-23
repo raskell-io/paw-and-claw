@@ -102,6 +102,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   (a tonemapper greys them); brighten art at its source (`tools/sprites/ground_tiles.py`)
 - Tiles are flat quads on XZ plane
 - Units are 2D sprites billboarded toward camera
+- Authored map walks use `units/{faction}/{id}-walk-{north|south|east|west}.png`:
+  follow each route segment, preserve stride across corners, never mirror authored
+  views. North is negative world Z. At rest restore idle art and army facing.
+  Native 32px or padded 44px square frames are supported; only the visible body
+  scales to compensate for padding. Western Militia is the first completed pilot.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input

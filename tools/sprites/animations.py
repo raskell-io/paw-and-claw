@@ -26,7 +26,8 @@ def specs():
 
 
 def filename(spec):
-    return f"{spec['unit']}-{spec['action']}.png"
+    direction = f"-{spec['direction']}" if spec.get("direction") else ""
+    return f"{spec['unit']}-{spec['action']}{direction}.png"
 
 
 def raw_path(spec, faction=None):
@@ -91,9 +92,10 @@ def import_frames(spec, paths, replace=False):
 def prepare(destination):
     destination.mkdir(parents=True, exist_ok=True)
     for spec in specs():
-        source = SPRITES / "originals" / spec["kind"] / spec["faction"] / f"{spec['unit']}.png"
+        source = SPRITES / spec["reference"] if spec.get("reference") else SPRITES / "originals" / spec["kind"] / spec["faction"] / f"{spec['unit']}.png"
         w, h, pixels = read_png(source)
-        if (w, h) != (spec["size"], spec["size"]):
+        reference_size = spec.get("reference_size", spec["size"])
+        if (w, h) != (reference_size, reference_size):
             raise ValueError(f"Wrong reference dimensions: {source}")
         pixels = prepare_frame(spec["unit"], w, h, pixels)
         path = destination / f"{spec['kind']}-{spec['faction']}-{filename(spec)}"
@@ -132,14 +134,15 @@ def main():
     importer.add_argument("action", choices=["walk", "attack"])
     importer.add_argument("frames", nargs="+", type=Path, help="PNG files in playback order, or one horizontal strip")
     importer.add_argument("--replace", action="store_true")
+    importer.add_argument("--direction", choices=["north", "south", "east", "west"])
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.directory)
     elif args.command == "build":
         print(f"Wrote {build_all()} action strips")
     elif args.command == "import":
-        spec = next((s for s in specs() if (s["kind"], s["faction"], s["unit"], s["action"]) ==
-                     (args.kind, args.faction, args.unit, args.action)), None)
+        spec = next((s for s in specs() if (s["kind"], s["faction"], s["unit"], s["action"], s.get("direction")) ==
+                     (args.kind, args.faction, args.unit, args.action, args.direction)), None)
         if spec is None:
             parser.error("Add this animation's specification to manifest.json before importing")
         try:

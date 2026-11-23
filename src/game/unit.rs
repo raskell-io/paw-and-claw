@@ -9,13 +9,14 @@ impl Plugin for UnitPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(Update, (
             update_hp_displays,
-            animate_unit_movement,
             update_moved_unit_visuals,
+        )).add_systems(Update, (
+            animate_unit_movement,
             orient_unit_sprites,
             place_units_on_ground,
             animate_unit_sprites,
             keep_unit_bodies_true_to_size,
-        ));
+        ).chain());
     }
 }
 
@@ -27,14 +28,32 @@ pub const SPRITE_WORLD_SIZE: f32 = TILE_SIZE;
 #[derive(Component)]
 pub struct UnitSprite;
 
-/// Sprites are drawn facing right: the player's units keep that, enemies are
-/// mirrored to face them (as in Advance Wars)
+/// Cardinal board directions: grid Y is world Z and south is toward the camera.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum WalkDirection { North, South, East, West }
+
+impl WalkDirection {
+    pub const ALL: [Self; 4] = [Self::North, Self::South, Self::East, Self::West];
+    pub fn key(self) -> &'static str {
+        match self { Self::North => "north", Self::South => "south", Self::East => "east", Self::West => "west" }
+    }
+    fn index(self) -> usize { self as usize }
+}
+
+/// Authored directions keep their handedness. Legacy side art follows horizontal
+/// travel; at rest every unit returns to its army's ordinary idle facing.
 fn orient_unit_sprites(
     battle_config: Res<super::BattleConfig>,
-    mut units: Query<(&FactionMember, &mut Transform), With<UnitSprite>>,
+    mut units: Query<(&FactionMember, &mut Transform, Option<&UnitAnimation>, Option<&SpriteFrames>), With<UnitSprite>>,
 ) {
-    for (faction, mut transform) in units.iter_mut() {
-        let facing = if battle_config.facing_left(faction.faction) { -1.0 } else { 1.0 };
+    for (faction, mut transform, animation, frames) in units.iter_mut() {
+        let direction = animation.and_then(UnitAnimation::direction);
+        let facing = if direction.is_some_and(|d| frames.is_some_and(|f| f.directional_walk[d.index()].is_some())) { 1.0 }
+            else { match direction {
+                Some(WalkDirection::East) => 1.0,
+                Some(WalkDirection::West) => -1.0,
+                _ => if battle_config.facing_left(faction.faction) { -1.0 } else { 1.0 },
+            }};
         if transform.scale.x != facing {
             transform.scale.x = facing;
         }
@@ -48,6 +67,9 @@ pub struct SpriteFrames {
     shown: u32,
     idle: Handle<Image>,
     walk: Option<(Handle<Image>, u32)>,
+    directional_walk: [Option<(Handle<Image>, u32, f32)>; 4],
+    canvas_scale: f32,
+    direction: Option<WalkDirection>,
     walking: bool,
     walk_elapsed: f32,
 }
@@ -73,11 +95,11 @@ pub struct UnitBody;
 /// farther they are from the middle of the view.)
 fn keep_unit_bodies_true_to_size(
     camera: Query<&GlobalTransform, With<Camera3d>>,
-    units: Query<(&Transform, &Children), With<Unit>>,
+    units: Query<(&Transform, &Children, Option<&SpriteFrames>), With<Unit>>,
     mut bodies: Query<&mut Transform, (With<UnitBody>, Without<Unit>)>,
 ) {
     let Ok(camera) = camera.single() else { return };
-    for (unit, children) in units.iter() {
+    for (unit, children, frames) in units.iter() {
         let to_camera = camera.translation() - unit.translation;
         let distance = to_camera.length().max(UNIT_DRAW_NUDGE * 2.0);
         let ratio = (distance - UNIT_DRAW_NUDGE) / distance;
@@ -87,7 +109,10 @@ fn keep_unit_bodies_true_to_size(
         for child in children.iter() {
             if let Ok(mut body) = bodies.get_mut(child) {
                 body.translation = local;
-                body.scale = Vec3::new(ratio, ratio, 1.0);
+                // Padded action canvases keep the same world size per pixel.
+                // Only the body grows; the tile, shadow and hit target stay put.
+                let size = ratio * frames.map_or(1.0, |f| f.canvas_scale);
+                body.scale = Vec3::new(size, size, 1.0);
             }
         }
     }
@@ -104,25 +129,32 @@ pub fn frame_count(image: &Image) -> u32 {
 fn animate_unit_sprites(
     time: Res<Time>,
     highlights: Res<super::MovementHighlights>,
-    mut units: Query<(Entity, &Unit, &UnitVisuals, &mut SpriteFrames, Has<UnitAnimation>)>,
+    mut units: Query<(Entity, &Unit, &UnitVisuals, &mut SpriteFrames, Option<&UnitAnimation>)>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
     const IDLE_FPS: f32 = 3.0;
     const ACTIVE_FPS: f32 = 8.0;
     let t = time.elapsed_secs();
-    for (entity, unit, visuals, mut frames, moving) in units.iter_mut() {
+    for (entity, unit, visuals, mut frames, animation) in units.iter_mut() {
+        let direction = animation.and_then(UnitAnimation::direction);
+        let moving = direction.is_some();
         // Units that have acted are dimmed but keep marching in place
         let active = !unit.exhausted && (moving || highlights.selected_unit == Some(entity));
-        let walking = moving && frames.walk.is_some();
-        let changed = walking != frames.walking;
-        frames.walk_elapsed = if changed { 0.0 } else { frames.walk_elapsed + time.delta_secs() };
+        let walking = moving && (frames.walk.is_some() || direction.is_some_and(|d| frames.directional_walk[d.index()].is_some()));
+        let changed = walking != frames.walking || direction != frames.direction;
+        // Turning changes the drawing, not the gait phase. Only a new move
+        // starts a new cycle, avoiding a repeated planted foot at each corner.
+        frames.walk_elapsed = if walking != frames.walking { 0.0 } else { frames.walk_elapsed + time.delta_secs() };
         frames.walking = walking;
-        let (texture, count, clock) = if walking {
-            let (handle, count) = frames.walk.as_ref().unwrap();
-            (handle.clone(), *count, frames.walk_elapsed * ACTIVE_FPS)
+        frames.direction = direction;
+        let (texture, count, clock, scale) = if walking {
+            let (handle, count, scale) = direction.and_then(|d| frames.directional_walk[d.index()].clone())
+                .or_else(|| frames.walk.as_ref().map(|(h, n)| (h.clone(), *n, 1.0))).unwrap();
+            (handle, count, frames.walk_elapsed * ACTIVE_FPS, scale)
         } else {
-            (frames.idle.clone(), frames.count, t * if active { ACTIVE_FPS } else { IDLE_FPS })
+            (frames.idle.clone(), frames.count, t * if active { ACTIVE_FPS } else { IDLE_FPS }, 1.0)
         };
+        frames.canvas_scale = scale;
         let frame = clock as u32 % count.max(1);
         if frame == frames.shown && !changed {
             continue;
@@ -211,6 +243,16 @@ impl UnitAnimation {
         self.current_waypoint >= self.waypoints.len()
     }
 
+    pub fn direction(&self) -> Option<WalkDirection> {
+        if self.is_complete() { return None; }
+        let delta = self.current_target() - self.current_start();
+        if delta.x.abs() > delta.z.abs() {
+            Some(if delta.x > 0.0 { WalkDirection::East } else { WalkDirection::West })
+        } else if delta.z != 0.0 {
+            Some(if delta.z > 0.0 { WalkDirection::South } else { WalkDirection::North })
+        } else { None }
+    }
+
     /// Get current start position (previous waypoint)
     fn current_start(&self) -> Vec3 {
         self.waypoints.get(self.current_waypoint.saturating_sub(1))
@@ -277,13 +319,13 @@ fn animate_unit_movement(
             let start = animation.current_start();
             let target = animation.current_target();
 
-            // Smooth interpolation using smoothstep for nice easing
+            // A steady pace across tile boundaries keeps the feet walking;
+            // easing every segment made the unit stop and accelerate each tile.
             let t = animation.segment_progress.min(1.0);
-            let t_smooth = t * t * (3.0 - 2.0 * t);
 
             // Lerp position (only X and Z, preserve Y height)
-            transform.translation.x = start.x + (target.x - start.x) * t_smooth;
-            transform.translation.z = start.z + (target.z - start.z) * t_smooth;
+            transform.translation.x = start.x + (target.x - start.x) * t;
+            transform.translation.z = start.z + (target.z - start.z) * t;
         }
     }
 }
@@ -664,7 +706,15 @@ pub fn spawn_unit_with_state(
             let count = images.get(&h).map_or(1, frame_count);
             (h, count)
         });
-        entity.insert(SpriteFrames { count: frames, shown: 0, idle, walk, walking: false, walk_elapsed: 0.0 });
+        let directional_walk = WalkDirection::ALL.map(|direction| {
+            sprite_assets.unit_directional_walk(images, faction, unit_type, direction).map(|h| {
+                let count = images.get(&h).map_or(1, frame_count);
+                let scale = images.get(&h).map_or(1.0, |image| image.height() as f32 / 32.0);
+                (h, count, scale)
+            })
+        });
+        entity.insert(SpriteFrames { count: frames, shown: 0, idle, walk, directional_walk,
+            canvas_scale: 1.0, direction: None, walking: false, walk_elapsed: 0.0 });
     }
     entity.with_children(|parent| {
         parent.spawn((

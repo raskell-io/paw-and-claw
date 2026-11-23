@@ -47,3 +47,19 @@ The catalog sweep is a flow and legality check, not a controlled win-rate tourna
 commander pairs differ between runs. Equal opening resources do not prove terrain balance.
 Most games reached the 30-day cap; longer games, naval routes and human commander matchups
 remain the next balance review. No arbitrary unit or commander stat changes were made.
+
+## Western Militia animation pilot — 2026-11-23
+
+- Four eight-frame authored walks follow north/south/east/west movement. Stride
+  continues through corners, padded art retains its pixel scale, and stopping restores
+  idle. Other roster designs keep their own existing artwork.
+- An eight-frame sword attack uses the established windup/contact/recovery clock.
+  Hit reaction, defeat fade, damage timing and combat rules retain their existing behavior.
+- `cargo test --offline -q`: 119 passed, one catalog sweep ignored. The movement
+  regression covers a complete four-corner route, opposing-army handedness, stride phase,
+  completion and idle restoration. Fifteen Python sprite-pipeline tests also pass.
+- Native build and real keyboard-input moves passed in all four directions, including
+  multiple stride frames and the destination action menu. All 422 sprites loaded.
+  Phone-sized battle captures check windup, contact and recovery at 750×320.
+- Local evidence: `.sprite-work/militia-animation-20261123/` (ignored). Physical iPhone
+  playback remains a device playtest; this is one unit's pilot, not full-roster animation.

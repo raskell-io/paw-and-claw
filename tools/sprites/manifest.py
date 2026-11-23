@@ -202,16 +202,18 @@ def cmd_check(_args):
 
     animation_keys = set()
     for animation in manifest.get("animations", []):
-        key = (animation["kind"], animation["faction"], animation["unit"], animation["action"])
+        key = (animation["kind"], animation["faction"], animation["unit"], animation["action"], animation.get("direction"))
         if key in animation_keys:
             problems.append(f"duplicate animation: {key}")
         animation_keys.add(key)
         if animation["unit"] not in unit_ids or animation["faction"] not in factions:
             problems.append(f"unknown animation unit/faction: {key}")
-        if (animation["kind"], animation["action"], animation["size"]) not in (("units", "walk", 32), ("battle", "attack", 64)):
+        if (animation["kind"], animation["action"], animation["size"]) not in (("units", "walk", 32), ("units", "walk", 44), ("battle", "attack", 64)) or (animation["size"] == 44 and not animation.get("direction")):
             problems.append(f"unsupported animation format: {key}")
         if animation["frames"] not in range(4, 17, 2):
             problems.append(f"animation needs 4-16 even frames: {key}")
+        if animation.get("direction") is not None and (animation["action"] != "walk" or animation["direction"] not in ("north", "south", "east", "west")):
+            problems.append(f"unsupported walk direction: {key}")
 
     for kind, key, fkey, entry, style, _ in entries(manifest):
         if entry.get(prompt_field(kind)) != expected_prompt(manifest, kind, fkey, entry, style):

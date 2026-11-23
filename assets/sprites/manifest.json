@@ -1386,9 +1386,48 @@
       "faction": "western",
       "kind": "units",
       "action": "walk",
-      "size": 32,
+      "size": 44,
       "frames": 8,
-      "prompt": "A seamless 8-frame walking cycle in place, facing right. The raccoon militia alternates its legs and swings its free arm naturally while holding the same short sword. Keep the feet on the same ground line, camera fixed, body centred, scale and silhouette consistent. Preserve the bright pure green team tabard, fur, dark outline and transparent background. No travel across the canvas, turning, new objects, effects or shadows. Return smoothly to the starting pose."
+      "prompt": "North view. A seamless walking cycle in place in the existing direction, with clearly alternating left and right footsteps. Keep the torso mostly stable, a subtle one-pixel body bob, modest shield sway and sword held steady. Preserve the exact raccoon, striped tail, feathered green cap, pure green team tabard, wooden round shield, short sword, pixel outline, scale and palette. Fixed camera, feet near the same ground line, no turning or sliding across the canvas, no effects, particles, shadows or additional objects. End by returning smoothly to the first pose. All eight frames form one complete left-right stride.",
+      "direction": "north",
+      "reference": "originals/directions/units/western/scout-north.png",
+      "reference_size": 32
+    },
+    {
+      "unit": "scout",
+      "faction": "western",
+      "kind": "units",
+      "action": "walk",
+      "size": 44,
+      "frames": 8,
+      "prompt": "South view. A seamless walking cycle in place in the existing direction, with clearly alternating left and right footsteps. Keep the torso mostly stable, a subtle one-pixel body bob, modest shield sway and sword held steady. Preserve the exact raccoon, striped tail, feathered green cap, pure green team tabard, wooden round shield, short sword, pixel outline, scale and palette. Fixed camera, feet near the same ground line, no turning or sliding across the canvas, no effects, particles, shadows or additional objects. End by returning smoothly to the first pose. All eight frames form one complete left-right stride.",
+      "direction": "south",
+      "reference": "originals/directions/units/western/scout-south.png",
+      "reference_size": 32
+    },
+    {
+      "unit": "scout",
+      "faction": "western",
+      "kind": "units",
+      "action": "walk",
+      "size": 44,
+      "frames": 8,
+      "prompt": "East view. A seamless walking cycle in place in the existing direction, with clearly alternating left and right footsteps. Keep the torso mostly stable, a subtle one-pixel body bob, modest shield sway and sword held steady. Preserve the exact raccoon, striped tail, feathered green cap, pure green team tabard, wooden round shield, short sword, pixel outline, scale and palette. Fixed camera, feet near the same ground line, no turning or sliding across the canvas, no effects, particles, shadows or additional objects. End by returning smoothly to the first pose. All eight frames form one complete left-right stride.",
+      "direction": "east",
+      "reference": "originals/directions/units/western/scout-east.png",
+      "reference_size": 32
+    },
+    {
+      "unit": "scout",
+      "faction": "western",
+      "kind": "units",
+      "action": "walk",
+      "size": 44,
+      "frames": 8,
+      "prompt": "West view. A seamless walking cycle in place in the existing direction, with clearly alternating left and right footsteps. Keep the torso mostly stable, a subtle one-pixel body bob, modest shield sway and sword held steady. Preserve the exact raccoon, striped tail, feathered green cap, pure green team tabard, wooden round shield, short sword, pixel outline, scale and palette. Fixed camera, feet near the same ground line, no turning or sliding across the canvas, no effects, particles, shadows or additional objects. End by returning smoothly to the first pose. All eight frames form one complete left-right stride.",
+      "direction": "west",
+      "reference": "originals/directions/units/western/scout-west.png",
+      "reference_size": 32
     },
     {
       "unit": "scout",
