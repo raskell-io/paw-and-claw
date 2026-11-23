@@ -105,8 +105,8 @@ Militia references were derived from Western's established pixel style.
 Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
-These are distinct unit designs with procedural idle frames. Western Militia
-has the first authored walk and attack clips; the other designs still need theirs.
+These are distinct unit designs with procedural idle frames. Militia now has
+authored walk and attack clips in all five factions; the other unit types still need theirs.
 
 ### PixelLab settings
 
@@ -266,20 +266,29 @@ Lessons from the first tests:
   stride, and authored directions are never mirrored for the opposing army.
   Movement maintains a steady pace through tile boundaries. At rest the
   ordinary idle texture, size and army facing return.
-- The directional pilot has 44×44 frames: native 32px art with six pixels of
-  padding on each side for the stride, tail and weapons. The renderer enlarges
-  only the visible quad by 44/32, preserving world size per pixel and the
-  original ground line. Keep that padding; do not crop or recenter each frame.
+- Directional clips preserve native 32px art with equal padding for the stride,
+  tail and weapons. Most Militia frames are 44×44 (six pixels per side); Nether's
+  east view is 40×40 (four per side). The renderer supports even canvases from
+  32 to 64px and enlarges only the visible quad by canvas/32, preserving world
+  size per pixel and the original ground line. Keep that padding; do not crop
+  or recenter each frame.
 - Optional `battle/{faction}/{id}-attack.png` strips play once per strike,
   including counterattacks. The first half winds up, the middle frame lands
   when HP starts falling, and the second half recovers before the idle beat.
   For eight frames, contact is frame 5 (zero-based index 4). The battle clock
   also controls Quick mode, mirroring and skipping.
-- `manifest.json`'s `animations` list specifies the first pilot: Western
-  Militia, four eight-frame walking views and an eight-frame 64×64 sword attack.
-  **Generated and integrated on 2026-11-23.** Other units and factions retain
-  their own idle art until their clips are authored. Provenance and selected
-  export indices: `originals/militia-animation-generation.json`.
+- `manifest.json`'s `animations` list covers all five Militia variants: 20
+  eight-frame walking views and five eight-frame 64×64 attacks, including the
+  Northern axe. **Generated and integrated on 2026-11-23.** Other unit types
+  retain their own idle art until their clips are authored. Provenance and
+  selected export indices: `originals/militia-animation-generation.json` for
+  Western, and `originals/militia-factions-animation-generation.json` for the
+  other four factions.
+- Eastern's attack uses an explicitly reviewed strike keyframe, followed by
+  separate windup and recovery interpolations. The source pose is preserved in
+  `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete
+  blade visible at contact; the rejected vanishing, upright and clipped-sword
+  candidates are documented in the generation record.
 - Prepare correctly positioned, green-clothed references with
   `python3 tools/sprites/animations.py prepare /private/tmp/paw-animation-refs`.
   Use PixelLab's **Animate with text (New)** (API `/v2/animate-with-text-v3`),
@@ -295,6 +304,8 @@ Lessons from the first tests:
   This recolors every frame without centering frames individually or reducing
   the strip to a bob. An army with its own static design, such as Northern
   axe Militia, needs its own action strip; it never inherits the sword clip.
+  Each faction's explicit specification owns its canvas dimensions and frame
+  count; the builder validates and writes each runtime strip only once.
   Directional strips append `-{direction}` before `.png`; their 32×32 rotation
   references live in `originals/directions/units/{faction}/`. PixelLab's
   character V3 exporter prepends a static reference to eight generated frames;

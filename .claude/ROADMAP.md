@@ -30,10 +30,11 @@
   updating the tiled board; preserve the existing damage formula and luck rules.
   The phone usability, battle drama, match flow and initial fairness pass is implemented;
   see `skirmish-review.md` for verification and remaining playtest limits.
-- Playtest the Western Militia animation pilot before expanding to other units:
-  four authored walking views follow the route without resetting at corners,
-  and an authored sword attack uses the existing contact timing. Other roster
-  designs still use procedural idle frames. See `assets/sprites/README.md`.
+- Militia now has four authored walking views and a battle attack in every
+  faction, following the Western pilot. Next extend movement to Bowmen and
+  Halberdiers, then mounted, flying, naval and support units using motions
+  appropriate to each. Other unit types still use procedural idle frames.
+  See `assets/sprites/README.md`.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -73,6 +74,7 @@
   title commands, numbered setup tabs and consistent recruitment/save/field menus
 - [x] Battle replay scenes, damage effects and animation playback
 - [x] Western Militia pilot: four directional walks and sword attack
+- [x] Militia in all five factions: 20 directional walks and five battle attacks
 - [ ] Authored walk and attack clips for the remaining roster
 - [x] Sound effects and commander music
 

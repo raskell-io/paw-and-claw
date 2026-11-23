@@ -1,0 +1,347 @@
+{
+  "date": "2026-11-23",
+  "provider": "PixelLab",
+  "scope": "Northern, Southern, Eastern and Nether Militia: cardinal walking and battle attacks",
+  "factions": {
+    "northern": {
+      "rotations": {
+        "character_id": "1176ff61-75c0-47ec-a5df-8ecf005ffeae",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing hedgehog militia from the reference, with its dark eye marking, green feathered cap, green tabard, bearded hand axe and round wooden shield. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, shields and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "2c093a51-a098-415d-b2f5-d30b60e106b2",
+        "mode": "v3",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest shield sway and axe held steadily ready. Preserve the exact hedgehog militia, feathered cap, green tabard, bearded hand axe and round wooden shield, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "frames": 8,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "reference_registration": "Each export was checked against its 32px reference: unchanged pixels, centered with equal 4px or 6px padding. No per-frame centering, trimming or scaling.",
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "81f30d3d-de06-493f-9d9c-2a8cd2c631e6",
+        "mode": "animate_image",
+        "prompt": "One clear right-facing bearded hand axe attack in place. For the first half visibly lift and draw back the bearded hand axe, then at the middle frame strike forward at full reach, then return smoothly to exactly the initial ready stance. The shield stays on the same arm, feet planted; cloak and banner may follow subtly. Preserve the exact hedgehog militia from the reference, with its dark eye marking, green feathered cap, green tabard, bearded hand axe and round wooden shield, pixel style, colors and scale. Keep the complete weapon and headgear inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, slash trail or shadow.",
+        "seed": 231124,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "01e846ba568eda901d4968bef7875ee4cff2c30d9a005cf1c6e421af5c7e58c0",
+        "battle": "de1c4b3a02673e09146aed5455481846f38f7501cf6469c0e4955a084c07f12f"
+      }
+    },
+    "southern": {
+      "rotations": {
+        "character_id": "4b9324df-1e2a-4740-802c-50505f87486f",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing tan-furred meerkat militia from the reference, with its long slim muzzle, green headcloth and tabard, bronze short sword and tall brown hide shield. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, shields and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "83a83d0c-5907-49ce-af49-ca006dd6bb62",
+        "mode": "v3",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest shield sway and weapon held steadily ready. Preserve the exact meerkat, long tail, green headcloth and tabard, tall brown hide shield, bronze sword, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "frames": 8,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "reference_registration": "Each export was checked against its 32px reference: unchanged pixels, centered with equal 4px or 6px padding. No per-frame centering, trimming or scaling.",
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "c2356f05-88ec-4bd5-93cf-43d63d6de03a",
+        "mode": "animate_image",
+        "prompt": "One clear right-facing short sword attack in place. For the first half visibly lift and draw back the short sword, then at the middle frame strike forward at full reach, then return smoothly to exactly the initial ready stance. The shield stays on the same arm, feet planted; cloak and banner may follow subtly. Preserve the exact tan-furred meerkat militia from the reference, with its long slim muzzle, green headcloth and tabard, bronze short sword and tall brown hide shield, pixel style, colors and scale. Keep the complete weapon and headgear inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, slash trail or shadow.",
+        "seed": 231125,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "4a9af617b4bbf63eed5d684ffe6a9cdbf07453a9001672a2769f40691e17ab03",
+        "battle": "f1c248dad97ce03a20ddde1748ca51440e056ebd37f287fa9ddbdce2806fbfff"
+      }
+    },
+    "eastern": {
+      "rotations": {
+        "character_id": "09b8d245-a6a9-46e2-9fbb-55803efaa013",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing tanuki militia from the reference, with its dark eye mask, broad brown conical straw hat, red-brown armor with pale round badges, green team cloth and back banner, straight short sword and round shield. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, shields and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "fbb6b14a-11f6-4ad5-bb86-2ec7a1270585",
+        "mode": "v3",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest shield sway and sword held steadily ready. Preserve the exact tanuki, conical straw hat, armor badges, green team cloth and back banner, straight sword and round shield, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "frames": 8,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "reference_registration": "Each export was checked against its 32px reference: unchanged pixels, centered with equal 4px or 6px padding. No per-frame centering, trimming or scaling.",
+        "generations": 4
+      },
+      "attack": {
+        "mode": "keyframe interpolation",
+        "canvas": 64,
+        "frames": 8,
+        "contact_frame_index": 4,
+        "strike_pose": {
+          "job_id": "3f354de9-ad9b-4c9b-8674-d31e03bf4120",
+          "prompt": "Change only the sword arm and sword into a compact forward attack pose. Keep exactly the same tanuki soldier, pose of the legs, shield, straw hat, cloak, armor, face, position, scale and pixel palette. Lower and extend the sword arm toward the RIGHT, holding the short silver blade horizontally to the RIGHT at chest height. Draw the whole SHORT blade with a sharp point ending around pixel x=59, leaving at least four transparent pixels to the right canvas edge. Sword and arm are clearly visible beyond the right side of the round shield. Feet stay exactly in place. No other objects, effects, trails, sparks or ground.",
+          "seed": 231147,
+          "generations": 10
+        },
+        "windup": {
+          "job_id": "9604c673-eea6-4590-97c0-6372fe9c9f44",
+          "prompt": "Move from the ready stance into the supplied forward sword strike. Draw the blade slightly back then extend it forward, ending exactly on the final pose. Feet planted, fixed character scale and camera. Keep the complete short sword inside the canvas. Preserve all equipment, palette and pixel style. No effects or extra objects.",
+          "seed": 231148,
+          "generations": 1
+        },
+        "recovery": {
+          "job_id": "9479cf85-2056-4adb-9fdb-3f41191ca377",
+          "prompt": "Recover smoothly from the forward sword strike into the supplied ready stance, drawing the sword back and raising it. Feet planted, fixed character scale and camera. Keep the complete sword inside the canvas. Preserve all equipment, palette and pixel style. No effects or extra objects.",
+          "seed": 231149,
+          "generations": 1
+        },
+        "selected_export_frames": [
+          [
+            "windup",
+            0
+          ],
+          [
+            "windup",
+            1
+          ],
+          [
+            "windup",
+            2
+          ],
+          [
+            "windup",
+            3
+          ],
+          [
+            "windup",
+            4
+          ],
+          [
+            "recovery",
+            1
+          ],
+          [
+            "recovery",
+            2
+          ],
+          [
+            "recovery",
+            4
+          ]
+        ],
+        "review": "All selected frames preserve planted feet and keep the entire blade inside the canvas. Frame 4 is the reviewed forward strike pose. The final frame returns to the original ready stance."
+      },
+      "source_reference_sha256": {
+        "units": "fc90771e2d2e6e91bc4d20b8f511e475acb95776e64ea41cbead8eb9fcbc875d",
+        "battle": "0d29f33147e20054a35f162f6d76dfeff29f7443049c7d48f788bbecdc31189b"
+      }
+    },
+    "nether": {
+      "rotations": {
+        "character_id": "4bf08a39-d3b1-4c2d-b7c8-e6366c68c2ef",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing gray mole militia from the reference, with its long pink nose, dark miner helmet and headlamp, green tabard and back banner, short iron sword and round wooden shield. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, shields and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "cc97c42c-ff62-4935-a739-2df2c025d103",
+        "mode": "v3",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest shield sway and sword held steadily ready. Preserve the exact mole, long pink nose, miner helmet and headlamp, green tabard, short iron sword and wooden shield, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "frames": 8,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 40,
+          "west": 44
+        },
+        "reference_registration": "Each export was checked against its 32px reference: unchanged pixels, centered with equal 4px or 6px padding. No per-frame centering, trimming or scaling.",
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "325ca56e-7658-4152-a6c0-252aa370b792",
+        "mode": "animate_image",
+        "prompt": "One clear right-facing short sword attack in place. For the first half visibly lift and draw back the short sword, then at the middle frame strike forward at full reach, then return smoothly to exactly the initial ready stance. The shield stays on the same arm, feet planted; cloak and banner may follow subtly. Preserve the exact gray mole militia from the reference, with its long pink nose, dark miner helmet and headlamp, green tabard and back banner, short iron sword and round wooden shield, pixel style, colors and scale. Keep the complete weapon and headgear inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, slash trail or shadow.",
+        "seed": 231127,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "bbcfda692936873a3e129cbdbc9c707c04cfb16c016934c1d3aacef8eba73e70",
+        "battle": "24a07e4f3096221464738c82020fc222801d065c623327b2869e485632ba5270"
+      }
+    }
+  },
+  "rejected_attacks": [
+    {
+      "job_id": "2ec70d12-6818-4d0d-a22a-612d1754101e",
+      "prompt": "One clear right-facing short sword attack in place. For the first half visibly lift and draw back the short sword, then at the middle frame strike forward at full reach, then return smoothly to exactly the initial ready stance. The shield stays on the same arm, feet planted; cloak and banner may follow subtly. Preserve the exact tanuki militia from the reference, with its dark eye mask, broad brown conical straw hat, red-brown armor with pale round badges, green team cloth and back banner, straight short sword and round shield, pixel style, colors and scale. Keep the complete weapon and headgear inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, slash trail or shadow.",
+      "seed": 231126,
+      "reason": "Sword vanishes during the strike.",
+      "generations": 1
+    },
+    {
+      "job_id": "8283d875-5884-4397-8dec-18f209df9b3e",
+      "prompt": "A right-facing sword thrust in place. Keep the sword on the RIGHT side of the silhouette, fully visible throughout. First raise the short straight silver sword beside the face, then extend the sword arm straight forward to the right with the blade horizontal at waist height on the middle frame, then pull the blade back to the ready pose. Keep the shield on the left arm close to the body. Feet planted, fixed camera, no travel. Preserve the exact tanuki, straw hat, armor badges, green cloth and cloak, dark outline, dimensions and palette. No new objects, particles, trails or effects. The silver sword must not vanish, merge with the shield, pass behind the body or change hands.",
+      "seed": 231136,
+      "reason": "Sword remains upright instead of reaching the opponent.",
+      "generations": 1
+    },
+    {
+      "job_id": "5d0cdfc0-29f6-43bb-940f-499497cd222c",
+      "prompt": "Perform one forceful right-facing sword slash and recover. Lift the sword back over the shoulder, then swing the silver blade forward in a broad downward arc. At the middle of the animation the sword arm is extended to the RIGHT and the entire silver blade points horizontally RIGHT, well beyond the right edge of the shield and body. End with the blade raised ready again. Feet stay planted. Keep the same character and equipment. No particles, trails, flash or effects.",
+      "seed": 231146,
+      "reason": "Forward strike clips the sword at the right canvas edge.",
+      "generations": 1
+    }
+  ],
+  "runtime_processing": "Palette conversion only; all eight frames and their registrations retained. Each faction uses its own animation specification.",
+  "source_strips_sha256": {
+    "originals/animations/units/northern/scout-walk-east.png": "e2c2508cc7be2efca27ce6b6ca4004061bdf4043b9f7f175fbbf68d4bf1c9520",
+    "originals/animations/units/northern/scout-walk-north.png": "762fd15bafd02b75caf525dbc51923b3a5b654b7a6a34be45671dba77eba78da",
+    "originals/animations/units/northern/scout-walk-south.png": "a786acee459a8b57d9393b6d5ba37b8a40373c3e94f293cc6e991b7bb7a501fe",
+    "originals/animations/units/northern/scout-walk-west.png": "bcd21e9f8d9ff6baa1bf425eecaf9fed7bee6f6c67c64561faaa7c12d1e9de49",
+    "originals/animations/battle/northern/scout-attack.png": "38de76ca123ef0ff1525529a17879b60729001b30e75cd2099899bcdd1da3d7c",
+    "originals/directions/units/northern/scout-east.png": "83748527ce7f2ae10016d65a6c8d8d5ad41ab594be2cb19bc1f77042c582753e",
+    "originals/directions/units/northern/scout-north.png": "ad8f7bbbb9997e8eff656b4a3f1ac3bc8cea8233468e5d44746551f7baaa38fa",
+    "originals/directions/units/northern/scout-south.png": "279a8c4ec1d9eca24a3820a84ca4d7b8053a1a861782ca7e2e087df3c77e1b11",
+    "originals/directions/units/northern/scout-west.png": "3f26c2aa6a524736e86b6660d32e7a3d99c075b75191887d7bdbe5b492fbdf9c",
+    "originals/animations/units/southern/scout-walk-east.png": "3e7cbec1cf622a4884405facd65a37d98002097989801379413d5842ee02c65c",
+    "originals/animations/units/southern/scout-walk-north.png": "066fcb9a294da6c325e2b48e03880cfdc0813edc34d9a8fd25ef774acba583a7",
+    "originals/animations/units/southern/scout-walk-south.png": "a630d50faf4a29b551525c33fef96920d34200d5280402e34ee3171341a83cb2",
+    "originals/animations/units/southern/scout-walk-west.png": "2b9f96cce7a30b91c22002989d644e160f427def626f29465e0112d09deaaa6e",
+    "originals/animations/battle/southern/scout-attack.png": "ed128389952541961c70a5217db23d667d81f8178ee74c65cbdca5a0c85c7be2",
+    "originals/directions/units/southern/scout-east.png": "c0846c1762bec2f2c96068a54ec1d268a60659248828b4a126e61ff8486ca2b6",
+    "originals/directions/units/southern/scout-north.png": "80f8b7e7f377726b4cfac8a620eaf53b82dbbf8949b28264d7d2fe659fbe0085",
+    "originals/directions/units/southern/scout-south.png": "15355a1df648f1206acec422ef13a45958ad6607cfba3c6d657088dfb974c6da",
+    "originals/directions/units/southern/scout-west.png": "da69330f921affe56bb2f644d9b60cb278432f03e9e9ca0fc7c2d52315487707",
+    "originals/animations/units/eastern/scout-walk-east.png": "5f7f55048f9052cf2dd8fca85abe4bbdb667a827eda25241a8e97c94f3859818",
+    "originals/animations/units/eastern/scout-walk-north.png": "2ae9ea6bd9f6c8731c6d1522551f0da38a0d96f7bec67839196befd8a057ec9c",
+    "originals/animations/units/eastern/scout-walk-south.png": "9a053e803621c73393b968de13b9cc80458fc8df681ac545953a09870ab14de2",
+    "originals/animations/units/eastern/scout-walk-west.png": "aedaeb0e96cf215521d55f5fc3e63f56ef44ada4bb54450ddbed9a4f0d5506c4",
+    "originals/animations/battle/eastern/scout-attack.png": "d8cd0cb6d442e17ff0f5fdc5e5b46ca898b768d24392df277480fa5fe2af4f93",
+    "originals/directions/units/eastern/scout-east.png": "225786e0e931f5ff78e372176fe0ad30ab55da70dc21c7b4327c6221557b652a",
+    "originals/directions/units/eastern/scout-north.png": "c75f5742bd2c5a675800852474a50df693b92ad0cdfad6e199729fc786c72de7",
+    "originals/directions/units/eastern/scout-south.png": "5987394c9f31105c42729818abba6c607543bcb489944ea634f1b50c3807e3c0",
+    "originals/directions/units/eastern/scout-west.png": "f6945d17d0dedf566f2df74fc815524f08195994cc64d011f35b47810d12b26a",
+    "originals/animations/units/nether/scout-walk-east.png": "e7623c0fdab95caae1ccf235bbea97931f430c889162e3e0a382c43167fae292",
+    "originals/animations/units/nether/scout-walk-north.png": "6eedce8b4e0479d86d2ac79acc0eb175c3976e1f4739dba34422209cccf1076d",
+    "originals/animations/units/nether/scout-walk-south.png": "177716e58e455599fd70e57205444133e827ecf88f31285ac7f6cec7cc174b17",
+    "originals/animations/units/nether/scout-walk-west.png": "8c7de14b944f458fff48c430a4f3fe0bf97a08fab5870dd72dc41ba1dfb3936a",
+    "originals/animations/battle/nether/scout-attack.png": "b215f91651cf51b01fa063fab3b1f4e5aff29641dfe124b3e173102fa7222cbb",
+    "originals/directions/units/nether/scout-east.png": "b795b1cba5f650fe0bedba13b0e32df5938f937d5eb224925f97c15fa10ed578",
+    "originals/directions/units/nether/scout-north.png": "d9d53776e5d04356f00e1f4e1a1a7558e69a450fe36a254bb3c0a8a2ad72f855",
+    "originals/directions/units/nether/scout-south.png": "c0b969479159b6bc228bc917f462d48d41f7222cba1283bd124858c58fc2f7ed",
+    "originals/directions/units/nether/scout-west.png": "1535dc14b3483853370ad6c9f2eb593990211d11310af0bcb5f15210d5abaa70",
+    "originals/keyframes/battle/eastern/scout-strike.png": "721a9ca2f140c9453b5ac393e5f8a4b7d144bbb685b36eb7388544d82c4a0460"
+  },
+  "subscription_generations": {
+    "charged": 74,
+    "remaining_before": 3865,
+    "remaining_after": 3791,
+    "breakdown": {
+      "rotations": 40,
+      "walking": 16,
+      "accepted_northern_southern_nether_attacks": 3,
+      "rejected_eastern_attacks": 3,
+      "eastern_strike_pose": 10,
+      "eastern_interpolation": 2
+    }
+  }
+}

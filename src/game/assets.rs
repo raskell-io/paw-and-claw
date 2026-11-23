@@ -119,8 +119,13 @@ impl SpriteAssets {
     }
 
     pub fn unit_directional_walk(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType, direction: super::WalkDirection) -> Option<Handle<Image>> {
-        let candidate = self.unit_directional_walk_sprites.get(&(faction, unit_type, direction));
-        Self::ready_strip(images, candidate, 32).or_else(|| Self::ready_strip(images, candidate, 44))
+        let handle = Self::ready(images, self.unit_directional_walk_sprites.get(&(faction, unit_type, direction)))?;
+        let image = images.get(&handle)?;
+        // The generator adds equal padding around the native 32px reference;
+        // the amount varies by silhouette. Keep these pixels instead of scaling
+        // or cropping the art. UnitBody compensates using the canvas size.
+        ((32..=64).contains(&image.height()) && image.height() % 2 == 0
+            && super::frame_count(image) > 1).then_some(handle)
     }
 
     pub fn battle_attack(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
@@ -304,7 +309,11 @@ mod tests {
         padded.resize(bevy::render::render_resource::Extent3d { width: 352, height: 44, depth_or_array_layers: 1 });
         let padded = images.add(padded);
         sprites.unit_directional_walk_sprites.insert((key.0, key.1, direction), padded.clone());
-        assert_eq!(sprites.unit_directional_walk(&images, key.0, key.1, direction), Some(padded));
+        assert_eq!(sprites.unit_directional_walk(&images, key.0, key.1, direction), Some(padded.clone()));
+        images.get_mut(&padded).unwrap().resize(bevy::render::render_resource::Extent3d { width: 320, height: 40, depth_or_array_layers: 1 });
+        assert_eq!(sprites.unit_directional_walk(&images, key.0, key.1, direction), Some(padded.clone()));
+        images.get_mut(&padded).unwrap().resize(bevy::render::render_resource::Extent3d { width: 320, height: 41, depth_or_array_layers: 1 });
+        assert!(sprites.unit_directional_walk(&images, key.0, key.1, direction).is_none());
         assert!(sprites.unit_directional_walk(&images, key.0, key.1, super::super::WalkDirection::South).is_none());
     }
 }

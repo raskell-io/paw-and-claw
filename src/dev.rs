@@ -20,7 +20,7 @@
 //! - `boot STAGE SECS` - jump the opening sequence (disclaimer|studio|intro|title|menu)
 //! - `shot NAME`  - save `NAME.png` into `PAW_SHOT_DIR` (default `screenshots/`)
 //! - `unit X Y FIELD VALUE` - set the unit on tile (X, Y)'s `hp` (0-100), `ammo` or `stamina`
-//! - `battle TERRAIN TERRAIN HOMEWORLD [SECONDS]` - hold a battle preview (terrain asset keys, faction folder)
+//! - `battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [VARIANT] [ATTACKER DEFENDER]` - battle preview (faction folders)
 //! - `charge`     - fill the player's CO power meter
 //! - `gameover win|lose` - end the current battle immediately
 //! - `quit`       - exit the app
@@ -89,7 +89,7 @@ enum Step {
     Move(f32, f32),
     Shot(String),
     SetUnit(i32, i32, String, i32),
-    BattlePreview(String, String, String, f32, String),
+    BattlePreview(String, String, String, f32, String, String, String),
     Charge,
     GameOver(Option<bool>),
     /// Give the player's army this commander (by data key, e.g. `dusty`)
@@ -161,7 +161,9 @@ fn parse(script: &str) -> VecDeque<Step> {
                 "unit" => Step::SetUnit(num(1) as i32, num(2) as i32, parts[3].to_string(), num(4) as i32),
                 "battle" => Step::BattlePreview(parts[1].to_string(), parts[2].to_string(), parts[3].to_string(),
                     parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds")),
-                    parts.get(5).copied().unwrap_or("hit").to_string()),
+                    parts.get(5).copied().unwrap_or("hit").to_string(),
+                    parts.get(6).copied().unwrap_or("western").to_string(),
+                    parts.get(7).copied().unwrap_or("nether").to_string()),
                 "charge" => Step::Charge,
                 "co" => Step::Commander(parts[1].to_string()),
                 "gameover" => Step::GameOver(if parts.get(1) == Some(&"draw") { None } else { Some(parts.get(1) == Some(&"win")) }),
@@ -314,8 +316,8 @@ fn run_script(
                 .unwrap_or_else(|| panic!("unknown commander '{key}' in dev script"));
             commanders.set_commander(battle_config.player_faction, id);
         }
-        Step::BattlePreview(left, right, homeworld, seconds, variant) => {
-            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds, &variant));
+        Step::BattlePreview(left, right, homeworld, seconds, variant, attacker, defender) => {
+            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds, &variant, &attacker, &defender));
         }
         Step::SetUnit(x, y, field, value) => {
             for (pos, mut unit) in units.iter_mut().filter(|(p, _)| p.x == x && p.y == y) {
@@ -342,13 +344,14 @@ fn run_script(
 }
 
 /// A frozen visual fixture; it never changes live unit HP or rolls combat.
-fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32, variant: &str) {
+fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32, variant: &str, attacker: &str, defender: &str) {
     use crate::game::*;
     let data = world.resource::<GameData>();
     let terrain = |key| *Terrain::all().iter().find(|&&t| data.terrain(t).asset_name == key)
         .unwrap_or_else(|| panic!("unknown terrain '{key}' in battle preview"));
-    let world_id = Homeworld(*Faction::all().iter().find(|&&f| data.faction(f).asset_folder == homeworld)
-        .unwrap_or_else(|| panic!("unknown homeworld '{homeworld}' in battle preview")));
+    let faction = |key| *Faction::all().iter().find(|&&f| data.faction(f).asset_folder == key)
+        .unwrap_or_else(|| panic!("unknown faction '{key}' in battle preview"));
+    let world_id = Homeworld(faction(homeworld));
     let combatant = |terrain, faction| Combatant {
         faction, terrain, hp: 100,
         unit_type: match terrain {
@@ -358,8 +361,8 @@ fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, s
         },
     };
     let mut report = BattleReport {
-        attacker: combatant(terrain(left), Faction::Western),
-        defender: combatant(terrain(right), Faction::Nether),
+        attacker: combatant(terrain(left), faction(attacker)),
+        defender: combatant(terrain(right), faction(defender)),
         strikes: vec![Strike { by_attacker: true, target_hp_after: if variant == "defeat" { 0 } else { 50 }, ranged: variant == "ranged" }],
     };
     if variant == "counter" { report.strikes.push(Strike { by_attacker: false, target_hp_after: 65, ranged: false }); }

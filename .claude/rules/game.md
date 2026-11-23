@@ -105,8 +105,9 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - Authored map walks use `units/{faction}/{id}-walk-{north|south|east|west}.png`:
   follow each route segment, preserve stride across corners, never mirror authored
   views. North is negative world Z. At rest restore idle art and army facing.
-  Native 32px or padded 44px square frames are supported; only the visible body
-  scales to compensate for padding. Western Militia is the first completed pilot.
+  Native 32px or evenly padded square frames up to 64px are supported; only the
+  visible body scales to compensate for padding. All five factions' Militia now
+  have their own four-direction walks and battle attacks (Northern keeps its axe).
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input
@@ -192,7 +193,7 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 Drive the real game and capture screens with the dev script, e.g.:
 `PAW_SCRIPT="wait 90; key Enter; wait 30; shot setup; quit" cargo run`
 Steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose|draw, quit.
-`battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [hit|counter|defeat|ranged]` freezes a visual battle preview using terrain
+`battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [hit|counter|defeat|ranged] [ATTACKER DEFENDER]` previews a battle using terrain
 asset keys and the homeworld faction folder. It changes no live units or combat results.
 Wait 15 frames before the first preview screenshot to let the egui area's opening fade finish.
 Output goes to `screenshots/`, which is gitignored. Captures land a few frames after

@@ -108,11 +108,22 @@ def build_all(factions=FACTIONS):
     count = 0
     # Validate the full batch before writing any derived sprites.
     jobs = []
-    for spec in specs():
+    batch = specs()
+    def key(spec, faction):
+        return (spec["kind"], faction, spec["unit"], spec["action"], spec.get("direction"))
+    own_specs = {key(spec, spec["faction"]): spec for spec in batch}
+    scheduled = set()
+    for spec in batch:
         for faction in factions:
+            # Each army's clip owns its dimensions and timing. Do not validate
+            # or rebuild it again using another army's specification.
+            target = key(spec, faction)
+            if target in scheduled or own_specs.get(target, spec) is not spec:
+                continue
             source = source_for(spec, faction)
             if source is not None:
                 jobs.append((spec, faction, validate_strip(source, spec)))
+                scheduled.add(target)
     for spec, faction, (w, h, pixels) in jobs:
         output = SPRITES / spec["kind"] / faction / filename(spec)
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -63,3 +63,26 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Phone-sized battle captures check windup, contact and recovery at 750×320.
 - Local evidence: `.sprite-work/militia-animation-20261123/` (ignored). Physical iPhone
   playback remains a device playtest; this is one unit's pilot, not full-roster animation.
+
+## Militia across all factions — 2026-11-23
+
+- Added distinct Northern, Southern, Eastern and Nether walking and attack clips:
+  all five Militia variants now have four walking directions and one battle attack.
+  Other unit types retain their existing idle animation. Northern keeps its axe;
+  each faction retains its own character, equipment and team palette.
+- Sprite loading preserves even padded canvases from 32–64px. Nether's east
+  walk uses 40px; the others use 44px. Verified each generated reference remains
+  unchanged and centered with equal padding. No animated frame was recentered or scaled.
+- The builder now validates and writes a faction's clip once using its own
+  specification. Regression covers two factions with different canvases and frame counts.
+- Eastern attack required a reviewed forward-strike keyframe and separate windup
+  and recovery interpolations. Rejected candidates hid or clipped the sword. Contact
+  remains frame 5 of 8 and recovery returns to the existing idle pose.
+- `cargo test --offline -q`: 119 passed, one catalog sweep ignored. Sixteen Python
+  sprite-pipeline tests and the manifest check pass; native build succeeds.
+- Sixteen real keyboard-input moves (four directions × four added factions) reached
+  their intended destinations and action menus. All armies were set to face left
+  at rest, checking that authored walking views are not mirrored with the army.
+  Four phone-sized battle previews check windup, contact, recovery and counterattack;
+  80 screenshots in `.sprite-work/militia-factions-20261123/` (ignored). All 442
+  runtime sprites load. Physical iPhone playback still needs device playtesting.

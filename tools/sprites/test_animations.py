@@ -57,6 +57,24 @@ class ActionStripTests(unittest.TestCase):
             self.assertTrue(source.name.endswith(f"-{direction}.png"))
             self.assertEqual([p[3] for p in read_png(output)[2]], [p[3] for p in pixels])
 
+    def test_each_faction_uses_its_own_spec_once_even_with_different_canvases(self):
+        self.spec["direction"] = "north"
+        self.make_strip()
+        northern = dict(self.spec, faction="northern", size=44, frames=6)
+        path = animations.raw_path(northern)
+        path.parent.mkdir(parents=True)
+        width = 44 * 6
+        pixels = [(0, 0, 0, 0)] * (width * 44)
+        for frame in range(6):
+            pixels[30 * width + frame * 44 + 15 + frame] = (40, 180, 40, 255)
+        write_png(path, width, 44, pixels)
+        for order in ([self.spec, northern], [northern, self.spec]):
+            with patch.object(animations, "specs", return_value=order):
+                self.assertEqual(animations.build_all(["western", "northern"]), 2)
+            output = self.root / "units/northern/scout-walk-north.png"
+            self.assertEqual(read_png(output)[:2], (264, 44))
+            self.assertEqual([p[3] for p in read_png(output)[2]], [p[3] for p in pixels])
+
     def test_rejects_wrong_dimensions_and_empty_frames_before_writing(self):
         path, pixels = self.make_strip()
         write_png(path, 32, 32, pixels[:1024])
