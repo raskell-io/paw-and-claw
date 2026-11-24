@@ -1,0 +1,688 @@
+{
+  "date": "2026-11-24",
+  "provider": "PixelLab",
+  "scope": "Bowmen and Halberdiers in all five factions: forty cardinal walks and ten battle attacks",
+  "units": {
+    "western-archer": {
+      "rotations": {
+        "character_id": "c4d43ac3-37f5-434f-839c-d991cbbafec7",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a squirrel archer in a hooded tunic carrying a longbow, a feathered quiver on the back from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "0a46417d-5cd2-4418-ba55-58172bc2a57b",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the bow held steadily ready. Preserve the exact a squirrel archer in a hooded tunic drawing a longbow, a feathered quiver on the back, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 40,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "7de2f3ac-175f-468f-b6be-39a50d04b7ce",
+        "prompt": "One right-facing bow shot in place. In the first half settle and draw the bowstring fully back to the cheek; on the middle frame release the fingers and let the string snap forward, with a small bow-hand recoil; then return to exactly the initial ready stance. The arrow is gone at release. Keep the bow shape and hands clear. No airborne arrow: projectile flight is drawn separately by the game. Feet stay planted. Preserve the exact a squirrel archer in a hooded tunic drawing a longbow, a feathered quiver on the back from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+        "seed": 241124,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          0,
+          1,
+          1,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "055af7f9dec2c817c190bd83077a7ccddb55b3c66a7e4dfc5a018e51b6a249e2",
+        "battle": "b80ad5728640a4a77f030c5c32cc894779d132096e4ed237dd08d3b836676ed9"
+      }
+    },
+    "northern-archer": {
+      "rotations": {
+        "character_id": "272951f5-b8ec-4abf-b13c-8f6cc8025386",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a stoat archer in a fur-lined hood carrying a longbow, a quiver on the back from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "b8e0cc2a-f6ed-49e9-8290-d3dfed4a4d7a",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth and quiver sway, and the bow held steadily ready. Preserve the exact a stoat archer in a fur-lined hood drawing a longbow, a quiver on the back, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 40,
+          "south": 40,
+          "east": 40,
+          "west": 40
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "2364b97b-39e3-4f75-80b3-3f6d203557a1",
+        "prompt": "One right-facing bow shot in place. In the first half settle and draw the bowstring fully back to the cheek; on the middle frame release the fingers and let the string snap forward, with a small bow-hand recoil; then return to exactly the initial ready stance. The arrow is gone at release. Keep the bow shape and hands clear. No airborne arrow: projectile flight is drawn separately by the game. Feet stay planted. Preserve the exact a stoat archer in a fur-lined hood drawing a longbow, a quiver on the back from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+        "seed": 241125,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          0,
+          1,
+          1,
+          3,
+          4,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "9a3f9a611c6eb37a9f522d554b7aca84afe97ca15ee9efd22dab5c80abc517b1",
+        "battle": "ec19738d22eb1591c90a9f316566ccdb0ab253ade0b7e2e49fb4ddd47c1c66f2"
+      }
+    },
+    "southern-archer": {
+      "rotations": {
+        "character_id": "584e6024-333d-4b78-9033-8cab7d963e50",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a mongoose archer in a linen tunic carrying a recurve bow, a quiver on the back from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "a1453558-4297-4364-9017-1ed8516108b9",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the bow held steadily ready. Preserve the exact a mongoose archer in a linen tunic drawing a recurve bow, a quiver on the back, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "cde92e30-7f7d-4429-9d87-7f3890c77d5c",
+        "prompt": "One right-facing bow shot in place. In the first half settle and draw the bowstring fully back to the cheek; on the middle frame release the fingers and let the string snap forward, with a small bow-hand recoil; then return to exactly the initial ready stance. The arrow is gone at release. Keep the bow shape and hands clear. No airborne arrow: projectile flight is drawn separately by the game. Feet stay planted. Preserve the exact a mongoose archer in a linen tunic drawing a recurve bow, a quiver on the back from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+        "seed": 241126,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          2,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "53ce4a46a5d79c74b055d18d4bee3e82449ce3d9deb2cff71b87fe2cb3640fea",
+        "battle": "befe6d0e0a3496bc5bbc6cb929ec4add71c6aa5bbd05b1f4d595d6b182ae2443"
+      }
+    },
+    "eastern-archer": {
+      "rotations": {
+        "character_id": "d8b913a9-8e96-43f9-a510-24f1919d944d",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a red panda archer in light lacquered armor carrying a tall yumi longbow, a quiver on the back from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "e370240e-b25f-4d55-bf9f-720df5548166",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the bow held steadily ready. Preserve the exact a red panda archer in light lacquered armor drawing a tall yumi longbow, a quiver on the back, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "b4075a29-0794-4b8a-8335-77f00e8f233e",
+        "prompt": "A single right-facing archery release followed by recovery. The bow is already fully drawn in the reference. Hold this aiming pose for the first three frames. At the middle frame, OPEN the string hand next to the cheek and RELEASE the bowstring: the string becomes STRAIGHT between the upper and lower bow tips, no longer pulled back. The horizontal arrow COMPLETELY DISAPPEARS at release, leaving the bow empty. Hold the empty, released bow for two frames, then nock another arrow and return to the original aiming pose. Keep the bow arm extended, the feet planted and the red panda's body, equipment, colors and scale unchanged. This must read as firing a bow, not pushing the bow forward. No flying arrow, projectile, particles, effects, scenery, shadows, moving camera or new objects. Transparent background.",
+        "seed": 241227,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          6,
+          7,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "d291c2c645f1e1536ec832c0903e19856fb34647147fff314a8fb0256c85d40f",
+        "battle": "714aac683130894ed44583d942a47d4607d2a53a9de18d4ec1fe95fef0eb7a25"
+      }
+    },
+    "nether-archer": {
+      "rotations": {
+        "character_id": "a8b52fb5-c6ce-4169-b7cf-80e0b100ba10",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a shrew archer in a dark leather hood carrying a short bow, a quiver on the back from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "84bc3e64-76b9-4a08-8a1e-027a2e09d3a9",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the bow held steadily ready. Preserve the exact a shrew archer in a dark leather hood drawing a short bow, a quiver on the back, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 40,
+          "south": 40,
+          "east": 40,
+          "west": 40
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "4d3eecde-2a12-413d-9403-f0281c6c64f7",
+        "prompt": "One right-facing bow shot in place. In the first half settle and draw the bowstring fully back to the cheek; on the middle frame release the fingers and let the string snap forward, with a small bow-hand recoil; then return to exactly the initial ready stance. The arrow is gone at release. Keep the bow shape and hands clear. No airborne arrow: projectile flight is drawn separately by the game. Feet stay planted. Preserve the exact a shrew archer in a dark leather hood drawing a short bow, a quiver on the back from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+        "seed": 241128,
+        "canvas": 64,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          2,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 1
+      },
+      "source_reference_sha256": {
+        "units": "0464d172753dcb9596529e99cb13361e5897dce9fc4413ee7d202922d39968aa",
+        "battle": "e61b275c0dc5dc52eb0cdc7dd2d229d1dba587ded6b2875962a826a288b1ad4f"
+      }
+    },
+    "western-shocktrooper": {
+      "rotations": {
+        "character_id": "122bb5b6-d030-44db-ae5d-1fedb7845889",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an opossum warrior in heavy leather and iron armor holding a long halberd level across his body, axe blade pointing forward from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "cf44d218-8dc9-41d0-90d2-591a5ba7bfab",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the polearm held steadily ready. Preserve the exact an opossum warrior in heavy leather and iron armor holding a long halberd level across his body, axe blade pointing forward, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "7477eb23-57b0-44c6-bb4c-0867b00f4d1d",
+        "prompt": "One right-facing polearm thrust in place. Draw back the existing long polearm during the first half, then thrust forward with both hands at the middle frame, keeping the entire long shaft and blade visible; recover smoothly to exactly the original ready stance. Use the extra transparent margin for the weapon's reach. Preserve the exact an opossum warrior in heavy leather and iron armor holding a long halberd level across his body, axe blade pointing forward in the central 64-pixel region, at exactly its current pixel scale, foot level, face, costume and colors. Feet planted, no travel, no camera movement, no enlargement, no turning, no opponent, no particles, trails, effects, shadows or scenery. Transparent background.",
+        "seed": 241330,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "1b7c63183a27e1d103600e97757f1d2ee1fc95ffa487e9ab96ee8ae1454038f0",
+        "battle": "f9985c380712b34e5e5b15dfcf0d70d66a9cb102a38929bcf74de7d7b9e3c40d"
+      }
+    },
+    "northern-shocktrooper": {
+      "rotations": {
+        "character_id": "754becb6-ae58-4473-bed0-33bab740ec83",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "109aff3a-5fc5-4afe-a67b-afffd9607d6d",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the polearm held steadily ready. Preserve the exact a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "9ae7ffe3-5ea8-4e9f-bc6e-814f8814ba8d",
+        "prompt": "One right-facing polearm thrust in place. Draw back the existing long polearm during the first half, then thrust forward with both hands at the middle frame, keeping the entire long shaft and blade visible; recover smoothly to exactly the original ready stance. Use the extra transparent margin for the weapon's reach. Preserve the exact a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward in the central 64-pixel region, at exactly its current pixel scale, foot level, face, costume and colors. Feet planted, no travel, no camera movement, no enlargement, no turning, no opponent, no particles, trails, effects, shadows or scenery. Transparent background.",
+        "seed": 241331,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "6d1885cb0178a91f8b3c8518d4884220ae88e1f2b5b4f519a8a0a0a38a111251",
+        "battle": "a00846576e81303ec6b2c7b3a9b6a92321e0c1c5a9976d6b11615f18b4050455"
+      }
+    },
+    "southern-shocktrooper": {
+      "rotations": {
+        "character_id": "b8f5202d-cf99-48ea-885b-ce59a89251e4",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "07caf302-c797-46c4-8ade-82e9959abb0c",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the polearm held steadily ready. Preserve the exact a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "bc98734e-9225-4168-98f1-dbd944f3fa62",
+        "prompt": "One right-facing polearm thrust in place. Draw back the existing long glaive during the first half, then thrust forward with both hands at the middle frame, keeping the entire long shaft and curved blade visible; recover smoothly to exactly the original ready stance. Use the extra transparent margin for the weapon's reach. Preserve the exact a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward in the central 64-pixel region, at exactly its current pixel scale, foot level, face, costume and colors. Feet planted, no travel, no camera movement, no enlargement, no turning, no opponent, no particles, trails, effects, shadows or scenery. Transparent background.",
+        "seed": 241331,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "65fa306f65d10c8407c443e8e7df4e4ac5da9a36b8f06739d82f82d48a5d1d5b",
+        "battle": "14ddd6e846a5d211d2eb23119a0aed8866ba0ed3a03c46f93ec350f79b11d640"
+      }
+    },
+    "eastern-shocktrooper": {
+      "rotations": {
+        "character_id": "33e0be4d-a9f0-4135-a8a3-be68cecc6940",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "75bf99ce-bf57-43c3-bf4c-d77395c4e118",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the polearm held steadily ready. Preserve the exact a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "aca48bc1-8a76-40a4-aacc-05955d7b47b5",
+        "prompt": "One right-facing polearm thrust in place. Draw back the existing long polearm during the first half, then thrust forward with both hands at the middle frame, keeping the entire long shaft and blade visible; recover smoothly to exactly the original ready stance. Use the extra transparent margin for the weapon's reach. Preserve the exact a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward in the central 64-pixel region, at exactly its current pixel scale, foot level, face, costume and colors. Feet planted, no travel, no camera movement, no enlargement, no turning, no opponent, no particles, trails, effects, shadows or scenery. Transparent background.",
+        "seed": 241333,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "b0b89d3fa71c4cf540d3362fd818a9a6e72c4494b75237aadf0d84535491ed46",
+        "battle": "036b7df37c8e82893ee4d18c379509149081821bfc4d341def0eddd089245619"
+      }
+    },
+    "nether-shocktrooper": {
+      "rotations": {
+        "character_id": "4e0c653e-a4af-45ef-beb4-d938181a7e40",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward from the reference. Preserve the reference character, face, silhouette, equipment, compact 32-pixel proportions, one-pixel dark outline, limited pixel palette, bright pure green team cloth and low top-down GBA tactics view. Draw cardinal views of the same character, with a true front, true back, left profile and right profile. Keep all weapons, headgear, quivers and banners fully inside the canvas. No redesign, new accessories, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "a7e3c61e-4663-4169-a911-0e78f5eed309",
+        "prompt": "A seamless walking cycle in place in the existing direction, one complete left-right stride across eight frames. Clearly alternate the feet, with a subtle one-pixel body bob, modest cloth sway, and the polearm held steadily ready. Preserve the exact a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward, compact pixel proportions, dark outline and palette. Fixed camera, feet on the same ground line, no travel across the canvas, no turning, effects, shadows, particles or new objects. Close the loop smoothly. Preserve the direction of the reference in every frame.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "472bb218-ed3f-4003-a9c5-25270ba43aca",
+        "prompt": "One right-facing polearm thrust in place. Draw back the existing long polearm during the first half, then thrust forward with both hands at the middle frame, keeping the entire long shaft and blade visible; recover smoothly to exactly the original ready stance. Use the extra transparent margin for the weapon's reach. Preserve the exact a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward in the central 64-pixel region, at exactly its current pixel scale, foot level, face, costume and colors. Feet planted, no travel, no camera movement, no enlargement, no turning, no opponent, no particles, trails, effects, shadows or scenery. Transparent background.",
+        "seed": 241334,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "f241062390a7eb86ea821323125d8c7609776f231417f21be43d09633264967c",
+        "battle": "3cfea57e9ce68d0226374df0a89e4a58e29fb02bef15df192ff7a8012001dcb4"
+      }
+    }
+  },
+  "rejected_attacks": [
+    {
+      "unit": "eastern-archer",
+      "job_id": "727ca05b-0679-45c0-a8b2-7e54cb9f6fb5",
+      "prompt": "One right-facing bow shot in place. In the first half settle and draw the bowstring fully back to the cheek; on the middle frame release the fingers and let the string snap forward, with a small bow-hand recoil; then return to exactly the initial ready stance. The arrow is gone at release. Keep the bow shape and hands clear. No airborne arrow: projectile flight is drawn separately by the game. Feet stay planted. Preserve the exact a red panda archer in light lacquered armor drawing a tall yumi longbow, a quiver on the back from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241127,
+      "generations": 1,
+      "reason": "Arrow remains nocked through the intended release; replaced with a clearer release and selected timing."
+    },
+    {
+      "unit": "western-shocktrooper",
+      "job_id": "a0e43945-8cc9-495d-81ab-8c8f8116b9ab",
+      "prompt": "One right-facing polearm thrust in place. In the first half visibly draw the existing halberd or glaive back with both hands, lowering the stance; on the middle frame make one short forceful horizontal thrust forward; then recover to exactly the initial ready stance. Keep both hands gripping the same pole, preserve the long shaft and recognizable blade. Use a compact thrust that keeps the entire weapon inside the canvas. Feet stay planted. Preserve the exact an opossum warrior in heavy leather and iron armor holding a long halberd level across his body, axe blade pointing forward from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241129,
+      "generations": 1,
+      "reason": "Insufficient room for the full polearm during thrust; replaced with padded generation."
+    },
+    {
+      "unit": "northern-shocktrooper",
+      "job_id": "1d866f99-a597-4275-a019-1d4248ab51e8",
+      "prompt": "One right-facing polearm thrust in place. In the first half visibly draw the existing halberd or glaive back with both hands, lowering the stance; on the middle frame make one short forceful horizontal thrust forward; then recover to exactly the initial ready stance. Keep both hands gripping the same pole, preserve the long shaft and recognizable blade. Use a compact thrust that keeps the entire weapon inside the canvas. Feet stay planted. Preserve the exact a badger warrior in heavy chainmail holding a long halberd level across his body, axe blade pointing forward from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241130,
+      "generations": 1,
+      "reason": "Insufficient room for the full polearm during thrust; replaced with padded generation."
+    },
+    {
+      "unit": "southern-shocktrooper",
+      "job_id": "288f5aff-c918-4c5f-8f78-2455c6b14001",
+      "prompt": "One right-facing polearm thrust in place. In the first half visibly draw the existing halberd or glaive back with both hands, lowering the stance; on the middle frame make one short forceful horizontal thrust forward; then recover to exactly the initial ready stance. Keep both hands gripping the same pole, preserve the long shaft and recognizable blade. Use a compact thrust that keeps the entire weapon inside the canvas. Feet stay planted. Preserve the exact a hyena warrior in bronze scale armor holding a long glaive level across his body, blade pointing forward from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241131,
+      "generations": 1,
+      "reason": "Insufficient room for the full polearm during thrust; replaced with padded generation."
+    },
+    {
+      "unit": "eastern-shocktrooper",
+      "job_id": "87bb5038-9546-4e5c-8361-54aab96f36a9",
+      "prompt": "One right-facing polearm thrust in place. In the first half visibly draw the existing halberd or glaive back with both hands, lowering the stance; on the middle frame make one short forceful horizontal thrust forward; then recover to exactly the initial ready stance. Keep both hands gripping the same pole, preserve the long shaft and recognizable blade. Use a compact thrust that keeps the entire weapon inside the canvas. Feet stay planted. Preserve the exact a snow monkey warrior in heavy lamellar armor holding a long naginata level across his body, blade pointing forward from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241132,
+      "generations": 1,
+      "reason": "Insufficient room for the full polearm during thrust; replaced with padded generation."
+    },
+    {
+      "unit": "nether-shocktrooper",
+      "job_id": "bbfad0a3-9552-4e48-9666-b03d360e9a4e",
+      "prompt": "One right-facing polearm thrust in place. In the first half visibly draw the existing halberd or glaive back with both hands, lowering the stance; on the middle frame make one short forceful horizontal thrust forward; then recover to exactly the initial ready stance. Keep both hands gripping the same pole, preserve the long shaft and recognizable blade. Use a compact thrust that keeps the entire weapon inside the canvas. Feet stay planted. Preserve the exact a naked mole rat warrior in riveted iron armor holding a long halberd level across his body, blade pointing forward from the reference, face, armor, green team cloth, pixel style, colors and scale. Keep complete weapon, headgear, quiver and banner inside the canvas. Fixed camera, transparent background. No opponent, travel, turn, new weapon, particles, flash, trail or shadow.",
+      "seed": 241133,
+      "generations": 1,
+      "reason": "Insufficient room for the full polearm during thrust; replaced with padded generation."
+    }
+  ],
+  "generations": 161,
+  "registration": "All 40 walk references verified pixel-exact at centered offsets of 4 or 6 pixels. Polearm references add 16 transparent pixels on every side of the existing 64px art. No generated frame is recentered or scaled.",
+  "timing": "Bow draws or releases are held where needed so the first released pose is frame 5. Ranged release at 0.7s, projectile impact at 0.9s; melee contact at 0.9s. Recovery ends at 1.5s, followed by the idle beat.",
+  "runtime_processing": "Palette conversion only, preserving frame order, padding, pixel scale and ground center.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/archer-walk-east.png": "37e4e7b2ea49e7781b77409ac0a7f0a3b1c1aae67eac5c42ea94aeaa2ce239ba",
+    "originals/animations/units/western/archer-walk-north.png": "16212bbefc5839e47ff8e3e2128d282f9132cc3e0ce14758f9d21ca7509a176e",
+    "originals/animations/units/western/archer-walk-south.png": "8009f6ecae53b82effe88c12da115aebbee3793d652f49b20fdb68132ab83fa6",
+    "originals/animations/units/western/archer-walk-west.png": "3300cb2f5a1ff0e16b0c56957b2a305b91c515e1864b31dcec16c6ff4a96a6db",
+    "originals/animations/battle/western/archer-attack.png": "08631ef0f18258169e02cc78eb118f60da5da1aa99acfc65f30e3ab9ba8e927b",
+    "originals/directions/units/western/archer-east.png": "069e5c2ccc5af15a5be58765e825218a5ffc3149971007cf2a61a6a64beab32f",
+    "originals/directions/units/western/archer-north.png": "dce7a6772cc9b71fd2974b98a4a4897cb0f5fd484d0a776aa06a198654c0667f",
+    "originals/directions/units/western/archer-south.png": "807571a5d9d93bd712bab55ecc5ce8bb177d2291bd021fbb3714943357d15019",
+    "originals/directions/units/western/archer-west.png": "d0b87861524023c1f69e6c921085790f13dc1f24a54c62f8e2c4ac7ee24a5334",
+    "originals/animations/units/northern/archer-walk-east.png": "23875061eb636ab95241643e85cbeee0ca1008beacd96b3acec0599a676e4f72",
+    "originals/animations/units/northern/archer-walk-north.png": "3b5b372b8f0f8116b38911f54754f27d6d8048d6389142da5a58f254ae85a65d",
+    "originals/animations/units/northern/archer-walk-south.png": "1397f1913567d61993a9b595bafdb43ff3f86c2eaa3ae43f5bd95fd136e284d4",
+    "originals/animations/units/northern/archer-walk-west.png": "e5028f843b192cfbe8b48e4ba1f565af23e77915b0a52ed7489fe945158655ac",
+    "originals/animations/battle/northern/archer-attack.png": "76bd75e022458d1b7eccb273d90e90c721c90242a53c63e3d64ca8280b22fb69",
+    "originals/directions/units/northern/archer-east.png": "4a78defe4297e6b903c171fe08f4d1b9b2fdbf64bc53d650da30145c3157a691",
+    "originals/directions/units/northern/archer-north.png": "7f92c9b0c6155d32cbf4c3da5eb3d7766b0206233c4cce3097896e91c8ece2bd",
+    "originals/directions/units/northern/archer-south.png": "d589b579fff667c6bc908bea3c40685e457c861c3e7e3f6c6ecc489893460102",
+    "originals/directions/units/northern/archer-west.png": "1393e73672102c29abc819bba855a4d751187f54017c398665dc7b7ea259f76e",
+    "originals/animations/units/southern/archer-walk-east.png": "aff9380c689659b1c4092ac977d15eeb2e1d0d6df314fba34eba2fe310945208",
+    "originals/animations/units/southern/archer-walk-north.png": "08d172c0a1bf01f66549dba70f54962e45c700e5dbc07f3393e62a773b97b0d4",
+    "originals/animations/units/southern/archer-walk-south.png": "4502ac72429a9cba108a11c0bc2ba52161e0385fad17b223725ad1f1426486f4",
+    "originals/animations/units/southern/archer-walk-west.png": "ee78cbdd83ef45467c91ac24663766463e2d65dbed054bfd8fe38a4260a0338b",
+    "originals/animations/battle/southern/archer-attack.png": "1bd373924f5fa54b71a1257e64483db04d04ddf9ec163ab46f77e4b0f849090e",
+    "originals/directions/units/southern/archer-east.png": "8f279fc6d24419d807a043f9f97e055149f866657a1651464b82e0426b87258f",
+    "originals/directions/units/southern/archer-north.png": "54eddb92c26ae1a50bef0544bcc94c9b67bff84b05ef9f4ed00ba251f8e92666",
+    "originals/directions/units/southern/archer-south.png": "a997f89486a37da55735d79fd9f9f9b58400715577d40f02c6c9692cd2fa7742",
+    "originals/directions/units/southern/archer-west.png": "a468288fcec286b499815b5684a19e796bf5fc93e66ee7aa82433aee02e3657f",
+    "originals/animations/units/eastern/archer-walk-east.png": "f3038274481fea7af7a912d5d5105a9d2880476229d57f08c728183b5f336a09",
+    "originals/animations/units/eastern/archer-walk-north.png": "3088686fb9deef5f59837dd7d5b901fefbcec0411bbd33620323bc7ed5e68df8",
+    "originals/animations/units/eastern/archer-walk-south.png": "edd2834063861d566841fc27284ca76cae67721968a154ba1a2a805695b8b217",
+    "originals/animations/units/eastern/archer-walk-west.png": "d43b9ae4f37fafc412d40d9ebc14d90105cb3e6a1e407f49f3b3ddde4b66f672",
+    "originals/animations/battle/eastern/archer-attack.png": "d018fe9af06545537ee30eedfac4115e3ad1a90fdd898d9bdc05411d9780c844",
+    "originals/directions/units/eastern/archer-east.png": "868f3f0b5157899ddf8c2e5dd7e2fcb2db8a26a4a9ed39845e4aec1d16372a9f",
+    "originals/directions/units/eastern/archer-north.png": "d2e61680cba17fa8aa69b2a936ae87fe8d843a017eec9e4a8ca0f98b1beb2da0",
+    "originals/directions/units/eastern/archer-south.png": "0f0f38fa4330803b516a45c8cb98c922bcac511cce728a1dd936df3f0fb33ff6",
+    "originals/directions/units/eastern/archer-west.png": "49982adc29e9807b619a3fc7db3c674bbc600feaf22fa1d246ed646bdf8e430d",
+    "originals/animations/units/nether/archer-walk-east.png": "aa58e5ed16afcc8d38695f39ce68d19515e0eef56cc54c4092f353f29e40f687",
+    "originals/animations/units/nether/archer-walk-north.png": "cddc7de045542e38ca9f2fc9bdc7db8d8b2d890aa1963fa55f99ef221a5f3e7a",
+    "originals/animations/units/nether/archer-walk-south.png": "4052df04be8e919e3f087f7248ae3b68d08fc40cf52c7b271bfeb15de9729848",
+    "originals/animations/units/nether/archer-walk-west.png": "c717fa080ac35610c8fdffe4cd64be44acd9601549fa4315b26117b40d6cff79",
+    "originals/animations/battle/nether/archer-attack.png": "bdc7989e96c190bb813ca0c3a259646cc5d35c244b014dc12eceaf5a4cfdc8d7",
+    "originals/directions/units/nether/archer-east.png": "88bc99448226c26411cd9af6fe3f351c9ea8a77ab26497bd64fb27b3cd8ba75e",
+    "originals/directions/units/nether/archer-north.png": "c569b2a7edafa16cef936b0e545eb82f03164097fa0cbe57ea1b2b1be169b361",
+    "originals/directions/units/nether/archer-south.png": "96c11c36ac82f31572a51e1bc6db7bcfbcc5c0c2c0d2fd44c5b9cb51a36e656f",
+    "originals/directions/units/nether/archer-west.png": "f76bbb4e22e873682833719e1380c372e723aff8b5bea8e597b6594c2ad60951",
+    "originals/animations/units/western/shocktrooper-walk-east.png": "6c59ce0fec1460c5e769643ca4fb038b63f061bd6e7b4a0f504a6e53578f8acf",
+    "originals/animations/units/western/shocktrooper-walk-north.png": "36f098c915ca73dafb91e4f5034c7cd634fef89fcabe0e58f478f2b35ebb544e",
+    "originals/animations/units/western/shocktrooper-walk-south.png": "6958de8798e8744b09ff1753b77ae03d647c1a4e448ae11865395589b847ef75",
+    "originals/animations/units/western/shocktrooper-walk-west.png": "455931b465dbabad08537ca66eea47d91444678278597bdcf93f0c908f5fa135",
+    "originals/animations/battle/western/shocktrooper-attack.png": "90b531f537ccd8e2ad2bbe37259c649a7cd63bf3b818d1a86c274c73cc0aff21",
+    "originals/directions/units/western/shocktrooper-east.png": "862c04f9c8fda67b2d1371e2bce473db25f8fd93eb190871a5729d6e5ba36dfe",
+    "originals/directions/units/western/shocktrooper-north.png": "9b4af0a4733aeab0c70faebb9043fd2b05c3f560b3aa5363dd6f8d1adae83b67",
+    "originals/directions/units/western/shocktrooper-south.png": "e3f5db8ea32e532f03096d6ac7cf51f93acdf29ca64ba10e35e81e7af54fa895",
+    "originals/directions/units/western/shocktrooper-west.png": "9f2303830aa379d8eac27232bd67d5c616afdfb3f2b0a9667c730b761c4515fe",
+    "originals/keyframes/battle/western/shocktrooper-ready.png": "44535ee2814e40c28198fedfc4b95f7802c6ea70675beea7e85fda672f699b73",
+    "originals/animations/units/northern/shocktrooper-walk-east.png": "550adcaa483b05e2aa05c4c32c9b5fa404f6ca5d27678c8552e16f330ea89481",
+    "originals/animations/units/northern/shocktrooper-walk-north.png": "60e1d05cdf61c775adec6368cc2fdd58bce86b7528bcad7407be442123d93cd5",
+    "originals/animations/units/northern/shocktrooper-walk-south.png": "7edc19dc83001165f4fc58b5df049683e69b32c88867001ee38dac256d2589ab",
+    "originals/animations/units/northern/shocktrooper-walk-west.png": "4fd3d18cfa286c6fe59483ce92edf48fafa8b81c3ca25b267afc2441a63920a3",
+    "originals/animations/battle/northern/shocktrooper-attack.png": "a9f0c0c53101b184156f3e91c02e8b6e2a670748e1c4d367b28cc6cdbfa8603a",
+    "originals/directions/units/northern/shocktrooper-east.png": "a4a13bbd1e03d413dd2303fcf5ce6e653a92d738c5d158c7265e130ff36b2fc1",
+    "originals/directions/units/northern/shocktrooper-north.png": "85cebaf47000f8deed5a3904a2873bc1505672636a5024493484f1fa0e394cde",
+    "originals/directions/units/northern/shocktrooper-south.png": "2bae9907f9a8cd336644c8ad575d006757d97bdc9763fcf0d90230c47ad12dfa",
+    "originals/directions/units/northern/shocktrooper-west.png": "feaa05adc9438cdc9dcb6956f849f9ad442dafd0ca235dd7acbde4b389adeffb",
+    "originals/keyframes/battle/northern/shocktrooper-ready.png": "028b67e897cf353414c3ac25f9017a14dc2fd065823ccd3de1fc5a569781146b",
+    "originals/animations/units/southern/shocktrooper-walk-east.png": "a44ce55843f2aabf9b7b82b91d1020fe403a19c6a6cbb92ce1361f486535ea32",
+    "originals/animations/units/southern/shocktrooper-walk-north.png": "867d36ea8986751c20634c780c3340706c325cae751f69f6c6c5c430a17a2810",
+    "originals/animations/units/southern/shocktrooper-walk-south.png": "b8ce2b514aaddd03ba78c765d45dbd4469e32633d7aeb2dc936f91f67641833b",
+    "originals/animations/units/southern/shocktrooper-walk-west.png": "7c7c4a5296af6975ae05e5ec10794488d30d48910c68a02213b7551fdc54d332",
+    "originals/animations/battle/southern/shocktrooper-attack.png": "5b22ae93a2dd07425547d3bdb5072285c54347efaa3972da2b601a2051b645f0",
+    "originals/directions/units/southern/shocktrooper-east.png": "17553b94f4bd4ea45d9014b67492d476af1a39b6dc4a5b37a7d95d155a825e75",
+    "originals/directions/units/southern/shocktrooper-north.png": "f2e030ec6b74ede2649a041c1d70b056ec1ad7e5fd33ed31927bf32571a8e9f2",
+    "originals/directions/units/southern/shocktrooper-south.png": "fb3e00d540dfed5c0e5fdedc39538ac01662cd697622bef216a02dbc8bb7c440",
+    "originals/directions/units/southern/shocktrooper-west.png": "a78487bfad1810d9769324d06948a277b8cd2583df158687aed2637d4042594c",
+    "originals/keyframes/battle/southern/shocktrooper-ready.png": "36298034a33a593452e8235479f301abf54db0d42f84922d03660f4456333165",
+    "originals/animations/units/eastern/shocktrooper-walk-east.png": "efa5c9a32377ccdef7879300d4851c601f9c030cb828e89289412c48be06aea4",
+    "originals/animations/units/eastern/shocktrooper-walk-north.png": "99df25526a401e06ff0e0f7b4771fd3f9f5bc67d7d79a0fa88f8427a27bbb810",
+    "originals/animations/units/eastern/shocktrooper-walk-south.png": "c8b2eac9243933a24717006954e02e635e358d710bfb46b93d4ab7970fa491aa",
+    "originals/animations/units/eastern/shocktrooper-walk-west.png": "6fff4a89fbb1c104f74f4c63db6d653e5d775a5e7f868095a83dd63d739afee1",
+    "originals/animations/battle/eastern/shocktrooper-attack.png": "c29c0efc16b7e6ef44c08f5382be0e616aeb10e3edafef6fd5e88eeadfbc2847",
+    "originals/directions/units/eastern/shocktrooper-east.png": "d8475a07561bc56a4ac79d648b136148b6f0ea70527dbc759f3a8dd99064ac49",
+    "originals/directions/units/eastern/shocktrooper-north.png": "933ef78fb3a4778c217e4dac2f5c8622886cb71c7ea33e9511a597c337906718",
+    "originals/directions/units/eastern/shocktrooper-south.png": "5b9b1523646357a7174381e83b37743a6f0c05f63fdb91592c8d68fc30c918bf",
+    "originals/directions/units/eastern/shocktrooper-west.png": "38bdbbbd70c78497bb6010103b6a42e6dc48822785a8846f74831180500d47c6",
+    "originals/keyframes/battle/eastern/shocktrooper-ready.png": "ac2f4f0908441efb72eb41e0eb8e10b9d678668faf83293a9134fcadb7d61314",
+    "originals/animations/units/nether/shocktrooper-walk-east.png": "a988338a7804129880f685bc6304373b204a441751557ea72947f4bf7ffcc1e7",
+    "originals/animations/units/nether/shocktrooper-walk-north.png": "112b24862016fd28cbb155c0de0cecc5fa6f996fb4cc5fa3631aa73e5fa9cbcb",
+    "originals/animations/units/nether/shocktrooper-walk-south.png": "af3a6fd3460958196f9f53c88eaed07231ba4551c02bc5f9f664a5d41ab6a584",
+    "originals/animations/units/nether/shocktrooper-walk-west.png": "db1e0b387a96c3ca6a8a46d563086291cc0482c9e59192841d530d028c4ec37f",
+    "originals/animations/battle/nether/shocktrooper-attack.png": "2fe727745df68c17bfdf04795cc19a81ccc28c3f18b9ff0adeccc79e4e342b42",
+    "originals/directions/units/nether/shocktrooper-east.png": "05d0382046560c9f883cac96ec37c6f1bf4369ddab7954b3af9b6331be4c97c8",
+    "originals/directions/units/nether/shocktrooper-north.png": "9e05bff1de67589b0f77b097c8870fb2babcbbcc7854adcb4742f1fd0ac162d9",
+    "originals/directions/units/nether/shocktrooper-south.png": "5587fdbd7f006632e3e79b9936db3fc0d830783dcc863b784489afa451815732",
+    "originals/directions/units/nether/shocktrooper-west.png": "a917e447ab6464c82ed5c487969b2f688d261184961d3974f294344c2ce4d5b2",
+    "originals/keyframes/battle/nether/shocktrooper-ready.png": "aebba8fb37de12258d0d8ffea877e4e09e7803c90d760894707f17d1ff5d6624"
+  }
+}

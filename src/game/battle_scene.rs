@@ -111,6 +111,8 @@ fn save_display_settings(settings: Res<DisplaySettings>) {
 pub const INTRO: f32 = 0.5;
 /// One strike: wind-up, impact (HP counts down), a beat after
 pub const WINDUP: f32 = 0.4;
+/// Ranged weapons release before contact, leaving time for the projectile to fly.
+pub const PROJECTILE_RELEASE: f32 = WINDUP * 0.5;
 pub const IMPACT: f32 = 0.6;
 pub const BEAT: f32 = 0.2;
 pub const STRIKE: f32 = WINDUP + IMPACT + BEAT;
@@ -153,8 +155,8 @@ impl BattleReport {
         self.strikes.get(i as usize).map(|s| (s, (t - INTRO - i * STRIKE) / STRIKE))
     }
 
-    /// Play a strike once, with the middle frame landing exactly when HP starts
-    /// falling. The second half recovers; the final beat uses the idle sprite.
+    /// Play a strike once. The middle frame is melee contact or ranged release;
+    /// projectiles then fly before HP falls. The final beat uses the idle sprite.
     pub fn attack_frame(&self, t: f32, by_attacker: bool, frames: u32) -> Option<u32> {
         if frames < 2 { return None; }
         let (strike, _) = self.strike_at(t)?;
@@ -164,10 +166,13 @@ impl BattleReport {
             return None;
         }
         let contact = frames / 2;
-        let frame = if t < contact_time {
-            ((t - start) / WINDUP * contact as f32) as u32
+        let windup = if strike.ranged { PROJECTILE_RELEASE } else { WINDUP };
+        let action_time = start + windup;
+        let recovery = WINDUP + IMPACT - windup;
+        let frame = if t < action_time {
+            ((t - start) / windup * contact as f32) as u32
         } else {
-            contact + ((t - contact_time) / IMPACT * (frames - contact) as f32) as u32
+            contact + ((t - action_time) / recovery * (frames - contact) as f32) as u32
         };
         Some(frame.min(frames - 1))
     }
@@ -240,7 +245,7 @@ pub(super) fn tick_battle_scene(
     for (i, strike) in report.strikes.iter().enumerate() {
         let start = INTRO + i as f32 * STRIKE;
         let shooter = if strike.by_attacker { report.attacker.unit_type } else { report.defender.unit_type };
-        let sound_at = start + if strike.ranged { WINDUP * 0.5 } else { WINDUP };
+        let sound_at = start + if strike.ranged { PROJECTILE_RELEASE } else { WINDUP };
         if before < sound_at && now >= sound_at {
             play.write(PlaySfx(strike_sound(&game_data, shooter)));
         }
@@ -312,5 +317,24 @@ mod tests {
         }
         assert_eq!(r.attack_frame(r.duration(), true, 8), None);
         assert_eq!(r.attack_frame(INTRO, true, 1), None);
+    }
+
+    #[test]
+    fn ranged_animation_releases_before_damage_and_recovers_through_impact() {
+        let mut r = report();
+        for strike in &mut r.strikes { strike.ranged = true; }
+        for (index, by_attacker) in [(0, true), (1, false)] {
+            let start = INTRO + index as f32 * STRIKE;
+            let release = start + PROJECTILE_RELEASE;
+            assert_eq!(r.attack_frame(release - 0.01, by_attacker, 8), Some(3));
+            assert_eq!(r.attack_frame(release, by_attacker, 8), Some(4));
+            assert_eq!(r.hp_at(release), r.hp_at(start));
+            assert_eq!(r.hp_at(start + WINDUP), r.hp_at(start));
+            let during_impact = r.hp_at(start + WINDUP + IMPACT * 0.5);
+            assert_ne!(during_impact, r.hp_at(start));
+            assert_eq!(r.attack_frame(release, !by_attacker, 8), None);
+            assert_eq!(r.attack_frame(start + WINDUP + IMPACT - 0.01, by_attacker, 8), Some(7));
+            assert_eq!(r.attack_frame(start + WINDUP + IMPACT, by_attacker, 8), None);
+        }
     }
 }

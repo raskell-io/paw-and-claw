@@ -75,7 +75,7 @@ TEMPLATE = '''<!doctype html>
 <header><div class="eyebrow">Paw &amp; Claw · Art review</div><h1>Commanders &amp; motion</h1><p>__COUNTS__</p><p>A local snapshot of the artwork. Queued cards show existing portrait references; they are not generated figures.</p></header>
 <div class="controls"><label><input id="pending" type="checkbox" checked> Awaiting completion only</label><select id="faction" aria-label="Faction"><option value="all">All factions</option><option value="nether">Nether Dominion</option><option value="eastern">Eastern Empire</option><option value="southern">Southern Pride</option><option value="western">Western Frontier</option><option value="northern">Northern Realm</option></select><label><input id="mirror" type="checkbox"> Face left</label><label><input id="native" type="checkbox"> Native size</label></div>
 <main><section class="grid" aria-label="Commander figures">__CARDS__</section>
-<h2>Militia animations</h2><p class="note">Review stable feet and scale, unchanged team cloth, complete weapons, and smooth recovery. Attack contact belongs on frame 5 of 8. Each faction keeps its own species, equipment and team colors.</p><section id="animations" class="animations" aria-label="Animation review"></section></main>
+<h2>Unit animations</h2><p class="note">Review stable feet and scale, unchanged team cloth, complete weapons, and smooth recovery. Melee contact or bow release belongs on frame 5 of 8. Each faction keeps its own species, equipment and team colors.</p><section id="animations" class="animations" aria-label="Animation review"></section></main>
 <script>
 const cards=[...document.querySelectorAll('article')], pending=document.querySelector('#pending'), faction=document.querySelector('#faction');
 if(cards.every(card=>card.dataset.state==='In game'))pending.checked=false;
@@ -96,12 +96,12 @@ for(const spec of data){
  const prompt=document.createElement('p');prompt.className='prompt';prompt.textContent=spec.prompt;section.append(prompt);
  document.querySelector('#animations').append(section);
  const img=new Image();let frame=0,playing=false,start=0;
- function draw(){ctx.clearRect(0,0,spec.size,spec.size);ctx.save();if(document.querySelector('#mirror').checked){ctx.translate(spec.size,0);ctx.scale(-1,1)}ctx.drawImage(img,frame*spec.size,0,spec.size,spec.size,0,0,spec.size,spec.size);ctx.restore();slider.value=frame;frameLabel.textContent=`Frame ${frame+1}${spec.available&&spec.action==='attack'&&frame===Math.floor(spec.actual_frames/2)?' · contact':''}`}
+ function draw(){ctx.clearRect(0,0,spec.size,spec.size);ctx.save();if(document.querySelector('#mirror').checked){ctx.translate(spec.size,0);ctx.scale(-1,1)}ctx.drawImage(img,frame*spec.size,0,spec.size,spec.size,0,0,spec.size,spec.size);ctx.restore();slider.value=frame;frameLabel.textContent=`Frame ${frame+1}${spec.available&&spec.action==='attack'&&frame===Math.floor(spec.actual_frames/2)?(spec.ranged?' · release':' · contact'):''}`}
  img.onload=draw;img.src=spec.image;filter();
  slider.oninput=()=>{playing=false;play.textContent='Play';frame=Number(slider.value);draw()};
  play.onclick=()=>{playing=!playing;play.textContent=playing?'Pause':'Play';start=performance.now()};
  document.querySelector('#mirror').addEventListener('change',()=>{if(img.complete)draw()});
- function tick(now){if(playing){const t=((now-start)/1000);if(spec.action==='walk')frame=Math.floor(t*8)%spec.actual_frames;else{const local=t%1.2,mid=Math.floor(spec.actual_frames/2);frame=local<.4?Math.floor(local/.4*mid):local<1?mid+Math.floor((local-.4)/.6*(spec.actual_frames-mid)):0}draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+ function tick(now){if(playing){const t=((now-start)/1000);if(spec.action==='walk')frame=Math.floor(t*8)%spec.actual_frames;else{const local=t%1.2,mid=Math.floor(spec.actual_frames/2),windup=spec.ranged?.2:.4;frame=local<windup?Math.floor(local/windup*mid):local<1?mid+Math.floor((local-windup)/(1-windup)*(spec.actual_frames-mid)):0}draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 }
 </script></html>'''
 

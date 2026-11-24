@@ -106,8 +106,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   follow each route segment, preserve stride across corners, never mirror authored
   views. North is negative world Z. At rest restore idle art and army facing.
   Native 32px or evenly padded square frames up to 64px are supported; only the
-  visible body scales to compensate for padding. All five factions' Militia now
-  have their own four-direction walks and battle attacks (Northern keeps its axe).
+  visible body scales to compensate for padding. All five factions' Militia,
+  Bowmen and Halberdiers have their own four-direction walks and battle attacks.
+  Battle attacks support evenly padded 64–96px canvases, preserving the original
+  64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;
+  ranged weapons release halfway through windup, before projectile impact and HP loss.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input

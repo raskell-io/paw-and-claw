@@ -86,3 +86,30 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Four phone-sized battle previews check windup, contact, recovery and counterattack;
   80 screenshots in `.sprite-work/militia-factions-20261123/` (ignored). All 442
   runtime sprites load. Physical iPhone playback still needs device playtesting.
+
+## Bowmen and Halberdiers across all factions — 2026-11-24
+
+- Added 40 directional walks and ten attacks for the ten distinct faction/unit
+  designs. Militia, Bowmen and Halberdiers now have authored movement and battle
+  attacks throughout the five factions: 75 clips total.
+- Bow release, shot sound and projectile launch share the same timing. Release
+  is at 0.7s, arrival and HP countdown begin at 0.9s in Full mode. Melee contact
+  stays at 0.9s. Regression covers both sides, release, impact and recovery.
+- Polearm attacks use 96px frames around unchanged 64px references. The extra
+  transparent margin preserves complete blades without enlarging the fighter
+  or shifting the ground line. Loader regression accepts valid padded strips
+  and rejects odd, oversized or malformed exports. All 40 map references and
+  five padded battle references were verified pixel-exact in generated frame 0.
+- Reviewed all source clips and recorded prompts, selections, hashes, rejected
+  candidates and generation usage in `originals/infantry-animation-generation.json`.
+  Selected bow poses hold as needed to synchronize release with projectile flight.
+- `cargo test --offline -q`: 121 passed, one catalog sweep ignored. Sixteen Python
+  sprite tests, the manifest check and native build pass.
+- Forty real keyboard-input moves reached their expected destinations, completed
+  their action, and persisted to manual saves. Armies face left at rest to check
+  that authored directions remain independent of army mirroring. Ten 750×320
+  battle previews cover bow draw/release/flight/impact/recovery and polearm
+  windup/contact/recovery/counterattack. All 492 sprites load with zero failures.
+  Evidence: 210 screenshots, logs and `native-verification.json` under
+  `.sprite-work/infantry-animation-20261124/` (ignored). Physical iPhone Safari
+  playback remains a device playtest.

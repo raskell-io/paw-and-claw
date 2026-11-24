@@ -15,7 +15,7 @@ use super::theme;
 use super::UnitTextures;
 use crate::game::{
     BattleConfig, BattleReport, BattleScene, Combatant, GameData, UnitClass, UnitType, INTRO, IMPACT, OUTRO,
-    STRIKE, WINDUP,
+    PROJECTILE_RELEASE, STRIKE, WINDUP,
 };
 
 pub fn draw_battle_scene(
@@ -92,7 +92,7 @@ pub fn draw_battle_scene(
                 if strike.ranged {
                     let shooter_left = strike.by_attacker == attacker_left;
                     // Release halfway through the wind-up, arrive on contact.
-                    let k = ((f * STRIKE - WINDUP * 0.5) / (WINDUP * 0.5)).clamp(0.0, 1.0);
+                    let k = ((f * STRIKE - PROJECTILE_RELEASE) / (WINDUP - PROJECTILE_RELEASE)).clamp(0.0, 1.0);
                     if k > 0.0 && k < 1.0 {
                         let ground = panel.top() + panel.height() * 0.49;
                         let (from, to) = if shooter_left {
@@ -172,11 +172,11 @@ fn draw_side(
     let size = (half.height() * if big(game_data, side.unit_type) { 0.58 } else { 0.52 }).min(230.0);
     let flier = matches!(game_data.unit_class(side.unit_type), UnitClass::Air | UnitClass::AirTransport);
     let front_y = if flier { half.top() + half.height() * 0.62 } else { ground_top + (bar_top - ground_top) * 0.78 };
-    let (texture, frame) = match attack {
-        Some((texture, frame)) => (Some(texture), frame),
+    let (texture, frame, canvas_scale) = match attack {
+        Some(((texture, frames, scale), frame)) => (Some((texture, frames)), frame, scale),
         None => {
             let texture = unit_textures.battle(side.faction, side.unit_type);
-            (texture, ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1)))
+            (texture, ((t * 4.0) as u32) % texture.map_or(1, |(_, f)| f.max(1)), 1.0)
         }
     };
     let defeat = report.defeat_progress(t, is_attacker);
@@ -186,7 +186,7 @@ fn draw_side(
         offset += egui::vec2(-toward * size * 0.22 * fall, size * 0.12 * fall);
         let fighter_fade = fade * (1.0 - fall);
         let x = half.center().x + toward * half.width() * 0.25;
-        let rect = egui::Rect::from_center_size(egui::pos2(x, front_y - size * 0.45), egui::vec2(size, size)).translate(offset);
+        let rect = egui::Rect::from_center_size(egui::pos2(x, front_y - size * 0.45), egui::Vec2::splat(size * canvas_scale)).translate(offset);
         match texture {
             Some((texture, frames)) => {
                 let w = 1.0 / frames.max(1) as f32;

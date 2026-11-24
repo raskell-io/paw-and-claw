@@ -20,7 +20,7 @@
 //! - `boot STAGE SECS` - jump the opening sequence (disclaimer|studio|intro|title|menu)
 //! - `shot NAME`  - save `NAME.png` into `PAW_SHOT_DIR` (default `screenshots/`)
 //! - `unit X Y FIELD VALUE` - set the unit on tile (X, Y)'s `hp` (0-100), `ammo` or `stamina`
-//! - `battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [VARIANT] [ATTACKER DEFENDER]` - battle preview (faction folders)
+//! - `battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [VARIANT] [ATTACKER DEFENDER] [UNIT UNIT]` - battle preview (faction folders and unit asset names)
 //! - `charge`     - fill the player's CO power meter
 //! - `gameover win|lose` - end the current battle immediately
 //! - `quit`       - exit the app
@@ -89,7 +89,7 @@ enum Step {
     Move(f32, f32),
     Shot(String),
     SetUnit(i32, i32, String, i32),
-    BattlePreview(String, String, String, f32, String, String, String),
+    BattlePreview(BattlePreview),
     Charge,
     GameOver(Option<bool>),
     /// Give the player's army this commander (by data key, e.g. `dusty`)
@@ -99,6 +99,19 @@ enum Step {
     /// A finger: `touch down|move|up X Y`
     Touch(bevy::input::touch::TouchPhase, f32, f32),
     Quit,
+}
+
+#[derive(Debug)]
+struct BattlePreview {
+    left: String,
+    right: String,
+    homeworld: String,
+    seconds: f32,
+    variant: String,
+    attacker: String,
+    defender: String,
+    attacker_unit: Option<String>,
+    defender_unit: Option<String>,
 }
 
 #[derive(Resource)]
@@ -159,11 +172,15 @@ fn parse(script: &str) -> VecDeque<Step> {
                 }
                 "shot" => Step::Shot(parts[1].to_string()),
                 "unit" => Step::SetUnit(num(1) as i32, num(2) as i32, parts[3].to_string(), num(4) as i32),
-                "battle" => Step::BattlePreview(parts[1].to_string(), parts[2].to_string(), parts[3].to_string(),
-                    parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds")),
-                    parts.get(5).copied().unwrap_or("hit").to_string(),
-                    parts.get(6).copied().unwrap_or("western").to_string(),
-                    parts.get(7).copied().unwrap_or("nether").to_string()),
+                "battle" => Step::BattlePreview(BattlePreview {
+                    left: parts[1].to_string(), right: parts[2].to_string(), homeworld: parts[3].to_string(),
+                    seconds: parts.get(4).map_or(0.51, |s| s.parse().expect("battle preview seconds")),
+                    variant: parts.get(5).copied().unwrap_or("hit").to_string(),
+                    attacker: parts.get(6).copied().unwrap_or("western").to_string(),
+                    defender: parts.get(7).copied().unwrap_or("nether").to_string(),
+                    attacker_unit: parts.get(8).map(|s| s.to_string()),
+                    defender_unit: parts.get(9).map(|s| s.to_string()),
+                }),
                 "charge" => Step::Charge,
                 "co" => Step::Commander(parts[1].to_string()),
                 "gameover" => Step::GameOver(if parts.get(1) == Some(&"draw") { None } else { Some(parts.get(1) == Some(&"win")) }),
@@ -316,8 +333,8 @@ fn run_script(
                 .unwrap_or_else(|| panic!("unknown commander '{key}' in dev script"));
             commanders.set_commander(battle_config.player_faction, id);
         }
-        Step::BattlePreview(left, right, homeworld, seconds, variant, attacker, defender) => {
-            commands.queue(move |world: &mut World| preview_battle(world, &left, &right, &homeworld, seconds, &variant, &attacker, &defender));
+        Step::BattlePreview(preview) => {
+            commands.queue(move |world: &mut World| preview_battle(world, preview));
         }
         Step::SetUnit(x, y, field, value) => {
             for (pos, mut unit) in units.iter_mut().filter(|(p, _)| p.x == x && p.y == y) {
@@ -344,25 +361,27 @@ fn run_script(
 }
 
 /// A frozen visual fixture; it never changes live unit HP or rolls combat.
-fn preview_battle(world: &mut World, left: &str, right: &str, homeworld: &str, seconds: f32, variant: &str, attacker: &str, defender: &str) {
+fn preview_battle(world: &mut World, preview: BattlePreview) {
     use crate::game::*;
+    let BattlePreview { left, right, homeworld, seconds, variant, attacker, defender, attacker_unit, defender_unit } = preview;
     let data = world.resource::<GameData>();
-    let terrain = |key| *Terrain::all().iter().find(|&&t| data.terrain(t).asset_name == key)
+    let terrain = |key: &str| *Terrain::all().iter().find(|&&t| data.terrain(t).asset_name == key)
         .unwrap_or_else(|| panic!("unknown terrain '{key}' in battle preview"));
-    let faction = |key| *Faction::all().iter().find(|&&f| data.faction(f).asset_folder == key)
+    let faction = |key: &str| *Faction::all().iter().find(|&&f| data.faction(f).asset_folder == key)
         .unwrap_or_else(|| panic!("unknown faction '{key}' in battle preview"));
-    let world_id = Homeworld(faction(homeworld));
-    let combatant = |terrain, faction| Combatant {
+    let world_id = Homeworld(faction(&homeworld));
+    let combatant = |terrain, faction, unit: Option<&str>| Combatant {
         faction, terrain, hp: 100,
-        unit_type: match terrain {
+        unit_type: unit.map_or_else(|| match terrain {
             Terrain::Pond | Terrain::LilyPads | Terrain::Dock => UnitType::Frigate,
             Terrain::Roost => UnitType::Skywing,
             _ => UnitType::Scout,
-        },
+        }, |key| *UnitType::all().iter().find(|&&u| data.unit(u).asset_name == key)
+            .unwrap_or_else(|| panic!("unknown unit '{key}' in battle preview"))),
     };
     let mut report = BattleReport {
-        attacker: combatant(terrain(left), faction(attacker)),
-        defender: combatant(terrain(right), faction(defender)),
+        attacker: combatant(terrain(&left), faction(&attacker), attacker_unit.as_deref()),
+        defender: combatant(terrain(&right), faction(&defender), defender_unit.as_deref()),
         strikes: vec![Strike { by_attacker: true, target_hp_after: if variant == "defeat" { 0 } else { 50 }, ranged: variant == "ranged" }],
     };
     if variant == "counter" { report.strikes.push(Strike { by_attacker: false, target_hp_after: 65, ranged: false }); }

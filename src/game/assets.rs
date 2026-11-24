@@ -129,7 +129,12 @@ impl SpriteAssets {
     }
 
     pub fn battle_attack(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
-        Self::ready_strip(images, self.battle_attack_sprites.get(&(faction, unit_type)), 64)
+        let handle = Self::ready(images, self.battle_attack_sprites.get(&(faction, unit_type)))?;
+        let image = images.get(&handle)?;
+        // Long weapons need room beyond the native 64px idle canvas. The UI
+        // preserves pixel scale and the original center when drawing padding.
+        ((64..=96).contains(&image.height()) && image.height() % 2 == 0
+            && super::frame_count(image) > 1).then_some(handle)
     }
 
     pub fn tile_sprite(&self, images: &Assets<Image>, terrain: Terrain, world: super::Homeworld) -> Option<Handle<Image>> {
@@ -315,5 +320,26 @@ mod tests {
         images.get_mut(&padded).unwrap().resize(bevy::render::render_resource::Extent3d { width: 320, height: 41, depth_or_array_layers: 1 });
         assert!(sprites.unit_directional_walk(&images, key.0, key.1, direction).is_none());
         assert!(sprites.unit_directional_walk(&images, key.0, key.1, super::super::WalkDirection::South).is_none());
+    }
+
+    #[test]
+    fn battle_attacks_accept_padded_horizontal_strips_but_reject_malformed_exports() {
+        let mut images = Assets::<Image>::default();
+        let mut sprites = SpriteAssets::default();
+        let key = (Faction::Southern, UnitType::Shocktrooper);
+        let attack = images.add(Image::default());
+        sprites.battle_attack_sprites.insert(key, attack.clone());
+        for size in [64, 80, 96] {
+            images.get_mut(&attack).unwrap().resize(bevy::render::render_resource::Extent3d {
+                width: size * 8, height: size, depth_or_array_layers: 1,
+            });
+            assert_eq!(sprites.battle_attack(&images, key.0, key.1), Some(attack.clone()));
+        }
+        for (width, height) in [(96, 96), (767, 96), (520, 65), (800, 100)] {
+            images.get_mut(&attack).unwrap().resize(bevy::render::render_resource::Extent3d {
+                width, height, depth_or_array_layers: 1,
+            });
+            assert!(sprites.battle_attack(&images, key.0, key.1).is_none());
+        }
     }
 }

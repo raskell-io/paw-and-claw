@@ -105,8 +105,9 @@ Militia references were derived from Western's established pixel style.
 Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
-These are distinct unit designs with procedural idle frames. Militia now has
-authored walk and attack clips in all five factions; the other unit types still need theirs.
+These are distinct unit designs with procedural idle frames. Militia, Bowmen and
+Halberdiers have authored walk and attack clips in all five factions; the other
+unit types still need theirs.
 
 ### PixelLab settings
 
@@ -273,17 +274,27 @@ Lessons from the first tests:
   size per pixel and the original ground line. Keep that padding; do not crop
   or recenter each frame.
 - Optional `battle/{faction}/{id}-attack.png` strips play once per strike,
-  including counterattacks. The first half winds up, the middle frame lands
-  when HP starts falling, and the second half recovers before the idle beat.
-  For eight frames, contact is frame 5 (zero-based index 4). The battle clock
+  including counterattacks. The first half winds up; the middle frame is melee
+  contact or ranged release. A bow releases halfway through windup, leaving
+  time for the projectile to arrive before HP falls. The second half recovers
+  before the idle beat. For eight frames, contact/release is frame 5 (index 4).
+  The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
-- `manifest.json`'s `animations` list covers all five Militia variants: 20
-  eight-frame walking views and five eight-frame 64×64 attacks, including the
-  Northern axe. **Generated and integrated on 2026-11-23.** Other unit types
-  retain their own idle art until their clips are authored. Provenance and
+- Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers use
+  96px, adding 16 transparent pixels around the unchanged 64px reference so
+  their long blades fit throughout the thrust. Rendering preserves the same
+  pixel scale, center and footing as idle; do not resize the character to fill
+  the larger canvas. Padded references live in `originals/keyframes/battle/`.
+- `manifest.json`'s 75 animation specifications cover Militia, Bowmen and
+  Halberdiers in all five factions: 60 eight-frame walking views and 15
+  eight-frame attacks. Militia was integrated on 2026-11-23; Bowmen and
+  Halberdiers on 2026-11-24. Other unit types retain their own idle art until
+  their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
   Western, and `originals/militia-factions-animation-generation.json` for the
-  other four factions.
+  other four Militia variants; `originals/infantry-animation-generation.json`
+  covers Bowmen and Halberdiers. Bow draws/releases intentionally hold selected
+  poses to align the first released pose with projectile launch.
 - Eastern's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete
@@ -335,7 +346,7 @@ Open the generated HTML review board locally. It embeds all portraits and
 available figures, puts the campaign's missing commanders first, and offers
 faction filters, native-size viewing, left-facing previews and animation
 playback/frame scrubbing. Pending clips show a labelled static reference;
-imported clips show the actual frames and sword-contact timing. This is a
+imported clips show the actual frames and melee-contact or bow-release timing. This is a
 snapshot: rebuild the HTML after importing or promoting art. After reviewing
 the original, run `animations.py build` to create the faction-colored runtime
 strips, then verify them in a real battle.
