@@ -1,0 +1,651 @@
+{
+  "date": "2026-11-25",
+  "provider": "PixelLab",
+  "scope": "Warbeasts and Colossi in all five factions: forty cardinal walks and ten battle attacks",
+  "units": {
+    "western-juggernaut": {
+      "rotations": {
+        "character_id": "2bd606f9-69b7-45f9-9ec6-8d1e4b675ea5",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a huge bison war-beast in leather barding with plated horns, ridden by a coyote lancer from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "0f3704d4-3b44-44b6-a33a-c665794df707",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A heavy bison walk: broad shoulders sway slightly as four hooves lift and plant in sequence; short deliberate steps and a small head nod. Preserve the exact a huge bison war-beast in leather barding with plated horns, ridden by a coyote lancer. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "742c861b-5d11-4c28-b132-481d22b5b87b",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Bison lowers its plated horns and braces with a short foreleg step while the seated lancer draws back and thrusts his lance RIGHT at midpoint, then recoils to ready. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611450,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "43bc790e0afcea8b18b1c78b1fcc8512bb1065ee69adb10e980dc2f83df722ba",
+        "battle": "07a4c4450fc5a79361e8befd5ae524f014db1758343854d088891a5373da7f07"
+      }
+    },
+    "northern-juggernaut": {
+      "rotations": {
+        "character_id": "87718292-f134-4c62-bc8f-a6e49d90ec74",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a great elk war-beast in iron barding with iron-capped antlers, ridden by a stoat lancer from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "d5cbb2c1-a9d3-4c0e-955e-413e024716d5",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A measured elk walk: long legs alternate without crossing, hooves plant firmly, antlers stay steady with a slight natural head nod. Preserve the exact a great elk war-beast in iron barding with iron-capped antlers, ridden by a stoat lancer. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "4ac0bc18-4be3-4260-bc2c-613f05e171d4",
+        "prompt": "A seated lancer thrusts his lance toward the RIGHT. Keep its metal point on the RIGHT side of the rider at ALL times. Lower that point from upper-right to horizontal-right over the mount's head. Draw the wooden butt back behind the rider without swapping ends, then extend arms and lance forcefully RIGHT at midpoint; recover to original upward-right ready pose. The spearhead must extend beyond the animal's head at contact. One intact lance, no left-pointing spearhead. Mount braces with small weight shift, rider stays seated. Preserve exact animal, rider, antlers or horns, armor, banner, crisp pixel art and 64px art scale on 96px transparency. Fixed camera, baseline and position; no zoom, turning, running, extra limbs, scenery or effects. Keep entire lance in canvas.",
+        "seed": 202611551,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "b338cde87857f471ff2f852bbdad7a523a9935944635d9ab5fa782f530dc33c1",
+        "battle": "7147657c5a6c2f9c55d21db1d8af82886737f9421809c26897f2ad298b25231c"
+      }
+    },
+    "southern-juggernaut": {
+      "rotations": {
+        "character_id": "96db34d7-cbbf-4963-9078-8afb74bdc653",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a rhinoceros war-beast in heavy bronze plates with a gilded horn, ridden by a hyena lancer from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "cb0baeb0-de41-4f24-aa3e-0f75ae3a0d37",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A weighty rhinoceros walk: short thick legs alternately lift and plant, shoulders shift subtly over the planted feet, horn stays level. Preserve the exact a rhinoceros war-beast in heavy bronze plates with a gilded horn, ridden by a hyena lancer. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "a9f3aa80-88c7-41d4-b7ab-e1ea6abf62e5",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Rhino plants its hind feet, lowers the gilded horn and gives a short head-led shove RIGHT at midpoint as the seated rider thrusts the lance, then recovers. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611452,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "fd938252a5fb2819d08cf172fbdcc1639c9cee2f603671393b459c44132d7d57",
+        "battle": "957ad6f9daae1f177e9a82c99e2992abc02eb349e8c4becb0cb09aeb2ab7f5a7"
+      }
+    },
+    "eastern-juggernaut": {
+      "rotations": {
+        "character_id": "185aec49-87db-4e12-a675-1718b131c350",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a massive water buffalo war-beast in red lacquered plates ridden by a tanuki lancer from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "3e88fda0-ba01-4f59-a807-781c621d045e",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A broad water-buffalo walk: deliberate alternating hoof steps with a low head and restrained shoulder sway. Preserve the exact a massive water buffalo war-beast in red lacquered plates ridden by a tanuki lancer. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "52cbdb66-8c24-482a-bdb4-192fcf0117b5",
+        "prompt": "A seated lancer thrusts his lance toward the RIGHT. Keep its metal point on the RIGHT side of the rider at ALL times. Lower that point from upper-right to horizontal-right over the mount's head. Draw the wooden butt back behind the rider without swapping ends, then extend arms and lance forcefully RIGHT at midpoint; recover to original upward-right ready pose. The spearhead must extend beyond the animal's head at contact. One intact lance, no left-pointing spearhead. Mount braces with small weight shift, rider stays seated. Preserve exact animal, rider, antlers or horns, armor, banner, crisp pixel art and 64px art scale on 96px transparency. Fixed camera, baseline and position; no zoom, turning, running, extra limbs, scenery or effects. Keep entire lance in canvas.",
+        "seed": 202611553,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "7df4123f9295a4020c3170075bbc06f593583d88693b4867483b15a7f881a6f8",
+        "battle": "295c99f27114e385046c3e05b4e4cc60e14ab2abfac696f855079aa0299121fc"
+      }
+    },
+    "nether-juggernaut": {
+      "rotations": {
+        "character_id": "685d1a3a-4814-46d1-8420-66308d78f640",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a giant anteater war-beast in riveted iron plates, ridden by a mole lancer from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "7c1714d6-4be6-4e8f-9a77-53f29b0adc0d",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A low anteater walk: alternate forepaws and hindpaws with its long nose level and a gentle heavy tail counter-swing. Preserve the exact a giant anteater war-beast in riveted iron plates, ridden by a mole lancer. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "a287d3b6-d3af-4d60-b469-7f8bdbe0dba1",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Anteater braces its forepaws with a short weight shift while the seated lancer draws back and thrusts his lance RIGHT at midpoint, then recovers. Keep its long snout and tail intact. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611454,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "dbb1d57b522e8aadef20be1ba7a3f41aae58f446541cd7f55b4bc77b480b727d",
+        "battle": "1f234b3cae63ef5f08172324bb8e969ca96a4af1bd19b30f446968c5bc30e0c5"
+      }
+    },
+    "western-behemoth": {
+      "rotations": {
+        "character_id": "8027fd90-2c97-4a7c-af08-206684cc6cbf",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a giant desert tortoise carrying a log watchtower on its shell, a raccoon driver on its neck and a lookout in the tower from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "e8d07951-9536-4db9-804c-f367229bd16f",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A slow tortoise walk: stout legs reach and plant one at a time, shell translates only slightly with each weight shift, neck extends and settles subtly. Preserve the exact a giant desert tortoise carrying a log watchtower on its shell, a raccoon driver on its neck and a lookout in the tower. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "a226fc60-226e-45d7-804d-d387f3bf565f",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Tortoise tucks its head slightly, braces its stout legs, then extends neck and shoulders into a short powerful body shove RIGHT at midpoint, before settling back. The watchtower stays firmly attached and upright, crew seated. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611455,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "3152bfa43dff0726fb9d877f89f2d9ac93756d4a056eff50aa2c542b7c6e2e0a",
+        "battle": "35d7467a10994ec4c644e849cc2de98c058b43cdf12cedf72d7cfbbb9d9e6d99"
+      }
+    },
+    "northern-behemoth": {
+      "rotations": {
+        "character_id": "3458c511-34e0-44fe-ae9c-9ab4bb1962fc",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a woolly mammoth carrying a wooden fortress platform with shields along its rails, a stoat driver on its head from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "5d5335af-d335-494a-8e70-69822ba52446",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A heavy mammoth walk: pillar legs lift and plant one at a time, shoulders shift over each planted foot, trunk and tusks sway subtly. Preserve the exact a woolly mammoth carrying a wooden fortress platform with shields along its rails, a stoat driver on its head. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "e2a9d556-979b-41ce-a26a-0f03ab19ff1c",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Mammoth draws its head slightly back, curls its trunk clear, then lowers and drives its tusks RIGHT at midpoint with one compact planted step before recovering. The fortress platform stays firmly attached and upright, crew seated. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611456,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "2c76835d9a03aaa635dc2fa8614f03dbc776de88e1f9d13a0fbcfb8eb8c12a82",
+        "battle": "307f101157939e983e8d160b15a7f90ab0dd9dee9eb5a33d9ad0ad428af5ae15"
+      }
+    },
+    "southern-behemoth": {
+      "rotations": {
+        "character_id": "0b2a4f79-ef0a-4f23-911b-e092a8d1874b",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a war elephant in golden armor carrying a covered howdah with sun banners, a meerkat driver on its head from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "ea1533aa-be4f-4ffe-baf4-c0efba9e044b",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A heavy elephant walk: pillar legs alternate with a small weight shift, trunk follows gently and ears move a little. Preserve the exact a war elephant in golden armor carrying a covered howdah with sun banners, a meerkat driver on its head. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "f4a0571d-7031-4f39-8488-c51246eac172",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Elephant draws its head slightly back and curls the trunk clear, then drives its tusks RIGHT at midpoint with a compact planted step before recovering. The howdah and banners stay firmly attached and upright, driver seated. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611457,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "039b9be9e3c1fda577035b72d83c54c8e7192c7b11dc2d25dbfab8b50b494b78",
+        "battle": "86b1197d99e6cd5d3911c6e7ac1c15fe12b4e3ea93360df9c29e66d1b30f2ee0"
+      }
+    },
+    "eastern-behemoth": {
+      "rotations": {
+        "character_id": "e15faf50-1f66-4f3a-aae3-c8461bace920",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a giant armored tortoise carrying a small red pagoda tower on its shell, a tanuki driver on its neck and archers in the tower from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "28122c85-e63b-40b9-8be1-e28b4badcad3",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A slow armored tortoise walk: stout legs reach and plant one at a time with a restrained shell sway and small neck motion. Preserve the exact a giant armored tortoise carrying a small red pagoda tower on its shell, a tanuki driver on its neck and archers in the tower. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "8dd885a0-fc5d-45c3-84f4-50fffaae9190",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Tortoise tucks its head slightly and braces its legs, then extends neck and shoulders into a short powerful body shove RIGHT at midpoint before settling back. The pagoda stays firmly attached and upright with its same number of floors, crew seated. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611458,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "b723991354ce9f416dba90affbecd78ac7a9f2bd71576698e0a535563ac6774f",
+        "battle": "cc890ef2a371a80cb4f15d42863dc16c05ccf04e167ac443449f069fea03a831"
+      }
+    },
+    "nether-behemoth": {
+      "rotations": {
+        "character_id": "2da9eb3e-8ff3-4adb-be3c-1f001de3e0af",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a giant armored pangolin carrying an iron tower on its back, a mole driver on its neck from the reference into cardinal views. Preserve the four-legged species, rider or crew, complete tower or platform, armor, weapon, horns, antlers, trunk, tail, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera: centered nose, both eyes and two front legs visible, tower centered above the back. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. Keep rider or crew seated and towers firmly mounted, same height and construction in every view. Crisp one-pixel outline and limited palette. Keep the entire beast, tower, banners and weapons inside canvas. No redesign, bipedal beast, extra limbs, dismounted crew, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "646145ca-1428-4d48-84d1-c0d5b4565f0d",
+        "prompt": "A seamless eight-frame walk IN PLACE in the existing direction. A heavy pangolin walk: four short legs alternate with restrained body roll; the armored tail follows with a small counter-sway. Preserve the exact a giant armored pangolin carrying an iron tower on its back, a mole driver on its neck. Riders and crew stay seated on their original seats; towers and platforms stay fixed to the body with the same height, shape and construction. Only small cloth sway. Preserve all four legs, armor, weapons, headgear, proportions and crisp 32px art scale. Fixed camera and baseline, no turning, lateral drift, leaping, loose towers, extra limbs, objects, particles, shadows or scenery. Keep the whole body and equipment visible. Close the gait smoothly across the last and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "004705a6-d0dc-4441-824f-2c774f33cbd0",
+        "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Pangolin lowers its armored head, braces, then gives one short head-and-shoulder shove RIGHT at midpoint with a planted forepaw before recovering. The iron tower stays firmly attached and upright, driver seated, tail follows naturally. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+        "seed": 202611459,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "contact_frame_index": 4,
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "6c3ca913b1c00432798fc07ffaa9cf600d17b8f53e846eb948495dfe48f8a61d",
+        "battle": "ab139bb24ec4ce86aace5ff6a199b8643a52bef663d295658c804845edc74cc7"
+      }
+    }
+  },
+  "requested_generations": 164,
+  "rejected_candidates": [
+    {
+      "unit": "northern-juggernaut",
+      "job_id": "f340ac0d-9ed1-40d1-8bc9-63eb58b6287a",
+      "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Elk lowers its capped antlers a little and braces while the seated lancer draws back and thrusts his lance RIGHT at midpoint, then recovers to ready. Keep every antler branch intact. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+      "seed": 202611451,
+      "generations": 2,
+      "reason": "Lance ends reversed or ambiguous during the thrust. Replacement keeps the metal point forward and the wooden butt behind the rider."
+    },
+    {
+      "unit": "eastern-juggernaut",
+      "job_id": "62eea86c-3892-40e8-b162-14b0ee215120",
+      "prompt": "One compact heavy melee strike facing RIGHT, then return to the exact ready pose. Buffalo lowers its horned head and braces while the seated rider draws the lance back and thrusts it RIGHT at midpoint, then recoils to ready. Wind up in the first half, strongest extension at the midpoint, recover in second half. The game moves the whole unit forward: stay in place. Preserve exact species, body, rider, armor, equipment, green cloth, crisp pixels and 64px art scale within this padded 96px transparent canvas. Fixed camera and ground line. No running charge, jumps, rotation, zoom, new limbs, arrows, scenery, shadows or effects. Keep complete weapons, horns, tusks, tails and towers visible.",
+      "seed": 202611453,
+      "generations": 2,
+      "reason": "Lance ends reversed or ambiguous during the thrust. Replacement keeps the metal point forward and the wooden butt behind the rider."
+    }
+  ],
+  "registration": "All forty first walk frames verified pixel-exact against centered 32px references. Battle references add sixteen transparent pixels on every side of unchanged 64px art. No generated frame is recentered or scaled.",
+  "timing": "Eight frames per clip; melee contact at packed index 4, at 0.9s in Full mode. Recovery ends by 1.5s, then idle. All ten designs use direct melee presentation.",
+  "runtime_processing": "Palette conversion only, preserving frame order, padding, pixel scale and ground center.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/juggernaut-walk-east.png": "dd9cb2e740d66b3b8870fad98138dd810ea6d963f43309a2aad0a21d94e7844f",
+    "originals/animations/units/western/juggernaut-walk-north.png": "ffdd27f6aa9445020d44f24bfcfe9b273e572f704dd38b8b69d859dcaea2245d",
+    "originals/animations/units/western/juggernaut-walk-south.png": "d88f723b8830ab1907d80b8cc7b715b788f0b1c7bd6b503967615f4b181c4496",
+    "originals/animations/units/western/juggernaut-walk-west.png": "3cc79e69654ea7e669546ea0a524be9d1bbde814f00bd8d8d9424f5dbd2cb9fb",
+    "originals/animations/battle/western/juggernaut-attack.png": "ab8a0f8c5b10823f6e8017e22e5e4ab0186eaaa34a562ea32f12af583e166cc9",
+    "originals/directions/units/western/juggernaut-east.png": "9adff012de59fc1563420bf92463377c8db32fac975330e21b27aa09030c6583",
+    "originals/directions/units/western/juggernaut-north.png": "e77b538aa6bb6f7f59820a4525915b7e1fbb6fbccb3adf0901f30009c89e4b3f",
+    "originals/directions/units/western/juggernaut-south.png": "f6e15a8ea6d26f4d9cd8bcd47188f56d86e386f9b01f2dcc6bf30b0609cae2d4",
+    "originals/directions/units/western/juggernaut-west.png": "964ac4aa9de59073f316469b89f00719bb4d9cf89b42e411188244d3e9ac2149",
+    "originals/keyframes/battle/western/juggernaut-ready.png": "082ab285bf6a2f134ece0a22fc74970434571799dddfbf98c7198f9455bfb780",
+    "originals/animations/units/northern/juggernaut-walk-east.png": "26e837dc3fc9c0fc4c59a1c5e82c2147dc6bf2e3eaeac8755ba4190039f1b207",
+    "originals/animations/units/northern/juggernaut-walk-north.png": "e758d37bace51bc40d6a1e887b7afda744edfe84f5c06379e2c12d3fa936fb55",
+    "originals/animations/units/northern/juggernaut-walk-south.png": "c658c7ec3ed51efba11e2ae40a1a18c5a5a8ea269bae8de82b8b954c6db071ac",
+    "originals/animations/units/northern/juggernaut-walk-west.png": "613c5818a1345b024267c780637cd977b05fba5454844684a76f7cbeef9acf22",
+    "originals/animations/battle/northern/juggernaut-attack.png": "9a89fde7798fe35cb6507c7fc1cbf01720581bc8fdd4dba5a96c6f75612143b4",
+    "originals/directions/units/northern/juggernaut-east.png": "09a44c803b2377052c8664203ceb578d8525187fd7af9b13e7325096eb26ef3f",
+    "originals/directions/units/northern/juggernaut-north.png": "562ee2e2843ba5775c3805ed028ef69da33745d93b2ea6b07bb113c14a6b9e02",
+    "originals/directions/units/northern/juggernaut-south.png": "be30fdb6b0fd7b6ef61d99040a880caab8e291e8c1c1f73161d3a7998a02c815",
+    "originals/directions/units/northern/juggernaut-west.png": "463ae4fd7aa2550fee59cc8921bcdaaa892f784b1d53c991f08c7035a755d343",
+    "originals/keyframes/battle/northern/juggernaut-ready.png": "68f39b574c41fc29978eb815f671b01cb43dd23683bbcb7a27fbbbfae49e0ad4",
+    "originals/animations/units/southern/juggernaut-walk-east.png": "4358f13c994185c2be395e7e2d27f236c81ad827bced297bc1a3561f55620175",
+    "originals/animations/units/southern/juggernaut-walk-north.png": "a80e792f57ad485d333c27706e30ae7f9ffdcaab55db3cf9b80f6f2c276bdea3",
+    "originals/animations/units/southern/juggernaut-walk-south.png": "ef18c3692e4da2e88f8dd976daeb8cc68dcc0481e1cafb4c0a60db7536475f75",
+    "originals/animations/units/southern/juggernaut-walk-west.png": "547fba0dd3671576c264f4f64afd66be898a9b1c3ee8c62b14d8259046653ed1",
+    "originals/animations/battle/southern/juggernaut-attack.png": "672a6c297843a37ec85ee0bb4514c96088a398453f4264fb2d1914dac40c8b19",
+    "originals/directions/units/southern/juggernaut-east.png": "d65b4c7e425c1e8d123f91e6196d48c485d2ae25703316ed19fc26386a4fc6d3",
+    "originals/directions/units/southern/juggernaut-north.png": "86406ef5566e6d7265d758a4fd6f80270fcf624e0440ebf8c32bb16bfaf6bdf4",
+    "originals/directions/units/southern/juggernaut-south.png": "b0150e56c7c9da0d03be1d4866618427254475cfeb5ca62fcc8e0f88af113efb",
+    "originals/directions/units/southern/juggernaut-west.png": "c5138dd839898e44ff5784019a1d85c345ee101a65b40b65f630ee6989b5448c",
+    "originals/keyframes/battle/southern/juggernaut-ready.png": "5ac43cbcbd1b46262bee8d54866d55b147b064bd438ad44a4f8fd9ecc6564a6d",
+    "originals/animations/units/eastern/juggernaut-walk-east.png": "ea27668cf2ac1619f3ecfcc9ed492dae60ab7783adeaed3f9671f0cb4fd27e0b",
+    "originals/animations/units/eastern/juggernaut-walk-north.png": "61572be3f99b8741de8e5a46bd8f6f3b451d2cf8f9b7ae3fc7a86e5c5bf6e853",
+    "originals/animations/units/eastern/juggernaut-walk-south.png": "de8207d220623b3ec2a4338cfb32b7dc3ce94e359eee7d07db550e0764bb48fd",
+    "originals/animations/units/eastern/juggernaut-walk-west.png": "4c74677e16c20bbc8b8a5b609c5b20f18205a4140d1cc16e4f93e0b312b116c5",
+    "originals/animations/battle/eastern/juggernaut-attack.png": "524a2b5197ea9bf9015010dff720dc2b1749f430b2f13ab3b1fbd61400d4e989",
+    "originals/directions/units/eastern/juggernaut-east.png": "933d1df2f1bd032a1e1fb32e87658147c0ed1fe05f39c6fba0644af5e5774d2d",
+    "originals/directions/units/eastern/juggernaut-north.png": "c29a00d40c10626bb9b6e2c0e125219e06adef4e1b83da3e0f9d3e94441425c1",
+    "originals/directions/units/eastern/juggernaut-south.png": "306439e505235805337a47adc8cbf985a7fe8a941c840c2a8620279b628f8ed9",
+    "originals/directions/units/eastern/juggernaut-west.png": "cc9db3bd37dc96f1f4c91377713434cc4e8293efcfe21cd8c99ad166e55f879b",
+    "originals/keyframes/battle/eastern/juggernaut-ready.png": "6b1fe5483a4182b486714bca9a9341047578f568d04bf8d1ca0179fc6f468ad5",
+    "originals/animations/units/nether/juggernaut-walk-east.png": "365b55477506bae019c536bcca6be755fcf2764e3b71e842f7ee5384562cc722",
+    "originals/animations/units/nether/juggernaut-walk-north.png": "393532088cd0ac599216f2357034762f844522bcfa3ee4a51d5fdc33805c1804",
+    "originals/animations/units/nether/juggernaut-walk-south.png": "a0362afcb70277595a43dbf5892368bdaa5bb14c49df57903eca794477607af3",
+    "originals/animations/units/nether/juggernaut-walk-west.png": "b375e6af23eb7cd7de5883cd976b81babd5b9b4f462ab0e07ac25a9d99da4271",
+    "originals/animations/battle/nether/juggernaut-attack.png": "373747917d0c471e214ee330fd164c7ed86acb8ed3af851b9ef69a7889f4574e",
+    "originals/directions/units/nether/juggernaut-east.png": "946662bb1219afc38d57b099e36c3e26365d05edee61517585c3f4c9dfa1c965",
+    "originals/directions/units/nether/juggernaut-north.png": "e30c67c4fd8aa4bbe141b4906498602f4a18b506e9c5f1e02acdbf2461a3341f",
+    "originals/directions/units/nether/juggernaut-south.png": "4b2f825c507e56434c4268f770091a1568e0742b93fede774f72c8e76588b16e",
+    "originals/directions/units/nether/juggernaut-west.png": "537f5b05ad1d9355b0605dc57c545a6dd17f1a296cf87dc292b496bd5f56dd8d",
+    "originals/keyframes/battle/nether/juggernaut-ready.png": "c844249f6c9c44ab3faabed91c41613e5a71e08fbc968fc827bc19f38ff4a769",
+    "originals/animations/units/western/behemoth-walk-east.png": "ff165c1d20796025cd9d6b498597a5abe84d39e28eaf64e5aeefd467f17a21a9",
+    "originals/animations/units/western/behemoth-walk-north.png": "c58872f62b9fa0c6db5512cb612abaec76d33897a6ead34ed07c8fc6a8241896",
+    "originals/animations/units/western/behemoth-walk-south.png": "90fcfd3a87671b9317a81c3a7ad4e1064844b865cec6a2b2a3ab4b4b58b54432",
+    "originals/animations/units/western/behemoth-walk-west.png": "a4922d736ec98fe111a2fc008bb210d85eb5c9b00a97180925bdf8058f7c58f2",
+    "originals/animations/battle/western/behemoth-attack.png": "c4b6a6194f31b3e4bb15557babf4bba19f69a45ce1db60a753cd9e802e4a5163",
+    "originals/directions/units/western/behemoth-east.png": "20949418e4675b87017e1b500e29ff67cadcedad873d2cca06401c203508a209",
+    "originals/directions/units/western/behemoth-north.png": "e6228eeaa99d78f4dc22e5cc77e719ec3dfd396c98c39a6e768c847618ec54c9",
+    "originals/directions/units/western/behemoth-south.png": "1cf4e23ce43a27009906603fbfbf6c35b966eca2e720ffca305b3c1bebc8ad5c",
+    "originals/directions/units/western/behemoth-west.png": "94a7e580812b9cacf3341613d4c2404ba53144150fe1ebc8d77aa0d8ddf6e5b1",
+    "originals/keyframes/battle/western/behemoth-ready.png": "8bbc33d4c6e14aaccb3659d3aa908937e1d3c37ea51dc4422224b736593d2027",
+    "originals/animations/units/northern/behemoth-walk-east.png": "d43a48bd5144b7a166cd2c723a1d8c5eca780ae0cf3154eed6e42901ab27dbd8",
+    "originals/animations/units/northern/behemoth-walk-north.png": "2d6848de2d416cab7ebe2b36a8b72dfb3fc7c39b13e36530636992a129357109",
+    "originals/animations/units/northern/behemoth-walk-south.png": "244a40831488d49bf3e3972a7e4403302006d5432c4b8522e527694d9147b4b3",
+    "originals/animations/units/northern/behemoth-walk-west.png": "c0b2b16f02126a2bc729b92b7d502f26b5eca2dfef67057cda626b363587a454",
+    "originals/animations/battle/northern/behemoth-attack.png": "57c99050ec73b8b4330e1b6ff914c6b04afbb74ce09ba8d7ce7139213ced9e33",
+    "originals/directions/units/northern/behemoth-east.png": "852573e9d8662b5fe7595ba152dba212d6a2cc660a0c479d93d093227554fa82",
+    "originals/directions/units/northern/behemoth-north.png": "c314e8cd1440cb361fba07ffcb8f6d7966ca9c8aa5f6d5d0c62083d6d5602b68",
+    "originals/directions/units/northern/behemoth-south.png": "50f9e6fd855112fe9027d9efcb2a2ab60e633f76763c385da63fdf13a7a2968d",
+    "originals/directions/units/northern/behemoth-west.png": "e175b3fba1440a97de93ce5a9e64ca12ace8940f369d3cb58c4c9be67508ecca",
+    "originals/keyframes/battle/northern/behemoth-ready.png": "2d2bcee7418bacf896c976e2d56f150d6831786b74e985a27a85f29b0fa7ccd0",
+    "originals/animations/units/southern/behemoth-walk-east.png": "22ed09609c260e9fb54ce2f72cfd7afc702b1f82ce3f0223a12e5f17d9676000",
+    "originals/animations/units/southern/behemoth-walk-north.png": "085817b505b4035ce63d69a97565f046c5948aa6191a675b7b898d76bd2bad78",
+    "originals/animations/units/southern/behemoth-walk-south.png": "33c0fab30bbbac62fe983cf7287fae638e6b9b96dd28da8d2170a209d553a4b4",
+    "originals/animations/units/southern/behemoth-walk-west.png": "8e06d001943ab2b1b56c25c2adb4cd551e8a7d693806226a7d5af49e13041f4a",
+    "originals/animations/battle/southern/behemoth-attack.png": "c45825b561f8d1761b1f5c43e2de18c629741495415222911e65daaf8e1f3489",
+    "originals/directions/units/southern/behemoth-east.png": "108d865d7a329a7404af53ef4079c4c28a5e9e02939ff1920c0617c21a6afdda",
+    "originals/directions/units/southern/behemoth-north.png": "40d66d15156a6e22d1bd889c2dcd1f8042fc9a3a0e9485880c64584627a11d5d",
+    "originals/directions/units/southern/behemoth-south.png": "78009c8ae8217bc86e1bab91ba47357c51f6e1f07c8389193b9639a0d7ed2248",
+    "originals/directions/units/southern/behemoth-west.png": "6b9f361aa6da0e023aca07c516c8650440f4822961a4ecd1173af9b96e2b4f8d",
+    "originals/keyframes/battle/southern/behemoth-ready.png": "a669c988a222cafd4ee20d4d2e249bdb1b1130f17450741c679b82445ac74ada",
+    "originals/animations/units/eastern/behemoth-walk-east.png": "fe30c8b94ef8f2a5f0e8b4fa70bd4f61e255e596bab478080636a863443db442",
+    "originals/animations/units/eastern/behemoth-walk-north.png": "793490d00c3e839a8fa902f6867259edb55529ef522c7fbb8b6740ff5e4aa267",
+    "originals/animations/units/eastern/behemoth-walk-south.png": "7691b10774fd45ee72f31a094add35ef89223398c73a1e826d1872161748504b",
+    "originals/animations/units/eastern/behemoth-walk-west.png": "4340c2eef412a368a7656cfdeae23b3d640215d8d73b20ba263b82a6093c2d6a",
+    "originals/animations/battle/eastern/behemoth-attack.png": "9c636e6bed9a7e52af356bdadcc7e0de4509bb9d4a6ea7c089c1cfde2525dd91",
+    "originals/directions/units/eastern/behemoth-east.png": "afa898954ba36c9e2d8a4232f64199c1fb737f9760d9bca71b2a98ecf2a00604",
+    "originals/directions/units/eastern/behemoth-north.png": "e9b0b47e02e8665e3fa4abb25a4264cc1d7f68385ae89044ae461e2c53ce790e",
+    "originals/directions/units/eastern/behemoth-south.png": "3bdb5ef3e92e6f6476d0b73c4e508598de4a06eee4cd6fb545505949d0242aae",
+    "originals/directions/units/eastern/behemoth-west.png": "92c55e2fc3790005670700a265af2f286b2075131e075b69150b378334517110",
+    "originals/keyframes/battle/eastern/behemoth-ready.png": "dce26c2f5b68b25e3592ba38f111734ada722d6cc4b4b942c356f0c6a38c8b86",
+    "originals/animations/units/nether/behemoth-walk-east.png": "4e5e9d3d66838190a2f1bef6b38d10a8c2d28651bad7a2a9ca91802eda5c0492",
+    "originals/animations/units/nether/behemoth-walk-north.png": "c0d8e24da32c5eb58d96e0b10c14d4c2f15d107a6d816cafeb1b285be52a597c",
+    "originals/animations/units/nether/behemoth-walk-south.png": "1a6313ec98a935f111f51deb941059d78324d3f9a46c4405f8cd80c7a260818d",
+    "originals/animations/units/nether/behemoth-walk-west.png": "5729180ac38e1eeb3c100b44e194d4f5e19f18a90b0a99a071be547356efe092",
+    "originals/animations/battle/nether/behemoth-attack.png": "398641bb86b4d0ef01e1a2eeedd54b6a8d694ccf25bfcd3321f6e1a7ea694319",
+    "originals/directions/units/nether/behemoth-east.png": "bafcaf6695c57d7bc64f6f7538d3e4ffc0ee8569d847607397727620c2f2f6ac",
+    "originals/directions/units/nether/behemoth-north.png": "e2ba453cd3b5c07b9e864d12e344a91f928dda7a56e3db4d8e004e3dccadaf7c",
+    "originals/directions/units/nether/behemoth-south.png": "8c5f2e6316ce1dc378092c5fa239dd4b48d1700d62be818dacdc25536c35400f",
+    "originals/directions/units/nether/behemoth-west.png": "8979521aece06ec6531f326aff0059cb0dfa72e3a42ca71ccae7e3bb3d1fb750",
+    "originals/keyframes/battle/nether/behemoth-ready.png": "19f9fac341504313f5f5338c66fb9a207ec4a275a62838e10b1a7a04b6032be1"
+  }
+}

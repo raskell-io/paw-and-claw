@@ -106,8 +106,8 @@ Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
 These are distinct unit designs with procedural idle frames. Militia, Bowmen,
-Halberdiers, Outriders and Chargers have authored walk and attack clips in all
-five factions; the other unit types still need theirs.
+Halberdiers, Outriders, Chargers, Warbeasts and Colossi have authored walk and
+attack clips in all five factions; the other unit types still need theirs.
 
 ### PixelLab settings
 
@@ -281,29 +281,35 @@ Lessons from the first tests:
   The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
 - Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers,
-  Outriders and Chargers use 96px, adding 16 transparent pixels around the
-  unchanged 64px reference so
-  their long blades fit throughout the thrust. Rendering preserves the same
+  Outriders, Chargers, Warbeasts and Colossi use 96px, adding 16 transparent
+  pixels around the unchanged 64px reference to keep complete weapons, horns,
+  tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 125 animation specifications cover Militia, Bowmen,
-  Halberdiers, Outriders and Chargers in all five factions: 100 eight-frame
-  walking views and 25 eight-frame attacks. Militia was integrated on 2026-11-23; Bowmen and
-  Halberdiers on 2026-11-24; Outriders and Chargers on 2026-11-25.
-  Other unit types retain their own idle art until
-  their clips are authored. Provenance and
+- `manifest.json`'s 175 animation specifications cover Militia, Bowmen,
+  Halberdiers, Outriders, Chargers, Warbeasts and Colossi in all five factions:
+  140 eight-frame walking views and 35 eight-frame attacks. Militia was
+  integrated on 2026-11-23; Bowmen and Halberdiers on 2026-11-24; Outriders,
+  Chargers, Warbeasts and Colossi on 2026-11-25. Other unit types retain their
+  own idle art until their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
   Western, and `originals/militia-factions-animation-generation.json` for the
   other four Militia variants; `originals/infantry-animation-generation.json`
   covers Bowmen and Halberdiers; `originals/mounted-animation-generation.json`
-  covers Outriders and Chargers, including the corrected Eastern front view.
-  Bow draws/releases intentionally hold selected
-  poses to align the first released pose with projectile launch.
+  covers Outriders and Chargers, including the corrected Eastern front view;
+  `originals/heavy-animation-generation.json` covers Warbeasts and Colossi.
+  Bow draws/releases intentionally hold selected poses to align the first
+  released pose with projectile launch.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
   Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
   the other four factions shoot a bow. Their `projectile_units` setting in
   `factions.ron` is presentation only: all Outriders keep their direct attack range
   and permit adjacent counterattacks. Each combatant uses its own weapon effect.
+- Warbeasts use deliberate hoof or paw strides and lance attacks. Colossi move
+  with short weight-bearing steps while their towers and crew stay attached;
+  attacks use tusks or head-and-shoulder shoves. Their attack clips stay in
+  place because the battle scene supplies the forward lunge. All remain melee
+  units with unchanged combat stats and damage timing.
 - Eastern's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete

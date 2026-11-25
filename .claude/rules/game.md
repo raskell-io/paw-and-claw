@@ -107,8 +107,9 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   views. North is negative world Z. At rest restore idle art and army facing.
   Native 32px or evenly padded square frames up to 64px are supported; only the
   visible body scales to compensate for padding. All five factions' Militia,
-  Bowmen, Halberdiers, Outriders and Chargers have their own four-direction
-  walks and battle attacks.
+  Bowmen, Halberdiers, Outriders, Chargers, Warbeasts and Colossi have their own
+  four-direction walks and battle attacks. Heavy beasts keep crew seated and
+  towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
   64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;
   ranged weapons release halfway through windup, before projectile impact and HP loss.

@@ -142,3 +142,27 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   All 542 sprites load without failures. Evidence: 238 screenshots, logs and
   `native-verification.json` under `.sprite-work/mounted-animation-20261125/`
   (ignored). Physical iPhone Safari playback remains a device playtest.
+
+## Warbeasts and Colossi across all factions — 2026-11-25
+
+- Added forty cardinal walks and ten heavy attacks: 175 authored clips now cover
+  seven unit types throughout all five factions. Warbeasts take deliberate
+  strides and thrust their lances; Colossi use weight-bearing steps and tusk
+  or shoulder attacks, keeping their towers and crew attached.
+- All forty 32px walk references remain pixel-exact, centered in 44px canvases
+  with six pixels of padding. Ten battle references preserve the original 64px
+  art inside 96px canvases. None of the 400 selected frames touches an export
+  edge. Northern and Eastern lance attacks were regenerated after the first
+  candidates confused the forward point and rear shaft. Prompts, selections,
+  hashes and rejections are in `originals/heavy-animation-generation.json`.
+- This batch changes artwork and documentation. Existing attack timing, map
+  damage reveal, combat rules and stats retain their behavior.
+- `cargo test --offline -q`: 124 passed, one catalog sweep ignored. Sixteen
+  Python sprite tests, the manifest check and native build pass.
+- Forty real three-tile moves completed in all four directions and persisted
+  to manual saves, with armies facing left at rest. Ten 750×320 battle previews
+  cover eight phases each, including contact, recovery and counterattacks.
+  All 592 runtime sprites load without failures; towers, tusks and lances fit
+  the phone layout. Evidence: 240 screenshots, logs and
+  `native-verification.json` under `.sprite-work/heavy-animation-20261125/`
+  (ignored). Physical iPhone Safari playback remains a device playtest.

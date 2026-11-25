@@ -30,10 +30,11 @@
   updating the tiled board; preserve the existing damage formula and luck rules.
   The phone usability, battle drama, match flow and initial fairness pass is implemented;
   see `skirmish-review.md` for verification and remaining playtest limits.
-- Militia, Bowmen, Halberdiers, Outriders and Chargers now have four authored
-  walking views and a battle attack in every faction. Next extend movement to
-  the remaining heavy beasts, flying, naval and support units using motions
-  appropriate to each. Other unit types still use procedural idle frames.
+- Militia, Bowmen, Halberdiers, Outriders, Chargers, Warbeasts and Colossi now
+  have four authored walking views and a battle attack in every faction.
+  Next extend movement to Hawkbane mounts, siege engines, flying, naval and
+  support units using motions appropriate to each. Other unit types still use
+  procedural idle frames.
   See `assets/sprites/README.md`.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
@@ -77,6 +78,7 @@
 - [x] Militia in all five factions: 20 directional walks and five battle attacks
 - [x] Bowmen and Halberdiers in all five factions: 40 more walks and ten attacks
 - [x] Outriders and Chargers in all five factions: 40 mounted walks and ten attacks
+- [x] Warbeasts and Colossi in all five factions: 40 heavy walks and ten attacks
 - [ ] Authored walk and attack clips for the remaining roster
 - [x] Sound effects and commander music
 
