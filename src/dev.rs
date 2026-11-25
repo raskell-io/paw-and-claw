@@ -384,7 +384,11 @@ fn preview_battle(world: &mut World, preview: BattlePreview) {
         defender: combatant(terrain(&right), faction(&defender), defender_unit.as_deref()),
         strikes: vec![Strike { by_attacker: true, target_hp_after: if variant == "defeat" { 0 } else { 50 }, ranged: variant == "ranged" }],
     };
-    if variant == "counter" { report.strikes.push(Strike { by_attacker: false, target_hp_after: 65, ranged: false }); }
+    report.strikes[0].ranged |= data.projectile_attack(report.attacker.faction, report.attacker.unit_type);
+    if variant == "counter" {
+        report.strikes.push(Strike { by_attacker: false, target_hp_after: 65,
+            ranged: data.projectile_attack(report.defender.faction, report.defender.unit_type) });
+    }
     world.resource_mut::<GameMap>().homeworld = world_id;
     let mut scene = BattleScene::default();
     scene.current = Some((report, seconds.max(0.0)));

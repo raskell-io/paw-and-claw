@@ -72,10 +72,16 @@ RON (Rusty Object Notation) - Rust-native, readable, supports comments.
             color: [0.9, 0.3, 0.3],  // RGB
             animals: ["Tanuki", "Red Panda", "Crane"],
             asset_folder: "eastern",
+            projectile_units: [Recon], // Optional cosmetic bow shot for a direct unit
         ),
     }
 )
 ```
+
+`projectile_units` defaults to an empty list. It selects battle-scene projectile
+timing and sound for the listed units in this faction, including counterattacks.
+It does not change attack range, damage, ammunition or counterattack eligibility.
+Indirect units already use projectile presentation through their unit stats.
 
 ### units.ron
 ```ron

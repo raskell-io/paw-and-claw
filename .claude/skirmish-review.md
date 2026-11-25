@@ -113,3 +113,32 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Evidence: 210 screenshots, logs and `native-verification.json` under
   `.sprite-work/infantry-animation-20261124/` (ignored). Physical iPhone Safari
   playback remains a device playtest.
+
+## Outriders and Chargers across all factions — 2026-11-25
+
+- Added forty cardinal walks and ten mounted attacks, bringing authored coverage
+  to 125 clips across Militia, Bowmen, Halberdiers, Outriders and Chargers.
+  Riders follow their saddles; light mounts trot or bound, armored mounts take
+  heavier steps. Eastern's south-facing Outrider was regenerated from a true
+  back-view reference to distinguish it clearly from the side view.
+- All forty walk references retain pixel-exact centered registration. Ten battle
+  references add sixteen transparent pixels around unchanged 64px art, keeping
+  complete spears, ears and tails visible without changing the fighter's scale.
+  Prompts, selections, hashes and rejected candidates are recorded in
+  `originals/mounted-animation-generation.json`.
+- Outriders use each faction's actual weapon: bows in four factions, a spear in
+  Southern. Optional `projectile_units` faction data affects presentation only;
+  direct attack range, damage, ammunition and counterattack rules stay unchanged.
+  Each side selects its own effect, including counter-first commander powers.
+  Bow launch uses a shot sound, never the siege boom associated with indirect
+  wheeled units. Live board damage still waits for the replay to finish.
+- `cargo test --offline -q`: 124 passed, one catalog sweep ignored. Three new
+  regressions cover cosmetic faction data with old-mod defaults, mixed weapon
+  strikes/counter-first ordering, and release/impact audio with private board HP.
+  Sixteen Python sprite tests, the manifest check and native build pass.
+- Forty real three-tile moves completed in all cardinal directions and persisted
+  to manual saves, with armies facing left at rest. Ten 750×320 battle previews
+  cover windup, release/contact, flight, recovery, counters and mirroring.
+  All 542 sprites load without failures. Evidence: 238 screenshots, logs and
+  `native-verification.json` under `.sprite-work/mounted-animation-20261125/`
+  (ignored). Physical iPhone Safari playback remains a device playtest.

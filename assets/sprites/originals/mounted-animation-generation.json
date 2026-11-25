@@ -1,0 +1,711 @@
+{
+  "date": "2026-11-25",
+  "provider": "PixelLab",
+  "scope": "Outriders and Chargers in all five factions: forty cardinal walks and ten battle attacks",
+  "units": {
+    "western-recon": {
+      "rotations": {
+        "character_id": "e07e5dd9-d8d0-4a1e-9caf-dca9c8f5e2a6",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a coyote outrider with a short bow riding a pronghorn antelope from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "22957623-48d3-4450-bd85-70adfe0fa8cc",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A light antelope trot: diagonal leg pairs alternate, hooves reach then plant, with a small elastic body rise and fall. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact a coyote outrider with a short bow riding a pronghorn antelope, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "8f4597bd-77b6-4086-8fe2-88f5b9f8d3f4",
+        "prompt": "Quick mounted bow shot to the RIGHT. First two frames: seated rider raises bow and draws string back to cheek. Third frame: release string, arrow immediately vanishes from the sprite. Next four frames: EMPTY BOW follow-through, bow arm remains extended to right, drawing hand opens beside ear, bowstring straight and vibrating. Final frame: return to ready. Only ONE shot. The arrow must be GONE for the entire second half, no arrow sticking out of the bow, no second nocking. The game renders the flying arrow separately. Mount stays braced, rider stays seated, subtle cloth sway. Preserve exact rider, mount, species, equipment, proportions, 64px art scale in this padded 96px canvas and crisp pixel style. Fixed camera, baseline and position. No zoom, turning, drift, new limbs, shadows, background or particles. Keep complete weapon, ears, tail and mount visible.",
+        "seed": 202611350,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "cb10cefb7bd5bce9122bb3abd3cbed8bf8743be964672e133eaf2ccb3309e909",
+        "battle": "f3a104b76b345d24ffe12d7f81fca77afd355cb270133c60323665c8157237a3"
+      }
+    },
+    "northern-recon": {
+      "rotations": {
+        "character_id": "a5476387-5730-43e0-a916-126f44de4fa8",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a stoat outrider in a fur cloak holding a short bow while riding a large mountain hare from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "c2b4ee2a-4df8-44cc-af7e-870e001ad71f",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A mountain hare bounding gait: hind paws gather under the body then push, forepaws reach and land, ears and tail follow gently. Low compact hops, not a tall jump. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact a stoat outrider in a fur cloak holding a short bow while riding a large mountain hare, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "02128218-3475-44dc-bc63-7d475c57ece7",
+        "prompt": "Mounted bow shot facing RIGHT. Seated rider raises and aims bow right, draws string fully in the first half, then RELEASES at midpoint: fingers open and move back, string snaps straight, bow becomes empty. Hold empty-bow follow-through, lower bow, return to this ready pose. No second shot, no loose arrow: game renders projectile. Mount braces with small weight shift; rider stays seated. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611251,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          7,
+          8,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "082dd4b3458c6313921f1ff895e0624a91dc6f39dbf07ec54d2a307ff3f23d38",
+        "battle": "6d064b1e39a10e9c355e99a92517728a0eced0b62d9543220bf0d8594e88f773"
+      }
+    },
+    "southern-recon": {
+      "rotations": {
+        "character_id": "53a1ce72-0ce8-4d35-a838-e23166eda23c",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a meerkat outrider with a light spear riding a sprinting cheetah from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "cc2d1624-7daf-4355-b52b-44e2f832b880",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A quick cheetah canter: forelegs and hindlegs gather and extend in sequence, with a subtle flexible back and a softly following long tail. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact a meerkat outrider with a light spear riding a sprinting cheetah, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "13ac1765-56a2-4bfe-a5ec-365a20318d01",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611252,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "1b9d2ff7dd72afe785a334d41cfb7396b2bc98e711f740941281f01eefe4f425",
+        "battle": "ef659e6f95f4ce46f4e03ba968e2aa514eb8c8414da416f60b96ce48cfdf0846"
+      }
+    },
+    "eastern-recon": {
+      "rotations": {
+        "character_id": "ba9fa6a9-1da0-474e-832a-1573e88c5cf7",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a fox outrider in light armor holding a short bow while riding a sika deer at a gallop from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "373af9a1-bae7-48b3-9329-23f343fdef9a",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A light deer trot: diagonal pairs of hooves alternate, each leg lifts and plants clearly, with a small springy body rise and fall. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact a fox outrider in light armor holding a short bow while riding a sika deer at a gallop, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "a697440b-5bff-43ea-ba05-2bf92589cd3d",
+        "prompt": "Quick mounted bow shot to the RIGHT. First two frames: seated rider raises bow and draws string back to cheek. Third frame: release string, arrow immediately vanishes from the sprite. Next four frames: EMPTY BOW follow-through, bow arm remains extended to right, drawing hand opens beside ear, bowstring straight and vibrating. Final frame: return to ready. Only ONE shot. The arrow must be GONE for the entire second half, no arrow sticking out of the bow, no second nocking. The game renders the flying arrow separately. Mount stays braced, rider stays seated, subtle cloth sway. Preserve exact rider, mount, species, equipment, proportions, 64px art scale in this padded 96px canvas and crisp pixel style. Fixed camera, baseline and position. No zoom, turning, drift, new limbs, shadows, background or particles. Keep complete weapon, ears, tail and mount visible.",
+        "seed": 202611353,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "cf19203e98a077489a8710a51a6460ce834cefc238b3225ea2ec32dc7394d5b0",
+        "battle": "1e1be16a0abee9905d2d97e4c98999c3eab7b4c00b8cf71976f3dc014fe0abd8"
+      },
+      "south_correction": {
+        "rotation": {
+          "job_id": "3bcb6b62-5828-4234-8654-15fcb73387f2",
+          "seed": 202611260,
+          "prompt": "The exact fox archer seated on a four-legged sika deer. North reference is a straight BACK view. Rotate to SOUTH as a true straight-on FRONT view with centered deer muzzle, symmetrical antlers, both eyes, two front legs and seated rider looking directly toward camera. Keep original 32px size and species, bow, armor and green cloth.",
+          "generations": 1
+        },
+        "walk": {
+          "job_id": "dadf1817-4cd2-4560-ab72-8b6c6b1d2d53",
+          "seed": 202611261,
+          "prompt": "Seamless eight-frame light deer trot IN PLACE while facing directly SOUTH toward camera. Alternate diagonal pairs of the four legs: left foreleg reaches and plants while right hindleg moves, then the other pair. Slight elastic torso rise and fall, rider remains seated moving with saddle, small cape and bow sway. Preserve this exact front view, centered muzzle, symmetrical antlers and eyes, species, 32px source scale in 44px padding and crisp pixels. Fixed camera and baseline, no turning, no lateral travel, no zoom, no extra limbs or scenery. Close the gait smoothly into the starting pose.",
+          "generations": 1
+        },
+        "rotation_export_index": 4,
+        "walk_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "reason": "Original south rotation was too close to the side view. Regenerated from a true back view with the east reference retained, then animated the reviewed front view with six pixels of padding."
+      }
+    },
+    "nether-recon": {
+      "rotations": {
+        "character_id": "16d35d63-aa17-4456-8673-c8cf4d3cbc5f",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing a shrew scout with a short bow riding a fast ferret from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "97414c2a-902f-44d3-85d7-ea1f2cb4c6e2",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A low ferret bound: short forelegs reach and plant, the hindlegs gather then push, with a subtle flexible spine and trailing tail. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact a shrew scout with a short bow riding a fast ferret, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 40,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "ef11d455-d068-443e-be2e-d8d54042fde1",
+        "prompt": "Mounted bow shot facing RIGHT. Seated rider raises and aims bow right, draws string fully in the first half, then RELEASES at midpoint: fingers open and move back, string snaps straight, bow becomes empty. Hold empty-bow follow-through, lower bow, return to this ready pose. No second shot, no loose arrow: game renders projectile. Mount braces with small weight shift; rider stays seated. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611254,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          0,
+          1,
+          2,
+          6,
+          6,
+          7,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "release",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "4a9c30b027b79ae5b9c798776a5d01ab8ced1ef022689ed55a719a58857e8ad2",
+        "battle": "aa23c2f6135007b83ebea9da031529a3b2ce4088aabbafefa93b331fd342282e"
+      }
+    },
+    "western-ironclad": {
+      "rotations": {
+        "character_id": "db32ed3f-9367-4b56-909f-91ee8b79b1e9",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an armored armadillo war-beast with leather and bronze plates and a raccoon rider from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "0e322c42-0c13-46fe-9284-055eca53066e",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A deliberate armored armadillo walk: four short legs step in sequence, the heavy shell stays stable with a slight weight shift and tail follow-through. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact an armored armadillo war-beast with leather and bronze plates and a raccoon rider, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "8acc6b42-45c7-462c-ba5f-da3077900bd7",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611255,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "f40cff7ac64a6200e5bde8d37293ea167dce7be935a6baf4dc132b55db094ea2",
+        "battle": "e7e8c6da17431e90057bcce0785160410ce114510d3174d492ff40609eddafad"
+      }
+    },
+    "northern-ironclad": {
+      "rotations": {
+        "character_id": "dc5241a7-4f5e-4d3e-8dbb-9dc8e893b30d",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an armored brown bear war-beast in chainmail barding with iron plates and fur trim, ridden by a stoat spearman from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "bbeef263-eca8-47aa-ac94-e7c5f309f6e9",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A heavy bear walk on all four paws: deliberate alternating forepaw and hindpaw steps, slight shoulder weight shift, stable armored back. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact an armored brown bear war-beast in chainmail barding with iron plates and fur trim, ridden by a stoat spearman, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "f827671a-6639-44c1-b347-2b955a38459d",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611256,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "128cb573fcffb2b444d85acc131c0cb0c3cb666da8608f07f9c438e6ea53eaa5",
+        "battle": "a634778f3f20946a381b261794bd8c44c616502b143f231f542959c27595256d"
+      }
+    },
+    "southern-ironclad": {
+      "rotations": {
+        "character_id": "c057e814-5df0-4970-88d8-b0ab9471e8ef",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an armored warthog war-beast with bronze tusk caps and gold-trimmed barding, ridden by a meerkat spearman from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "9f883fd9-49e2-4159-8c0e-05b59ec842d1",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A sturdy warthog trot: short diagonal hoof pairs alternate under the armored body, with a subtle weight shift and head bob. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact an armored warthog war-beast with bronze tusk caps and gold-trimmed barding, ridden by a meerkat spearman, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "befa64c0-a111-4e84-8a06-2654fff05beb",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611257,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "5ab1a43ceeec2865deff7ba05c16f2893f8822420ce4815f4892ac28a79b8c99",
+        "battle": "19fb309017b1a6ee869c2f5a454bb670ec4d42c980ce6554c194eb7732a9b476"
+      }
+    },
+    "eastern-ironclad": {
+      "rotations": {
+        "character_id": "911c0379-7323-4370-b978-85e72bcbea39",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an armored wild boar war-beast in red lacquered plate barding with a small tanuki spearman rider from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "5fbbb645-e6e7-4d13-bcee-6fabe8fb5145",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A sturdy wild-boar trot: short diagonal hoof pairs alternate under the armored body, with a subtle weight shift and head bob. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact an armored wild boar war-beast in red lacquered plate barding with a small tanuki spearman rider, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "5dd195fc-8b71-45d1-b33e-8022d4cd6369",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611258,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "4e8af3bd75e3f48cdd7285a25b3bce2387ab08f6197a118074225f8a6cd83257",
+        "battle": "107efd0e2a4381e3ec09068bbe7166b6469826a805e4164ed917c9aa81500928"
+      }
+    },
+    "nether-ironclad": {
+      "rotations": {
+        "character_id": "b589484e-41dc-455f-b108-c1a026287521",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "The exact existing an armored pangolin war-beast in riveted iron barding with a mole spearman rider from the reference. A FOUR-LEGGED animal mount with its small rider seated on the saddle, together as one unit. Preserve the exact mount species, rider species, face, proportions, equipment, armor, tail, ears, weapons, silhouette, compact 32-pixel scale, one-pixel dark outline, limited palette and bright green team cloth. Draw cardinal views of this same mounted pair: a true back view facing north, a true front view facing south, right profile and left profile. The rider stays seated on the same mount in every view. Keep all legs, ears, tails, headgear and weapons inside the canvas. No redesign, bipedal mount, dismounted rider, extra creature, floor, shadow, effects or scenery.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "2411d287-8976-40b7-969d-bba23dbd7708",
+        "prompt": "A seamless eight-frame movement cycle IN PLACE in the existing direction. A deliberate armored pangolin walk on all four feet: short legs step in sequence, the scaled back stays stable and the heavy tail follows subtly. The rider stays seated and moves with the saddle, bending slightly with each step; the rider never walks or floats separately. Preserve the exact an armored pangolin war-beast in riveted iron barding with a mole spearman rider, the original four-legged anatomy, species, equipment, proportions, pixel scale, dark outline and green team cloth. Subtle cloth and weapon sway. Fixed camera, fixed ground level, no travel across the canvas, no turn, no extra limbs or objects, no particles, shadows or scenery. Keep the complete rider, mount, ears, tail and weapon visible. Close the gait smoothly across the final and first frames.",
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generations": 4
+      },
+      "attack": {
+        "job_id": "dcc44ddc-b685-42c7-b455-333daf865bda",
+        "prompt": "Mounted spear attack facing RIGHT. Seated rider draws spear back in first half, thrusts straight right at midpoint with full extension and forward lean, then recoils to this ready pose. Mount lowers head slightly and braces with one small in-place step; saddle and rider move together. One thrust only, no running charge: game moves the whole unit. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+        "seed": 202611259,
+        "canvas": 96,
+        "selected_export_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "action_frame_index": 4,
+        "action": "contact",
+        "generations": 2
+      },
+      "source_reference_sha256": {
+        "units": "b8ec25f357fb50c9b5954005b451726b220bd932b12db5474f0da668d27f5fbe",
+        "battle": "3f811a11c1d46dd4aedd5507bc03e7cb495b2414a440f58b575b9ba41a8e609c"
+      }
+    }
+  },
+  "rejected_candidates": [
+    {
+      "unit": "western-recon",
+      "job_id": "aa12b10f-89f7-4d22-9e9c-00681aa7fe2d",
+      "prompt": "Mounted bow shot facing RIGHT. Seated rider raises and aims bow right, draws string fully in the first half, then RELEASES at midpoint: fingers open and move back, string snaps straight, bow becomes empty. Hold empty-bow follow-through, lower bow, return to this ready pose. No second shot, no loose arrow: game renders projectile. Mount braces with small weight shift; rider stays seated. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+      "seed": 202611250,
+      "generations": 2,
+      "reason": "Held or baked-in arrow during follow-through. Selected the cleaner candidate and held draw/recovery poses to align the first empty bow with projectile release."
+    },
+    {
+      "unit": "northern-recon",
+      "job_id": "0431dcfc-9f65-4146-81a2-36949e135351",
+      "prompt": "Quick mounted bow shot to the RIGHT. First two frames: seated rider raises bow and draws string back to cheek. Third frame: release string, arrow immediately vanishes from the sprite. Next four frames: EMPTY BOW follow-through, bow arm remains extended to right, drawing hand opens beside ear, bowstring straight and vibrating. Final frame: return to ready. Only ONE shot. The arrow must be GONE for the entire second half, no arrow sticking out of the bow, no second nocking. The game renders the flying arrow separately. Mount stays braced, rider stays seated, subtle cloth sway. Preserve exact rider, mount, species, equipment, proportions, 64px art scale in this padded 96px canvas and crisp pixel style. Fixed camera, baseline and position. No zoom, turning, drift, new limbs, shadows, background or particles. Keep complete weapon, ears, tail and mount visible.",
+      "seed": 202611351,
+      "generations": 2,
+      "reason": "Held or baked-in arrow during follow-through. Selected the cleaner candidate and held draw/recovery poses to align the first empty bow with projectile release."
+    },
+    {
+      "unit": "eastern-recon",
+      "job_id": "15e9c722-c918-4639-8443-365036bcb756",
+      "prompt": "Mounted bow shot facing RIGHT. Seated rider raises and aims bow right, draws string fully in the first half, then RELEASES at midpoint: fingers open and move back, string snaps straight, bow becomes empty. Hold empty-bow follow-through, lower bow, return to this ready pose. No second shot, no loose arrow: game renders projectile. Mount braces with small weight shift; rider stays seated. Preserve exact rider, mount, species, armor, team-green cloth, weapons and proportions. Keep 64px source-art scale inside 96px transparency. Crisp pixels, fixed camera and baseline. No zoom, turning, drift, background, shadows, effects or extra limbs. Keep complete weapons, ears and tails in canvas.",
+      "seed": 202611253,
+      "generations": 2,
+      "reason": "Held or baked-in arrow during follow-through. Selected the cleaner candidate and held draw/recovery poses to align the first empty bow with projectile release."
+    },
+    {
+      "unit": "nether-recon",
+      "job_id": "95e7f803-21c4-405f-a23a-4f3bb0ed9fc8",
+      "prompt": "Quick mounted bow shot to the RIGHT. First two frames: seated rider raises bow and draws string back to cheek. Third frame: release string, arrow immediately vanishes from the sprite. Next four frames: EMPTY BOW follow-through, bow arm remains extended to right, drawing hand opens beside ear, bowstring straight and vibrating. Final frame: return to ready. Only ONE shot. The arrow must be GONE for the entire second half, no arrow sticking out of the bow, no second nocking. The game renders the flying arrow separately. Mount stays braced, rider stays seated, subtle cloth sway. Preserve exact rider, mount, species, equipment, proportions, 64px art scale in this padded 96px canvas and crisp pixel style. Fixed camera, baseline and position. No zoom, turning, drift, new limbs, shadows, background or particles. Keep complete weapon, ears, tail and mount visible.",
+      "seed": 202611354,
+      "generations": 2,
+      "reason": "Held or baked-in arrow during follow-through. Selected the cleaner candidate and held draw/recovery poses to align the first empty bow with projectile release."
+    },
+    {
+      "unit": "eastern-recon",
+      "job_id": "55e6d0b1-e763-4428-b90a-222a0766f8c5",
+      "prompt": "A seated fox archer riding a sika deer. The reference is the EAST/right-facing profile. Rotate this exact mounted pair around: SOUTH must be a straight FRONT view, the deer nose centered facing directly toward the viewer, both eyes and front legs visible symmetrically, rider face looking straight toward the viewer; NORTH is straight back. Preserve rider, deer, bow, green cloth, scale and style.",
+      "seed": 202611259,
+      "generations": 1,
+      "reason": "Front direction remained angled; replaced by rotation anchored to the straight back view."
+    }
+  ],
+  "requested_generations": 171,
+  "registration": "All forty first walk frames verified pixel-exact against centered 32px references, with four or six pixels of margin. Battle references add sixteen transparent pixels on every side of unchanged 64px art. No generated frame is recentered or scaled.",
+  "timing": "Selected draw/recovery holds put the first empty bow at packed frame 5: release at 0.7s, impact at 0.9s. Spear contact is packed frame 5 at 0.9s. Recovery ends by 1.5s, then the idle beat.",
+  "runtime_processing": "Palette conversion only, preserving frame order, padding, pixel scale and ground center.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/recon-walk-east.png": "bb6651b1754e7ae5b3830a266c65995313eb75d677003b15f85aad7e19a2e547",
+    "originals/animations/units/western/recon-walk-north.png": "2960bc4d5388bce50a1d830c99538791006ae7e49eff526b76787757caa2cde7",
+    "originals/animations/units/western/recon-walk-south.png": "a7477419d967f5b50f66a7065afc5dda3bdee55184d8bbd14fc43774eb87385c",
+    "originals/animations/units/western/recon-walk-west.png": "0ab6e4a43bdc2ba1ad7643cf5e507fecb1b703aec4db2f74e366bd1c7be180ec",
+    "originals/animations/battle/western/recon-attack.png": "331630973de2d96e6a1d5f2b51849bd24c90a7d92d6826a8a385c84679938a78",
+    "originals/directions/units/western/recon-east.png": "da3e9fa85351fb0f5fd8796bad83214d2763d2ce32ae5575328a1c08b3fe97b8",
+    "originals/directions/units/western/recon-north.png": "ab477e1d42e6f7e78192df735eba47d13684252650f7906abde13fa462e9de72",
+    "originals/directions/units/western/recon-south.png": "8e342a31f842f15e6875b2b8b6752ced1aea31450e39a09c42fe2486078d765e",
+    "originals/directions/units/western/recon-west.png": "d0763131cd18e79bff14dbd4112f1857e60bede28eb6792e11f1c4e296cec7ed",
+    "originals/keyframes/battle/western/recon-ready.png": "ba0e58f2bd3170b2cd51417990fc889cba9545912fad448e4670bad3219e477c",
+    "originals/animations/units/northern/recon-walk-east.png": "9de8643f5ba2334061d4e100e28bfec420c168c478ffc1d6da281b584a55dd39",
+    "originals/animations/units/northern/recon-walk-north.png": "5ec074b6531f3a55ee37ab86ae776337a2e848cc48585d509c90ffe14b30629f",
+    "originals/animations/units/northern/recon-walk-south.png": "926d22fd14e4e11fdf9e98cf48ee89991a887578e40409d9acbdb9f7538073a8",
+    "originals/animations/units/northern/recon-walk-west.png": "0f04d8e27c2610ce14acae7d2dfc9b47567dfaa9552516222190dec75db5a203",
+    "originals/animations/battle/northern/recon-attack.png": "a640c53cb1027673e695c7305ad5538a7e76adf6aae85a181a2441e69a5a0ddb",
+    "originals/directions/units/northern/recon-east.png": "c4c020658f0d63cb48f12490f5fd6d63a4a047317c8830af08ce4703d5fd03c7",
+    "originals/directions/units/northern/recon-north.png": "0de2b85085d61707a7eefd84308666712c0f0282a76a89dd2c213c9b061db697",
+    "originals/directions/units/northern/recon-south.png": "29dd4851fd4e24a4d30336f08d849f1a5621808f48417285eb78197a001651e3",
+    "originals/directions/units/northern/recon-west.png": "a30626c1ac5d23fbae35c68ec05a5665d7165de1a58eba4585fa439a26f35cee",
+    "originals/keyframes/battle/northern/recon-ready.png": "ccb6c79f045de77c0b822b334fedbd32cada068d95f2e65a5ec3d2ac2fbc3801",
+    "originals/animations/units/southern/recon-walk-east.png": "2cbe413c48d285478dea346eed23aa4e2a50ef98ccda237058ad520d5624c7ac",
+    "originals/animations/units/southern/recon-walk-north.png": "bed685045574124455d0d044a47a049fbfd1161475b4966a4957a5d6dabc5cc6",
+    "originals/animations/units/southern/recon-walk-south.png": "2bd9e6b773ad505a9969b6459b7ca8edbf28943b90cca925ad2cc7faab8cf96e",
+    "originals/animations/units/southern/recon-walk-west.png": "bff19bf5cba0e3216649cdbbd3a02769439dec32c73f4ae384b16af9afa1d73a",
+    "originals/animations/battle/southern/recon-attack.png": "c052844e564273c5a1bad588cb6a6f12c4943e2ec184341da15ca29065ed433a",
+    "originals/directions/units/southern/recon-east.png": "0e6550a4e744c0535dbc6c304637def78853096a33adb75f5066e293647327a6",
+    "originals/directions/units/southern/recon-north.png": "914d15bb8245b2c40168993052b031d2058184de55c945d0ba8e6111d77a2016",
+    "originals/directions/units/southern/recon-south.png": "ae2f5849eabdf4599f18f0d25ffdffd15e8c9bb7479f202d3a0d56781531f521",
+    "originals/directions/units/southern/recon-west.png": "8a7ac00f0be2578a1f4d3b60a67ba5556980fe0d4ba927b534ee65c338dfc941",
+    "originals/keyframes/battle/southern/recon-ready.png": "379e65a139efdb57596310e3f2bfbf78b595d13258469e202981b87bea59cc51",
+    "originals/animations/units/eastern/recon-walk-east.png": "bf353b66536ab305033646a4b28eca36a76e1d5c3960b5efd018b6c54e70b58e",
+    "originals/animations/units/eastern/recon-walk-north.png": "d4d0e2ecf54bf9bf4c431d15f64080d73be522edd7fd9a837cf7bb87ddb7b4e7",
+    "originals/animations/units/eastern/recon-walk-south.png": "1ed024b2bb08f627e657ab500420e1615708f8b6676db3173220f0e52442967f",
+    "originals/animations/units/eastern/recon-walk-west.png": "131dff7053dc7216903616435e0066587df2f985dac1285e097d5a434e944445",
+    "originals/animations/battle/eastern/recon-attack.png": "f4ce1503110fa6156e8d1e5bf18fe75146d821103cd16b1237aea5f0f2c87f62",
+    "originals/directions/units/eastern/recon-east.png": "9e846341df4a80a94602fe493fb250e1cccde04f065a490702848ad55526b9a5",
+    "originals/directions/units/eastern/recon-north.png": "0f54006ffcc76336aee76bca323daec85ddf929afeb008a998f3dafd317d71a8",
+    "originals/directions/units/eastern/recon-south.png": "25755b4e35f50f8b2d50d9a1b406286ff95ff2a6bcbb5c31448faad6d10847e1",
+    "originals/directions/units/eastern/recon-west.png": "42dd5e8a36289d73ebfd919ac7b011dffc5ec33567e94a117671dac546fbda92",
+    "originals/keyframes/battle/eastern/recon-ready.png": "6c313c6e75b423b712a5f7e9a7a34044e17c3a40b0d329fbdd77084b4e65f02b",
+    "originals/animations/units/nether/recon-walk-east.png": "a9e7e4b0fa76a0fd5fc2d6ff4f5d829823bedd8b557a649fc7aab8944f8e6770",
+    "originals/animations/units/nether/recon-walk-north.png": "c976f9d3e02792ba811851cd348b24ae636a2d0848f2e45e34e70a58277511a4",
+    "originals/animations/units/nether/recon-walk-south.png": "8661168933f21918cacf967a18adf8755a15a1928471bcc775f2108033a9730d",
+    "originals/animations/units/nether/recon-walk-west.png": "fa3c8a26ad8b39a4541c111115bd1ac3df268435c0cf5bbc1c5376cdf2efff9f",
+    "originals/animations/battle/nether/recon-attack.png": "f3ad3c176f2f2aec19503e637e9bd2db6147682abdbb5cfcdcaaba13ba8016e5",
+    "originals/directions/units/nether/recon-east.png": "992383bd3b7130ecc099ec1aeb1eefcd04f1e39c0fe590ff56f6e41ce9255ff0",
+    "originals/directions/units/nether/recon-north.png": "748d76b45559c03f22c67f4edf1596227a5b85076e3fd3c628c1c23def3def29",
+    "originals/directions/units/nether/recon-south.png": "1d26d98bb7610ddec58d0362e054c6c36973eeef5c1c8c4f00c041b129316837",
+    "originals/directions/units/nether/recon-west.png": "fb5cff281c76b7efa52c78a03e74a6c6f9ac8819cc6189fad333194ae3b6b82c",
+    "originals/keyframes/battle/nether/recon-ready.png": "07e5f9a8e6244d96c18e0fc933447de698d40c6fed7776d45bf573cdbf83130f",
+    "originals/animations/units/western/ironclad-walk-east.png": "afbd02f7f8b3ebe2767ca60bd79abc3e846a3ba34a4ed79946aee5871e9eb12d",
+    "originals/animations/units/western/ironclad-walk-north.png": "621c7992c4e48dcd65e2acf3d04e33069921c09b44850989a97eec54d56fa8ef",
+    "originals/animations/units/western/ironclad-walk-south.png": "1a3fd70e05ea9863ad08a6da587f62700952379eb63a3294ba9a677625aa305c",
+    "originals/animations/units/western/ironclad-walk-west.png": "a34d616ab9b7d79e483a6ca0b9459031c2b27f0c8981843a2f3561650f09720a",
+    "originals/animations/battle/western/ironclad-attack.png": "525715ce05550da3dfbea9a2c1abdfb2b64fafe5a219ba2b18c6fa3c1fbc3db3",
+    "originals/directions/units/western/ironclad-east.png": "8ccfb9e782d8a28f06d30cc3a46210b39882526845a4b42b47b30ecb56b981a4",
+    "originals/directions/units/western/ironclad-north.png": "1d9b4eee5bcb5999a643b79d0345ef724bcb7d47c9a04c0df80baebdf1678370",
+    "originals/directions/units/western/ironclad-south.png": "8617294310b3d96d59cf8049a62549a21d51df2f20ac719d9b4bd85b5a60bded",
+    "originals/directions/units/western/ironclad-west.png": "5fed10833f5358fc869a49daf7764ebfa2cab672a808468a52e27e049350a5c8",
+    "originals/keyframes/battle/western/ironclad-ready.png": "071ff80d407c9998dd18a4b13486fe18694c686ae2d522365ff28a411dae17da",
+    "originals/animations/units/northern/ironclad-walk-east.png": "61a44de1f11b849041c2d494992d424e5e1c6d97b260f496b0228f36d839fff9",
+    "originals/animations/units/northern/ironclad-walk-north.png": "a94fb6a3cd97eece8ba8d2cdbf3d07f061eef4405623136d2d3f7b4573339661",
+    "originals/animations/units/northern/ironclad-walk-south.png": "50984b18359be8e1eecac5e76b31106b29bb2ca12ccff72afa44c6db3ad25126",
+    "originals/animations/units/northern/ironclad-walk-west.png": "90c79449a0dd9ed816c76393ed2192e59d8611c22674227c2883977233aa1c3a",
+    "originals/animations/battle/northern/ironclad-attack.png": "6a872fc98a32447661bd117d4e4894baf8a3ba9359b76b3a0a823a6eb38eadca",
+    "originals/directions/units/northern/ironclad-east.png": "f355cd30aaeea66effa1aa74667eedb7e1271263555bdfd8fcc2e575351e82d7",
+    "originals/directions/units/northern/ironclad-north.png": "aa87f0d2131df35c0d179949d6dbbfaac819f49dd0cb115ae44f0774d4488b5d",
+    "originals/directions/units/northern/ironclad-south.png": "b72303eea9a319040e2b73a1be81d43c0c140b43a44d5571dd6692153ad59b67",
+    "originals/directions/units/northern/ironclad-west.png": "5d239dccd6054ed14ff4d6e0b106286b81076e68e4fc9ef87db5ec8abcafecee",
+    "originals/keyframes/battle/northern/ironclad-ready.png": "23e0ea47a4ce585d54f2306ec3f81320eb921b804ce16eb53d2568dcafdb4477",
+    "originals/animations/units/southern/ironclad-walk-east.png": "f567bf932c1d7deafc020ddd0ee33cd708d2884ee60aff009a6100fe377ef09a",
+    "originals/animations/units/southern/ironclad-walk-north.png": "439ffdaabc37a97232b0e2a6a6d64043f990edd5469d3022bd60b84717bd7aac",
+    "originals/animations/units/southern/ironclad-walk-south.png": "3a30d740d982b967797d1fd18a458b2d0b9340cd28f862b6622bfca045c33027",
+    "originals/animations/units/southern/ironclad-walk-west.png": "7cc3d567d9d5f637a3aeb15e92e98d7608df03fd77b77a97ea5f4015f01ba4c6",
+    "originals/animations/battle/southern/ironclad-attack.png": "4db05bd253a3d8b1c4991244237c58a0b55f278cacfe2f63093bf3ff249a3c82",
+    "originals/directions/units/southern/ironclad-east.png": "c886354117a5245baa31a8c631d6cfe989acd7f18352be100ee4d49664acb932",
+    "originals/directions/units/southern/ironclad-north.png": "599cfd605079f759f0ecc58a6f33b1800f945dec78e68abed539995b315c2874",
+    "originals/directions/units/southern/ironclad-south.png": "27a1cd59966ca45b8ab587ae6bcac4c69b670e1278e0f0296616852850c5e049",
+    "originals/directions/units/southern/ironclad-west.png": "12904723f9ac87a8c7a2af25bbf5738fa29367e8dea42b58414ee1fe2d74ec6d",
+    "originals/keyframes/battle/southern/ironclad-ready.png": "d98fe8a82ce8067298d93f6f1dd3ec44fe99c60897f0acc60aada2ecc0cbedb6",
+    "originals/animations/units/eastern/ironclad-walk-east.png": "57f0409aa78eb287f7ccf3e0f868ff0a57eb1a7a7dd822605e77e95d6ab04fd3",
+    "originals/animations/units/eastern/ironclad-walk-north.png": "1262c744ba5452084ceba87edab77646c03d17d2914c962f8f6c9e187894500e",
+    "originals/animations/units/eastern/ironclad-walk-south.png": "52fab2c41011294801bc477597ec0506720f1f656ca1b2bf5162240be0a8f4a1",
+    "originals/animations/units/eastern/ironclad-walk-west.png": "549b880646e74d93950285047917b6bf9af68082e74ccd8d76b4a355457982b1",
+    "originals/animations/battle/eastern/ironclad-attack.png": "9095949a9fcc4872068877405ed187ccfb4c89d524b0acd87c9ca3a28f2b5fdf",
+    "originals/directions/units/eastern/ironclad-east.png": "5b3e69b58e34425ce8acdb5f90e55939d94ec0ccf12ca0c9f6125c2405a58f46",
+    "originals/directions/units/eastern/ironclad-north.png": "64ffbccb363ca6ffa8c3b5ed816691f5821ab81326d2e4ebac33c9de053c22d6",
+    "originals/directions/units/eastern/ironclad-south.png": "e97380e375e844959f4fc769c328aaba958bc7bd8cb2fb2b1c158e37e851a443",
+    "originals/directions/units/eastern/ironclad-west.png": "9d43540a0faccf0bf31a81222aaff0cfce4fff4c07b7b8602edbfc49543fffa5",
+    "originals/keyframes/battle/eastern/ironclad-ready.png": "3004264a7a06faa7f4bb6a68c3cc67a4c335ee31ace8f79e577057a282327f84",
+    "originals/animations/units/nether/ironclad-walk-east.png": "4280f653eb572c9b96f36d36bd393a24555558019fe3c31ad3def4685d1809af",
+    "originals/animations/units/nether/ironclad-walk-north.png": "d20d7e564cf489700c14c71d056be5e5959d56368266f31dbbcef14668aa55bc",
+    "originals/animations/units/nether/ironclad-walk-south.png": "b1737935c1ca1d9ae7dd074de9902156920fa26f606847722e13cf7b20b040b0",
+    "originals/animations/units/nether/ironclad-walk-west.png": "d85700e41aa47168172ac76d1916a65aef7c953181c5c316b26f367acd9e7c99",
+    "originals/animations/battle/nether/ironclad-attack.png": "98efedff5cff639c30473e3b514040bf6b50b1aa9c9ef915c84d332d2ede37ab",
+    "originals/directions/units/nether/ironclad-east.png": "1f6300eb90d6f9a40ace9b376ae8eb2d49c2c864f7812937eaa15edc054b7575",
+    "originals/directions/units/nether/ironclad-north.png": "8f1f7970bf993190f8da43c72e9fef9f40b8eaa9c64d45e4e8ffdcdc5ff1d9c8",
+    "originals/directions/units/nether/ironclad-south.png": "c9d018389e192684225783af3755a8044a199f425f2444d94233cdd1ac52a5b7",
+    "originals/directions/units/nether/ironclad-west.png": "f0cba6571deb6871bd151f2862e1f5693ad2e2910eeee031031ab15be57c4d01",
+    "originals/keyframes/battle/nether/ironclad-ready.png": "ba4b8cfbd6e8c07bcd7b06a395b8b030fb79b579abfdb98a71f13ce5438b1cca"
+  }
+}

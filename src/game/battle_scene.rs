@@ -37,7 +37,8 @@ pub struct Combatant {
 pub struct Strike {
     pub by_attacker: bool,
     pub target_hp_after: i32,
-    /// Fired from range (volley or siege shot) rather than in melee
+    /// Shows a projectile and an early release. Presentation only: adjacent
+    /// mounted bow shots still obey the same direct-attack/counterattack rules.
     pub ranged: bool,
 }
 
@@ -199,11 +200,11 @@ impl BattleScene {
 
 /// The sound a strike makes: siege engines boom, other ranged units shoot,
 /// the rest hit
-pub fn strike_sound(game_data: &super::GameData, unit_type: UnitType) -> &'static str {
+pub fn strike_sound(game_data: &super::GameData, unit_type: UnitType, projectile: bool) -> &'static str {
     let (min_range, _) = game_data.unit_stats(unit_type).attack_range;
-    match (min_range > 1, game_data.unit_class(unit_type)) {
-        (true, super::UnitClass::Treads | super::UnitClass::Wheels) => "boom",
-        (true, _) => "shot",
+    match (projectile, min_range > 1, game_data.unit_class(unit_type)) {
+        (true, true, super::UnitClass::Treads | super::UnitClass::Wheels) => "boom",
+        (true, _, _) => "shot",
         _ => "hit",
     }
 }
@@ -219,7 +220,9 @@ pub(super) fn tick_battle_scene(
     let Some(pending) = scene.pending.as_ref() else { return };
     if settings.battle == BattleAnimation::Off {
         if scene.current.is_none() {
-            play.write(PlaySfx(strike_sound(&game_data, pending.report.attacker.unit_type)));
+            let attacker = &pending.report.attacker;
+            play.write(PlaySfx(strike_sound(&game_data, attacker.unit_type,
+                game_data.projectile_attack(attacker.faction, attacker.unit_type))));
         }
         scene.finished = true;
         return;
@@ -247,7 +250,7 @@ pub(super) fn tick_battle_scene(
         let shooter = if strike.by_attacker { report.attacker.unit_type } else { report.defender.unit_type };
         let sound_at = start + if strike.ranged { PROJECTILE_RELEASE } else { WINDUP };
         if before < sound_at && now >= sound_at {
-            play.write(PlaySfx(strike_sound(&game_data, shooter)));
+            play.write(PlaySfx(strike_sound(&game_data, shooter, strike.ranged)));
         }
         if strike.ranged && before < start + WINDUP && now >= start + WINDUP {
             play.write(PlaySfx("hit"));

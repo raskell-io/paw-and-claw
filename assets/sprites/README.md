@@ -105,9 +105,9 @@ Militia references were derived from Western's established pixel style.
 Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
-These are distinct unit designs with procedural idle frames. Militia, Bowmen and
-Halberdiers have authored walk and attack clips in all five factions; the other
-unit types still need theirs.
+These are distinct unit designs with procedural idle frames. Militia, Bowmen,
+Halberdiers, Outriders and Chargers have authored walk and attack clips in all
+five factions; the other unit types still need theirs.
 
 ### PixelLab settings
 
@@ -280,21 +280,30 @@ Lessons from the first tests:
   before the idle beat. For eight frames, contact/release is frame 5 (index 4).
   The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
-- Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers use
-  96px, adding 16 transparent pixels around the unchanged 64px reference so
+- Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers,
+  Outriders and Chargers use 96px, adding 16 transparent pixels around the
+  unchanged 64px reference so
   their long blades fit throughout the thrust. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 75 animation specifications cover Militia, Bowmen and
-  Halberdiers in all five factions: 60 eight-frame walking views and 15
-  eight-frame attacks. Militia was integrated on 2026-11-23; Bowmen and
-  Halberdiers on 2026-11-24. Other unit types retain their own idle art until
+- `manifest.json`'s 125 animation specifications cover Militia, Bowmen,
+  Halberdiers, Outriders and Chargers in all five factions: 100 eight-frame
+  walking views and 25 eight-frame attacks. Militia was integrated on 2026-11-23; Bowmen and
+  Halberdiers on 2026-11-24; Outriders and Chargers on 2026-11-25.
+  Other unit types retain their own idle art until
   their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
   Western, and `originals/militia-factions-animation-generation.json` for the
   other four Militia variants; `originals/infantry-animation-generation.json`
-  covers Bowmen and Halberdiers. Bow draws/releases intentionally hold selected
+  covers Bowmen and Halberdiers; `originals/mounted-animation-generation.json`
+  covers Outriders and Chargers, including the corrected Eastern front view.
+  Bow draws/releases intentionally hold selected
   poses to align the first released pose with projectile launch.
+- Mounted clips keep rider and saddle together, with light trots or bounds for
+  Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
+  the other four factions shoot a bow. Their `projectile_units` setting in
+  `factions.ron` is presentation only: all Outriders keep their direct attack range
+  and permit adjacent counterattacks. Each combatant uses its own weapon effect.
 - Eastern's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete

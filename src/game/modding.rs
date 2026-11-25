@@ -74,6 +74,10 @@ pub struct FactionData {
     pub animals: Vec<String>,
     /// Asset folder name for sprites
     pub asset_folder: String,
+    /// Cosmetic projectile animations for otherwise direct-attack units.
+    /// Never changes attack range, damage, ammunition or counterattack rules.
+    #[serde(default)]
+    pub projectile_units: Vec<UnitType>,
 }
 
 /// Moddable unit data
@@ -468,6 +472,12 @@ impl GameData {
         &self.unit(unit_type).stats
     }
 
+    /// How this faction's weapon is shown in a battle, independent of legality.
+    pub fn projectile_attack(&self, faction: Faction, unit_type: UnitType) -> bool {
+        self.unit_stats(unit_type).attack_range.0 > 1
+            || self.faction(faction).projectile_units.contains(&unit_type)
+    }
+
     pub fn terrain(&self, terrain: Terrain) -> &TerrainData {
         &self.terrain.terrain[terrain_to_key(terrain)]
     }
@@ -799,6 +809,20 @@ mod tests {
         for &faction in Faction::all() {
             assert!(!CommanderId::for_faction(faction, &data).is_empty(), "{faction:?} has no COs");
         }
+    }
+
+    #[test]
+    fn faction_projectile_art_keeps_outriders_in_direct_combat() {
+        let data = GameData::load_defaults();
+        for &faction in Faction::all() {
+            assert_eq!(data.projectile_attack(faction, UnitType::Recon), faction != Faction::Southern);
+            assert!(data.projectile_attack(faction, UnitType::Archer));
+            assert!(!data.projectile_attack(faction, UnitType::Ironclad));
+        }
+        assert_eq!(data.unit_stats(UnitType::Recon).attack_range, (1, 1));
+        // Existing faction mods can omit the presentation-only field.
+        let old: FactionData = ron::from_str("(name:\"Test\",description:\"\",color:(1.0,0.0,0.0),animals:[],asset_folder:\"test\")").unwrap();
+        assert!(old.projectile_units.is_empty());
     }
 
     #[test]

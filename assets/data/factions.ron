@@ -15,6 +15,7 @@
             color: (0.95, 0.8, 0.15),
             animals: ["Tanuki", "Red Panda", "Crane", "Kitsune", "Macaque"],
             asset_folder: "eastern",
+            projectile_units: [Recon], // cosmetic bow shot; still attacks adjacent tiles
         ),
         "northern": (
             name: "Northern Realm",
@@ -22,6 +23,7 @@
             color: (0.3, 0.5, 0.9),
             animals: ["Badger", "Hedgehog", "Stoat", "Owl", "Fox"],
             asset_folder: "northern",
+            projectile_units: [Recon],
         ),
         "western": (
             name: "Western Frontier",
@@ -29,6 +31,7 @@
             color: (0.92, 0.33, 0.12),
             animals: ["Raccoon", "Opossum", "Coyote", "Hawk", "Armadillo"],
             asset_folder: "western",
+            projectile_units: [Recon],
         ),
         "southern": (
             name: "Southern Pride",
@@ -43,6 +46,7 @@
             color: (0.3, 0.22, 0.36),
             animals: ["Mole", "Anteater", "Skunk", "Shrew", "Pangolin"],
             asset_folder: "nether",
+            projectile_units: [Recon],
         ),
     }
 )

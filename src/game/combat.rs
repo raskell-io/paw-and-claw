@@ -263,6 +263,8 @@ fn process_attacks(
         };
         let mut rewards = Vec::new();
         let ranged = attacker_pos.distance_to(defender_pos) > 1;
+        let attacker_ranged = ranged || game_data.projectile_attack(attacker_faction.faction, attacker_unit.unit_type);
+        let defender_ranged = ranged || game_data.projectile_attack(defender_faction.faction, defender_unit.unit_type);
         let can_counter = |defender: &Unit, attacker: &Unit| {
             defender.hp > 0 && can_attack(defender, defender_pos, defender_faction, attacker, attacker_pos,
                 attacker_faction, defender_range, &game_data)
@@ -273,19 +275,19 @@ fn process_attacks(
         if counter_first {
             strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
                 &mut rewards, &weather, &game_data);
-            report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged });
+            report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged: defender_ranged });
         }
         if attacker_unit.hp > 0 {
             strike(&mut attacker_unit, attacker_side, &mut defender_unit, defender_side, 1.0,
                 &mut rewards, &weather, &game_data);
-            report.strikes.push(super::Strike { by_attacker: true, target_hp_after: defender_unit.hp.max(0), ranged });
+            report.strikes.push(super::Strike { by_attacker: true, target_hp_after: defender_unit.hp.max(0), ranged: attacker_ranged });
             attacker_unit.attacked = true;
             // Counter-attack: the defender survived and can reach the attacker
             // (indirect units never can: they can't fire at adjacent units)
             if !counter_first && can_counter(&defender_unit, &attacker_unit) {
                 strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
                     &mut rewards, &weather, &game_data);
-                report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged });
+                report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged: defender_ranged });
             }
         }
         scene.pending = Some(CombatOutcome {
