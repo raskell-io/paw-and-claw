@@ -11,6 +11,26 @@ pub(super) fn draw(
     direction: f32,
     fade: f32,
 ) {
+    if style == ProjectileStyle::Firepot {
+        // A clay vessel with a short glowing fuse, matching the bomber's load.
+        let colors = [egui::Color32::TRANSPARENT,
+            egui::Color32::from_rgb(53, 30, 25), egui::Color32::from_rgb(145, 75, 39),
+            egui::Color32::from_rgb(211, 136, 67), egui::Color32::from_rgb(255, 211, 90)];
+        let rows = ["0000040", "0000400", "0011100", "0013100", "0133320",
+            "1333321", "1332221", "1222221", "0122210", "0011100"];
+        let pixel = 2.0;
+        let origin = position - egui::vec2(3.5, 5.0) * pixel;
+        for (y, row) in rows.iter().enumerate() {
+            for (x, value) in row.bytes().enumerate() {
+                if value == b'0' { continue; }
+                let min = origin + egui::vec2(x as f32, y as f32) * pixel;
+                painter.rect_filled(egui::Rect::from_min_size(min, egui::Vec2::splat(pixel)), 0,
+                    colors[(value - b'0') as usize].gamma_multiply(fade));
+            }
+        }
+        return;
+    }
+
     if style == ProjectileStyle::Arrow {
         // The duel shows one archer, so each bow release sends one arrow.
         painter.line_segment([position - egui::vec2(direction * 12.0, 0.0), position],

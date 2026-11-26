@@ -374,6 +374,7 @@
             description: "Drops fire pots on anything below",
             symbol: 'B',
             asset_name: "talon",
+            projectile: Some(Firepot),
             stats: (
                 max_hp: 100,
                 attack: 100,

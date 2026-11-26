@@ -78,6 +78,9 @@ pub struct FactionData {
     /// Never changes attack range, damage, ammunition or counterattack rules.
     #[serde(default)]
     pub projectile_units: Vec<UnitType>,
+    /// Faction-specific ammunition artwork, without changing the weapon's rules.
+    #[serde(default)]
+    pub projectile_overrides: HashMap<UnitType, ProjectileStyle>,
 }
 
 /// Cosmetic battle ammunition; it never changes targeting or damage.
@@ -87,6 +90,7 @@ pub enum ProjectileStyle {
     Bolt,
     Stone,
     Boulder,
+    Firepot,
 }
 
 /// Moddable unit data
@@ -486,9 +490,14 @@ impl GameData {
     }
 
     /// How this faction's weapon is shown in a battle, independent of legality.
+    pub fn projectile_style(&self, faction: Faction, unit_type: UnitType) -> Option<ProjectileStyle> {
+        self.faction(faction).projectile_overrides.get(&unit_type).copied()
+            .or(self.unit(unit_type).projectile)
+    }
+
     pub fn projectile_attack(&self, faction: Faction, unit_type: UnitType) -> bool {
         self.unit_stats(unit_type).attack_range.0 > 1
-            || self.unit(unit_type).projectile.is_some()
+            || self.projectile_style(faction, unit_type).is_some()
             || self.faction(faction).projectile_units.contains(&unit_type)
     }
 
@@ -841,6 +850,28 @@ mod tests {
         // Existing faction mods can omit the presentation-only field.
         let old: FactionData = ron::from_str("(name:\"Test\",description:\"\",color:(1.0,0.0,0.0),animals:[],asset_folder:\"test\")").unwrap();
         assert!(old.projectile_units.is_empty());
+        assert!(old.projectile_overrides.is_empty());
+    }
+
+    #[test]
+    fn bombers_keep_faction_ammunition_without_changing_targets_or_transports() {
+        let mut data = GameData::load_defaults();
+        for &faction in Faction::all() {
+            let style = if faction == Faction::Northern { ProjectileStyle::Boulder } else { ProjectileStyle::Firepot };
+            assert_eq!(data.projectile_style(faction, UnitType::Talon), Some(style));
+            assert!(data.projectile_attack(faction, UnitType::Talon));
+            assert!(!data.projectile_attack(faction, UnitType::Ferrier));
+        }
+        assert_eq!(data.unit_stats(UnitType::Talon).attack_range, (1, 1));
+        assert_eq!(data.unit_stats(UnitType::Talon).max_ammo, 9);
+        assert!(data.can_damage(UnitType::Talon, UnitType::Ironclad));
+        assert!(!data.can_damage(UnitType::Talon, UnitType::Raptor));
+        assert!(UnitType::all().iter().all(|&target| !data.can_damage(UnitType::Ferrier, target)));
+        // The override is data-driven and works for arbitrary modded weapons.
+        data.factions.factions.get_mut("western").unwrap().projectile_overrides.insert(UnitType::Scout, ProjectileStyle::Stone);
+        assert_eq!(data.projectile_style(Faction::Western, UnitType::Scout), Some(ProjectileStyle::Stone));
+        assert!(data.projectile_attack(Faction::Western, UnitType::Scout));
+        assert!(!data.projectile_attack(Faction::Eastern, UnitType::Scout));
     }
 
     #[test]

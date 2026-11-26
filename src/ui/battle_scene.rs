@@ -105,12 +105,14 @@ pub fn draw_battle_scene(
                         let target = if strike.by_attacker { &report.defender } else { &report.attacker };
                         let airborne = |unit| matches!(game_data.unit_class(unit), UnitClass::Air | UnitClass::AirTransport);
                         let from_air = airborne(shooter.unit_type);
-                        let style = game_data.unit(shooter.unit_type).projectile.unwrap_or(ProjectileStyle::Arrow);
+                        let style = game_data.projectile_style(shooter.faction, shooter.unit_type).unwrap_or(ProjectileStyle::Arrow);
+                        let dropping = from_air && matches!(style, ProjectileStyle::Boulder | ProjectileStyle::Stone | ProjectileStyle::Firepot);
                         let toward = if shooter_left { 1.0 } else { -1.0 };
                         if from_air {
-                            // A mounted archer releases from the rider's bow,
-                            // above the bird's body, rather than from ground height.
-                            from += egui::vec2(toward * height * 0.08, -height * 0.23);
+                            // Bombs leave the rider's lowered hand; arrows leave
+                            // the bow above the bird's body.
+                            let lift = if dropping { 0.13 } else { 0.23 };
+                            from += egui::vec2(toward * height * 0.08, -height * lift);
                         } else if style != ProjectileStyle::Arrow {
                             // Raised weapons release above and ahead of the
                             // rider or chassis, then strike the target's body.
@@ -121,6 +123,7 @@ pub fn draw_battle_scene(
                             to.y -= height * 0.14;
                         }
                         let arc = match style {
+                            _ if dropping => 0.0,
                             ProjectileStyle::Boulder => 0.30,
                             ProjectileStyle::Bolt => 0.12,
                             ProjectileStyle::Arrow if from_air => 0.08,

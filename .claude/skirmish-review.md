@@ -265,3 +265,49 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Evidence: 324 screenshots, logs and `native-verification.json` under
   `.sprite-work/flight-animation-20261126/` (ignored). These are native phone-size
   checks; physical iPhone Safari playback remains a device playtest.
+
+## Bombardier and Skyferry animations (2026-11-26)
+
+- All five factions gain four eight-frame flight loops for each unit and an
+  eight-frame Bombardier attack: 40 movement clips and five attacks. All four
+  flying unit types now have cardinal flight views. The complete manifest has
+  370 clips: 300 movement views and 70 attacks across fifteen unit types.
+  Skyferries remain noncombatant transports.
+- Birds and bats beat their wings while riders and passenger baskets stay
+  attached. Clean Bombardier reference poses remove ammunition that was already
+  falling in the original stills; movement never releases a weapon. Those ready
+  poses also replace the ten Bombardier map/battle originals and their runtime
+  idle sheets. All other existing PNGs and the prior 325 animation definitions
+  are unchanged.
+- All 360 selected frames pass clipping and reference-registration checks.
+  Map art retains its native 32px scale inside 44px canvases; battle art keeps
+  its 64px scale inside 96px canvases. References are centered once before
+  animation; generated animation frames are never recentered or resized.
+- Bombardiers raise their hand, throw, and recover. Packed frame index 4 is
+  release at 0.7 seconds in Full mode; the separate projectile arrives at 0.9
+  seconds, when HP loss and impact sound begin. Northern drops a stone; the
+  other factions drop a clay fire pot. A faction's optional
+  `projectile_overrides` selects artwork without changing targeting, range,
+  damage, ammunition or counterattack rules. Old mods may omit the field.
+- Initial clips that dropped bombs during movement, showed premature flashes,
+  or used weak wing motion were replaced. Reviewed frame selections omit the
+  remaining early flashes and a clipped projectile. PixelLab's exact editor
+  erased 77 isolated projectile/effect pixels from four attack frames; every
+  other visible pixel was verified unchanged.
+- Provenance, prompts, frame selections, exact edits and hashes are in
+  `originals/airlift-animation-generation.json`: 91 generation jobs / 118
+  generations, plus two free exact edits. Evidence is under the ignored
+  `.sprite-work/airlift-animation-20261126/` directory.
+- Validation: 127 Rust tests pass (one catalog sweep ignored), along with all
+  16 Python sprite tests, the manifest check and native build. Forty native
+  moves reach their expected destinations and persist to manual saves. All
+  787 runtime sprites load without failures.
+- Ten 750×320 battle previews cover Bombardier windup, release, flight, impact,
+  recovery and mirroring, plus each Skyferry defending against a Sky Knight.
+  Six existing projectile cases also pass visual review. Five transport
+  scenarios board a Militia, fly three tiles, unload, and preserve passenger
+  HP/stamina and the empty carrier in manual saves. Evidence: 294 screenshots,
+  logs and `native-verification.json`.
+- The native script now supports `until action`; action selection waits for
+  movement completion instead of assuming a fixed frame count. These are
+  native phone-size checks; physical iPhone Safari remains a device playtest.

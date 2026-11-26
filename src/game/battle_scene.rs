@@ -198,15 +198,27 @@ impl BattleScene {
     }
 }
 
-/// The sound a strike makes: siege engines boom, other ranged units shoot,
-/// the rest hit
-pub fn strike_sound(game_data: &super::GameData, unit_type: UnitType, projectile: bool) -> &'static str {
+fn airborne_drop(game_data: &super::GameData, faction: Faction, unit_type: UnitType) -> bool {
+    matches!(game_data.unit_class(unit_type), super::UnitClass::Air | super::UnitClass::AirTransport)
+        && matches!(game_data.projectile_style(faction, unit_type),
+            Some(super::ProjectileStyle::Firepot | super::ProjectileStyle::Boulder | super::ProjectileStyle::Stone))
+}
+
+/// Weapon release sound; dropped ammunition makes its impact sound on arrival.
+pub fn strike_sound(game_data: &super::GameData, faction: Faction, unit_type: UnitType, projectile: bool) -> &'static str {
+    if projectile && airborne_drop(game_data, faction, unit_type) {
+        return "whoosh";
+    }
     let (min_range, _) = game_data.unit_stats(unit_type).attack_range;
     match (projectile, min_range > 1, game_data.unit_class(unit_type)) {
         (true, true, super::UnitClass::Treads | super::UnitClass::Wheels) => "boom",
         (true, _, _) => "shot",
         _ => "hit",
     }
+}
+
+fn projectile_impact_sound(game_data: &super::GameData, faction: Faction, unit_type: UnitType) -> &'static str {
+    if game_data.projectile_style(faction, unit_type) == Some(super::ProjectileStyle::Firepot) { "boom" } else { "hit" }
 }
 
 pub(super) fn tick_battle_scene(
@@ -221,8 +233,13 @@ pub(super) fn tick_battle_scene(
     if settings.battle == BattleAnimation::Off {
         if scene.current.is_none() {
             let attacker = &pending.report.attacker;
-            play.write(PlaySfx(strike_sound(&game_data, attacker.unit_type,
-                game_data.projectile_attack(attacker.faction, attacker.unit_type))));
+            let sound = if airborne_drop(&game_data, attacker.faction, attacker.unit_type) {
+                projectile_impact_sound(&game_data, attacker.faction, attacker.unit_type)
+            } else {
+                strike_sound(&game_data, attacker.faction, attacker.unit_type,
+                    game_data.projectile_attack(attacker.faction, attacker.unit_type))
+            };
+            play.write(PlaySfx(sound));
         }
         scene.finished = true;
         return;
@@ -247,13 +264,13 @@ pub(super) fn tick_battle_scene(
     // Sounds at the moment each strike lands, and when a side is wiped out
     for (i, strike) in report.strikes.iter().enumerate() {
         let start = INTRO + i as f32 * STRIKE;
-        let shooter = if strike.by_attacker { report.attacker.unit_type } else { report.defender.unit_type };
+        let shooter = if strike.by_attacker { &report.attacker } else { &report.defender };
         let sound_at = start + if strike.ranged { PROJECTILE_RELEASE } else { WINDUP };
         if before < sound_at && now >= sound_at {
-            play.write(PlaySfx(strike_sound(&game_data, shooter, strike.ranged)));
+            play.write(PlaySfx(strike_sound(&game_data, shooter.faction, shooter.unit_type, strike.ranged)));
         }
         if strike.ranged && before < start + WINDUP && now >= start + WINDUP {
-            play.write(PlaySfx("hit"));
+            play.write(PlaySfx(projectile_impact_sound(&game_data, shooter.faction, shooter.unit_type)));
         }
         if before < start + WINDUP + IMPACT && now >= start + WINDUP + IMPACT && strike.target_hp_after <= 0 {
             play.write(PlaySfx("defeat"));
@@ -278,6 +295,19 @@ mod tests {
                 Strike { by_attacker: false, target_hp_after: 85, ranged: false },
             ],
         }
+    }
+
+    #[test]
+    fn bombers_release_quietly_and_explode_only_at_impact() {
+        let data = super::super::GameData::load_defaults();
+        for &faction in Faction::all() {
+            assert_eq!(strike_sound(&data, faction, UnitType::Talon, true), "whoosh");
+            assert_eq!(projectile_impact_sound(&data, faction, UnitType::Talon),
+                if faction == Faction::Northern { "hit" } else { "boom" });
+        }
+        assert_eq!(strike_sound(&data, Faction::Western, UnitType::Skywing, true), "shot");
+        assert_eq!(strike_sound(&data, Faction::Western, UnitType::Siege, true), "boom");
+        assert_eq!(strike_sound(&data, Faction::Eastern, UnitType::Raptor, false), "hit");
     }
 
     #[test]

@@ -113,11 +113,17 @@ adjacent tiles with their existing target restrictions.
 )
 ```
 
-Units may also set `projectile: Some(Arrow)`, `Some(Bolt)`, `Some(Stone)` or `Some(Boulder)`
+Units may also set `projectile: Some(Arrow)`, `Some(Bolt)`, `Some(Stone)`, `Some(Boulder)` or `Some(Firepot)`
 outside `stats`. This selects battle artwork and release timing; it never
 changes targeting, range, damage, ammo use or counterattacks. Hawkbane uses
 `Stone`, Catapult and Trebuchet use `Boulder`, and Skylance uses one heavy
-`Bolt` on a shallower arc. Omitted fields preserve old mods: ranged
+`Bolt` on a shallower arc. Bombardiers use `Firepot`, with a quiet release and
+an explosion sound on impact. A faction can set
+`projectile_overrides: {Talon: Boulder}` to change one unit's ammunition;
+Northern's raven rider uses this to drop a stone. Overrides take precedence
+over the unit's style, are resolved for each combatant, and remain cosmetic.
+Airborne pots and stones descend without the siege weapon's upward arc.
+Omitted fields preserve old mods: ranged
 attacks keep the generic arrow effect, and direct units keep their faction's
 presentation setting.
 

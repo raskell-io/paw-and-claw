@@ -1,0 +1,2379 @@
+{
+  "date": "2026-11-26",
+  "provider": "PixelLab",
+  "scope": "Bombardiers and Skyferries in all five factions: forty cardinal flight loops and five Bombardier attacks",
+  "units": {
+    "eastern-ferrier": {
+      "subject": "a great red-crowned crane in flight carrying a woven passenger basket",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "8963c115-0313-4d8d-9c45-8fe5b1c33c8d",
+          "prompt": "a great red-crowned crane in flight carrying a woven passenger basket",
+          "seed": 261126400,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "42555860-721e-4566-82ab-9a1f2340fe57",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126422,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f762359d-bde0-4a42-aab1-b2e09f5b5534",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126420,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a728cda0-1e7c-4306-a5fb-d8e7ac551b68",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126421,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0fa0b09d-3dba-4088-95c7-15ad481c5385",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126423,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "0507363deafd35693a2a69a8d9d94ccd91c678c9f42c62272fb170903ea6f03f",
+        "battle": "c3c3a1c4080ae28aad2962f6d0dfe2e7553e9664bbf13bf5016cb4213e62c5d1"
+      }
+    },
+    "northern-ferrier": {
+      "subject": "a great white swan in flight carrying a wicker passenger basket",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "8ac3e4d3-1d2a-45bb-8185-cabd17abc6d9",
+          "prompt": "a great white swan in flight carrying a wicker passenger basket",
+          "seed": 261126401,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e1aa5c18-de6d-4d12-b25b-7edad9113fde",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126426,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8841f474-d127-474e-a9d9-4a0e463fa3c5",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126424,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2889c53e-6008-459f-8236-148e39472e27",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126425,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5939a8e1-3f4f-46bd-adf3-aee12243a117",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126427,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "10500f46afc16cb098be191d92da57995261600aad819ca58f3011798511b139",
+        "battle": "14112d734bf5bbc002b1f33bb7eab0b99cbe180888db347005e4fb460414e451"
+      }
+    },
+    "western-ferrier": {
+      "subject": "a great condor in flight carrying a rope-slung passenger basket",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "5d81fae6-6fc9-47dc-a7a7-ea58cad622dd",
+          "prompt": "a great condor in flight carrying a rope-slung passenger basket",
+          "seed": 261126402,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "68ffd368-2a44-428b-8ace-1de8158aa9b0",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126430,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bce1d5be-e83e-4065-ba84-a17b56d1bce3",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126428,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5ce2fd05-ebf1-4564-af93-82ed71574067",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126429,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "58c9ae06-4219-4115-b861-1b7faa3db29c",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126431,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "6c9a9ae898ce8add3d9e4b6a645d238600f51dfe613d1d9bd7fba2ac71b5d627",
+        "battle": "5998eb522d45f84a0e8b9fec64ee039db20dbba4255b090ad600be642184514e"
+      }
+    },
+    "southern-ferrier": {
+      "subject": "a marabou stork in flight carrying a woven passenger basket",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "bebe3b28-0b17-4bc4-ba1b-0b06ca78cfb9",
+          "prompt": "a marabou stork in flight carrying a woven passenger basket",
+          "seed": 261126403,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d65b8695-ef02-49d5-91f6-bf1bab663c84",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126434,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b8342b19-c10b-4896-b7d5-4c7c3cca28f0",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126432,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "78b12095-77be-447a-8d9f-9fc5ff148840",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126433,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "db10174b-e1f0-4052-b73b-6346de450e3a",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126435,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "f99a83061fff359112bae110e4232c992d2330fc0b41c58dfa865a6045fe6e93",
+        "battle": "b752a3ca9b4f26a0e9e93765851c6847589c57f700ff861f357aa1b4027506cf"
+      }
+    },
+    "nether-ferrier": {
+      "subject": "a large bat in flight carrying a woven passenger basket",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "7f162321-b018-4c3a-816a-f22d9348b061",
+          "prompt": "a large bat in flight carrying a woven passenger basket",
+          "seed": 261126404,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6acd57ec-429f-4905-b65d-802dee92901b",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126438,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5c4984a0-0eb4-43f2-aa4d-c98d9ddd001e",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126436,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "24cc48f5-197b-4d8f-b082-0f7fcbcf976a",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126437,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "678194b3-14b1-4f74-9a82-2e39bb94de6a",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The passenger basket gently sways beneath the body with its ropes always attached. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126439,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "b4cde134840fe59eccc173514e2d4953935c4ad57f91b109d7403ab6a4cf6e82",
+        "battle": "2a112e6877e2bfb252a0c1b753e612499017df10444c65c2b7b4c29579257b24"
+      }
+    },
+    "eastern-talon": {
+      "subject": "a tanuki bomber flying on a great horned owl, dropping a clay fire pot",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "78bdec88-345c-4ef4-87bf-9d2905abf603",
+          "prompt": "A single bombing attack. The seated rider reaches down, draws back the arm with one clay fire pot, leans forward, extends the arm down and to the right and lets go of the ammunition. Then withdraws the empty hand and returns to the initial ready pose while the mount beats its wings. The rider stays firmly in the saddle. Keep the same mount, outfit, flag and equipment. No explosion, no smoke, no impact flash, no additional projectiles. The separate game engine draws the falling ammunition after release. Fixed side view, fixed position and scale, transparent background.",
+          "seed": 261126480,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-east": {
+          "tool": "animate_image",
+          "job_id": "f0cf9961-2f46-4069-a631-8775a2c5f193",
+          "prompt": "Only the owl's wings flap through a complete smooth wingbeat, rising high then sweeping down and folding back up. The seated rider and all equipment remain perfectly still. The little clay pot stays fixed in exactly the same position relative to the body in every frame, never falling or detaching. No attack. Keep the same facing direction and body position for the whole seamless loop. Transparent background.",
+          "seed": 261126492,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-north": {
+          "tool": "animate_image",
+          "job_id": "7884cc6b-a374-461f-a281-1df703881af3",
+          "prompt": "Only the owl's wings flap through a complete smooth wingbeat, rising high then sweeping down and folding back up. The seated rider and all equipment remain perfectly still. The little clay pot stays fixed in exactly the same position relative to the body in every frame, never falling or detaching. No attack. Keep the same facing direction and body position for the whole seamless loop. Transparent background.",
+          "seed": 261126490,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-south": {
+          "tool": "animate_image",
+          "job_id": "2ad49e95-ef1b-464b-8f94-04488d49603b",
+          "prompt": "Only the owl's wings flap through a complete smooth wingbeat, rising high then sweeping down and folding back up. The seated rider and all equipment remain perfectly still. The little clay pot stays fixed in exactly the same position relative to the body in every frame, never falling or detaching. No attack. Keep the same facing direction and body position for the whole seamless loop. Transparent background.",
+          "seed": 261126491,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-west": {
+          "tool": "animate_image",
+          "job_id": "31eaf4df-2783-4754-88e6-2672e2b1f015",
+          "prompt": "Only the owl's wings flap through a complete smooth wingbeat, rising high then sweeping down and folding back up. The seated rider and all equipment remain perfectly still. The little clay pot stays fixed in exactly the same position relative to the body in every frame, never falling or detaching. No attack. Keep the same facing direction and body position for the whole seamless loop. Transparent background.",
+          "seed": 261126493,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "46e0b53c-d30c-4d1c-9183-93ccecb01142",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126442,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8a26ac2f-0fb2-4ef6-963e-6d47cd555d5b",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126440,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e3133951-b857-4d50-968c-e915594aed50",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126441,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5c2ca725-e4b1-4fa2-ac4c-846dfeb9dc66",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126443,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "27878455-b3f3-48b0-b830-5bc8e6489227",
+          "prompt": "a tanuki bomber flying on a great horned owl, dropping a clay fire pot",
+          "seed": 261126405,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a1126060-dfc3-405d-9eec-9ac53a80da9c",
+          "prompt": "A single deliberate throwing gesture. The seated rider raises the forward hand back to the shoulder, then extends the arm downward and forward to the right, opens the hand at the midpoint, and draws the empty hand back to the chest. The mount beats its wings in place, with the rider seated and flag attached. Animate only the arm gesture and wingbeats. Do not draw a flying projectile, loose bomb, stone, explosion, flash, spark or smoke; the game engine adds the projectile separately. Keep the same body position, scale and direction. Return to the ready pose at the end. Transparent background.",
+          "seed": 261126550,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "084be666-6404-4d5f-8851-4e3e20b6fd35",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126442,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ef887a0e-c588-43f1-a1b9-62b92074cd3f",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126440,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0e1b3b6f-f6ac-4ac2-872d-01f3313aff60",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126441,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e990ca9d-bb4b-4993-82fa-6c57d7be4a33",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126443,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "glide-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "glide-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "glide-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "glide-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Raise and extend the throwing hand, release at packed index 4 before projectile impact, then recover. Preserve the original mount and rider, omit early effects and engine-drawn loose ammunition."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "c7120207ba285889f342ddaea30318734d4e44b0f871cddf23df80279d681567",
+        "battle": "ef4abc871a2b4f5ed827be439fcbb526aa7d13641bc0b3b716a12ea4ccc8f6ec"
+      }
+    },
+    "northern-talon": {
+      "subject": "a badger bomber flying on a great raven, dropping a stone",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "eb971218-3926-44d8-b582-1ad8ce83fc34",
+          "prompt": "A single bombing attack. The seated rider reaches down, draws back the arm with one grey stone, leans forward, extends the arm down and to the right and lets go of the ammunition. Then withdraws the empty hand and returns to the initial ready pose while the mount beats its wings. The rider stays firmly in the saddle. Keep the same mount, outfit, flag and equipment. No explosion, no smoke, no impact flash, no additional projectiles. The separate game engine draws the falling ammunition after release. Fixed side view, fixed position and scale, transparent background.",
+          "seed": 261126481,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "clear-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1e19171d-fbef-4656-81a4-a074c0fccb59",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126446,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "clear-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9863347a-85a6-4ce6-8642-e2b5680bbcd5",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126447,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ab842de8-2e53-4768-b917-a6ab3801e945",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126446,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "377d38fc-7a7c-4879-8376-40df1beb4346",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126444,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "cb6d2f2b-b27f-4195-8cce-de5e4b289e90",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126445,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fe12cc9d-303f-464e-b2ed-621a23abad60",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126447,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "2a787c18-c367-4267-8b7b-b78897e9cd3d",
+          "prompt": "a badger bomber flying on a great raven, dropping a stone",
+          "seed": 261126406,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ca5a3f5c-74c0-401e-a1fb-06872c5645a7",
+          "prompt": "A single deliberate throwing gesture. The seated rider raises the forward hand back to the shoulder, then extends the arm downward and forward to the right, opens the hand at the midpoint, and draws the empty hand back to the chest. The mount beats its wings in place, with the rider seated and flag attached. Animate only the arm gesture and wingbeats. Do not draw a flying projectile, loose bomb, stone, explosion, flash, spark or smoke; the game engine adds the projectile separately. Keep the same body position, scale and direction. Return to the ready pose at the end. Transparent background.",
+          "seed": 261126551,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f01bf179-f0d0-4e44-8b27-634c9b42c7ac",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126446,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e411bf88-f2e7-4969-87d5-1aae083dcdca",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126444,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e1bc6079-fe4e-48f2-861a-c3c078b775a1",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126445,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1089e37c-7a20-4d27-bdf6-9fb4920d52d3",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126447,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "glide-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "glide-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "clear-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "clear-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "clean",
+              0
+            ],
+            [
+              "clean",
+              1
+            ],
+            [
+              "clean",
+              2
+            ],
+            [
+              "clean",
+              3
+            ],
+            [
+              "clean",
+              4
+            ],
+            [
+              "clean",
+              4
+            ],
+            [
+              "clean",
+              7
+            ],
+            [
+              "clean",
+              8
+            ]
+          ],
+          "note": "Raise and extend the throwing hand, release at packed index 4 before projectile impact, then recover. Preserve the original mount and rider, omit early effects and engine-drawn loose ammunition."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "714d33c390c3f31f7d20cbc7ba0bd19a960a19a1ed575dd0102dca40816f4091",
+        "battle": "c54b8c243ec5c8cffc12c494c642a0b7c68dca02cde23d90b6aca54d1c9c60da"
+      }
+    },
+    "western-talon": {
+      "subject": "an opossum bomber flying on a turkey vulture, dropping a clay fire pot",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4e3dea27-5203-47d2-81c0-2041439cda80",
+          "prompt": "A single bombing attack. The seated rider reaches down, draws back the arm with one clay fire pot, leans forward, extends the arm down and to the right and lets go of the ammunition. Then withdraws the empty hand and returns to the initial ready pose while the mount beats its wings. The rider stays firmly in the saddle. Keep the same mount, outfit, flag and equipment. No explosion, no smoke, no impact flash, no additional projectiles. The separate game engine draws the falling ammunition after release. Fixed side view, fixed position and scale, transparent background.",
+          "seed": 261126482,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "clear-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "549af090-7fa0-4055-9798-88e94adbd73b",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126448,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "clear-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d9cd4174-6cef-422e-b322-f4a7f7ec8398",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126449,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "60190222-22c4-479b-9096-d1f845d0fdda",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126450,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0144c036-c72e-40bb-9868-952b1e0841d3",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126448,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "43912291-e97e-4b3a-ad6f-ae0fec8ed1b1",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126449,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e51f8029-f043-41bf-933e-167097556ab3",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126451,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "7cee45c3-8566-429c-8fce-19c6913102bf",
+          "prompt": "an opossum bomber flying on a turkey vulture, dropping a clay fire pot",
+          "seed": 261126407,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "40ec6011-eafd-48b3-a4a8-3583492e7eac",
+          "prompt": "A single deliberate throwing gesture. The seated rider raises the forward hand back to the shoulder, then extends the arm downward and forward to the right, opens the hand at the midpoint, and draws the empty hand back to the chest. The mount beats its wings in place, with the rider seated and flag attached. Animate only the arm gesture and wingbeats. Do not draw a flying projectile, loose bomb, stone, explosion, flash, spark or smoke; the game engine adds the projectile separately. Keep the same body position, scale and direction. Return to the ready pose at the end. Transparent background.",
+          "seed": 261126552,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b8576494-7df2-46c2-aa3d-b8f1517e3406",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126450,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "503e7f24-8c8e-4be7-a529-fd533d823ba9",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126448,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9e0f28b4-16bc-4332-b91f-099fb4e8f4d7",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126449,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "541533e5-a9fb-4313-83f1-b32e4de851c6",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126451,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "clear-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "clear-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "glide-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "glide-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "clean",
+              0
+            ],
+            [
+              "clean",
+              1
+            ],
+            [
+              "clean",
+              2
+            ],
+            [
+              "clean",
+              3
+            ],
+            [
+              "clean",
+              4
+            ],
+            [
+              "clean",
+              5
+            ],
+            [
+              "clean",
+              7
+            ],
+            [
+              "clean",
+              8
+            ]
+          ],
+          "note": "Raise and extend the throwing hand, release at packed index 4 before projectile impact, then recover. Preserve the original mount and rider, omit early effects and engine-drawn loose ammunition."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "2d9385e91294576afa8b0d910c320911080824a6769367e42bc0a71477261c3d",
+        "battle": "7311033d14a2224b1ef5307432a16fec536170dcd1e210d1dcb2adddf3ec9561"
+      }
+    },
+    "southern-talon": {
+      "subject": "a hyena bomber flying on a lappet-faced vulture, dropping a clay fire pot",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a7e7107c-0da0-41b8-94ca-16d233e81242",
+          "prompt": "A single bombing attack. The seated rider reaches down, draws back the arm with one clay fire pot, leans forward, extends the arm down and to the right and lets go of the ammunition. Then withdraws the empty hand and returns to the initial ready pose while the mount beats its wings. The rider stays firmly in the saddle. Keep the same mount, outfit, flag and equipment. No explosion, no smoke, no impact flash, no additional projectiles. The separate game engine draws the falling ammunition after release. Fixed side view, fixed position and scale, transparent background.",
+          "seed": 261126483,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2929e8ae-6447-4703-b032-e1ac64193751",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126454,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "09d72da4-41f2-4232-b63e-935a2f870179",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126452,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "67034be6-7300-407a-bac3-6a18e4fa67ef",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126453,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2dc63c30-bc07-4b24-a483-75ace2294a5f",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126455,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "1f43d738-d1d5-42ef-a78c-15ab4f628ea4",
+          "prompt": "a hyena bomber flying on a lappet-faced vulture, dropping a clay fire pot",
+          "seed": 261126408,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c62c667f-4fdd-4a60-943e-bc0b933dfac2",
+          "prompt": "A single deliberate throwing gesture. The seated rider raises the forward hand back to the shoulder, then extends the arm downward and forward to the right, opens the hand at the midpoint, and draws the empty hand back to the chest. The mount beats its wings in place, with the rider seated and flag attached. Animate only the arm gesture and wingbeats. Do not draw a flying projectile, loose bomb, stone, explosion, flash, spark or smoke; the game engine adds the projectile separately. Keep the same body position, scale and direction. Return to the ready pose at the end. Transparent background.",
+          "seed": 261126553,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5489d63a-cb1e-4d90-b474-c7eb31420422",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126454,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0632beba-0678-4b16-b180-abdedf7a90f8",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126452,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "963fef1d-3923-4ab5-b2b0-2b7f36d7b271",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126453,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e3f4f208-9a01-4710-a12f-d2ec39fcf2c5",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bird beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126455,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "glide-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "glide-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "glide-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "glide-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              6
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Raise and extend the throwing hand, release at packed index 4 before projectile impact, then recover. Preserve the original mount and rider, omit early effects and engine-drawn loose ammunition."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "eaca7257c70eb5c9788b1ba384553dd38b7aa76eeb217f9b285433725045184f",
+        "battle": "e078ebbe0881aaea4e80688009521eec8ed439f6b9f5812626c05bffb3a5adf4"
+      }
+    },
+    "nether-talon": {
+      "subject": "a skunk bomber flying on a large bat, dropping a clay pot bomb",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3acbec0f-f517-4115-9a4d-85f0d1737db6",
+          "prompt": "A single bombing attack. The seated rider reaches down, draws back the arm with one clay fire pot, leans forward, extends the arm down and to the right and lets go of the ammunition. Then withdraws the empty hand and returns to the initial ready pose while the mount beats its wings. The rider stays firmly in the saddle. Keep the same mount, outfit, flag and equipment. No explosion, no smoke, no impact flash, no additional projectiles. The separate game engine draws the falling ammunition after release. Fixed side view, fixed position and scale, transparent background.",
+          "seed": 261126484,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "7aad3324-e189-492a-9f82-0a9d39d2b348",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126458,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a2753bd1-e765-4dad-8459-1f00bbf4ac36",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126456,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3ede1559-3ac1-4dbd-8b32-0b02f17bd6e8",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126457,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "glide-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bb47b478-c141-48d1-abc0-f59d39240008",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126459,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "af564276-ab7a-4c04-8659-238b47f1bdf6",
+          "prompt": "a skunk bomber flying on a large bat, dropping a clay pot bomb",
+          "seed": 261126409,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "93d4e043-d5fe-4ea5-8bf6-eb089ec1b161",
+          "prompt": "A single deliberate throwing gesture. The seated rider raises the forward hand back to the shoulder, then extends the arm downward and forward to the right, opens the hand at the midpoint, and draws the empty hand back to the chest. The mount beats its wings in place, with the rider seated and flag attached. Animate only the arm gesture and wingbeats. Do not draw a flying projectile, loose bomb, stone, explosion, flash, spark or smoke; the game engine adds the projectile separately. Keep the same body position, scale and direction. Return to the ready pose at the end. Transparent background.",
+          "seed": 261126554,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b62c1326-851a-417f-88c8-d73c6b440b38",
+          "prompt": "A seamless full flight wingbeat cycle facing east. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126458,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0ccece53-e64b-4f8e-ac62-5cae163d8db5",
+          "prompt": "A seamless full flight wingbeat cycle facing north. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126456,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "326c536d-bb45-4bef-b118-33220426e072",
+          "prompt": "A seamless full flight wingbeat cycle facing south. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126457,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "62c5164f-7b0a-4a61-aa02-050f4cf89682",
+          "prompt": "A seamless full flight wingbeat cycle facing west. The bat beats BOTH anatomical wings: high raised wings, wide horizontal extension, strong downstroke, then wings sweep upward to the starting pose. Only the wing joints flap; the head and torso remain centered and face the same direction. The rider remains seated securely and holds the ammunition throughout; no attack or dropped objects. Keep the existing green banner attached with a slight flutter. Fixed camera, fixed canvas position, no turning, no zoom, no added objects or effects. Crisp pixel art, transparent background.",
+          "seed": 261126459,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "glide-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "south": {
+            "stage": "glide-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "east": {
+            "stage": "glide-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "west": {
+            "stage": "glide-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Raise and extend the throwing hand, release at packed index 4 before projectile impact, then recover. Preserve the original mount and rider, omit early effects and engine-drawn loose ammunition."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "3134314381022fd757257beab0fa3cae2acf4c1d98c3e20fee9b057e98c87f1e",
+        "battle": "ee0e3fc39edf5244266f7cbe4e9bd657e8a015d525e9cf114e53a4149092b88d"
+      }
+    }
+  },
+  "rejected_candidates": [
+    {
+      "units": "all Bombardiers",
+      "stages": [
+        "walk-*",
+        "attack"
+      ],
+      "reason": "Initial references depicted falling ammunition; map loops sometimes dropped it during flight, and attack candidates included duplicate ammunition or premature flashes. Replaced with cleaned ready references and fresh motion."
+    },
+    {
+      "unit": "eastern-talon",
+      "stage": "flight-*",
+      "reason": "V3 preserved ammunition position but wing motion was too weak."
+    },
+    {
+      "units": [
+        "northern-talon-east",
+        "northern-talon-west",
+        "western-talon-north",
+        "western-talon-south"
+      ],
+      "stage": "glide-*",
+      "reason": "These requests used references from before the cleanup completed; regenerated from the final clean references."
+    },
+    {
+      "unit": "northern-talon",
+      "stage": "strike",
+      "excluded_indices": [
+        5,
+        6
+      ],
+      "reason": "Generated impact flashes before arrival; hold the clean open-hand release and use the cleaned recovery frame."
+    },
+    {
+      "unit": "nether-talon",
+      "stage": "strike",
+      "excluded_indices": [
+        3
+      ],
+      "reason": "Detached generated pot reached the canvas edge; use the next clean open-hand pose for release."
+    }
+  ],
+  "reference_edits": {
+    "ready-map-0": {
+      "tool": "edit_image",
+      "job_id": "2b4bad50-979e-4f2e-94d3-83c6288260e4",
+      "prompt": "Edit only the loose ammunition: remove every detached stone, bomb, clay pot, spark or flame floating beneath or beside the flying mount. Leave transparent pixels where those separate objects were. Do not move or redraw the rider, bird or bat, wings, saddle, banner or attached equipment. Preserve the exact existing pixel art, sprite scale, facing direction, pose and canvas position. This is a peaceful flight sprite with no falling ammunition, projectile or attack effects.",
+      "seed": 261126510,
+      "frames_requested": null,
+      "generations": 10.0
+    },
+    "ready-map-16": {
+      "tool": "edit_image",
+      "job_id": "6eab42de-de66-4387-97ff-e520fb01af21",
+      "prompt": "Edit only the loose ammunition: remove every detached stone, bomb, clay pot, spark or flame floating beneath or beside the flying mount. Leave transparent pixels where those separate objects were. Do not move or redraw the rider, bird or bat, wings, saddle, banner or attached equipment. Preserve the exact existing pixel art, sprite scale, facing direction, pose and canvas position. This is a peaceful flight sprite with no falling ammunition, projectile or attack effects.",
+      "seed": 261126526,
+      "frames_requested": null,
+      "generations": 10.0
+    },
+    "ready-battle": {
+      "tool": "edit_image",
+      "job_id": "fd32e860-a7ab-45b8-becc-dfa9fbb64b6b",
+      "prompt": "Prepare a ready pose for this exact mounted bomber. Remove all detached falling ammunition and sparks from below or beside the mount, leaving transparency. Put exactly one matching small bomb firmly held against the rider's chest in their forward hand: use a grey stone for the badger on the black raven, and a round brown clay fire pot for the other riders. No separate flying or falling objects. Preserve the same rider, species, mount, pose, scale, equipment, flag and pixel art; change only the ammunition and the hand needed to hold it. Keep the whole body in the exact same canvas position.",
+      "seed": 261126530,
+      "frames_requested": null,
+      "generations": 10.0
+    }
+  },
+  "exact_cleanup": {
+    "tool": "pixelart_workbench",
+    "outputs": {
+      "western": "1812160f-0da3-4ec9-9383-42ba07ad33e3",
+      "northern": "2a85a2e1-8056-491f-b133-4ade15feb5f6"
+    },
+    "removed_pixels": 77,
+    "changes": {
+      "western": [
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            5
+          ],
+          "reason": "Remove generated ammunition or premature impact flecks",
+          "pixels": [
+            [
+              76,
+              53,
+              "#565254ff",
+              "#00000000"
+            ],
+            [
+              77,
+              53,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              78,
+              53,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              76,
+              54,
+              "#594740ff",
+              "#00000000"
+            ],
+            [
+              77,
+              54,
+              "#c9c0baff",
+              "#00000000"
+            ],
+            [
+              78,
+              54,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              79,
+              54,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              75,
+              55,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              76,
+              55,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              77,
+              55,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              78,
+              55,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              79,
+              55,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              80,
+              55,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              75,
+              56,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              76,
+              56,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              77,
+              56,
+              "#605d39ff",
+              "#00000000"
+            ],
+            [
+              78,
+              56,
+              "#594740ff",
+              "#00000000"
+            ],
+            [
+              79,
+              56,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              80,
+              56,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              76,
+              57,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              77,
+              57,
+              "#523f3fff",
+              "#00000000"
+            ],
+            [
+              78,
+              57,
+              "#523f3fff",
+              "#00000000"
+            ],
+            [
+              79,
+              57,
+              "#523f3fff",
+              "#00000000"
+            ],
+            [
+              80,
+              57,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              77,
+              58,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              78,
+              58,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              79,
+              58,
+              "#050201ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            6
+          ],
+          "reason": "Remove generated ammunition or premature impact flecks",
+          "pixels": [
+            [
+              81,
+              60,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              82,
+              60,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              80,
+              61,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              81,
+              61,
+              "#a59d9aff",
+              "#00000000"
+            ],
+            [
+              82,
+              61,
+              "#91756bff",
+              "#00000000"
+            ],
+            [
+              79,
+              62,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              80,
+              62,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              81,
+              62,
+              "#b6aba7ff",
+              "#00000000"
+            ],
+            [
+              82,
+              62,
+              "#91756bff",
+              "#00000000"
+            ],
+            [
+              83,
+              62,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              79,
+              63,
+              "#291711ff",
+              "#00000000"
+            ],
+            [
+              80,
+              63,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              81,
+              63,
+              "#565254ff",
+              "#00000000"
+            ],
+            [
+              82,
+              63,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              83,
+              63,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              84,
+              63,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              80,
+              64,
+              "#140201ff",
+              "#00000000"
+            ],
+            [
+              81,
+              64,
+              "#605d39ff",
+              "#00000000"
+            ],
+            [
+              82,
+              64,
+              "#594740ff",
+              "#00000000"
+            ],
+            [
+              83,
+              64,
+              "#594740ff",
+              "#00000000"
+            ],
+            [
+              84,
+              64,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              81,
+              65,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              82,
+              65,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              83,
+              65,
+              "#050201ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            7
+          ],
+          "reason": "Remove generated ammunition or premature impact flecks",
+          "pixels": [
+            [
+              83,
+              66,
+              "#594740ff",
+              "#00000000"
+            ],
+            [
+              84,
+              66,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              85,
+              66,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              82,
+              67,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              83,
+              67,
+              "#605d39ff",
+              "#00000000"
+            ],
+            [
+              84,
+              67,
+              "#f0e5d7ff",
+              "#00000000"
+            ],
+            [
+              85,
+              67,
+              "#ab8e86ff",
+              "#00000000"
+            ],
+            [
+              86,
+              67,
+              "#140201ff",
+              "#00000000"
+            ],
+            [
+              82,
+              68,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              83,
+              68,
+              "#605d39ff",
+              "#00000000"
+            ],
+            [
+              84,
+              68,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              85,
+              68,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              86,
+              68,
+              "#80645cff",
+              "#00000000"
+            ],
+            [
+              87,
+              68,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              82,
+              69,
+              "#7e7978ff",
+              "#00000000"
+            ],
+            [
+              83,
+              69,
+              "#605d39ff",
+              "#00000000"
+            ],
+            [
+              84,
+              69,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              85,
+              69,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              86,
+              69,
+              "#6d534aff",
+              "#00000000"
+            ],
+            [
+              87,
+              69,
+              "#050201ff",
+              "#00000000"
+            ],
+            [
+              83,
+              70,
+              "#140201ff",
+              "#00000000"
+            ],
+            [
+              84,
+              70,
+              "#433d3eff",
+              "#00000000"
+            ],
+            [
+              85,
+              70,
+              "#050201ff",
+              "#00000000"
+            ]
+          ]
+        }
+      ],
+      "northern": [
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            8
+          ],
+          "reason": "Remove generated ammunition or premature impact flecks",
+          "pixels": [
+            [
+              86,
+              61,
+              "#d39855ff",
+              "#00000000"
+            ],
+            [
+              87,
+              61,
+              "#d39855ff",
+              "#00000000"
+            ],
+            [
+              81,
+              69,
+              "#cf7a41ff",
+              "#00000000"
+            ]
+          ]
+        }
+      ]
+    },
+    "note": "Erase only the reviewed isolated projectile clusters in Western strike frames 4-6 and three isolated flecks in Northern strike frame 7; zero-based source indices. The game engine draws the projectile. Other pixels are unchanged."
+  },
+  "generation_jobs": 91,
+  "charged_generations": 118.0,
+  "reference_cleanup": "Bombardier reference edits remove in-flight ammunition. Map references are centered once and cropped without resizing back to their native 32px area, then padded for animation; battle ready poses are centered once at 64px before padding. Clean east-facing map and battle ready poses also replace Bombardier idle originals and runtime sheets. All other existing PNGs remain unchanged.",
+  "registration": "All forty initial flight frames visually match centered 32px references (ignoring RGB values only where alpha is zero) with six pixels of padding per side. Battle art preserves its original 64px scale inside 96px canvases. No generated frame is recentered or resized.",
+  "timing": "Eight packed frames. Bombardiers release at frame index 4, 0.7s in Full mode. The engine projectile arrives at 0.9s; HP loss and impact sound start together. Northern drops a stone, other factions a clay fire pot. Skyferries have no attack. Quick and skip use the same timeline.",
+  "runtime_processing": "Palette conversion only; preserve pixel scale, ground line, frame order and transparent padding.",
+  "source_strips_sha256": {
+    "originals/animations/units/eastern/ferrier-walk-east.png": "8708cd089997b0965f0d14d4f24e35b9cf6ff1f928687a4216437a5858fee0eb",
+    "originals/animations/units/eastern/ferrier-walk-north.png": "49c82923da39c2b0d5ece9bccb1aa353e64133d86a4b88f238fa981386d6be5c",
+    "originals/animations/units/eastern/ferrier-walk-south.png": "a0b2134c7d75238294a30bd88374b2e44f9f55bb7edd4bda4b80c08debfa09b7",
+    "originals/animations/units/eastern/ferrier-walk-west.png": "9d8e0143684ed6658afc05727ca2a4e896eae4ac77785a250d5478699d320e48",
+    "originals/directions/units/eastern/ferrier-east.png": "5e407974c42a30e5a94c87e3e48899862ae78af4041ce88497e00f68befefcc8",
+    "originals/directions/units/eastern/ferrier-north.png": "6f383b673c3be3cd30e7a4ace652e84ea9947addf9cb73c9d38c7efddb428467",
+    "originals/directions/units/eastern/ferrier-south.png": "777b9c26b211f3cf0faf0449c2a040f9bc8b511283c3da4c5217e5e4fd601e6c",
+    "originals/directions/units/eastern/ferrier-west.png": "2429f15f051709df0c073c7f84d9f017d7ccba212facc1b07d7d1f7acfe1bcc6",
+    "originals/animations/units/northern/ferrier-walk-east.png": "3b75b9b5fa647c34150ac52adbd2329c79217086af552e5ed8ce05d546829f48",
+    "originals/animations/units/northern/ferrier-walk-north.png": "23ce54d30339cf86d0412b43cb5ecd928109a4358315d54c6e54a5d022b0d835",
+    "originals/animations/units/northern/ferrier-walk-south.png": "fb1927f1da773d48fbb3632d416b521ae28135f4c335020d75c80cb3075be381",
+    "originals/animations/units/northern/ferrier-walk-west.png": "7b82b0204ae34c8fe0bb81fcb1759eb3cdb00a451b6a71f704ee200158504b41",
+    "originals/directions/units/northern/ferrier-east.png": "4d6f16f8b6206e39cea1d7acbec8e5150c686c7d8cdb0568a8f9f32d33e0709f",
+    "originals/directions/units/northern/ferrier-north.png": "57b9da5d79ab67a1056875b8b7df0c6e966aeb0d6dd67759faa1925a04bd99d0",
+    "originals/directions/units/northern/ferrier-south.png": "c3597f7b12b32f15afc5aa4fb7a056ee3d5e966165571bd6f0ad0e5844b289dd",
+    "originals/directions/units/northern/ferrier-west.png": "820f31679727f1f672d848653cac7efebdbd4c2ff74783c65e5c7fd1d3326d42",
+    "originals/animations/units/western/ferrier-walk-east.png": "6bee631a52e2ac42bf8c4de01cde44a989b0fa57d563cb7dbf1130496ad7688f",
+    "originals/animations/units/western/ferrier-walk-north.png": "5d9c16f2188ff4500d5414119c64a60a600fc7513cf875a840be6742cdf4f135",
+    "originals/animations/units/western/ferrier-walk-south.png": "33d884522b1fb208852c576edda38c254dbfdf6d28630fe0df3582a054596854",
+    "originals/animations/units/western/ferrier-walk-west.png": "04d9311f20be1d58fbad15a84e08a372737f8f9c11d24a76436464e148555f04",
+    "originals/directions/units/western/ferrier-east.png": "9d5248e3dbd891b9f3c1bcfd2a80bbe2592bfd3b4423c728572b54dd7452273a",
+    "originals/directions/units/western/ferrier-north.png": "f33f72f6c4fa259167fddad0645308c7f63eb6d36e3bcde925c39945ec014819",
+    "originals/directions/units/western/ferrier-south.png": "6c8396facfba70af58a0bf9c96abd061468b951fd8857ddf0a4b17c02d4ee48f",
+    "originals/directions/units/western/ferrier-west.png": "86babe08fd6d5b5e5e2a5ec8f25623b6bc3decd8f651bca435de8cae2d080462",
+    "originals/animations/units/southern/ferrier-walk-east.png": "4fe7b2a508c9d6e7dc273cb4d959e85561e3b41ea2d98d8d549e50199b94a107",
+    "originals/animations/units/southern/ferrier-walk-north.png": "3485b291c62237da0f200eeb71acdee9fd52a1b92f12fff02200730b1b76c4ec",
+    "originals/animations/units/southern/ferrier-walk-south.png": "635676275a1987f7fade95d997adabc021fd75e2a09efcfd2ba8138e4cb51f87",
+    "originals/animations/units/southern/ferrier-walk-west.png": "3c6b67eb2b7c81cced531fb551836f4d0788a7e441092ffef0e659f800fded6e",
+    "originals/directions/units/southern/ferrier-east.png": "0453be273fe5772ad2c6e2e49cd7c030a2349213075637c84e870e7e81a46847",
+    "originals/directions/units/southern/ferrier-north.png": "d28d7cf0756424ad22eb48fb194f24936659d60103f1e7348fc579f17d685790",
+    "originals/directions/units/southern/ferrier-south.png": "681a4b837be055a983f0f6a632d55008226e4e1f95736ead2d5d8b718827467c",
+    "originals/directions/units/southern/ferrier-west.png": "c78f0e194b83066e793d753483cc5afccca5536c8a8b437553cb739d7591f132",
+    "originals/animations/units/nether/ferrier-walk-east.png": "4f6fd1a15d9ba156dee5b7311fd33df34c271bac6d96a3f02c688f46c94c3b02",
+    "originals/animations/units/nether/ferrier-walk-north.png": "ef047b39d6d3b95149af731f3bb43c934ef17135612aa517eedf7c8b54cbf56a",
+    "originals/animations/units/nether/ferrier-walk-south.png": "9bf31f89aa1cf3fba589b4b462f3935b832961b8b824bb1762f08eedbd1d530c",
+    "originals/animations/units/nether/ferrier-walk-west.png": "12a00de283007fd4522d63db6f58721aea3fe77ff1af3501739d861fcc0ceed7",
+    "originals/directions/units/nether/ferrier-east.png": "99435146e5dc1e73c334c96b84bee44d72b5f4da74f96651a10cd4fdaf3e0d40",
+    "originals/directions/units/nether/ferrier-north.png": "f5d9361430e6fa99eb2e1d37efa5ad1f5520b9d1421eeb04d69d4ece9ee1b61c",
+    "originals/directions/units/nether/ferrier-south.png": "85f6e7de8b2ed02f2375ece84508e2422e2c2d4a32e2a1499297ed41bcf44234",
+    "originals/directions/units/nether/ferrier-west.png": "a201393e2f5fe2c439f7a61fd36f02eb94f00d13ba1ec3f5298818a3ce14f349",
+    "originals/animations/units/eastern/talon-walk-east.png": "276220cc99f37ee2f111439251137c229cf5e80cb6e9a1c256d3f1d089ad567d",
+    "originals/animations/units/eastern/talon-walk-north.png": "665ec0700f27380388ab6758051dea044c71b46b41b0a958455bb2d0ac4751c8",
+    "originals/animations/units/eastern/talon-walk-south.png": "bf0ba6de322a494e4eac3387348ea9ab70f9d56554733d2c156592caf1befb69",
+    "originals/animations/units/eastern/talon-walk-west.png": "44b3b897a540178606984851238c67f5fa8ec4036175418c02adf2c000b57275",
+    "originals/animations/battle/eastern/talon-attack.png": "b031e1259d1fedd1940242e34e1cdbf3a2a0147d550fa29f371a0205eff2aadd",
+    "originals/directions/units/eastern/talon-east.png": "0bc7e9b1522c536f598c097cbec4051cee75bd0bd3add55a323c0208711b5d3c",
+    "originals/directions/units/eastern/talon-north.png": "8dc4fb143af52dd1293c78262a7cf655552fe55438d7d39b83d40f786e64265c",
+    "originals/directions/units/eastern/talon-south.png": "d7d28bc9f270304659bdc007187f3fafde723bd457ec43b8cd7bfe15f334c0b4",
+    "originals/directions/units/eastern/talon-west.png": "09b892b7c82b4267fa8816a32fe78e4d0268909434287bed0cebfda35c1fec76",
+    "originals/keyframes/battle/eastern/talon-ready.png": "014ba0cba6432852a8ed06d43e965b0a25f02d32155479da13e5c0bb37086b4b",
+    "originals/animations/units/northern/talon-walk-east.png": "0768978ceaa4b1973a70350b5eabfe7c9874d4b70987b808219493bd37f5d326",
+    "originals/animations/units/northern/talon-walk-north.png": "deec6afdf355e022a106dbf6a9486e6a041778db8421cc00eefba2a94601ac12",
+    "originals/animations/units/northern/talon-walk-south.png": "adb06cb37464de49ca88823125540c38389a7d14063c0e61a61558d2a33e2030",
+    "originals/animations/units/northern/talon-walk-west.png": "cf6c79a70924e2e11825558cff944ed0d8683384488988cfcf9ef1850795ec08",
+    "originals/animations/battle/northern/talon-attack.png": "a1dac97dac270c8b4493a87e8de7abfa1ef0b90888ab0f5cb6353867d1e8805f",
+    "originals/directions/units/northern/talon-east.png": "e61774a3135f15e950c5bc621d83bdc8bc4e6dadd7fb80a600f31ce9a33c8502",
+    "originals/directions/units/northern/talon-north.png": "1f9fca85be36bf23b7046113dc0f2396a460274b67e30200d029d5989a6944aa",
+    "originals/directions/units/northern/talon-south.png": "d26b0a54f688b2ec7923d5c226c166096fb668498edd0c33476b8eac65815db8",
+    "originals/directions/units/northern/talon-west.png": "b7221f1f8af28cdb28dab4b98aa80af567c90ccf9ce37ad2e6e12961da49c822",
+    "originals/keyframes/battle/northern/talon-ready.png": "6d21ce3cb7d7d7033666d5d5c61b3fc427564d77d73c5b3db963965023d4de2b",
+    "originals/animations/units/western/talon-walk-east.png": "90c6be8d7a9cb1eaec17aa96516c773c8d429229880f870b8842e4b9321621c4",
+    "originals/animations/units/western/talon-walk-north.png": "2bcf21f7e8761ee524905f0d7fb9d2259c02085b982d5e85941bce400a9e0143",
+    "originals/animations/units/western/talon-walk-south.png": "15dfc99f5f63050dd6ed262c2134980571dca174d1efeb620fefce98270f84d4",
+    "originals/animations/units/western/talon-walk-west.png": "eb29f7b7e863bdddbb832ae5156137fbf78e3aeefff859fe40bd12e9b475fda6",
+    "originals/animations/battle/western/talon-attack.png": "6c98b9d8a1d110c7f98cbcb26744c1a28c7bd704805ec421c66cfa2569a0191b",
+    "originals/directions/units/western/talon-east.png": "8ba9642f266010c7a9ee14e734a221a31a3b82dc689eaf33de731e6aac44f74a",
+    "originals/directions/units/western/talon-north.png": "38b1d4637c990ffe2aac39ed0c02fc4fc751ee95592c1c0e6f1b2f3ac0684e66",
+    "originals/directions/units/western/talon-south.png": "71e7b1d53282a22cb07e1c33909dc35de58d2c9574ef34d20edb69f902a5c66f",
+    "originals/directions/units/western/talon-west.png": "eb04b3fccc770cc49a64c8c0515ac6332107492e8d328056a4827ccbc5330c81",
+    "originals/keyframes/battle/western/talon-ready.png": "bf3e0c9da25e8dea3f8112eddad36bad6811278747334c863de951d7c0e26e76",
+    "originals/animations/units/southern/talon-walk-east.png": "635bbe89ab9c2a42363ffe41a8543438f898e395d4dcc73a6880fce9fa94bd1a",
+    "originals/animations/units/southern/talon-walk-north.png": "5cdf4a8250cb33c4943981c033079b5a3ed592a27f9c700f8bfe9e07332f802e",
+    "originals/animations/units/southern/talon-walk-south.png": "78b5d31ad37101bdf96d53fa92ed9707ee008fcf1fe1b6b98e0bb25ce4b0287a",
+    "originals/animations/units/southern/talon-walk-west.png": "5fa180c9c2f8097ad1109fb45d552a6cc4d9cbb77979304b87fd7dc77b2f1796",
+    "originals/animations/battle/southern/talon-attack.png": "da14a9a2520d9af5f1a0b153dced8a949c2d3f16aa571f7443b8259aca71a5f5",
+    "originals/directions/units/southern/talon-east.png": "1fa6b2c8f479e4d1e9876278ae20e992108ab2096e921d4e9e97ed460d2c2b2d",
+    "originals/directions/units/southern/talon-north.png": "ac43be169b7bac5591999081d0ab154a90b9b7a7a6a87bbe9ee0a8860d3ebb16",
+    "originals/directions/units/southern/talon-south.png": "f3ed570af95d9f2493e5e64f72a2fb2e6c4f7c1ee3ccba8644c2dc927f251095",
+    "originals/directions/units/southern/talon-west.png": "75ea70e215c8f4108b4c3e0b36537bafb97ecf161cf9fb10b898d5d17011cfd1",
+    "originals/keyframes/battle/southern/talon-ready.png": "006e1764f00e834e79d92c280bbc8064473e5f44b0dd616f0d9713b851a476bb",
+    "originals/animations/units/nether/talon-walk-east.png": "3a00d5c4c520066647f6bb806053c0834c899e6f4fc52b96ee6b66af44f80a42",
+    "originals/animations/units/nether/talon-walk-north.png": "872d5b2537956481163f5dce23ab9ecb96706d1afef64ead0f70845883cd7dca",
+    "originals/animations/units/nether/talon-walk-south.png": "ed578f372ebf2993910e2dffe20c179fafd04cd484560f1d318be1b9427a0d86",
+    "originals/animations/units/nether/talon-walk-west.png": "9df1de78b5d30f585c4c7f11aba798fa5613f3c2851d104b8a8ba96115de4c70",
+    "originals/animations/battle/nether/talon-attack.png": "69c20bba53d2a4d59c3707818c6e168e005e062ad5007e2fdac1f18640dbbbd4",
+    "originals/directions/units/nether/talon-east.png": "d9e936926b21f9fdbca753e8c70a322a3604652d0bd46b1699301d6b734a3186",
+    "originals/directions/units/nether/talon-north.png": "8e404cf58157741e0d3b459ad1973452bc16792e32d368a2ccdd0a78adefb53d",
+    "originals/directions/units/nether/talon-south.png": "4d34cd81f6b905c42bb0490db6679546ef90c3b684b36875fb74a95bfbccdf3e",
+    "originals/directions/units/nether/talon-west.png": "0eb301a08991355706bc90c702fd8be1015f884df42a9a2e07c0bc71cf6b4c21",
+    "originals/keyframes/battle/nether/talon-ready.png": "22e90224d34384370d9dd76835e9860f9b55181d118b262e1eef71f4678bea9f"
+  },
+  "clean_idle_sha256": {
+    "originals/units/eastern/talon.png": "0bc7e9b1522c536f598c097cbec4051cee75bd0bd3add55a323c0208711b5d3c",
+    "originals/units/northern/talon.png": "e61774a3135f15e950c5bc621d83bdc8bc4e6dadd7fb80a600f31ce9a33c8502",
+    "originals/units/western/talon.png": "8ba9642f266010c7a9ee14e734a221a31a3b82dc689eaf33de731e6aac44f74a",
+    "originals/units/southern/talon.png": "1fa6b2c8f479e4d1e9876278ae20e992108ab2096e921d4e9e97ed460d2c2b2d",
+    "originals/units/nether/talon.png": "d9e936926b21f9fdbca753e8c70a322a3604652d0bd46b1699301d6b734a3186",
+    "originals/battle/eastern/talon.png": "b4659f5d7b3dacade7f0a02608e1d0814454c536d493d73ba04a8c9d106d768d",
+    "originals/battle/northern/talon.png": "757ae456cb45e1d361331c9e3dce086ae5ba6be95de5df1435fdcf970a8146aa",
+    "originals/battle/western/talon.png": "c858f65fbc3c3965b352e134144fa7157a7892bac5fc50a910c277eb25d1ab7d",
+    "originals/battle/southern/talon.png": "45ab2eb1db4f872a57e8eac16721eb42781200470e8b59da7f831da04b1186f9",
+    "originals/battle/nether/talon.png": "f9fe9c6be4384d1990af5a638c3ca7ebaf7719212bf7617f36c914142e20eb9e"
+  },
+  "reference_edit_inputs": {
+    "ready-map-0": [
+      "eastern-talon-walk-north",
+      "eastern-talon-walk-south",
+      "eastern-talon-walk-east",
+      "eastern-talon-walk-west",
+      "northern-talon-walk-north",
+      "northern-talon-walk-south",
+      "northern-talon-walk-east",
+      "northern-talon-walk-west",
+      "western-talon-walk-north",
+      "western-talon-walk-south",
+      "western-talon-walk-east",
+      "western-talon-walk-west",
+      "southern-talon-walk-north",
+      "southern-talon-walk-south",
+      "southern-talon-walk-east",
+      "southern-talon-walk-west"
+    ],
+    "ready-map-16": [
+      "nether-talon-walk-north",
+      "nether-talon-walk-south",
+      "nether-talon-walk-east",
+      "nether-talon-walk-west"
+    ],
+    "ready-battle": [
+      "eastern-talon",
+      "northern-talon",
+      "western-talon",
+      "southern-talon",
+      "nether-talon"
+    ]
+  }
+}

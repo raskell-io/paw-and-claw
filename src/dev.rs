@@ -9,7 +9,7 @@
 //!
 //! Steps:
 //! - `wait N`     - let N frames pass
-//! - `until menu|setup|board` - wait for the title screen, the skirmish setup or
+//! - `until menu|setup|board|turn|action` - wait for the title screen, the skirmish setup or
 //!   a loaded battle board (then a few frames more, past first-frame input guards).
 //!   Prefer this over long `wait`s at startup: frame timing varies with load time
 //! - `key NAME`   - press and release a key (`Space`, `Enter`, `Escape`, `Tab`, arrows, `KeyA`..`KeyZ`)
@@ -234,7 +234,7 @@ fn run_script(
     mut units: Query<(&crate::game::GridPosition, &mut crate::game::Unit)>,
     state: Res<State<crate::states::GameState>>,
     setup: Res<crate::ui::BattleSetupState>,
-    banner: Res<crate::game::TurnBanner>,
+    (banner, turn): (Res<crate::game::TurnBanner>, Res<crate::game::TurnState>),
     map: Res<crate::game::GameMap>,
     sprites: Res<crate::game::SpriteAssets>,
     mut commanders: ResMut<crate::game::Commanders>,
@@ -277,7 +277,8 @@ fn run_script(
             "board" => *state.get() == GameState::Battle && !setup.needs_setup && map.width > 0,
             // The board, once the match intro or "Day N" banner has played and input is live
             "turn" => *state.get() == GameState::Battle && !setup.needs_setup && map.width > 0 && banner.faction.is_some() && !banner.playing(),
-            other => panic!("unknown screen '{other}' for `until` (menu, setup, board, turn)"),
+            "action" => *state.get() == GameState::Battle && turn.phase == crate::game::TurnPhase::Action,
+            other => panic!("unknown screen '{other}' for `until` (menu, setup, board, turn, action)"),
         };
         if ready {
             script.steps.pop_front();

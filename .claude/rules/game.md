@@ -108,8 +108,9 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   Native 32px or evenly padded square frames up to 64px are supported; only the
   visible body scales to compensate for padding. All eleven ground combat
   unit types have their own four-direction walks and battle attacks in every
-  faction. Hawk Riders and Sky Knights also have four flight views and attacks
-  in every faction. Flying movement uses the same `walk` path convention;
+  faction. All four flying unit types have four flight views in every faction;
+  Hawk Riders, Sky Knights and Bombardiers also have battle attacks. Skyferries
+  remain noncombatant transports. Flying movement uses the same `walk` path convention;
   animate the bird or bat wings, keep riders seated and banners attached.
   Heavy beasts keep crew seated and towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
@@ -118,11 +119,16 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   `factions.ron`'s optional `projectile_units` gives a direct unit a cosmetic bow
   shot (Outriders except Southern's spear, and Western's Hawk Rider). Resolve this per combatant, including
   counters and first strikes; it never changes range, damage or counterattack rules.
-  A unit's optional `projectile` selects Arrow, Bolt, Stone or Boulder artwork
+  A unit's optional `projectile` selects Arrow, Bolt, Stone, Boulder or Firepot artwork
   and release timing. Hawkbane throws one small stone; Catapults and Trebuchets
   launch a larger stone on a higher arc. Skylances fire one heavy bolt from
   a saddle-mounted ballista. Keep this outside combat stats and preserve the
   omitted-field defaults for old mods.
+  Faction `projectile_overrides` takes precedence over unit artwork. Northern
+  Bombardiers drop stones; the other four drop clay fire pots. Drops descend
+  from the lowered hand, with a whoosh on release and a hit or boom on impact.
+  Clean Bombardier ready and movement poses contain no falling ammunition;
+  generated projectiles and premature impact flashes stay out of attack strips.
   Each bow release draws one arrow. Projectile origins account for a flying
   rider's bow height, and flight endpoints account for airborne targets.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
@@ -209,7 +215,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 ## Screenshots
 Drive the real game and capture screens with the dev script, e.g.:
 `PAW_SCRIPT="wait 90; key Enter; wait 30; shot setup; quit" cargo run`
-Steps: wait N, until menu|setup|board|turn (turn = banner done, input live), touch down|move|up X Y, key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y, shot NAME, gameover win|lose|draw, quit.
+Steps: wait N, until menu|setup|board|turn|action (turn = banner done, input live;
+action = movement finished and the unit's action menu is ready), touch down|move|up X Y,
+key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y,
+shot NAME, gameover win|lose|draw, quit. Use `until action` before choosing a unit's
+post-move action: fixed frame waits vary with render speed.
 `battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [hit|counter|defeat|ranged] [ATTACKER DEFENDER]` previews a battle using terrain
 asset keys and the homeworld faction folder. It changes no live units or combat results.
 Wait 15 frames before the first preview screenshot to let the egui area's opening fade finish.
