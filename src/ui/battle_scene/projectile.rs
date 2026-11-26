@@ -12,14 +12,12 @@ pub(super) fn draw(
     fade: f32,
 ) {
     if style == ProjectileStyle::Arrow {
-        for n in 0..3 {
-            let p = position + egui::vec2(0.0, n as f32 * 7.0);
-            painter.line_segment([p - egui::vec2(direction * 12.0, 0.0), p],
-                egui::Stroke::new(3.0_f32, theme::GOLD_LIGHT.gamma_multiply(fade)));
-            painter.add(egui::Shape::convex_polygon(vec![p + egui::vec2(direction * 3.0, 0.0),
-                p - egui::vec2(direction * 4.0, 3.0), p - egui::vec2(direction * 4.0, -3.0)],
-                theme::PARCHMENT.gamma_multiply(fade), egui::Stroke::NONE));
-        }
+        // The duel shows one archer, so each bow release sends one arrow.
+        painter.line_segment([position - egui::vec2(direction * 12.0, 0.0), position],
+            egui::Stroke::new(3.0_f32, theme::GOLD_LIGHT.gamma_multiply(fade)));
+        painter.add(egui::Shape::convex_polygon(vec![position + egui::vec2(direction * 3.0, 0.0),
+            position - egui::vec2(direction * 4.0, 3.0), position - egui::vec2(direction * 4.0, -3.0)],
+            theme::PARCHMENT.gamma_multiply(fade), egui::Stroke::NONE));
         return;
     }
 

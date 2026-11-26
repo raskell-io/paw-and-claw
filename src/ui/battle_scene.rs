@@ -2,7 +2,7 @@
 //! one fighter per side on a small patch of its tile terrain, with transparent
 //! space around them. Health changes the bar, never the number of fighters.
 //! The army facing right stands on the left. Strikes lunge (melee) or send a
-//! volley across (ranged); the side that's hit flashes and shakes while its
+//! projectile across (ranged); the side that's hit flashes and shakes while its
 //! HP counts down. Any button or tap skips.
 
 use bevy::prelude::*;
@@ -77,7 +77,7 @@ pub fn draw_battle_scene(
                 let (side, hp) = if is_attacker { (&report.attacker, hp_attacker) } else { (&report.defender, hp_defender) };
                 draw_side(ui, &painter, &game_data, &unit_textures, &report, side, hp, is_attacker, left, half_rect(left), t, fade);
             }
-            // Volleys fly across the split
+            // The weapon's projectile flies across the split.
             if let Some((strike, f)) = report.strike_at(t) {
                 if f * STRIKE < WINDUP {
                     let caption = if t >= INTRO + STRIKE { Some("Counterattack!") }
@@ -96,23 +96,34 @@ pub fn draw_battle_scene(
                     let k = ((f * STRIKE - PROJECTILE_RELEASE) / (WINDUP - PROJECTILE_RELEASE)).clamp(0.0, 1.0);
                     if k > 0.0 && k < 1.0 {
                         let ground = panel.top() + panel.height() * 0.49;
-                        let (mut from, to) = if shooter_left {
+                        let (mut from, mut to) = if shooter_left {
                             (egui::pos2(panel.left() + width * 0.375, ground), egui::pos2(panel.right() - width * 0.375, ground))
                         } else {
                             (egui::pos2(panel.right() - width * 0.375, ground), egui::pos2(panel.left() + width * 0.375, ground))
                         };
                         let shooter = if strike.by_attacker { &report.attacker } else { &report.defender };
+                        let target = if strike.by_attacker { &report.defender } else { &report.attacker };
+                        let airborne = |unit| matches!(game_data.unit_class(unit), UnitClass::Air | UnitClass::AirTransport);
+                        let from_air = airborne(shooter.unit_type);
                         let style = game_data.unit(shooter.unit_type).projectile.unwrap_or(ProjectileStyle::Arrow);
                         let toward = if shooter_left { 1.0 } else { -1.0 };
-                        if style != ProjectileStyle::Arrow {
+                        if from_air {
+                            // A mounted archer releases from the rider's bow,
+                            // above the bird's body, rather than from ground height.
+                            from += egui::vec2(toward * height * 0.08, -height * 0.23);
+                        } else if style != ProjectileStyle::Arrow {
                             // Raised weapons release above and ahead of the
                             // rider or chassis, then strike the target's body.
                             let lift = if style == ProjectileStyle::Bolt { 0.18 } else { 0.10 };
                             from += egui::vec2(toward * height * 0.08, -height * lift);
                         }
+                        if airborne(target.unit_type) {
+                            to.y -= height * 0.14;
+                        }
                         let arc = match style {
                             ProjectileStyle::Boulder => 0.30,
                             ProjectileStyle::Bolt => 0.12,
+                            ProjectileStyle::Arrow if from_air => 0.08,
                             _ => 0.20,
                         };
                         let p = from + (to - from) * k

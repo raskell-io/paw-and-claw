@@ -108,19 +108,23 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   Native 32px or evenly padded square frames up to 64px are supported; only the
   visible body scales to compensate for padding. All eleven ground combat
   unit types have their own four-direction walks and battle attacks in every
-  faction. Heavy beasts keep crew seated and
-  towers attached through their strides and contact poses.
+  faction. Hawk Riders and Sky Knights also have four flight views and attacks
+  in every faction. Flying movement uses the same `walk` path convention;
+  animate the bird or bat wings, keep riders seated and banners attached.
+  Heavy beasts keep crew seated and towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
   64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;
   ranged weapons release halfway through windup, before projectile impact and HP loss.
   `factions.ron`'s optional `projectile_units` gives a direct unit a cosmetic bow
-  shot (Outriders except Southern's spear). Resolve this per combatant, including
+  shot (Outriders except Southern's spear, and Western's Hawk Rider). Resolve this per combatant, including
   counters and first strikes; it never changes range, damage or counterattack rules.
   A unit's optional `projectile` selects Arrow, Bolt, Stone or Boulder artwork
   and release timing. Hawkbane throws one small stone; Catapults and Trebuchets
   launch a larger stone on a higher arc. Skylances fire one heavy bolt from
   a saddle-mounted ballista. Keep this outside combat stats and preserve the
   omitted-field defaults for old mods.
+  Each bow release draws one arrow. Projectile origins account for a flying
+  rider's bow height, and flight endpoints account for airborne targets.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input

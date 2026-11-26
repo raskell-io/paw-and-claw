@@ -1,0 +1,1980 @@
+{
+  "date": "2026-11-26",
+  "provider": "PixelLab",
+  "scope": "Hawk Riders and Sky Knights in all five factions: forty cardinal moves and ten battle attacks",
+  "units": {
+    "eastern-skywing": {
+      "subject": "a snow monkey rider with a short spear flying on a black kite",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "60de4b8e-f00f-45d8-9566-51fafff00678",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126400,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "flight-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3bf0cb4d-e460-4891-9551-2d6ea318c2cf",
+          "prompt": "One full flying wingbeat cycle. The black kite's dark brown feathered wings BELOW the snow monkey rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126851,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "08f53a40-f2e6-43ab-a8a9-70fd92b7a106",
+          "prompt": "One full flying wingbeat cycle. The black kite's dark brown feathered wings BELOW the snow monkey rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126852,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "af4ed585-1eef-4c22-8e9f-cce1d71a7215",
+          "prompt": "One full flying wingbeat cycle. The black kite's dark brown feathered wings BELOW the snow monkey rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126853,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "dd142dfd-9154-4749-9df1-4a9131aa29db",
+          "prompt": "One full flying wingbeat cycle. The black kite's dark brown feathered wings BELOW the snow monkey rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126850,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "47c00423-e9fa-4a6c-8e4b-fca0a90a0fa3",
+          "prompt": "a snow monkey rider with a short spear flying on a black kite, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126300,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "15c7cc00-7bb9-48a7-8ae2-63cf34aee07a",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126700,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "455201b0-ae24-4aa0-8800-ba96d073306d",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126501,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "c098e5d4-accd-4e45-9884-9972a1bafe41",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126502,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "aab50db5-814e-4177-86d8-ebc3175bb0cc",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126503,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "d0ee0f61-7ff4-4f4e-ae8e-f8bf3311adea",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126500,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "flight-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "flight-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "flight-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "flight-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "0d17cacdf96a096b97a5dbe5899d8ad7bc7e91ed30f789a621e2ba6eb6d4a232",
+        "battle": "94f946cd3f9a9c206d7d47674b511ee50813bbd0f577d662676c8174bf6b8bbc"
+      }
+    },
+    "northern-skywing": {
+      "subject": "a stoat rider with a javelin flying on a goshawk",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "07f49cae-87ec-4b20-b171-56b76c51b1f1",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126401,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "c740087b-65ce-4182-aae8-1170812c4ba4",
+          "prompt": "a stoat rider with a javelin flying on a goshawk, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126301,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b755de45-1e8b-441c-87a1-a5bb9551645f",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126701,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "612e036a-83b0-4470-9835-b3efde3a34c7",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126505,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "c052c1f7-3698-4caf-91f8-9f2bacc8a086",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126504,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "031db8ac-da70-438e-b699-4cd6f1865252",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126507,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "43bbe2f6-c4a0-4980-bb54-5de5372b9fac",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126506,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "c8c9e1ffde6447b1bf1e2e8b5d3b3615f169c2b4b4100e1500850377f2120773",
+        "battle": "bdb1605c5157e3726f456ba2e3157cb6af0c8f140d143900da09ee22b587c2f9"
+      }
+    },
+    "western-skywing": {
+      "subject": "a raccoon rider with a short bow flying on a red-tailed hawk",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "fee7dd84-96ef-4679-b601-6c2c2242e671",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated raccoon archer draws the short bow, holds the drawn bow briefly, releases one shot toward the right at the middle of the action, then lowers and resets the bow. Do not draw any airborne arrow or effects. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126402,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "draw": {
+          "tool": "animate_image",
+          "job_id": "ae6dd77c-bf1a-4426-b164-a8a198b6ada5",
+          "prompt": "The mounted raccoon archer slowly draws the short bow: bring the string hand backwards to the cheek and bend the bow under tension, holding the nocked arrow in place throughout. This is only anticipation, no release, no shot, no glint, no sparks or effects. The red-tailed hawk supports the rider with a gentle wingbeat. Keep the original rider and saddle attached, side view facing right, centered at the same size and height. End holding the drawn bow ready to shoot.",
+          "seed": 261126800,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "f70c931d-1a16-42de-ae56-8506006a7ed1",
+          "prompt": "a raccoon rider with a short bow flying on a red-tailed hawk, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126302,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "401b64f2-8e24-4717-ada7-794dc0e711a6",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126513,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "ed9fcbfb-fb39-421b-b790-2662ee4483ed",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126509,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "261301eb-d211-4dcd-9ef8-5ceacd97bcae",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126508,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "239d8c07-1aeb-4b76-9a11-f35a866dc2d5",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126511,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "draw",
+              0
+            ],
+            [
+              "draw",
+              1
+            ],
+            [
+              "draw",
+              2
+            ],
+            [
+              "draw",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              7
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Separate clean bow-draw anticipation followed by empty-bow release and wingbeat recovery. Preserve the seated rider and native scale, omit generated early flashes, and align the first empty bow with engine release at packed index 4."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "82962795c25cec833234cf4816a4e9ae0b41c24ebdd55eb98fde123ce9ade716",
+        "battle": "122650b89372de0b86cbb65127fa802c2b2f78eb0deb17b84a6e25316bf7c1cd"
+      }
+    },
+    "southern-skywing": {
+      "subject": "a meerkat rider with a spear flying on a bateleur eagle",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "39345ca2-d218-4063-b310-ad5518b3b6f2",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126403,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "4ca739b5-8ab9-4925-8d56-96c61bbcdcf5",
+          "prompt": "a meerkat rider with a spear flying on a bateleur eagle, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126303,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "33462377-5ff4-495f-b8be-bd3138d7760e",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126703,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "19d2d321-9738-4cea-a849-2cb286659320",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126514,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "be070781-05fa-418d-96fb-5a5a13c23966",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126510,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "bcfa9d19-9094-4486-812f-e9482e233e9c",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126512,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "4773bdfa-b933-4ae4-8e82-4dfa1b608329",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126515,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "7308fe36f0b006c8618694cdcf89726fa29ad049762f52e1f99f70a4e11105e1",
+        "battle": "c13837d69f2bac1201f18737f02ad632e7788bf0d0a2dd3d1392c39aa416b3bc"
+      }
+    },
+    "nether-skywing": {
+      "subject": "a shrew rider with a short spear flying on a bat",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "76c14948-e8e1-4759-9988-d46cd5578bf1",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126404,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "37623f49-0c8a-40b5-8ad8-95808f4b1556",
+          "prompt": "a shrew rider with a short spear flying on a bat, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126304,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2925a380-655a-4b8d-bcbd-3b4006bc22da",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126704,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "1245846b-0acd-4137-83b3-94a2c93eb04c",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126516,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "e15b8e2b-984d-4466-930a-2011546e1251",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126517,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "7a4ff706-e642-45f5-afd0-5f666ea6fd08",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126519,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "b9bc1060-26de-4741-b463-7d95c463d4c8",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126518,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "8891245982edada46b68704992a199b94f7389b9335b4e17ade995d0d6d5741e",
+        "battle": "92fd17d1ab2663ad35588e972ffe322ec1b6a0dae920e673c998111165638ecd"
+      }
+    },
+    "eastern-raptor": {
+      "subject": "a fox knight in lacquered armor holding a long lance while flying on a golden pheasant",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "5e59f8ae-1864-4b04-af7d-6635fd6802e3",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126405,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "flight-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5fb9d60b-010d-4480-b175-e75c69b3d3dc",
+          "prompt": "One full flying wingbeat cycle. The golden pheasant's ochre yellow feathered wings BELOW the fox rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126855,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ffc94c8a-752a-4b26-8124-4be52c19a285",
+          "prompt": "One full flying wingbeat cycle. The golden pheasant's ochre yellow feathered wings BELOW the fox rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126856,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f93f57bd-e24b-4aca-a747-0d3a921a5d4d",
+          "prompt": "One full flying wingbeat cycle. The golden pheasant's ochre yellow feathered wings BELOW the fox rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126857,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "flight-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2a6188c6-843e-4ef9-869d-9c2f0b7b7030",
+          "prompt": "One full flying wingbeat cycle. The golden pheasant's ochre yellow feathered wings BELOW the fox rider spread outward, sweep down and recover upward. Animate the bird's actual wings, keeping them attached to the bird's chest. The green cloth banner is NOT a wing: keep it upright on its pole with only slight flutter. Rider stays still seated in saddle, with ears, arms, shield and weapon steady. Bird's feet are tucked while airborne. Keep facing the same direction and remain centered; no turning, no walking, no traveling, no effects. Same crisp tiny pixel art, same palette and size, seamless return to the starting pose.",
+          "seed": 261126854,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "4c88c277-e03a-4af7-adcd-a06da6cdd951",
+          "prompt": "a fox knight in lacquered armor holding a long lance while flying on a golden pheasant, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126305,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ed7643ad-74af-41a2-b00e-0b2d5e69c0dc",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126705,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "748e5ddb-a7e9-424e-a076-68195c287fb3",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126522,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "f674609e-2455-4eae-9ffa-a5faebfde3e8",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126523,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "ae115e42-2c92-4c33-b3c0-dacd9d9258dc",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126524,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "576fa925-547a-479d-a340-b3b591d4f262",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126520,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "flight-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "flight-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "flight-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "flight-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "183f66c8cf0138b1139ad6054789346103a68a75ed3e29b87b47fdb72a2887a9",
+        "battle": "21144ca1cb3a1b4b735881f419d88c8594e65165f875eba1ec18ccdff0864742"
+      }
+    },
+    "northern-raptor": {
+      "subject": "a fox knight in silver mail holding a long lance while flying on a snowy owl",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "a67ecbd3-0234-4557-a1a6-7eb0889e479b",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126406,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "30e41dda-e82a-436e-97b4-c31c551f66f6",
+          "prompt": "a fox knight in silver mail holding a long lance while flying on a snowy owl, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126306,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1d47741d-1e82-4fde-b80c-5bf0db366f81",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126706,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "adf77dbe-91c9-4afd-a880-7b5e2969557a",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126529,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "79381ef2-5a24-472e-b37b-f897fe551c8c",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126521,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "70f564f4-578f-4514-b6e3-31933a5ace1f",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126528,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "b8c80fd9-1064-4514-96f8-2c14d0a8c249",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126525,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              6
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "05e6fcc2bf1d63b6639f2d166ecf90745f550c06ec991bce38804e3936550a41",
+        "battle": "aea3ea9c4591f1d9a5bb70bd53591dbdf7766ca6f64dd5da9e3d142c230946f1"
+      }
+    },
+    "western-raptor": {
+      "subject": "a coyote knight with a lance flying on a bald eagle",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "00dffefd-1929-49b5-a42c-f3462f8d95bb",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126407,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "21c19918-fcc6-4d4b-980e-be9d57d9cc6a",
+          "prompt": "a coyote knight with a lance flying on a bald eagle, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126307,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fbde4804-0323-43a1-94ca-5477ff6a1a8a",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126707,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "6df937bd-29a0-4927-927c-d5b295e28ef1",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126533,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "5193c672-454f-4145-a7c2-4edf0918db9a",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126527,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "2bd74628-006f-4727-bc71-e17f34d90281",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126526,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "9a7ca708-befc-491d-834e-0cd8cde4591e",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126532,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              6
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "534b62d182939176cb7eb66e0853f1e96939d37ac316c64568b5224dd49d9552",
+        "battle": "3569af911f1d6dd3f2b42e41504186db0a54c24b1218072515b0d1b9efe66b22"
+      }
+    },
+    "southern-raptor": {
+      "subject": "a lion knight in golden armor holding a long lance while flying on a martial eagle",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "1edbe540-315f-43b5-8e3a-2481eee2f506",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126408,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "caa4618c-eeb1-477e-8562-e96719569886",
+          "prompt": "a lion knight in golden armor holding a long lance while flying on a martial eagle, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126308,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b05f8907-12db-4538-922d-af5c97368318",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126708,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "7f8edf35-3514-4902-80b8-ce68dd58c713",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126534,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "c8454fb0-3ad3-4b92-b73d-f00e45805dbf",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126531,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "6f19cb30-3df1-42ed-9f82-a51eaf648ad0",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126530,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "fc06dc85-0398-4c35-9491-31d5309658b4",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bird flaps both feathered wings through a powerful downstroke and smooth recovery upstroke. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126537,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "23d68378cee9f13fd450ae17c525f3868b27528c313d7f9c703193385d7d61c8",
+        "battle": "12cff962cef25891cf31810c952e775a2d8db502aa7d95d0044c8b83f9df51bb"
+      }
+    },
+    "nether-raptor": {
+      "subject": "a mole knight with a lance flying on a large bat",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "6b12c274-92d3-4ea8-8a0e-55c0f8513820",
+          "prompt": "A single controlled aerial attack and recovery, facing right in side view. The seated rider braces, draws the spear or lance slightly back, then leans forward with one clear forward thrust toward the right at the middle of the action, then withdraws the whole weapon and recovers to the original pose. Keep the complete rigid shaft and tip visible at all times. The flying mount makes one strong wingbeat, keeping both wings anatomically attached and all feathers or bat membranes intact. Rider stays seated, saddle, shield and pennant stay attached. Hover in place at the same height and scale, no travel across the canvas, no turning, no landing, no extra limbs, no impact flashes, no dust. Preserve the exact creature, equipment, pixel palette and crisp native pixel style. End exactly in the starting pose.",
+          "seed": 261126409,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "025d55ec-3036-4aad-81f7-b41126239afa",
+          "prompt": "a mole knight with a lance flying on a large bat, keeping the rider seated on the flying mount, preserving its wings, saddle, weapon and pennant",
+          "seed": 261126309,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "strike": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "30e58056-7b7b-4e56-a53e-84810f7b882f",
+          "prompt": "Aerial spear thrust. The mounted rider pulls the whole spear back, braces and leans forward to thrust the long rigid shaft forcefully to the right, then draws it back to the starting pose. A single clear anticipation, full extension, recovery. The weapon stays in the rider's hand, with its full shaft and sharp tip intact. The flying mount flaps its wings once to support the attack. Rider stays seated in the saddle throughout. Body stays centered, side view facing right, no turning or landing. Preserve the creature and all equipment; no effects, no particles, no loose projectile.",
+          "seed": 261126709,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "a806914f-7cda-453d-8e8f-84a9ca27334c",
+          "prompt": "One complete seamless flight wingbeat cycle facing east. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126536,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "6070ba37-8e50-4470-be08-bfaa2f61354e",
+          "prompt": "One complete seamless flight wingbeat cycle facing north. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126538,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "750eb0be-23d5-41fa-9d96-556ab589a15e",
+          "prompt": "One complete seamless flight wingbeat cycle facing south. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126539,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "d4f6e2a0-d484-40bc-8519-d0cf34cef5e7",
+          "prompt": "One complete seamless flight wingbeat cycle facing west. The bat flaps both leathery wings through a smooth downstroke and upstroke, with all wing fingers and membranes intact. The rider stays seated and balanced in the saddle, legs tucked, weapon and pennant securely held. Keep the body centered at the same height, with only subtle vertical lift from the wingbeats. No walking, no landing, no turning, no travel across the canvas. Preserve exact mount species, rider, saddle, equipment, outline, native pixel size and green cloth. Keep all wing tips, tail and weapon inside the transparent canvas. Close the loop exactly on the starting pose.",
+          "seed": 261126535,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "flight": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "strike",
+              0
+            ],
+            [
+              "strike",
+              1
+            ],
+            [
+              "strike",
+              2
+            ],
+            [
+              "strike",
+              3
+            ],
+            [
+              "strike",
+              4
+            ],
+            [
+              "strike",
+              5
+            ],
+            [
+              "strike",
+              7
+            ],
+            [
+              "strike",
+              8
+            ]
+          ],
+          "note": "Mounted spear or lance strike with anticipation, full extension at packed index 4, withdrawal and wingbeat recovery; keep rider, saddle and weapon attached."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "b59f43ae4061e07a950b80840e642576fbd3e594eae92d74b1e0536de742a89a",
+        "battle": "d925d0aeaac2658924c1f6752194a5d791a01595fd31a15b6cda5e612a9d356f"
+      }
+    }
+  },
+  "rejected_candidates": [
+    {
+      "unit": "eastern-skywing",
+      "stage": "attack",
+      "job_id": "60de4b8e-f00f-45d8-9566-51fafff00678",
+      "reason": "Use the clean fully held spear at index 7 for contact; exclude the white tip-flash and detached white speck from indices 5 and 6.",
+      "excluded_indices": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "unit": "northern-skywing",
+      "stage": "attack",
+      "job_id": "07f49cae-87ec-4b20-b171-56b76c51b1f1",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "southern-skywing",
+      "stage": "attack",
+      "job_id": "39345ca2-d218-4063-b310-ad5518b3b6f2",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "nether-skywing",
+      "stage": "attack",
+      "job_id": "76c14948-e8e1-4759-9988-d46cd5578bf1",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "eastern-raptor",
+      "stage": "attack",
+      "job_id": "5e59f8ae-1864-4b04-af7d-6635fd6802e3",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "northern-raptor",
+      "stage": "attack",
+      "job_id": "a67ecbd3-0234-4557-a1a6-7eb0889e479b",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "western-raptor",
+      "stage": "attack",
+      "job_id": "00dffefd-1929-49b5-a42c-f3462f8d95bb",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "southern-raptor",
+      "stage": "attack",
+      "job_id": "1edbe540-315f-43b5-8e3a-2481eee2f506",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "nether-raptor",
+      "stage": "attack",
+      "job_id": "6b12c274-92d3-4ea8-8a0e-55c0f8513820",
+      "reason": "Initial V3 motion was too restrained for a clear thrust; Northern Hawk Rider also shortened its javelin. Replaced with stronger PixMiniMax mounted thrusts."
+    },
+    {
+      "unit": "western-skywing",
+      "stage": "attack",
+      "excluded_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reason": "Use the separate clean draw stage to omit early white bow-tip flashes and the still-loaded transition; first clean empty bow occurs at index 5."
+    },
+    {
+      "unit": "eastern-skywing",
+      "stage": "strike",
+      "excluded_indices": [
+        4,
+        5,
+        6
+      ],
+      "reason": "Use the clean fully held spear at index 7 for contact; exclude the white tip-flash and detached white speck from indices 5 and 6."
+    },
+    {
+      "units": [
+        "eastern-skywing",
+        "eastern-raptor"
+      ],
+      "stage": "walk-{direction}",
+      "reason": "V3 overemphasized moving banners or rider features instead of the birds wings. Replaced all eight views with explicit bird-wing PixMiniMax loops."
+    },
+    {
+      "units": [
+        "northern-raptor",
+        "western-raptor"
+      ],
+      "stage": "strike",
+      "excluded_indices": [
+        4
+      ],
+      "reason": "The lance tip or its bright glint reached the canvas edge. Use the following complete extended-lance frame for contact."
+    }
+  ],
+  "generation_jobs": 78,
+  "charged_generations": 88.0,
+  "registration": "All forty initial flight frames visually match centered 32px references (ignoring RGB values only where alpha is zero) with six pixels of padding per side. Battle art preserves its original 64px scale inside 96px canvases. No generated frame is recentered or resized.",
+  "timing": "Eight packed frames. Frame index 4 is spear/lance contact at 0.9s in Full mode. Western Hawk Rider releases its bow at 0.7s, and the engine projectile arrives at 0.9s. HP begins falling only at contact. Quick and skip use the same timeline.",
+  "runtime_processing": "Palette conversion only; preserve pixel scale, ground line, frame order and transparent padding.",
+  "source_strips_sha256": {
+    "originals/animations/units/eastern/skywing-walk-east.png": "b55ac39d7f6722479d1af7c442c4dbe922c49bf13c1aaca920d7c27cb3d0b26e",
+    "originals/animations/units/eastern/skywing-walk-north.png": "a3ca35d24cd3c7d58af0f6fcccc6343b278ee41b72651325f2c6680b5c05ecd5",
+    "originals/animations/units/eastern/skywing-walk-south.png": "5af4115d7a55e283bff30eae3e75531a79f379292bfab0d270c96bd17bfc572a",
+    "originals/animations/units/eastern/skywing-walk-west.png": "020ed7b15fbf6a52f7ae0a9a5c4fc48d2437d9f0549fb413470cdc0625421266",
+    "originals/animations/battle/eastern/skywing-attack.png": "fd41badfa5db8c4d95dc1f0717b6beff4015a89c81a57e377e1382dbcc35d67e",
+    "originals/directions/units/eastern/skywing-east.png": "57443305539074d4608df41293741d79cc515d106fdd2eddb9fd08520b089fa3",
+    "originals/directions/units/eastern/skywing-north.png": "1d0ede9015236c6f22ba7d5dea08f84e59fc268fa9336858e697ef94f288c9f8",
+    "originals/directions/units/eastern/skywing-south.png": "4b6c76311b27b2a48a4096f49d1b4153e64f2b201567e923b237036b9f8f03d4",
+    "originals/directions/units/eastern/skywing-west.png": "87a0d1ffef886aa302c6294aacca04518096cb8ee19af5d676701bcc911061ab",
+    "originals/keyframes/battle/eastern/skywing-ready.png": "04b815c260012176075e16968bf3586cea683385a9ef532c3d49c441edc0c9fc",
+    "originals/animations/units/northern/skywing-walk-east.png": "b1cec75e1107b89bc1984618eff7a4c03171235657eb8cdf1ea4b016020e000f",
+    "originals/animations/units/northern/skywing-walk-north.png": "25684602575648ce0ce274e05ee02aed94ef541c58f8e7767616f7c3e699dbea",
+    "originals/animations/units/northern/skywing-walk-south.png": "c76e31dd01e30dd95f8462251fc7f1a5aa8a30b4d59289d57a9b4c7aa148111c",
+    "originals/animations/units/northern/skywing-walk-west.png": "33731889c7d8f87d54355a0cecc9ba891e44b646f66d73950406336a525afcdb",
+    "originals/animations/battle/northern/skywing-attack.png": "6733158cf3ba3c5c5b6bd30e837edf2b2cef1cfff3e7d2129917ce08d5a6bfb0",
+    "originals/directions/units/northern/skywing-east.png": "68d1ce3b4531f49355ad4ff1c0f9a5b595f4e55c20413b3e00d607099a01f563",
+    "originals/directions/units/northern/skywing-north.png": "67d4d5b2ef5605d3faddf3864324f7510ec1224c07f38008deefa0c7eef7f090",
+    "originals/directions/units/northern/skywing-south.png": "b0159b2e76aa18e23e9232f50b16bed969d9f7a9a1994893414530f2a8e8d5b6",
+    "originals/directions/units/northern/skywing-west.png": "5097c6910c78f8c5a9d3fde49af75ea2a050cfc1dff448dbf27e62124e4fdfea",
+    "originals/keyframes/battle/northern/skywing-ready.png": "28892946d411e3657488ffd3446ed13ca077fbc15028c6b4a67305d164251132",
+    "originals/animations/units/western/skywing-walk-east.png": "368de9c8074c1f3f613372b29918dd5197968156c348a071dee5389b349e874a",
+    "originals/animations/units/western/skywing-walk-north.png": "7d72742ebb64f6addd96080951f0478cf435d1a155bf856e1c4f35942b926433",
+    "originals/animations/units/western/skywing-walk-south.png": "2e220f02e307bef8158e3b33bf4b11bf3104a96c5b13b4620d7478bf552fb71c",
+    "originals/animations/units/western/skywing-walk-west.png": "6c4479195b0966d89f2917a9710ac88595337eb9deb19c934580b63825f2af75",
+    "originals/animations/battle/western/skywing-attack.png": "58e0079a47039d23ddd897363d9312c77b2366fdd108b6456e2df049be30a78b",
+    "originals/directions/units/western/skywing-east.png": "172bcaea9998620141a6ebbeab318516980b9e0839962f072de9ed2516477346",
+    "originals/directions/units/western/skywing-north.png": "8c170f1b4edc7c8e6370c17550ee425b78817dd64e55ec6db92022f1caf7de65",
+    "originals/directions/units/western/skywing-south.png": "6b4500a99ac40f17013ee0965f4ed034f6ceb0c197968f961a381a2bf6e49403",
+    "originals/directions/units/western/skywing-west.png": "9270a68e7ac2c3f6383d5e7b00748603cd6b67edb16f2252c3bd27b31b298c78",
+    "originals/keyframes/battle/western/skywing-drawn.png": "ea3ce1b85da9f37a0521ed4eaa5c7c265634380f9ac95d1ec08e9365c333e55f",
+    "originals/keyframes/battle/western/skywing-ready.png": "ab16efc7e99292ea938a894f8a0f4056fcc1e3521fc47770853fe64cefa00756",
+    "originals/animations/units/southern/skywing-walk-east.png": "3819c9dc0fbefee65c3db948d738e0ff8409c7189d560bfab685c0ce9804c727",
+    "originals/animations/units/southern/skywing-walk-north.png": "2530b47120d9daba4f0d983b6c3862a6993acbd3298e61a476d9e578a048cd83",
+    "originals/animations/units/southern/skywing-walk-south.png": "e53a9772b17e4e8be38f02806b715536d2d31e5da62a0b071046051c9887eb9f",
+    "originals/animations/units/southern/skywing-walk-west.png": "d7fcd939b5508e0b70f2489e53211513e71809df14b998b4f96f5328361f56f1",
+    "originals/animations/battle/southern/skywing-attack.png": "6445a2ec1802f624da7881399289151b54554e372719b618364e8aec5c4acc30",
+    "originals/directions/units/southern/skywing-east.png": "a040305a7552d3d09ebfb5e3d78ba230660f2ac56d01a03d7b55526325c1a96a",
+    "originals/directions/units/southern/skywing-north.png": "d878e5d32e77f538c0713fd481043d2cf8cbc32a33ee20ed2c9a283a00ba24a6",
+    "originals/directions/units/southern/skywing-south.png": "62edb447492f52363d93275b32dcd028e4f7ebfb35ac39bd0eb9c2231423770e",
+    "originals/directions/units/southern/skywing-west.png": "ec8ca6e9b09eb2e6aa1fa56acee3fffd69f660d155e5f6f753bdeda4630b6469",
+    "originals/keyframes/battle/southern/skywing-ready.png": "cb6e28ab464afdb7f8f1d9654d52d73d97874396095c4716929f25a477a49264",
+    "originals/animations/units/nether/skywing-walk-east.png": "b56aa268d47d08dbf85011d8f32a8daf75fb129f00714f9ef428b539dd0283f5",
+    "originals/animations/units/nether/skywing-walk-north.png": "d14cea3c673d2c983f90478c9a508bae83a192ca12314b5198227d15d005fc55",
+    "originals/animations/units/nether/skywing-walk-south.png": "7ac2c73937ca55f74afff189f66b1e1a15a1f8f9585d1d321cde8ae6f691ae10",
+    "originals/animations/units/nether/skywing-walk-west.png": "18c56111ab1b655a720035dbcf6ee5f2d90f3dd428a9ef185115e5df82dda6ea",
+    "originals/animations/battle/nether/skywing-attack.png": "3205d4b30646fc7c13b5d5940a73384c1a3581198a68643159e97f992a944827",
+    "originals/directions/units/nether/skywing-east.png": "599e3a5358057b10ec3b033bcad2095bb7584823a82749b0206bfa9c34a44f70",
+    "originals/directions/units/nether/skywing-north.png": "72723e563496ba6cafb41de129ef8745b73d9588daa62a8fa9fad3686ce59304",
+    "originals/directions/units/nether/skywing-south.png": "3d5cc5cd23ba1a055338886689dfc95a5a70e067dbad678de7c00dfa8563df59",
+    "originals/directions/units/nether/skywing-west.png": "74c91e75d22c12641a77669f59a720e1018023ada3e159521cb4f60b7aaafeed",
+    "originals/keyframes/battle/nether/skywing-ready.png": "ccaee58d94366c3e86148d18e74d7bb51552d69852c066e59e9635bd3c1b2e50",
+    "originals/animations/units/eastern/raptor-walk-east.png": "0abac4abf106523b9c20e644f435519b111c79dd9a1cda674abc9f64bb099b54",
+    "originals/animations/units/eastern/raptor-walk-north.png": "9a8844fcb29d37c26656211352e9810daf60d4e622cfda6af0fa9cb9d850b68d",
+    "originals/animations/units/eastern/raptor-walk-south.png": "71081747a2f7a18ac312321a58e63a42127b4f8dbee809036775c25a3dcc0996",
+    "originals/animations/units/eastern/raptor-walk-west.png": "71247795b7f630acad7ed5a96092b3a5ac69919ad7da3d03f18e1b460bb8ce5b",
+    "originals/animations/battle/eastern/raptor-attack.png": "ffb169ce3717d688d665a59120e49e3a6273659df1f4f91a0efae92a95b400f0",
+    "originals/directions/units/eastern/raptor-east.png": "cbe79cda4656a034fb4fd69694d1b29ae88984a0a32c0f8a108bdc5049ea5f59",
+    "originals/directions/units/eastern/raptor-north.png": "1baa5706362e78264e5f7f71c41a132a96a5c7fd626f72736dd8d6fb3526a0e1",
+    "originals/directions/units/eastern/raptor-south.png": "c6463a8c82b70899bd5369a34f2e4ffea0281730df1006a1e6521e4e77dfc0a2",
+    "originals/directions/units/eastern/raptor-west.png": "0c8ff9b19e83ff1f633e34d359cd6f975a36f7df745a1fcc41f486f969d08ebd",
+    "originals/keyframes/battle/eastern/raptor-ready.png": "1417f8d90b4032e3fc62072eb18ea2f9ea0c00660806e4339563460e15675dc2",
+    "originals/animations/units/northern/raptor-walk-east.png": "de8513440705272c1881d3eb5cfbf853e6776aa1643fcd00b3f674382b18874c",
+    "originals/animations/units/northern/raptor-walk-north.png": "9b52a2969973f5a6ebd39d97499d17690a089b40dc6168704d7a2297bd9ceed6",
+    "originals/animations/units/northern/raptor-walk-south.png": "74cb0e07a2e90ac22f3ffbbdb0b0a3127e38e194cb6eccd7ffff158605beb790",
+    "originals/animations/units/northern/raptor-walk-west.png": "2a66b011231d4bdc2c6761022d68600ea157e690c119cc3b6d33440627ec3900",
+    "originals/animations/battle/northern/raptor-attack.png": "6bf5a449aa5a0f62ae6c1531a3827b7a47f7b1b4bb69aaf93740af4c85240d84",
+    "originals/directions/units/northern/raptor-east.png": "baa7123fbf2c998043efc4a79ed7429be57e7c413dd1ed847a74a9db41ec193c",
+    "originals/directions/units/northern/raptor-north.png": "6548e96e5e32f2103988e611cae9c599bc8f60a3e8b2c0cb40199acc12b1171e",
+    "originals/directions/units/northern/raptor-south.png": "fec77992972782ee3e4b534d712ee0ae9f74c3d6ab14b58750254d69fbdb0aa7",
+    "originals/directions/units/northern/raptor-west.png": "6fbc0a5834b7d12ccbb97f6d35869de81fd146fe3aca9569af901c090204d017",
+    "originals/keyframes/battle/northern/raptor-ready.png": "4b56165b7fe7842c20ca6f1f9105000894a587865946e2da64be88e65efd6daa",
+    "originals/animations/units/western/raptor-walk-east.png": "29c03ccebead635f06e6659bea0b7d39b9ace74638977cf57e36c1a9b78dc67e",
+    "originals/animations/units/western/raptor-walk-north.png": "dcb9c8f6d031489e01d02fe8f857b2f86a47fbbac1e18afd2e527474e3bcd309",
+    "originals/animations/units/western/raptor-walk-south.png": "327bf7b81844a6d902369acfd2974b9a2ed6a881a7e0a7e9d0e43df345ec9a28",
+    "originals/animations/units/western/raptor-walk-west.png": "655aae887ebf364bdf1d8c11b0d0a44ff23666acd5dbe7a480cc1a691b3b5946",
+    "originals/animations/battle/western/raptor-attack.png": "284d8a3e285886838c2532d622e5445d66aeed4a2328a4e509552a107b458f0c",
+    "originals/directions/units/western/raptor-east.png": "0138bbc533fb2bd78ba21b2d72a788a6393ebeea528d48629989eba2900dd56b",
+    "originals/directions/units/western/raptor-north.png": "75de30aee925704b23aa8a0d5cc3a1b5c6bd3dce16fd4c326df46a364c7f619b",
+    "originals/directions/units/western/raptor-south.png": "a4da6b081e41d228c611a510c81e6929901e09880f8ac2ee285ff3428edaf111",
+    "originals/directions/units/western/raptor-west.png": "3719177146898a339a1c7a452d8a906dc0247f53276df52b21dc50706675866e",
+    "originals/keyframes/battle/western/raptor-ready.png": "8fbae35664b37e0477895fce3ac79aa949280ffe299ad3f49aabb4d8f68f8482",
+    "originals/animations/units/southern/raptor-walk-east.png": "60d5bbb800a9614fff1762117706f47a698cba7d99560c49ef27ffe2413ca8a1",
+    "originals/animations/units/southern/raptor-walk-north.png": "df10fa8cf71ca5c10a9a97b92cc8edd976ac9cfd2b56ed6fecc0f0a3b6f23d94",
+    "originals/animations/units/southern/raptor-walk-south.png": "bd6f7812f77719ec2e3dd4ebfb4d41827c260f8e3ef19228f4504aedf354bdd5",
+    "originals/animations/units/southern/raptor-walk-west.png": "272349596d3d3753ec4cad5201cc3af228282e04e75c28a20fba8415b066e2af",
+    "originals/animations/battle/southern/raptor-attack.png": "e3259920d15883694262a117863b521fe1baae3cbdc771375106d39a940d3494",
+    "originals/directions/units/southern/raptor-east.png": "0d046ac435fc6ed1e37b8990af22ce2311aed204e73a423af3fcdc7a574e5f57",
+    "originals/directions/units/southern/raptor-north.png": "71a08ff3cd9fb571068f424b14cbbb9748dd7e9694c3939c2fbf25b8576addc8",
+    "originals/directions/units/southern/raptor-south.png": "ae9290868eb9546c4154b45954ad22a1625a184741aef516be5a42658d765c3b",
+    "originals/directions/units/southern/raptor-west.png": "84dcf8a09465419410a0adf9c617395c13a2255f25452a42066c318c90b1374e",
+    "originals/keyframes/battle/southern/raptor-ready.png": "f1174bcfafb7b7c5af2422910454e12d01540e5c4cd504cb0c7896c82e9f5e59",
+    "originals/animations/units/nether/raptor-walk-east.png": "0d0d96628ce0b591bd903d4c522600ddee00bb9276fbe9356b863914e0c8ff49",
+    "originals/animations/units/nether/raptor-walk-north.png": "e5b1073708c944b6c30211c342ed32831159c49d7e76828e2003e09493170d74",
+    "originals/animations/units/nether/raptor-walk-south.png": "074de09dd7e937ac109345a5ede4a0ea79f643dcc54ffdef683314daa5083510",
+    "originals/animations/units/nether/raptor-walk-west.png": "374942c2cde46894e7e2ac441e51fdfa70dfe2b190e6d6eb3d96289a25647156",
+    "originals/animations/battle/nether/raptor-attack.png": "2470035d4947f419a4ee8838d7b3da1ff5b5b2949b34dc598c67497645f85b82",
+    "originals/directions/units/nether/raptor-east.png": "5da56d864552d0eaabbad8fd6e8603231dbfa8ee11803777ebc4f9ac8c615ce7",
+    "originals/directions/units/nether/raptor-north.png": "46ecb3484d223016450e47ec5fd65648a37e0464242422c10fbd027803fbbcfb",
+    "originals/directions/units/nether/raptor-south.png": "e6040ba3573a955a1d74409416e4cacca7d06aab450661ccd716052e6d1af5d3",
+    "originals/directions/units/nether/raptor-west.png": "4d8142435f929102e1c7fb7f7820d98c79dced685707c95e7538822251a83e0a",
+    "originals/keyframes/battle/nether/raptor-ready.png": "271549c5366fbfb7250949f29257acae5bbe0f179409f5cf6078095539aa17cc"
+  }
+}

@@ -826,14 +826,18 @@ mod tests {
     }
 
     #[test]
-    fn faction_projectile_art_keeps_outriders_in_direct_combat() {
+    fn faction_projectile_art_keeps_bow_riders_in_direct_combat() {
         let data = GameData::load_defaults();
         for &faction in Faction::all() {
             assert_eq!(data.projectile_attack(faction, UnitType::Recon), faction != Faction::Southern);
+            assert_eq!(data.projectile_attack(faction, UnitType::Skywing), faction == Faction::Western);
+            assert!(!data.projectile_attack(faction, UnitType::Raptor));
             assert!(data.projectile_attack(faction, UnitType::Archer));
             assert!(!data.projectile_attack(faction, UnitType::Ironclad));
         }
         assert_eq!(data.unit_stats(UnitType::Recon).attack_range, (1, 1));
+        assert_eq!(data.unit_stats(UnitType::Skywing).attack_range, (1, 1));
+        assert_eq!(data.unit_stats(UnitType::Raptor).attack_range, (1, 1));
         // Existing faction mods can omit the presentation-only field.
         let old: FactionData = ron::from_str("(name:\"Test\",description:\"\",color:(1.0,0.0,0.0),animals:[],asset_folder:\"test\")").unwrap();
         assert!(old.projectile_units.is_empty());

@@ -82,6 +82,9 @@ RON (Rusty Object Notation) - Rust-native, readable, supports comments.
 timing and sound for the listed units in this faction, including counterattacks.
 It does not change attack range, damage, ammunition or counterattack eligibility.
 Indirect units already use projectile presentation through their unit stats.
+Western includes `Skywing` because its Hawk Rider carries a bow; other Hawk
+Riders thrust spears. Every faction's Hawk Riders and Sky Knights still attack
+adjacent tiles with their existing target restrictions.
 
 ### units.ron
 ```ron

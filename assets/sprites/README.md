@@ -108,7 +108,8 @@ to keep wide wagons and ships completely inside the canvas.
 These are distinct unit designs with procedural idle frames. Militia, Bowmen,
 Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults,
 Trebuchets and Skylances have authored walk and attack clips in all five
-factions; the other unit types still need theirs.
+factions. Hawk Riders and Sky Knights have four flight loops and an attack
+per faction; the other unit types still need theirs.
 
 ### PixelLab settings
 
@@ -282,18 +283,19 @@ Lessons from the first tests:
   The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
 - Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers,
-  Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults, Trebuchets and
-  Skylances use 96px, adding 16 transparent
+  Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults, Trebuchets,
+  Skylances, Hawk Riders and Sky Knights use 96px, adding 16 transparent
   pixels around the unchanged 64px reference to keep complete weapons, horns,
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 275 animation specifications cover Militia, Bowmen,
+- `manifest.json`'s 325 animation specifications cover Militia, Bowmen,
   Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults,
-  Trebuchets and Skylances in all five factions: 220 eight-frame walking views
-  and 55 eight-frame attacks. Militia was
+  Trebuchets, Skylances, Hawk Riders and Sky Knights in all five factions:
+  260 eight-frame movement views and 65 eight-frame attacks. Militia was
   integrated on 2026-11-23; Bowmen and Halberdiers on 2026-11-24; Outriders,
-  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane, Catapults, Trebuchets and Skylances on
+  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane, Catapults, Trebuchets,
+  Skylances, Hawk Riders and Sky Knights on
   2026-11-26. Other unit types retain their
   own idle art until their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
@@ -303,7 +305,8 @@ Lessons from the first tests:
   covers Outriders and Chargers, including the corrected Eastern front view;
   `originals/heavy-animation-generation.json` covers Warbeasts and Colossi;
   `originals/ranged-animation-generation.json` covers Hawkbane and Catapults;
-  `originals/artillery-animation-generation.json` covers Trebuchets and Skylances.
+  `originals/artillery-animation-generation.json` covers Trebuchets and Skylances;
+  `originals/flight-animation-generation.json` covers Hawk Riders and Sky Knights.
   Bow draws/releases intentionally hold selected poses to align the first
   released pose with projectile launch.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
@@ -336,7 +339,19 @@ Lessons from the first tests:
   are excluded from the selected frames. `units.ron` selects Boulder for
   Trebuchet and a single heavy Bolt for Skylance. Both keep their 3–5-tile
   range and existing indirect-fire rules.
-- Eastern's attack uses an explicitly reviewed strike keyframe, followed by
+- Hawk Riders and Sky Knights use eight-frame wingbeat cycles in all four
+  directions. The runtime filenames retain `walk-{direction}` for the shared
+  movement loader. Native 32px references are padded to 44px; both bird wings
+  or bat membranes stay attached and riders remain seated. Eastern loops use
+  explicit bird-wing prompts to avoid animating banners as wings. Battle
+  attacks use 96px canvases and reviewed mounted spear/lance thrusts. Western's
+  Hawk Rider instead combines a clean bow draw with release and recovery;
+  `factions.ron` gives only that Hawk Rider projectile presentation. Its arrow
+  releases before impact, while melee full extension coincides with impact.
+  Both unit types retain their 1-tile range and existing targeting rules.
+  Bow releases draw one arrow per combatant; aerial shots start at the rider's
+  bow and follow a shallow arc, with target height respected for flying units.
+- Eastern Militia's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete
   blade visible at contact; the rejected vanishing, upright and clipped-sword

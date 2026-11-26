@@ -230,3 +230,38 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   logs and `native-verification.json` under
   `.sprite-work/artillery-animation-20261126/` (ignored). Physical iPhone
   Safari playback remains a device playtest.
+
+## Hawk Rider and Sky Knight animations (2026-11-26)
+
+- All five factions gain four eight-frame flight loops and an eight-frame
+  attack for each unit type: 40 movement clips and ten attacks. The roster now
+  has 325 clips across thirteen unit types. Native map and battle references
+  retain their 32px and 64px scale inside 44px and 96px animation canvases.
+- Flight animates bird wings or bat membranes while riders stay seated and
+  equipment stays attached. Eastern loops were regenerated with explicit
+  bird-wing instructions after early versions overemphasized moving banners.
+  All 400 selected frames pass canvas-edge checks; each flight loop contains
+  at least four distinct poses. The initial visible pixels match their
+  references; four MiniMax inputs differ only in RGB beneath zero alpha.
+- Spear and lance attacks have reviewed anticipation, extension and recovery.
+  Clipped lance-tip frames were excluded. Western Hawk Rider uses a separate
+  clean bow draw, omitting premature white flashes, then releases before the
+  engine projectile reaches its target. Its faction data selects cosmetic
+  projectile presentation; attack ranges, damage and targeting are unchanged.
+- Bow shots now send one arrow for the single visible archer. Aerial shots
+  originate at the rider's bow and use a shallow arc; projectiles aimed at
+  flying targets account for their height.
+- The generation record, prompts, selections and hashes are in
+  `originals/flight-animation-generation.json`: 78 jobs / 88 generations.
+  The prior 275 animation specifications and existing PNGs are unchanged.
+- Rust tests: 125 passed, one catalog sweep ignored. Sixteen Python sprite
+  tests, the manifest check and native build pass. Forty native moves reached
+  their three-tile destinations and persisted to manual saves. All 742
+  runtime sprites load without failures.
+- Ten 750×320 battle previews cover anticipation, contact/release, impact,
+  recovery, counterattacks, settled HP and mirroring. Hawk Riders also strike
+  ground targets. Six additional projectile cases check Bowmen, Outriders,
+  Hawkbane, Skylance and Hawk Rider shots against air and ground targets.
+  Evidence: 324 screenshots, logs and `native-verification.json` under
+  `.sprite-work/flight-animation-20261126/` (ignored). These are native phone-size
+  checks; physical iPhone Safari playback remains a device playtest.

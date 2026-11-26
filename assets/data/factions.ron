@@ -31,7 +31,7 @@
             color: (0.92, 0.33, 0.12),
             animals: ["Raccoon", "Opossum", "Coyote", "Hawk", "Armadillo"],
             asset_folder: "western",
-            projectile_units: [Recon],
+            projectile_units: [Recon, Skywing], // the Hawk Rider carries a short bow
         ),
         "southern": (
             name: "Southern Pride",
