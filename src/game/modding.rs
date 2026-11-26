@@ -84,6 +84,7 @@ pub struct FactionData {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ProjectileStyle {
     Arrow,
+    Bolt,
     Stone,
     Boulder,
 }
@@ -839,16 +840,22 @@ mod tests {
     }
 
     #[test]
-    fn stone_art_preserves_ranges_and_accepts_units_from_old_mods() {
+    fn projectile_art_preserves_ranges_and_accepts_units_from_old_mods() {
         let data = GameData::load_defaults();
         for &faction in Faction::all() {
             assert!(data.projectile_attack(faction, UnitType::Flak));
             assert!(data.projectile_attack(faction, UnitType::Siege));
+            assert!(data.projectile_attack(faction, UnitType::Barrage));
+            assert!(data.projectile_attack(faction, UnitType::Stinger));
         }
         assert_eq!(data.unit(UnitType::Flak).projectile, Some(ProjectileStyle::Stone));
         assert_eq!(data.unit(UnitType::Siege).projectile, Some(ProjectileStyle::Boulder));
+        assert_eq!(data.unit(UnitType::Barrage).projectile, Some(ProjectileStyle::Boulder));
+        assert_eq!(data.unit(UnitType::Stinger).projectile, Some(ProjectileStyle::Bolt));
         assert_eq!(data.unit_stats(UnitType::Flak).attack_range, (1, 1));
         assert_eq!(data.unit_stats(UnitType::Siege).attack_range, (2, 3));
+        assert_eq!(data.unit_stats(UnitType::Barrage).attack_range, (3, 5));
+        assert_eq!(data.unit_stats(UnitType::Stinger).attack_range, (3, 5));
         let original = data.unit(UnitType::Flak);
         let mut legacy = serde_json::to_value(original).unwrap();
         legacy.as_object_mut().unwrap().remove("projectile");

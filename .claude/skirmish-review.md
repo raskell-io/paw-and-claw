@@ -196,3 +196,37 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   screenshots, logs and `native-verification.json` under
   `.sprite-work/ranged-animation-20261126/` (ignored). Physical iPhone Safari
   playback remains a device playtest.
+
+## Trebuchets and Skylances across all factions — 2026-11-26
+
+- Added forty cardinal walks and ten attacks. All eleven ground combat unit
+  types now have authored movement and attacks in every faction: 275 clips.
+  Trebuchet crews walk with their wheeled machines; Skylance mounts stride
+  while carrying a seated gunner and saddle-mounted ballista.
+- All forty walking references remain pixel-exact in centered 44px canvases.
+  The original 64px battle art remains at its native scale inside 96px canvases.
+  All 400 selected frames pass edge checks, and each walking loop has at least
+  four distinct poses. Provenance, selected indices and rejected candidates
+  from 78 jobs / 87 generations are recorded in
+  `originals/artillery-animation-generation.json`.
+- Trebuchet attacks use separate loaded windup, empty-sling release and
+  recovery stages. Initial Skylance attacks that became handheld bows were
+  rejected. The final clips preserve mounted launchers, with a corrected
+  empty-weapon keyframe for Western. Generated flying ammunition and effects
+  are omitted so the engine controls flight and impact.
+- Trebuchets use the existing boulder effect. Skylances fire one heavy bolt
+  with a steel head and pale fletching on a shallower arc. Both retain their
+  3–5-tile range, ammo use and indirect-fire rules. Tests cover the cosmetic
+  data fields, preserved ranges and compatibility with older mods.
+- Rust tests: 125 passed, one catalog sweep ignored. Sixteen Python sprite
+  tests, the manifest check and native build pass. The prior 225 animation
+  specifications and all existing sprite PNGs remain unchanged.
+- Forty native moves reached their destinations and persisted to manual
+  saves: three tiles for Trebuchets and two grass tiles for Skylances, whose
+  existing wheeled movement costs apply. Ten 750×320 battle previews cover
+  windup, release, flight, impact, recovery, settled HP, outro and mirroring,
+  with ground targets for Trebuchets and flying targets for Skylances.
+  All 692 runtime sprites load without failures. Evidence: 260 screenshots,
+  logs and `native-verification.json` under
+  `.sprite-work/artillery-animation-20261126/` (ignored). Physical iPhone
+  Safari playback remains a device playtest.

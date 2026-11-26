@@ -23,6 +23,26 @@ pub(super) fn draw(
         return;
     }
 
+    if style == ProjectileStyle::Bolt {
+        // One heavy quarrel, with a broad steel head and pale fletching.
+        // Reflect the whole silhouette for a shot from the right-hand side.
+        let point = |x: f32, y: f32| position + egui::vec2(direction * x, y);
+        painter.line_segment([point(-15.0, 0.0), point(6.0, 0.0)],
+            egui::Stroke::new(5.0_f32, theme::WOOD_DARK.gamma_multiply(fade)));
+        painter.line_segment([point(-15.0, 0.0), point(6.0, 0.0)],
+            egui::Stroke::new(2.0_f32, theme::GOLD_LIGHT.gamma_multiply(fade)));
+        for side in [-1.0, 1.0] {
+            painter.add(egui::Shape::convex_polygon(vec![point(-15.0, 0.0),
+                point(-19.0, side * 5.0), point(-12.0, side * 4.0), point(-7.0, 0.0)],
+                theme::PARCHMENT.gamma_multiply(fade), egui::Stroke::NONE));
+        }
+        painter.add(egui::Shape::convex_polygon(vec![point(12.0, 0.0),
+            point(2.0, 5.0), point(2.0, -5.0)],
+            egui::Color32::from_rgb(197, 208, 203).gamma_multiply(fade),
+            egui::Stroke::new(1.0_f32, theme::WOOD_DARK.gamma_multiply(fade))));
+        return;
+    }
+
     // A single readable stone. Hard pixel edges and a lit upper face match
     // the sprites; the siege stone is larger than the slinger's ammunition.
     let pixel = if style == ProjectileStyle::Boulder { 3.0 } else { 1.5 };

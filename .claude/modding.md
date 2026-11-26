@@ -110,10 +110,11 @@ Indirect units already use projectile presentation through their unit stats.
 )
 ```
 
-Units may also set `projectile: Some(Arrow)`, `Some(Stone)` or `Some(Boulder)`
+Units may also set `projectile: Some(Arrow)`, `Some(Bolt)`, `Some(Stone)` or `Some(Boulder)`
 outside `stats`. This selects battle artwork and release timing; it never
 changes targeting, range, damage, ammo use or counterattacks. Hawkbane uses
-`Stone` and Catapult uses `Boulder`. Omitted fields preserve old mods: ranged
+`Stone`, Catapult and Trebuchet use `Boulder`, and Skylance uses one heavy
+`Bolt` on a shallower arc. Omitted fields preserve old mods: ranged
 attacks keep the generic arrow effect, and direct units keep their faction's
 presentation setting.
 

@@ -105,11 +105,16 @@ pub fn draw_battle_scene(
                         let style = game_data.unit(shooter.unit_type).projectile.unwrap_or(ProjectileStyle::Arrow);
                         let toward = if shooter_left { 1.0 } else { -1.0 };
                         if style != ProjectileStyle::Arrow {
-                            // Slings and raised catapult cups release above and
-                            // ahead of the rider or chassis, then strike the body.
-                            from += egui::vec2(toward * height * 0.08, -height * 0.10);
+                            // Raised weapons release above and ahead of the
+                            // rider or chassis, then strike the target's body.
+                            let lift = if style == ProjectileStyle::Bolt { 0.18 } else { 0.10 };
+                            from += egui::vec2(toward * height * 0.08, -height * lift);
                         }
-                        let arc = if style == ProjectileStyle::Boulder { 0.30 } else { 0.20 };
+                        let arc = match style {
+                            ProjectileStyle::Boulder => 0.30,
+                            ProjectileStyle::Bolt => 0.12,
+                            _ => 0.20,
+                        };
                         let p = from + (to - from) * k
                             - egui::vec2(0.0, (k * std::f32::consts::PI).sin() * height * arc);
                         projectile::draw(&painter, style, p, toward, fade);

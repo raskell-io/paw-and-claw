@@ -1,0 +1,1523 @@
+{
+  "date": "2026-11-26",
+  "provider": "PixelLab",
+  "scope": "Trebuchets and Skylances in all five factions: forty cardinal moves and ten battle attacks",
+  "units": {
+    "eastern-barrage": {
+      "subject": "a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns",
+      "stages": {
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "0c4fd3c7-2830-4e0f-8b89-5876fefbb68d",
+          "prompt": "Four frames of recovering and reloading this SAME trebuchet after a shot. The raised throwing beam gently settles back to the original ready angle, the empty sling hangs down, and the crew places a fresh stone into it only at the end. Preserve the fixed A-frame, wheels, counterweight, beam length, species, flags and all equipment. The crew makes a small arm motion beside the cart, no walking or translation. No shot, projectile, sparks, flames, smoke, magical effect or new objects. Interpolate smoothly between the exact supplied poses at unchanged pixel scale on transparency.",
+          "seed": 261131,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a549e1bd-4a95-4d31-a343-0fa348d8162c",
+          "prompt": "Fire the loaded trebuchet once toward the upper RIGHT. The heavy counterweight drops on the LEFT of the fixed top pivot, causing the single long wooden throwing beam to swing swiftly UP on the RIGHT. The sling follows the beam upward, OPENS and becomes visibly EMPTY by the middle of this clip. Never draw an airborne stone: the game draws it separately. The arm ends raised above the right side, empty sling hanging loose, and HOLDS that released pose for the final half. Tall A-frame, wheels, axle, beam lengths and crew remain intact and fixed in place; only the throwing beam pivots and its sling follows. Keep native pixel art scale and green cloth. No reloading, smoke, fire, flash, dust, disassembly or sliding. Everything fits within the transparent padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "ca1fedfe-9d9c-4693-9245-2ac017092a88",
+          "prompt": "Rotate the exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "0f50d6ab-fbea-4243-bb38-ec9030b724e6",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing east. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "127c1756-1b50-407d-b5c1-8bdf2f0b3c21",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing north. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "ee621d51-7542-42a2-ad74-f16a506955c0",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing south. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "fc4c3020-596e-4307-aaa6-832e8b906193",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing west. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "windup": {
+          "tool": "animate_image",
+          "job_id": "d81cbc0d-68f4-4479-83fa-edc5aa477262",
+          "prompt": "Four frames of WINDING DOWN a loaded trebuchet, not firing. The tall A-frame and cart wheels stay fixed in place. The crew slowly pulls a rope to rotate the long throwing arm DOWN toward the RIGHT, lowering its loaded sling toward the right side at waist height. The short counterweight end on the left rises as the beam pivots at the SAME top axle. End firmly cocked and ready, stone still seated in the sling, rope taut. Keep the wooden frame, beam length, pivot, counterweight, wheels and crew consistent. Only the beam rotates and crew arms work; no translation, walking, fired stones, floating stones, flashes, sparks or ground. Exact a snow monkey engineer beside a tall wooden trebuchet hung with paper lanterns. Preserve native 64px art scale inside the 96px transparent canvas; all rope and timber fit within the frame.",
+          "seed": 261127,
+          "frames_requested": 4,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              1
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "release",
+              6
+            ],
+            [
+              "recovery",
+              1
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Load and lower the arm, then raise it with an empty sling at packed frame 4. Exclude generated flying stones and flames; the engine draws the projectile. Reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "28b8f5b9e948904556c385f15909f5655380f06bdfcee1cd4164c364720c8a0e",
+        "battle": "7828f1a1ee0cc62d445672c36241cb76ef9595bc423391bdc9b26bf7da4fa1e7"
+      }
+    },
+    "northern-barrage": {
+      "subject": "a brown bear engineer beside a tall heavy trebuchet with a stone in its sling",
+      "stages": {
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "a453e307-03d1-44b9-8b1d-21017a38b38d",
+          "prompt": "Four frames of recovering and reloading this SAME trebuchet after a shot. The raised throwing beam gently settles back to the original ready angle, the empty sling hangs down, and the crew places a fresh stone into it only at the end. Preserve the fixed A-frame, wheels, counterweight, beam length, species, flags and all equipment. The crew makes a small arm motion beside the cart, no walking or translation. No shot, projectile, sparks, flames, smoke, magical effect or new objects. Interpolate smoothly between the exact supplied poses at unchanged pixel scale on transparency.",
+          "seed": 261131,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e9fabff8-d69f-42fc-9d5b-6d4aec91eaac",
+          "prompt": "Fire the loaded trebuchet once toward the upper RIGHT. The heavy counterweight drops on the LEFT of the fixed top pivot, causing the single long wooden throwing beam to swing swiftly UP on the RIGHT. The sling follows the beam upward, OPENS and becomes visibly EMPTY by the middle of this clip. Never draw an airborne stone: the game draws it separately. The arm ends raised above the right side, empty sling hanging loose, and HOLDS that released pose for the final half. Tall A-frame, wheels, axle, beam lengths and crew remain intact and fixed in place; only the throwing beam pivots and its sling follows. Keep native pixel art scale and green cloth. No reloading, smoke, fire, flash, dust, disassembly or sliding. Everything fits within the transparent padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "a8ef9d7c-e6fa-4b73-890c-7756780663f9",
+          "prompt": "Rotate the exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "a614c5c3-3eeb-440b-845c-0d4a5e372a55",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing east. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "777b5234-bf17-4d74-ba9d-0945eb15e3f9",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing north. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "b5a432e0-62da-44b7-8b8e-a213105d6fde",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing south. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "1d374249-e298-4249-a2e5-0a19bc0211f1",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing west. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "windup": {
+          "tool": "animate_image",
+          "job_id": "45abc91f-ca56-4371-9ce7-bf1dce027dc7",
+          "prompt": "Four frames of WINDING DOWN a loaded trebuchet, not firing. The tall A-frame and cart wheels stay fixed in place. The crew slowly pulls a rope to rotate the long throwing arm DOWN toward the RIGHT, lowering its loaded sling toward the right side at waist height. The short counterweight end on the left rises as the beam pivots at the SAME top axle. End firmly cocked and ready, stone still seated in the sling, rope taut. Keep the wooden frame, beam length, pivot, counterweight, wheels and crew consistent. Only the beam rotates and crew arms work; no translation, walking, fired stones, floating stones, flashes, sparks or ground. Exact a brown bear engineer beside a tall heavy trebuchet with a stone in its sling. Preserve native 64px art scale inside the 96px transparent canvas; all rope and timber fit within the frame.",
+          "seed": 261127,
+          "frames_requested": 4,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              1
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "release",
+              6
+            ],
+            [
+              "recovery",
+              2
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Load and lower the arm, then raise it with an empty sling at packed frame 4. Exclude generated flying stones and flames; the engine draws the projectile. Reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "b47da606f11782e1c6e65288f110b9a9ed5ca2dccde4c3d6cc4574bee59f9ea6",
+        "battle": "d2bd73fa81fd9cd11ac1c4d581922206a2ccbf1367055b50292edfa0c0e5116e"
+      }
+    },
+    "western-barrage": {
+      "subject": "a coyote engineer beside a tall log trebuchet with a feather banner",
+      "stages": {
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "aec3ffa8-0551-4141-9e07-ffb73843c623",
+          "prompt": "Four frames of recovering and reloading this SAME trebuchet after a shot. The raised throwing beam gently settles back to the original ready angle, the empty sling hangs down, and the crew places a fresh stone into it only at the end. Preserve the fixed A-frame, wheels, counterweight, beam length, species, flags and all equipment. The crew makes a small arm motion beside the cart, no walking or translation. No shot, projectile, sparks, flames, smoke, magical effect or new objects. Interpolate smoothly between the exact supplied poses at unchanged pixel scale on transparency.",
+          "seed": 261131,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9f1dcab6-a6bf-4614-b21c-c087c396e9f1",
+          "prompt": "Fire the loaded trebuchet once toward the upper RIGHT. The heavy counterweight drops on the LEFT of the fixed top pivot, causing the single long wooden throwing beam to swing swiftly UP on the RIGHT. The sling follows the beam upward, OPENS and becomes visibly EMPTY by the middle of this clip. Never draw an airborne stone: the game draws it separately. The arm ends raised above the right side, empty sling hanging loose, and HOLDS that released pose for the final half. Tall A-frame, wheels, axle, beam lengths and crew remain intact and fixed in place; only the throwing beam pivots and its sling follows. Keep native pixel art scale and green cloth. No reloading, smoke, fire, flash, dust, disassembly or sliding. Everything fits within the transparent padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "f7abf9ff-b886-4afe-a8ca-a64cda37ed83",
+          "prompt": "Rotate the exact a coyote engineer beside a tall log trebuchet with a feather banner into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "d44107b7-730c-4734-b175-22496ce72237",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing east. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a coyote engineer beside a tall log trebuchet with a feather banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "6dec0082-1387-4080-8920-785ab81caa51",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing north. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a coyote engineer beside a tall log trebuchet with a feather banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "e03744ac-e783-45c9-986e-e6c8fb13ad95",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing south. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a coyote engineer beside a tall log trebuchet with a feather banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "da1d0867-32d2-42df-9a8f-0d492638b9dd",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing west. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a coyote engineer beside a tall log trebuchet with a feather banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "windup": {
+          "tool": "animate_image",
+          "job_id": "920e3ecc-c0f7-4811-b335-7dcba5367371",
+          "prompt": "Four frames of WINDING DOWN a loaded trebuchet, not firing. The tall A-frame and cart wheels stay fixed in place. The crew slowly pulls a rope to rotate the long throwing arm DOWN toward the RIGHT, lowering its loaded sling toward the right side at waist height. The short counterweight end on the left rises as the beam pivots at the SAME top axle. End firmly cocked and ready, stone still seated in the sling, rope taut. Keep the wooden frame, beam length, pivot, counterweight, wheels and crew consistent. Only the beam rotates and crew arms work; no translation, walking, fired stones, floating stones, flashes, sparks or ground. Exact a coyote engineer beside a tall log trebuchet with a feather banner. Preserve native 64px art scale inside the 96px transparent canvas; all rope and timber fit within the frame.",
+          "seed": 261127,
+          "frames_requested": 4,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              1
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "release",
+              6
+            ],
+            [
+              "recovery",
+              2
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Load and lower the arm, then raise it with an empty sling at packed frame 4. Exclude generated flying stones and flames; the engine draws the projectile. Reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "14ed0ca3a3aa6f392c8d8c174e65fcb5f8a678a07c8e15e3aeaeb0a9c06c80ea",
+        "battle": "5f7bb1a2a9460784923e7c51160962ae26e8e4c84e67901839e26889dfe5313c"
+      }
+    },
+    "southern-barrage": {
+      "subject": "a baboon engineer beside a tall trebuchet with a sun banner",
+      "stages": {
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "8a93dff3-5345-4b78-8033-2586816e1efa",
+          "prompt": "Four frames of recovering and reloading this SAME trebuchet after a shot. The raised throwing beam gently settles back to the original ready angle, the empty sling hangs down, and the crew places a fresh stone into it only at the end. Preserve the fixed A-frame, wheels, counterweight, beam length, species, flags and all equipment. The crew makes a small arm motion beside the cart, no walking or translation. No shot, projectile, sparks, flames, smoke, magical effect or new objects. Interpolate smoothly between the exact supplied poses at unchanged pixel scale on transparency.",
+          "seed": 261131,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "7bd667cb-0370-4457-b810-3924d225a694",
+          "prompt": "Fire the loaded trebuchet once toward the upper RIGHT. The heavy counterweight drops on the LEFT of the fixed top pivot, causing the single long wooden throwing beam to swing swiftly UP on the RIGHT. The sling follows the beam upward, OPENS and becomes visibly EMPTY by the middle of this clip. Never draw an airborne stone: the game draws it separately. The arm ends raised above the right side, empty sling hanging loose, and HOLDS that released pose for the final half. Tall A-frame, wheels, axle, beam lengths and crew remain intact and fixed in place; only the throwing beam pivots and its sling follows. Keep native pixel art scale and green cloth. No reloading, smoke, fire, flash, dust, disassembly or sliding. Everything fits within the transparent padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "79194cf4-16a3-4c6e-bd83-9964ea0d6aad",
+          "prompt": "Rotate the exact a baboon engineer beside a tall trebuchet with a sun banner into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "dca4287f-be9d-4676-8a94-fff641962b02",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing east. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a baboon engineer beside a tall trebuchet with a sun banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "096ef85d-2bcc-467a-bfcf-004b9d3ff385",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing north. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a baboon engineer beside a tall trebuchet with a sun banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "fd50f762-9ce3-4762-9187-738da9726020",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing south. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a baboon engineer beside a tall trebuchet with a sun banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "f9279f11-39a8-4a98-aa71-b63966903220",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing west. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a baboon engineer beside a tall trebuchet with a sun banner. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "windup": {
+          "tool": "animate_image",
+          "job_id": "70bd61ab-4085-4b69-88ae-b1a4d04597e3",
+          "prompt": "Four frames of WINDING DOWN a loaded trebuchet, not firing. The tall A-frame and cart wheels stay fixed in place. The crew slowly pulls a rope to rotate the long throwing arm DOWN toward the RIGHT, lowering its loaded sling toward the right side at waist height. The short counterweight end on the left rises as the beam pivots at the SAME top axle. End firmly cocked and ready, stone still seated in the sling, rope taut. Keep the wooden frame, beam length, pivot, counterweight, wheels and crew consistent. Only the beam rotates and crew arms work; no translation, walking, fired stones, floating stones, flashes, sparks or ground. Exact a baboon engineer beside a tall trebuchet with a sun banner. Preserve native 64px art scale inside the 96px transparent canvas; all rope and timber fit within the frame.",
+          "seed": 261127,
+          "frames_requested": 4,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              1
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "release",
+              6
+            ],
+            [
+              "recovery",
+              2
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Load and lower the arm, then raise it with an empty sling at packed frame 4. Exclude generated flying stones and flames; the engine draws the projectile. Reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "9bf1b273a5608da7cc9a828bd0903fa6ee7bfff6420ff8e95023bd2e902641d5",
+        "battle": "728e2461de1a6e7c13f6426c9d9384b5525c3afa89c3e51d05a1f5c0b8ea45ab"
+      }
+    },
+    "nether-barrage": {
+      "subject": "a large wooden trebuchet crewed by moles",
+      "stages": {
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "1e4cd3c3-7976-4e41-abcc-e8dc694fe603",
+          "prompt": "Four frames of recovering and reloading this SAME trebuchet after a shot. The raised throwing beam gently settles back to the original ready angle, the empty sling hangs down, and the crew places a fresh stone into it only at the end. Preserve the fixed A-frame, wheels, counterweight, beam length, species, flags and all equipment. The crew makes a small arm motion beside the cart, no walking or translation. No shot, projectile, sparks, flames, smoke, magical effect or new objects. Interpolate smoothly between the exact supplied poses at unchanged pixel scale on transparency.",
+          "seed": 261131,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6dafcfe3-7d17-45bd-bd37-728df503b0f5",
+          "prompt": "Fire the loaded trebuchet once toward the upper RIGHT. The heavy counterweight drops on the LEFT of the fixed top pivot, causing the single long wooden throwing beam to swing swiftly UP on the RIGHT. The sling follows the beam upward, OPENS and becomes visibly EMPTY by the middle of this clip. Never draw an airborne stone: the game draws it separately. The arm ends raised above the right side, empty sling hanging loose, and HOLDS that released pose for the final half. Tall A-frame, wheels, axle, beam lengths and crew remain intact and fixed in place; only the throwing beam pivots and its sling follows. Keep native pixel art scale and green cloth. No reloading, smoke, fire, flash, dust, disassembly or sliding. Everything fits within the transparent padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "04bd08f1-fb13-4f57-8b74-718d965c1973",
+          "prompt": "Rotate the exact a large wooden trebuchet crewed by moles into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "f394eae2-3286-4b60-975b-e0207539d068",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing east. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a large wooden trebuchet crewed by moles. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "9546f046-25fc-4efc-96e7-df34f7fa3512",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing north. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a large wooden trebuchet crewed by moles. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "a0154441-46a6-4ccf-a748-5bf166b72e49",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing south. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a large wooden trebuchet crewed by moles. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "17982d0a-fe6c-436c-96dc-8f4a88cd988d",
+          "prompt": "Eight-frame seamless TRANSPORT walk IN PLACE, facing west. The wheeled trebuchet rolls as its engineer walks with alternating planted feet beside it, hands holding the LOW fixed side rail. Wheel spokes rotate visibly, crew legs take small steps. The frame, axle, loaded throwing arm, counterweight and sling stay LOCKED STILL relative to the cart; the rock never moves out of its sling. A small flag flutter only. Exact a large wooden trebuchet crewed by moles. Fixed camera and ground baseline, preserve green cloth and native 32px art centered inside the padded 44px transparent canvas. No firing, arm cranking, recoil, dust, flames, sparks, floating stone, turning or sideways travel. Keep every wheel, foot, rope and beam visible. End in the starting pose for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "windup": {
+          "tool": "animate_image",
+          "job_id": "f7cb1e61-c268-44c9-8c48-c3a5a0f5c540",
+          "prompt": "Four frames of WINDING DOWN a loaded trebuchet, not firing. The tall A-frame and cart wheels stay fixed in place. The crew slowly pulls a rope to rotate the long throwing arm DOWN toward the RIGHT, lowering its loaded sling toward the right side at waist height. The short counterweight end on the left rises as the beam pivots at the SAME top axle. End firmly cocked and ready, stone still seated in the sling, rope taut. Keep the wooden frame, beam length, pivot, counterweight, wheels and crew consistent. Only the beam rotates and crew arms work; no translation, walking, fired stones, floating stones, flashes, sparks or ground. Exact a large wooden trebuchet crewed by moles. Preserve native 64px art scale inside the 96px transparent canvas; all rope and timber fit within the frame.",
+          "seed": 261127,
+          "frames_requested": 4,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              1
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "release",
+              6
+            ],
+            [
+              "recovery",
+              1
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Load and lower the arm, then raise it with an empty sling at packed frame 4. Exclude generated flying stones and flames; the engine draws the projectile. Reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "5723ebc6b4402cef321e3c54da2321597346b774dbbfdebabff43eac8859c356",
+        "battle": "ef76724261b7b17a6bedd35cac35029c0fd2666a4cd0cf67e815b5bf4371fdd1"
+      }
+    },
+    "eastern-stinger": {
+      "subject": "an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "18c68b4d-5091-4346-9d53-e6db05bc9a9e",
+          "prompt": "One eight-frame crossbow ballista shot toward the upper RIGHT while the mounted animal stays planted. The gunner braces and works the rear trigger, the heavy crossbow limbs bend back slightly through the first half. At the middle frame the string snaps FORWARD and the long bolt LEAVES the weapon; show an EMPTY launch groove from that frame onward, with no airborne bolt drawn. The weapon gives a small mechanical backward recoil, then the gunner resets the mechanism and the mount settles. Keep the crossbow secured to the saddle, both bow limbs and stock intact, gunner seated, four animal feet planted. No walking, lunge, firearm, muzzle flash, smoke, particles or scenery. Exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. Preserve the complete weapon and flag, exact species, green team cloth and 64px art scale inside the 96px transparent canvas. The game renders the flying bolt separately.",
+          "seed": 261127,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "attack-minimax": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1f1c3484-9253-49e4-93dd-6241b237682e",
+          "prompt": "Operate the MOUNTED BALLISTA once. Keep the long solid wooden launcher stock at exactly its original diagonal upward-right angle, firmly bolted to the saddle; it remains a crossbow machine throughout, NEVER a vertical hand bow. The seated gunner draws the small rear lever, braces, then pulls the trigger. The short crossbow string snaps forward and the long loaded quarrel leaves its launch groove around the middle of the clip. Keep the gunner's hands at the REAR mechanism, never pulling a handheld bowstring. Show a small rearward mechanical recoil of the whole rigid launcher, the animal braces with all four feet planted, then settle. Keep the saddle mount, both bow limbs, stock, animal species and rider unchanged. No airborne bolt, hand bow, upright bow, sparks, muzzle flash, particles or walking. Transparent background and unchanged native 64px pixel scale inside the padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "b8371ff0-0a2f-4fa0-b8de-9bc2eef5bd05",
+          "prompt": "Rotate the exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "9f9acecf-cb97-4c97-9e7e-749cc0b74b70",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing east. The exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "10fed413-ee08-434f-b733-8f54728d2dc6",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing north. The exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "1a365f0a-ec23-4bca-b86f-90b087b4b0c2",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing south. The exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "ae3b38a3-b5ab-46de-8c90-f9c4b20e6047",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing west. The exact an armored water buffalo carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack-minimax",
+              0
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              4
+            ],
+            [
+              "attack-minimax",
+              5
+            ],
+            [
+              "attack-minimax",
+              6
+            ],
+            [
+              "attack-minimax",
+              8
+            ]
+          ],
+          "note": "Keep the ballista mounted; hold anticipation poses so the first clean unloaded pose is release at packed frame 4. Exclude the generated airborne bolt and use the engine projectile."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "237746032ab71e2a779a185e4f83ccb9c0a66bb67ba448e609d33a81276d6e0c",
+        "battle": "334b754590ccd83efe67a7ce1a36ab40667075a547452c9cdf655a724ef7b5d6"
+      }
+    },
+    "northern-stinger": {
+      "subject": "an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "cf7c8bda-6d0b-4948-a9c4-0edefa84107b",
+          "prompt": "One eight-frame crossbow ballista shot toward the upper RIGHT while the mounted animal stays planted. The gunner braces and works the rear trigger, the heavy crossbow limbs bend back slightly through the first half. At the middle frame the string snaps FORWARD and the long bolt LEAVES the weapon; show an EMPTY launch groove from that frame onward, with no airborne bolt drawn. The weapon gives a small mechanical backward recoil, then the gunner resets the mechanism and the mount settles. Keep the crossbow secured to the saddle, both bow limbs and stock intact, gunner seated, four animal feet planted. No walking, lunge, firearm, muzzle flash, smoke, particles or scenery. Exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. Preserve the complete weapon and flag, exact species, green team cloth and 64px art scale inside the 96px transparent canvas. The game renders the flying bolt separately.",
+          "seed": 261127,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "attack-minimax": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a62eafad-5fcd-4e42-ab71-7a32b31620f0",
+          "prompt": "Operate the MOUNTED BALLISTA once. Keep the long solid wooden launcher stock at exactly its original diagonal upward-right angle, firmly bolted to the saddle; it remains a crossbow machine throughout, NEVER a vertical hand bow. The seated gunner draws the small rear lever, braces, then pulls the trigger. The short crossbow string snaps forward and the long loaded quarrel leaves its launch groove around the middle of the clip. Keep the gunner's hands at the REAR mechanism, never pulling a handheld bowstring. Show a small rearward mechanical recoil of the whole rigid launcher, the animal braces with all four feet planted, then settle. Keep the saddle mount, both bow limbs, stock, animal species and rider unchanged. No airborne bolt, hand bow, upright bow, sparks, muzzle flash, particles or walking. Transparent background and unchanged native 64px pixel scale inside the padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "a996f561-76db-4da5-9ad3-ffd14b0b15a6",
+          "prompt": "Rotate the exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "1a955504-06ae-4cac-993c-bcfa4ee222c1",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing east. The exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "ea1b7945-fa8d-4928-b6b9-2445aedf7c78",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing north. The exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "654c11de-c6de-4095-ae9f-b41434c91acb",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing south. The exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "6d550213-3051-4c36-8681-713080618368",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing west. The exact an armored musk ox carrying a crossbow ballista on its back, a fox gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack-minimax",
+              0
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              4
+            ],
+            [
+              "attack-minimax",
+              5
+            ],
+            [
+              "attack-minimax",
+              6
+            ],
+            [
+              "attack-minimax",
+              8
+            ]
+          ],
+          "note": "Keep the ballista mounted; hold anticipation poses so the first clean unloaded pose is release at packed frame 4. Exclude the generated airborne bolt and use the engine projectile."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "aedcd1576c7eb0afbdab26fd018eced3a962ce1d74605c4b80099ba5447b6e30",
+        "battle": "c5a0f769cea7098cb4d92fce5128bb598bbc0957ae9b6495662bcd5a60a1b1f5"
+      }
+    },
+    "western-stinger": {
+      "subject": "an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "476d5ff8-6177-4267-9913-819c6ee1ce45",
+          "prompt": "One eight-frame crossbow ballista shot toward the upper RIGHT while the mounted animal stays planted. The gunner braces and works the rear trigger, the heavy crossbow limbs bend back slightly through the first half. At the middle frame the string snaps FORWARD and the long bolt LEAVES the weapon; show an EMPTY launch groove from that frame onward, with no airborne bolt drawn. The weapon gives a small mechanical backward recoil, then the gunner resets the mechanism and the mount settles. Keep the crossbow secured to the saddle, both bow limbs and stock intact, gunner seated, four animal feet planted. No walking, lunge, firearm, muzzle flash, smoke, particles or scenery. Exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward. Preserve the complete weapon and flag, exact species, green team cloth and 64px art scale inside the 96px transparent canvas. The game renders the flying bolt separately.",
+          "seed": 261127,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "attack-minimax": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "da07328b-9a63-4837-95ae-bfcf8bba0829",
+          "prompt": "Operate the MOUNTED BALLISTA once. Keep the long solid wooden launcher stock at exactly its original diagonal upward-right angle, firmly bolted to the saddle; it remains a crossbow machine throughout, NEVER a vertical hand bow. The seated gunner draws the small rear lever, braces, then pulls the trigger. The short crossbow string snaps forward and the long loaded quarrel leaves its launch groove around the middle of the clip. Keep the gunner's hands at the REAR mechanism, never pulling a handheld bowstring. Show a small rearward mechanical recoil of the whole rigid launcher, the animal braces with all four feet planted, then settle. Keep the saddle mount, both bow limbs, stock, animal species and rider unchanged. No airborne bolt, hand bow, upright bow, sparks, muzzle flash, particles or walking. Transparent background and unchanged native 64px pixel scale inside the padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "empty": {
+          "tool": "edit_image_pro_flash",
+          "job_id": "d2213f4c-839f-406c-a2ec-80d9c126418e",
+          "prompt": "Remove ONLY the loaded bolt from the diagonal wooden crossbow ballista. Remove its shiny silver arrowhead protruding beyond the upper-right tip and its thin straight shaft along the central groove, leaving the groove clearly EMPTY. This is a fired, unloaded crossbow. Keep both short curved wooden bow limbs at the front, the rigid diagonal stock, string, saddle mounting, seated raccoon, armored armadillo, flag, palette, pixel scale, exact position and canvas unchanged. No airborne bolt, new limbs, bow rotation, redraw, effects or scenery. Transparent background.",
+          "seed": 261130,
+          "frames_requested": null,
+          "generations": 5.0
+        },
+        "recovery": {
+          "tool": "animate_image",
+          "job_id": "36929b53-5210-46af-8431-386e8410d1ed",
+          "prompt": "Recover this SAME saddle-mounted ballista smoothly from the first supplied fired pose back to the exact final loaded pose. The raccoon gunner resets the rear lever and slides a new bolt into the groove late in the recovery. Keep the diagonal stock rigid and anchored to the saddle; four animal feet stay planted. No firing, flying bolt, flashes, particles, walking or changing the weapon into a hand bow. Preserve native pixel scale and transparency.",
+          "seed": 261132,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "release": {
+          "tool": "animate_image",
+          "job_id": "dea197a2-b40e-4f71-9726-5772faa17e4a",
+          "prompt": "Interpolate a small mechanical firing motion between these exact mounted crossbow poses. Keep the diagonal stock, short crossbow limbs and saddle mounting rigid in their original orientation. The raccoon leans into the rear trigger, draws its lever slightly, then releases; string snaps forward, ending with the EMPTY groove shown in the last reference. Do not draw any flying bolt; it simply leaves the weapon. The armored armadillo keeps four feet planted and makes a small bracing shift. Preserve character shape, both bow limbs, pixel scale, flag and transparency. No handheld bow, vertical bow, flashes, smoke, effects or extra objects.",
+          "seed": 261132,
+          "frames_requested": 4,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "08e6c3b5-db1d-46dd-8a7b-06b26b960c49",
+          "prompt": "Rotate the exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "cc9e4bd0-f65f-4c1f-a5ff-e346c2567f1a",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing east. The exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "6fe3f573-c400-426f-9a8d-c0fc3615a634",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing north. The exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "23c0f1cf-b5ce-4205-81db-a15df61ca7df",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing south. The exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "e4d0f76c-b25c-4ab5-95aa-6b03bb9f3e72",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing west. The exact an armored armadillo carrying a crossbow ballista on its back, a raccoon gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack-minimax",
+              0
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "release",
+              4
+            ],
+            [
+              "recovery",
+              1
+            ],
+            [
+              "recovery",
+              2
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Hold loaded anticipation poses, then use the corrected empty crossbow at packed frame 4. Exclude generated airborne bolts and the early release from interpolation; preserve the saddle-mounted launcher and reload during recovery."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "ba30cd6c7fb8042d2670c7abac6e8b55ce7be5433e3aca5ebeb0905b69133e41",
+        "battle": "0e61d6354291202cdd7ddd3a4c965b19964a8a6f7a7b40486d7a7c1a5470c460"
+      }
+    },
+    "southern-stinger": {
+      "subject": "an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "7f1fd29b-81a9-4023-af24-e2ae0c03970a",
+          "prompt": "One eight-frame crossbow ballista shot toward the upper RIGHT while the mounted animal stays planted. The gunner braces and works the rear trigger, the heavy crossbow limbs bend back slightly through the first half. At the middle frame the string snaps FORWARD and the long bolt LEAVES the weapon; show an EMPTY launch groove from that frame onward, with no airborne bolt drawn. The weapon gives a small mechanical backward recoil, then the gunner resets the mechanism and the mount settles. Keep the crossbow secured to the saddle, both bow limbs and stock intact, gunner seated, four animal feet planted. No walking, lunge, firearm, muzzle flash, smoke, particles or scenery. Exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. Preserve the complete weapon and flag, exact species, green team cloth and 64px art scale inside the 96px transparent canvas. The game renders the flying bolt separately.",
+          "seed": 261127,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "attack-minimax": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "03cf7d3c-52af-42c1-b142-c98d201148c6",
+          "prompt": "Operate the MOUNTED BALLISTA once. Keep the long solid wooden launcher stock at exactly its original diagonal upward-right angle, firmly bolted to the saddle; it remains a crossbow machine throughout, NEVER a vertical hand bow. The seated gunner draws the small rear lever, braces, then pulls the trigger. The short crossbow string snaps forward and the long loaded quarrel leaves its launch groove around the middle of the clip. Keep the gunner's hands at the REAR mechanism, never pulling a handheld bowstring. Show a small rearward mechanical recoil of the whole rigid launcher, the animal braces with all four feet planted, then settle. Keep the saddle mount, both bow limbs, stock, animal species and rider unchanged. No airborne bolt, hand bow, upright bow, sparks, muzzle flash, particles or walking. Transparent background and unchanged native 64px pixel scale inside the padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "53b5ae25-1169-4dbe-97bb-fb960a8123b5",
+          "prompt": "Rotate the exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "a7d60518-a06d-4a22-a56a-cb0111520e80",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing east. The exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "c95b9ebe-6c8c-410a-be11-eb7c6ce55ccf",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing north. The exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "33ef70a9-1277-4052-ab23-8b0429c1be9d",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing south. The exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "19a5a424-31e8-44b6-9f19-5f901b2ba118",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing west. The exact an armored rhinoceros carrying a crossbow ballista on its back, a meerkat gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack-minimax",
+              0
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "attack-minimax",
+              6
+            ],
+            [
+              "attack-minimax",
+              6
+            ],
+            [
+              "attack-minimax",
+              7
+            ],
+            [
+              "attack-minimax",
+              8
+            ]
+          ],
+          "note": "Keep the ballista mounted; hold anticipation poses so the first clean unloaded pose is release at packed frame 4. Exclude the generated airborne bolt and use the engine projectile. Frame 5 retains a bolt trail at the canvas edge; use the clean empty-weapon pose in frame 6."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "feeaf6c7878109121c090f4d0ba290591525c651e8ad4d9b6922786e9d797e6d",
+        "battle": "42326d7c7aa4b7740d5f5d20035bef166f41e8f27b04b20fd25af60c32bb825d"
+      }
+    },
+    "nether-stinger": {
+      "subject": "an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward",
+      "stages": {
+        "attack": {
+          "tool": "animate_image",
+          "job_id": "f6fb0eed-97f0-4d1d-bfe5-251137a0e197",
+          "prompt": "One eight-frame crossbow ballista shot toward the upper RIGHT while the mounted animal stays planted. The gunner braces and works the rear trigger, the heavy crossbow limbs bend back slightly through the first half. At the middle frame the string snaps FORWARD and the long bolt LEAVES the weapon; show an EMPTY launch groove from that frame onward, with no airborne bolt drawn. The weapon gives a small mechanical backward recoil, then the gunner resets the mechanism and the mount settles. Keep the crossbow secured to the saddle, both bow limbs and stock intact, gunner seated, four animal feet planted. No walking, lunge, firearm, muzzle flash, smoke, particles or scenery. Exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. Preserve the complete weapon and flag, exact species, green team cloth and 64px art scale inside the 96px transparent canvas. The game renders the flying bolt separately.",
+          "seed": 261127,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "attack-minimax": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b686e055-7fa1-464a-a0ba-511794962476",
+          "prompt": "Operate the MOUNTED BALLISTA once. Keep the long solid wooden launcher stock at exactly its original diagonal upward-right angle, firmly bolted to the saddle; it remains a crossbow machine throughout, NEVER a vertical hand bow. The seated gunner draws the small rear lever, braces, then pulls the trigger. The short crossbow string snaps forward and the long loaded quarrel leaves its launch groove around the middle of the clip. Keep the gunner's hands at the REAR mechanism, never pulling a handheld bowstring. Show a small rearward mechanical recoil of the whole rigid launcher, the animal braces with all four feet planted, then settle. Keep the saddle mount, both bow limbs, stock, animal species and rider unchanged. No airborne bolt, hand bow, upright bow, sparks, muzzle flash, particles or walking. Transparent background and unchanged native 64px pixel scale inside the padded canvas.",
+          "seed": 261129,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotation": {
+          "tool": "rotate_image",
+          "job_id": "b7914e74-ccb9-42c3-bcd9-0a1415741397",
+          "prompt": "Rotate the exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward into eight views. Keep the same species, crew, weapon, wheels or quadruped mount, green team cloth, proportions and native 32px pixel scale. The engineer remains next to the machine and the gunner remains mounted. True front and back views with the complete apparatus visible. Keep the weapon secured for transport in every view. Transparent background, fixed camera, no firing, projectiles, effects, shadows or new limbs.",
+          "seed": 261126,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image",
+          "job_id": "a6802415-cafc-4712-8260-d22678979839",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing east. The exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image",
+          "job_id": "14a104b6-090a-4e29-a694-d47040774392",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing north. The exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image",
+          "job_id": "70cbb05a-f5b3-40e0-a5db-27eca4e8d9b1",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing south. The exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image",
+          "job_id": "433e950e-bff9-470e-92fb-74cb0c2801bb",
+          "prompt": "Eight-frame seamless mounted WALK IN PLACE, facing west. The exact an armored aardvark carrying a crossbow ballista on its back, a mole gunner aiming it steeply upward. The four-legged animal walks with clearly alternating leg lifts and planted feet, small natural head movement. The gunner stays seated and follows the saddle subtly. The large crossbow is safely LOCKED for travel with its bolt secured: keep both bow limbs, the rigid stock, bolt and flag stable on the mount, with only small walking sway. Preserve species, markings, armored saddle, green team cloth and native 32px pixel scale inside the padded 44px transparent canvas. Fixed camera and baseline. No firing, recoil, loose bolts, extra legs, leaping, turning, translation, shadows or effects. All feet, tail and weapon stay visible. End in the starting stance for a smooth loop.",
+          "seed": 261128,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "walk": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack-minimax",
+              0
+            ],
+            [
+              "attack-minimax",
+              1
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "attack-minimax",
+              2
+            ],
+            [
+              "attack-minimax",
+              5
+            ],
+            [
+              "attack-minimax",
+              6
+            ],
+            [
+              "attack-minimax",
+              7
+            ],
+            [
+              "attack-minimax",
+              8
+            ]
+          ],
+          "note": "Keep the ballista mounted; hold anticipation poses so the first clean unloaded pose is release at packed frame 4. Exclude the generated airborne bolt and use the engine projectile."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "352f380225d581fa5e1b15f357ac4be2496e4006c183eb6c4fb885c2c67c8d34",
+        "battle": "cc9146932a5c728617fa0817e267580bc07f8f642eca1bbf9bd8c46d8b5254d0"
+      }
+    }
+  },
+  "rejected_candidates": [
+    {
+      "unit": "eastern-stinger",
+      "stage": "attack",
+      "job_id": "18c68b4d-5091-4346-9d53-e6db05bc9a9e",
+      "reason": "Initial V3 attack turned the saddle-mounted ballista into a vertical handheld bow. Replaced with fixed-stock PixMiniMax poses."
+    },
+    {
+      "unit": "northern-stinger",
+      "stage": "attack",
+      "job_id": "cf7c8bda-6d0b-4948-a9c4-0edefa84107b",
+      "reason": "Initial V3 attack turned the saddle-mounted ballista into a vertical handheld bow. Replaced with fixed-stock PixMiniMax poses."
+    },
+    {
+      "unit": "western-stinger",
+      "stage": "attack",
+      "job_id": "476d5ff8-6177-4267-9913-819c6ee1ce45",
+      "reason": "Initial V3 attack turned the saddle-mounted ballista into a vertical handheld bow. Replaced with fixed-stock PixMiniMax poses."
+    },
+    {
+      "unit": "southern-stinger",
+      "stage": "attack",
+      "job_id": "7f1fd29b-81a9-4023-af24-e2ae0c03970a",
+      "reason": "Initial V3 attack turned the saddle-mounted ballista into a vertical handheld bow. Replaced with fixed-stock PixMiniMax poses."
+    },
+    {
+      "unit": "nether-stinger",
+      "stage": "attack",
+      "job_id": "f6fb0eed-97f0-4d1d-bfe5-251137a0e197",
+      "reason": "Initial V3 attack turned the saddle-mounted ballista into a vertical handheld bow. Replaced with fixed-stock PixMiniMax poses."
+    },
+    {
+      "unit": "eastern-barrage",
+      "stage": "release",
+      "excluded_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "Generated flame and spark effects. Use only clean empty-sling poses from index 4 onward."
+    },
+    {
+      "unit": "western-barrage",
+      "stage": "release",
+      "excluded_indices": [
+        3
+      ],
+      "reason": "Generated an airborne stone; the engine supplies its projectile."
+    },
+    {
+      "unit": "southern-barrage",
+      "stage": "release",
+      "excluded_indices": [
+        3
+      ],
+      "reason": "Generated release sparks; selected the following clean pose."
+    },
+    {
+      "units": [
+        "western-stinger",
+        "northern-stinger",
+        "southern-stinger",
+        "eastern-stinger",
+        "nether-stinger"
+      ],
+      "stage": "attack-minimax",
+      "reason": "Selected indices omit generated loose bolts and particles, holding loaded anticipation poses to align engine release."
+    },
+    {
+      "unit": "western-stinger",
+      "stage": "attack-minimax",
+      "reason": "A silver bolt remained in the launch groove after the generated shot. Authored an empty weapon keyframe with Pro Flash, then interpolated release and recovery. Only the exact empty release pose is used from the release interpolation, avoiding early release and a soft intermediate frame."
+    }
+  ],
+  "generation_jobs": 78,
+  "charged_generations": 87.0,
+  "registration": "All forty initial walk frames exactly match centered 32px references with six pixels of padding per side. Battle art preserves its original 64px scale inside 96px canvases. No generated frame is recentered or resized.",
+  "timing": "Eight packed frames. Frame index 4 is ranged release at 0.7s in Full mode; engine projectile reaches its target and HP begins falling at 0.9s. Recover and reload after release. Identical timeline in Quick and skip paths.",
+  "runtime_processing": "Palette conversion only; preserve pixel scale, ground line, frame order and transparent padding.",
+  "source_strips_sha256": {
+    "originals/animations/units/eastern/barrage-walk-east.png": "bc3b624355611bd257201012150f86a08d180a09d3a344cdc73542f288d45e35",
+    "originals/animations/units/eastern/barrage-walk-north.png": "33267513bd0d689e42d1da89386131d7e479d8d3996cf527265fc882e15484ba",
+    "originals/animations/units/eastern/barrage-walk-south.png": "f938015b94688336932bb207c338201699a92777e3e770e4b4767042702f1e15",
+    "originals/animations/units/eastern/barrage-walk-west.png": "58abd0e2bd3f06f90c54b282260d6ec18b14acf60affd04e45aa0a088489acee",
+    "originals/animations/battle/eastern/barrage-attack.png": "7443121479a97ce2ea65660867b520d19055950995ae94d4996ba971e40b7445",
+    "originals/directions/units/eastern/barrage-east.png": "63c563115b1a9da7a0fdbce65d8f8ceaf28d56243eead0b28de40d59eaedac6b",
+    "originals/directions/units/eastern/barrage-north.png": "0cbd8e4d21eb3de588d68d6e270bee26c7a982e7e218e1c97c31795c2a0c811a",
+    "originals/directions/units/eastern/barrage-south.png": "0605ea42130d8e0c8097a58d32d7eba2d3284ebcbd5bcb8e11a38dbc9738fb2c",
+    "originals/directions/units/eastern/barrage-west.png": "8a518faf7c7cfadcf16d70d26d196a297bdcd746b39df37d3611d09b379c5cd7",
+    "originals/keyframes/battle/eastern/barrage-ready.png": "02f50cbf7620aa85d4ab7ef62853a3b646580f7c5b11cafc49b07d922c16cb7b",
+    "originals/keyframes/battle/eastern/barrage-released.png": "4d6f39bfc42f9f1b651dc899c7d723a4aa192c8b14f6a1e14ba291e311eaf892",
+    "originals/keyframes/battle/eastern/barrage-wound.png": "5a66368a68eb559075de0c6b7fcf840b9166a157fe18583f5d01433024928791",
+    "originals/animations/units/northern/barrage-walk-east.png": "06a4f50d5b206690e4fe93aceb44c247d56219c1c3c2fabd976de9e48376c162",
+    "originals/animations/units/northern/barrage-walk-north.png": "8d0af7f97a67f89575592a610659e30e151d11b3865f3f2cc0a4c37facd01ba8",
+    "originals/animations/units/northern/barrage-walk-south.png": "abfac44201bedb44fadfd932cb43848d6dc4270f6508148aea798f4108c4a13b",
+    "originals/animations/units/northern/barrage-walk-west.png": "ea38897f7090e3272e82bd2616bccc9a13f29a8bd02e19222b574f36d11f8cee",
+    "originals/animations/battle/northern/barrage-attack.png": "13c20a28941c2c3520e9358b04f3262558b5028d3596c95fd6910e2d94f50cbe",
+    "originals/directions/units/northern/barrage-east.png": "3b0c828e3b3321a309a202bddba370d8b09a171a42299861b5794d0424273366",
+    "originals/directions/units/northern/barrage-north.png": "8ff34bb62966bcc375ea18701ec5c941b382cf3abc62e0ebc50e85780035d67a",
+    "originals/directions/units/northern/barrage-south.png": "0df87dc28d8d84d094157a1c67c775591616edc67d3aaaad90afeb942fc23e48",
+    "originals/directions/units/northern/barrage-west.png": "5bff2b28547089f0071dbe0ac4aed77e720f3d7f685c836f8d2236ee6be534b8",
+    "originals/keyframes/battle/northern/barrage-ready.png": "073bc3917d0a7f87e1e69c9024ad464975d06f34c7fccf67894e9b63005f04c3",
+    "originals/keyframes/battle/northern/barrage-released.png": "68348a81f54de9dc546377c2a1dedaeffcd0a55c2807426c1185eefecb715b46",
+    "originals/keyframes/battle/northern/barrage-wound.png": "c0e8eb3c807edbc1613d4f709c405cc9c3d7699de52682191ae185e453e56f87",
+    "originals/animations/units/western/barrage-walk-east.png": "ebce28321c9aae6ee955c11109f97646ece73226ec2c66d1225b236f1347b132",
+    "originals/animations/units/western/barrage-walk-north.png": "6778537a8806ca3024327883612bc793fa59358f3d84e54518df90602dd4d235",
+    "originals/animations/units/western/barrage-walk-south.png": "604624ffe623cf103660ce01ed7895725f64c1bce42fa6f07230f6787c1fe980",
+    "originals/animations/units/western/barrage-walk-west.png": "5c05a70ca70a61f2e426f2392452a320353921b545c055d5b8584b6653326c3b",
+    "originals/animations/battle/western/barrage-attack.png": "fac7d85900143aa407838f096276ff57ae26fe576d54f35d408d451bc9044f25",
+    "originals/directions/units/western/barrage-east.png": "8cbb228dbf1f9e85361054cf98f8e5e42f56dbd937217b53b0e26c8678bacc72",
+    "originals/directions/units/western/barrage-north.png": "556876a8ce0987244315fa55afbb1573de8c7465d5c9e085cbd76a9cd7e683b6",
+    "originals/directions/units/western/barrage-south.png": "c300818ed362df5ffb65acd6516ffb228ae6063b24dace59df07a8aaaa64e7f7",
+    "originals/directions/units/western/barrage-west.png": "644373b54625adbe02c87e1e67e2b8d75db3f94cc13d8ea5ed75907beb0d5972",
+    "originals/keyframes/battle/western/barrage-ready.png": "9f142a74e814b5127c40d2ee644bd008c79ed4f0b5c1aa41fa624f95786ef50e",
+    "originals/keyframes/battle/western/barrage-released.png": "df05d7e07a6bd21493c813f5373aa73b34dec49815e913ab6cfff57d7b3c53c4",
+    "originals/keyframes/battle/western/barrage-wound.png": "090cc88cec4389cb95349162fc8d6688dbc5214c31ff8bc1d43e51047b627d17",
+    "originals/animations/units/southern/barrage-walk-east.png": "fd513463599b35af26d66f4d9e1e607fd3fe543306ef375968f74a7523a8353d",
+    "originals/animations/units/southern/barrage-walk-north.png": "69ff1ce42e7cab54aaa8f2e9ec6669377f5b4eb0e274440053163bcc3709b148",
+    "originals/animations/units/southern/barrage-walk-south.png": "e62049c1405edb234850abcd0922f35f8dfce8ce16a9984e911af0f18265e573",
+    "originals/animations/units/southern/barrage-walk-west.png": "6115b5e7b843947e692ccad4ebb58757d3cb2bbf1e26e27815200e8d2ab08dbc",
+    "originals/animations/battle/southern/barrage-attack.png": "6abe3a946701082a742679366fa319b7afeba7f49554e036ea0e0abb76c9b9df",
+    "originals/directions/units/southern/barrage-east.png": "740337d53b3a712315c06eb079416a2d6ac85f72929b134527267242543b4171",
+    "originals/directions/units/southern/barrage-north.png": "2ec8f74b4a05efbdc5595ce2fb408de67714bdae65e4d31675e17d83c630cebb",
+    "originals/directions/units/southern/barrage-south.png": "7621775cd5a51334700f718d4405c7481016f87edfe1149165a4ce3fe3ef2daf",
+    "originals/directions/units/southern/barrage-west.png": "ab307b3978e0b20b3c5219bf4c2855c77c099ce80064ef696cfed31895405edb",
+    "originals/keyframes/battle/southern/barrage-ready.png": "97c2245710594c8888bab4a91798f4101c7c6a0e098feacb0c4f6466cbb97b2c",
+    "originals/keyframes/battle/southern/barrage-released.png": "f3e51435c74364a04aaad27f865aeb3ef231cbae237a38e7515ebe0d7d9fc303",
+    "originals/keyframes/battle/southern/barrage-wound.png": "8caa2e5a5f542ee0b412b1189ac08a537eee9a9860c94d67ae9a1730c331e480",
+    "originals/animations/units/nether/barrage-walk-east.png": "dffeb7bf6db1d40d928d302c52b20e73dcf5c2be19fbfc11f9ff0598a6eafb55",
+    "originals/animations/units/nether/barrage-walk-north.png": "60ab325cb686218f3a2b81a9d74f90af7ad4c7c05d33f3234ecf2cf12f73f31d",
+    "originals/animations/units/nether/barrage-walk-south.png": "d75fed3b721f16fcbbbc4c12e6fb44ab3978f6a00edf0cc7d6819380565ebf92",
+    "originals/animations/units/nether/barrage-walk-west.png": "607f5c49b031fa2afbc9b8809aeaac08903119ec7fb94e126797ce6ac3bcaef6",
+    "originals/animations/battle/nether/barrage-attack.png": "e2c248bd048007d2d86e95e399acfe2bc2b376f68b0a16dd6a0d358e3a23b9be",
+    "originals/directions/units/nether/barrage-east.png": "98f9749ce9ae67b15f31d3ad7b42b466fdb61a3baa22eab805f08a26ec17af53",
+    "originals/directions/units/nether/barrage-north.png": "803dc2d09350f0bb389705f833ecd496c208dbc0568f7538ef5d5088a2807656",
+    "originals/directions/units/nether/barrage-south.png": "f6e3bfbacb3b586d4f0d1255708f625e82fff46487219dc8408318dc769b5a49",
+    "originals/directions/units/nether/barrage-west.png": "16d0a5a07b64f7aa36e26017e5b6f60af2980c086289e8542546d129dcb7d1c2",
+    "originals/keyframes/battle/nether/barrage-ready.png": "8e01020282d8e45296d3187804182527710e63d5c599ce761fa081f205bfe460",
+    "originals/keyframes/battle/nether/barrage-released.png": "1ef024defcffc11112f9d8a52a1e2c81afae071ea0be0c88b1d7df1266830918",
+    "originals/keyframes/battle/nether/barrage-wound.png": "c0b560131d3ca303a3c41c6a7da8b4e805f85608397f3d9f63a8455ee7b6ae31",
+    "originals/animations/units/eastern/stinger-walk-east.png": "448b3c89775e458519d41ccbcf35ad810473e6c13f223ea4d212c8bcfbd8e677",
+    "originals/animations/units/eastern/stinger-walk-north.png": "6ba05ba6d3e1fa88ff074c0e9f8a50aff4d446ab8b036ee49a9960548752ead4",
+    "originals/animations/units/eastern/stinger-walk-south.png": "92821ab6d11d7613f731078e554f962ae33d1a8ec2e998bb73de87871d7ed26a",
+    "originals/animations/units/eastern/stinger-walk-west.png": "34dffbfca38ddb4c7984c701eae00d2d6afdfacd53eff029c66828bf232a8ea9",
+    "originals/animations/battle/eastern/stinger-attack.png": "f4bacd3540af4b87080b489407a27e13bade9d725cbbdfb33d8b3c0ce7947ad0",
+    "originals/directions/units/eastern/stinger-east.png": "e44f560c714109f8a8d2ebe4fbf742d5e7a736562e640e13860a3bfb2dd26360",
+    "originals/directions/units/eastern/stinger-north.png": "018160561dcfa35ae5f6c34ab25f98a72711d8bf77c6f39744bdbca69302bc12",
+    "originals/directions/units/eastern/stinger-south.png": "779260919231f6aa146fc69f644dcffa4027a717e14cf697b7897117fc7489ea",
+    "originals/directions/units/eastern/stinger-west.png": "892e1c11fea54e83c679cd3025e4cecaf25fa26e8a545904a8af413e02e019ee",
+    "originals/keyframes/battle/eastern/stinger-ready.png": "3daeb91240f974ddce94274d62fb1023b074b1fe22f0d88ef8d355878ab4a177",
+    "originals/animations/units/northern/stinger-walk-east.png": "c17da80ce63d8171ab89496af89b889d2758c8d82bb52e66f9d426de45a79c2c",
+    "originals/animations/units/northern/stinger-walk-north.png": "91713d6654777fb9e696accaf83c2ef314f793b2bb6cc64acefabbbe6a76779f",
+    "originals/animations/units/northern/stinger-walk-south.png": "0b6625e46db4c3ca97099352c5ade4f38f722d8d1eefdebd932e7b5332d284df",
+    "originals/animations/units/northern/stinger-walk-west.png": "45a365dc64e06d728cc4bec57c5a607fd57455095c352c2d9d435268437fc8cf",
+    "originals/animations/battle/northern/stinger-attack.png": "57df9c17b38a5f67bbc163d833a74a0c344980ae7c1474b42359048cacf8551e",
+    "originals/directions/units/northern/stinger-east.png": "185b94b1389c3a273e5e52526175abc13f59a751518d357bbaf33b4674d43820",
+    "originals/directions/units/northern/stinger-north.png": "5484ef5a533e5db0c44f0cd20b2f8322533a818a49144b2684bac395bdbbf2c9",
+    "originals/directions/units/northern/stinger-south.png": "2db7b3d0cbdc7e3f3d4cd289cba576ced536001ac73ed2e7a371d0f6eb809c8d",
+    "originals/directions/units/northern/stinger-west.png": "de0e560d766bd9d5f9e51443a7d3323ff35447867b0d9291f4e2af2de7b47b56",
+    "originals/keyframes/battle/northern/stinger-ready.png": "eb4ba059b370b3e145ee060706e6831b312bbb2b4085bd4200e8ede051a5c249",
+    "originals/animations/units/western/stinger-walk-east.png": "a0133466f23c0eb65dcbf1ae0dbca35ca55dea8dbf5f87123507d72eab24239c",
+    "originals/animations/units/western/stinger-walk-north.png": "9cb9b39ca7d5934212edca32ff85c12eef999c1fdf338958d16f7e834eb28fd7",
+    "originals/animations/units/western/stinger-walk-south.png": "5c67fe2052c1c6408c3ce7e41299aa4c807cf388e84deb2b2787d6d75515c111",
+    "originals/animations/units/western/stinger-walk-west.png": "72e00cb60428340a555d493e0bcb86bd2f9db2a7c7ad75921e66336fc4e4a3ad",
+    "originals/animations/battle/western/stinger-attack.png": "d6f47023eba5300b57b233705ce483a095c4eb116336378fcbb016d882e97631",
+    "originals/directions/units/western/stinger-east.png": "10881eb165e415f9c27d1c49cf139bd1014d12d59be762a2a98ee81bb5bcb23a",
+    "originals/directions/units/western/stinger-north.png": "8a2b8ba8941c32e6e498682f4623fe6374a83ff682d4ef1d3608636091ea5c55",
+    "originals/directions/units/western/stinger-south.png": "54321ab4a959e9e730d42cbccd020a40e7179587049c243248cb49bdd3c23c2e",
+    "originals/directions/units/western/stinger-west.png": "85ed78da523b1d40316b3f3979352347ba5dc2f6d627dd10a4d815905da5a8ce",
+    "originals/keyframes/battle/western/stinger-ready.png": "b2354f9a27cbacedfbf7f6ad0323983e2bc75a40109e21b13f5209afc713fa8d",
+    "originals/keyframes/battle/western/stinger-released.png": "434d0b8b8fa7df010124eb085d4d8e863603523192ba2dae0cdd7c2b219d8769",
+    "originals/animations/units/southern/stinger-walk-east.png": "df5ec2caf6f05206a47ed21c6f53f5e8f3e0fe9b71ff220e28ff3c9962c041e6",
+    "originals/animations/units/southern/stinger-walk-north.png": "24194fd92028b98b1d5ee7a04c056a9c57670cfc6c422db94ac2f9464523c08b",
+    "originals/animations/units/southern/stinger-walk-south.png": "195e491ed62577407ce56107e955936c50063a1a58f88a077926a8c5c4ebb198",
+    "originals/animations/units/southern/stinger-walk-west.png": "6d9f143f5e5b69b318a92886abf08a758916f9082e856f3554f545ea2494935b",
+    "originals/animations/battle/southern/stinger-attack.png": "33a4fe36d64d722861ce3b043704864a58f87346237bbd1f32121cf002d8e96e",
+    "originals/directions/units/southern/stinger-east.png": "7aaf8abe53a7437b74c7881a604da2482c1cb780c642199dec96371bbe0cb9e0",
+    "originals/directions/units/southern/stinger-north.png": "812f19c814d70491dcb43cd130395f43f93bf356efa839479a9779cf6b1d0037",
+    "originals/directions/units/southern/stinger-south.png": "c1f7bbea433bd21c79c3e8794dc624ffc15f2b7b851a5399ea41fa2168a767cc",
+    "originals/directions/units/southern/stinger-west.png": "db8d9df10d731155f8f9b14149b7c1f556c765e6eb2ccf803b17fa58d5085142",
+    "originals/keyframes/battle/southern/stinger-ready.png": "039d79a9506ee5a4ee135bcadbddacf7da3227a54f973eae9e80f697e0d81e66",
+    "originals/animations/units/nether/stinger-walk-east.png": "2ca357e0e66c8c868ebe7a3817712b058faef879ced1699f030063462eb11b66",
+    "originals/animations/units/nether/stinger-walk-north.png": "44e532d8dcfa158cd078cfcfe4d0a16635a5039892d7ffee459434f1a4d9b397",
+    "originals/animations/units/nether/stinger-walk-south.png": "2261a62606f95ff2cda07df4e2b0c484c819ab4a652dad5c549451f477167749",
+    "originals/animations/units/nether/stinger-walk-west.png": "b2c08452aac4d760913849a7677f9dd960fed5193ecf6e7397e099e477cc8593",
+    "originals/animations/battle/nether/stinger-attack.png": "a4360e3a449042d98ed782159663ffa6bc694ae2be544f0397a6d9bc3d87165a",
+    "originals/directions/units/nether/stinger-east.png": "8b33850a80372f23e302d05eb39b2bd1b3c08d71ae14a5c092f84e5edaab7fe8",
+    "originals/directions/units/nether/stinger-north.png": "dc5a0d84374a825b3176098814b60c1c517bf06bb02fb8edb757a98f9e6e2018",
+    "originals/directions/units/nether/stinger-south.png": "3a947cbcff907cf6481be15c8f36be19a734931d06d18d7adb96bcded5ca6310",
+    "originals/directions/units/nether/stinger-west.png": "5332c4befa64c22b3d312c44baf873c43269fdb91b88628893b3b6fd51c958dd",
+    "originals/keyframes/battle/nether/stinger-ready.png": "b7a15a22fdc1f5291d8027406492e0b9f9bfa7e24a0bf445867bd7ad385f262e"
+  }
+}

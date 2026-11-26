@@ -106,8 +106,9 @@ Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
 These are distinct unit designs with procedural idle frames. Militia, Bowmen,
-Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults have authored walk and
-attack clips in all five factions; the other unit types still need theirs.
+Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults,
+Trebuchets and Skylances have authored walk and attack clips in all five
+factions; the other unit types still need theirs.
 
 ### PixelLab settings
 
@@ -281,16 +282,18 @@ Lessons from the first tests:
   The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
 - Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers,
-  Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults use 96px, adding 16 transparent
+  Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults, Trebuchets and
+  Skylances use 96px, adding 16 transparent
   pixels around the unchanged 64px reference to keep complete weapons, horns,
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 225 animation specifications cover Militia, Bowmen,
-  Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults
-  in all five factions: 180 eight-frame walking views and 45 eight-frame attacks. Militia was
+- `manifest.json`'s 275 animation specifications cover Militia, Bowmen,
+  Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults,
+  Trebuchets and Skylances in all five factions: 220 eight-frame walking views
+  and 55 eight-frame attacks. Militia was
   integrated on 2026-11-23; Bowmen and Halberdiers on 2026-11-24; Outriders,
-  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane and Catapults on
+  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane, Catapults, Trebuchets and Skylances on
   2026-11-26. Other unit types retain their
   own idle art until their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
@@ -299,7 +302,8 @@ Lessons from the first tests:
   covers Bowmen and Halberdiers; `originals/mounted-animation-generation.json`
   covers Outriders and Chargers, including the corrected Eastern front view;
   `originals/heavy-animation-generation.json` covers Warbeasts and Colossi;
-  `originals/ranged-animation-generation.json` covers Hawkbane and Catapults.
+  `originals/ranged-animation-generation.json` covers Hawkbane and Catapults;
+  `originals/artillery-animation-generation.json` covers Trebuchets and Skylances.
   Bow draws/releases intentionally hold selected poses to align the first
   released pose with projectile launch.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
@@ -322,6 +326,16 @@ Lessons from the first tests:
   `units.ron` selects Stone for Hawkbane and Boulder for Catapult; the latter
   has a larger projectile and higher arc. Attack ranges, damage, ammunition
   and counterattack rules are unchanged.
+- Trebuchets roll with their throwing mechanism secured and crew walking
+  beside the chassis. Skylance mounts walk with the gunner seated and the
+  ballista anchored to the saddle. All forty views use 44px canvases around
+  unchanged 32px references. Trebuchet attacks combine reviewed windup,
+  empty-sling release and recovery stages. Skylances keep the rigid launcher
+  through recoil and reload; Western uses a corrected empty-weapon keyframe.
+  Generated loose ammunition, flames, sparks and handheld-bow substitutions
+  are excluded from the selected frames. `units.ron` selects Boulder for
+  Trebuchet and a single heavy Bolt for Skylance. Both keep their 3–5-tile
+  range and existing indirect-fire rules.
 - Eastern's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete
