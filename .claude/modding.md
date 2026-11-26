@@ -110,6 +110,13 @@ Indirect units already use projectile presentation through their unit stats.
 )
 ```
 
+Units may also set `projectile: Some(Arrow)`, `Some(Stone)` or `Some(Boulder)`
+outside `stats`. This selects battle artwork and release timing; it never
+changes targeting, range, damage, ammo use or counterattacks. Hawkbane uses
+`Stone` and Catapult uses `Boulder`. Omitted fields preserve old mods: ranged
+attacks keep the generic arrow effect, and direct units keep their faction's
+presentation setting.
+
 ### commanders.ron
 Each commander copies an Advance Wars CO's abilities (`based_on`). See the
 header of the file for every modifier and effect.

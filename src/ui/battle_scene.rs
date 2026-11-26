@@ -9,13 +9,14 @@ use bevy::prelude::*;
 use bevy_egui::{egui, EguiContexts};
 
 mod backdrop;
+mod projectile;
 
 use super::input::MenuInput;
 use super::theme;
 use super::UnitTextures;
 use crate::game::{
     BattleConfig, BattleReport, BattleScene, Combatant, GameData, UnitClass, UnitType, INTRO, IMPACT, OUTRO,
-    PROJECTILE_RELEASE, STRIKE, WINDUP,
+    PROJECTILE_RELEASE, ProjectileStyle, STRIKE, WINDUP,
 };
 
 pub fn draw_battle_scene(
@@ -95,22 +96,23 @@ pub fn draw_battle_scene(
                     let k = ((f * STRIKE - PROJECTILE_RELEASE) / (WINDUP - PROJECTILE_RELEASE)).clamp(0.0, 1.0);
                     if k > 0.0 && k < 1.0 {
                         let ground = panel.top() + panel.height() * 0.49;
-                        let (from, to) = if shooter_left {
+                        let (mut from, to) = if shooter_left {
                             (egui::pos2(panel.left() + width * 0.375, ground), egui::pos2(panel.right() - width * 0.375, ground))
                         } else {
                             (egui::pos2(panel.right() - width * 0.375, ground), egui::pos2(panel.left() + width * 0.375, ground))
                         };
-                        for n in 0..3 {
-                            let kk = k;
-                            let p = from + (to - from) * kk - egui::vec2(0.0, (kk * std::f32::consts::PI).sin() * height * 0.20)
-                                + egui::vec2(0.0, n as f32 * 7.0);
-                            let direction = if shooter_left { 1.0 } else { -1.0 };
-                            painter.line_segment([p - egui::vec2(direction * 12.0, 0.0), p],
-                                egui::Stroke::new(3.0_f32, theme::GOLD_LIGHT.gamma_multiply(fade)));
-                            painter.add(egui::Shape::convex_polygon(vec![p + egui::vec2(direction * 3.0, 0.0),
-                                p - egui::vec2(direction * 4.0, 3.0), p - egui::vec2(direction * 4.0, -3.0)],
-                                theme::PARCHMENT.gamma_multiply(fade), egui::Stroke::NONE));
+                        let shooter = if strike.by_attacker { &report.attacker } else { &report.defender };
+                        let style = game_data.unit(shooter.unit_type).projectile.unwrap_or(ProjectileStyle::Arrow);
+                        let toward = if shooter_left { 1.0 } else { -1.0 };
+                        if style != ProjectileStyle::Arrow {
+                            // Slings and raised catapult cups release above and
+                            // ahead of the rider or chassis, then strike the body.
+                            from += egui::vec2(toward * height * 0.08, -height * 0.10);
                         }
+                        let arc = if style == ProjectileStyle::Boulder { 0.30 } else { 0.20 };
+                        let p = from + (to - from) * k
+                            - egui::vec2(0.0, (k * std::f32::consts::PI).sin() * height * arc);
+                        projectile::draw(&painter, style, p, toward, fade);
                     }
                 }
             }

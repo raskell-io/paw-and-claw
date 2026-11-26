@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-23)
+## Current State (2026-11-26)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -30,9 +30,10 @@
   updating the tiled board; preserve the existing damage formula and luck rules.
   The phone usability, battle drama, match flow and initial fairness pass is implemented;
   see `skirmish-review.md` for verification and remaining playtest limits.
-- Militia, Bowmen, Halberdiers, Outriders, Chargers, Warbeasts and Colossi now
+- Militia, Bowmen, Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane
+  and Catapults now
   have four authored walking views and a battle attack in every faction.
-  Next extend movement to Hawkbane mounts, siege engines, flying, naval and
+  Next extend movement to Trebuchets, Skylances, flying, naval and
   support units using motions appropriate to each. Other unit types still use
   procedural idle frames.
   See `assets/sprites/README.md`.
@@ -79,6 +80,7 @@
 - [x] Bowmen and Halberdiers in all five factions: 40 more walks and ten attacks
 - [x] Outriders and Chargers in all five factions: 40 mounted walks and ten attacks
 - [x] Warbeasts and Colossi in all five factions: 40 heavy walks and ten attacks
+- [x] Hawkbane and Catapults in all five factions: 40 walks and ten stone attacks
 - [ ] Authored walk and attack clips for the remaining roster
 - [x] Sound effects and commander music
 

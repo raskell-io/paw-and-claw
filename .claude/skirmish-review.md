@@ -166,3 +166,33 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   the phone layout. Evidence: 240 screenshots, logs and
   `native-verification.json` under `.sprite-work/heavy-animation-20261125/`
   (ignored). Physical iPhone Safari playback remains a device playtest.
+
+## Hawkbane and Catapults across all factions — 2026-11-26
+
+- Added forty cardinal walks and ten attacks: 225 authored clips now cover
+  nine unit types throughout all five factions. Hawkbane mounts stride with
+  their slingers seated; Catapult wheels turn with the walking crew. Slings
+  wind up and release, while Catapult arms wind down, snap forward and reset.
+- All forty 32px walk references remain centered in padded canvases: 44px
+  except Western Hawkbane's 40px east view. Ten battle references preserve
+  their original 64px artwork in 96px canvases. None of the 400 selected frames
+  touches an export edge. Nether Catapult's east and west loops repeat four
+  clean poses, excluding unwanted firing effects from generated candidates.
+  Prompts, selections, source hashes and rejections from 141 generations are
+  recorded in `originals/ranged-animation-generation.json`.
+- Optional unit data selects stone or boulder artwork. Hawkbane launches a
+  small stone; Catapult launches a larger stone on a higher arc. Each leaves
+  the raised weapon before HP changes on impact. Existing mods without the
+  field retain their presentation. Ranges, damage, ammo use, counterattacks
+  and the delayed board reveal retain their rules.
+- Rust tests: 125 passed, one catalog sweep ignored. Sixteen Python sprite
+  tests and the manifest check pass. Combat tests cover slings on either side,
+  including counter-first attacks, release/impact sounds and unrevealed board
+  HP and ammunition.
+- The native build passes. Forty real three-tile moves reached and saved
+  their destinations, with armies facing left at rest. Ten 750×320 battle
+  previews cover windup, release, flight, impact, recovery, counters and
+  mirroring. All 642 runtime sprites load without failures. Evidence: 260
+  screenshots, logs and `native-verification.json` under
+  `.sprite-work/ranged-animation-20261126/` (ignored). Physical iPhone Safari
+  playback remains a device playtest.

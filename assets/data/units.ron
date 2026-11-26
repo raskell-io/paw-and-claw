@@ -179,6 +179,7 @@
             description: "Mounted slingers who bring down flyers and shred infantry",
             symbol: 'A',
             asset_name: "flak",
+            projectile: Some(Stone),
             stats: (
                 max_hp: 100,
                 attack: 65,
@@ -199,6 +200,7 @@
             description: "Hurls stones over obstacles at short range",
             symbol: 'P',
             asset_name: "siege",
+            projectile: Some(Boulder),
             stats: (
                 max_hp: 100,
                 attack: 90,

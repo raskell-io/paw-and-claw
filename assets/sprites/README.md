@@ -106,7 +106,7 @@ Selected corrections use another approved unit of the same kind as a reference
 to keep wide wagons and ships completely inside the canvas.
 `originals/{faction}-generation.json` records prompts, source hashes and usage.
 These are distinct unit designs with procedural idle frames. Militia, Bowmen,
-Halberdiers, Outriders, Chargers, Warbeasts and Colossi have authored walk and
+Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults have authored walk and
 attack clips in all five factions; the other unit types still need theirs.
 
 ### PixelLab settings
@@ -281,23 +281,25 @@ Lessons from the first tests:
   The review board uses `ranged: true` to match this timing. The battle clock
   also controls Quick mode, mirroring and skipping.
 - Battle attack canvases may be evenly padded from 64 to 96px. Halberdiers,
-  Outriders, Chargers, Warbeasts and Colossi use 96px, adding 16 transparent
+  Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults use 96px, adding 16 transparent
   pixels around the unchanged 64px reference to keep complete weapons, horns,
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 175 animation specifications cover Militia, Bowmen,
-  Halberdiers, Outriders, Chargers, Warbeasts and Colossi in all five factions:
-  140 eight-frame walking views and 35 eight-frame attacks. Militia was
+- `manifest.json`'s 225 animation specifications cover Militia, Bowmen,
+  Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane and Catapults
+  in all five factions: 180 eight-frame walking views and 45 eight-frame attacks. Militia was
   integrated on 2026-11-23; Bowmen and Halberdiers on 2026-11-24; Outriders,
-  Chargers, Warbeasts and Colossi on 2026-11-25. Other unit types retain their
+  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane and Catapults on
+  2026-11-26. Other unit types retain their
   own idle art until their clips are authored. Provenance and
   selected export indices: `originals/militia-animation-generation.json` for
   Western, and `originals/militia-factions-animation-generation.json` for the
   other four Militia variants; `originals/infantry-animation-generation.json`
   covers Bowmen and Halberdiers; `originals/mounted-animation-generation.json`
   covers Outriders and Chargers, including the corrected Eastern front view;
-  `originals/heavy-animation-generation.json` covers Warbeasts and Colossi.
+  `originals/heavy-animation-generation.json` covers Warbeasts and Colossi;
+  `originals/ranged-animation-generation.json` covers Hawkbane and Catapults.
   Bow draws/releases intentionally hold selected poses to align the first
   released pose with projectile launch.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
@@ -310,6 +312,16 @@ Lessons from the first tests:
   attacks use tusks or head-and-shoulder shoves. Their attack clips stay in
   place because the battle scene supplies the forward lunge. All remain melee
   units with unchanged combat stats and damage timing.
+- Hawkbane mounts stride with their slingers seated; Catapult crews walk while
+  the wheels turn. These walks use 44px canvases except Western Hawkbane's
+  40px east view. Nether Catapult's east and west loops repeat four clean
+  footfall poses, excluding generated firing effects. Slings wind up before
+  releasing, and Catapult arms wind down, snap forward and reset. Selected
+  release frames have empty cups; the engine draws the flying stone. Separate
+  wound and released references preserve the mechanism through interpolation.
+  `units.ron` selects Stone for Hawkbane and Boulder for Catapult; the latter
+  has a larger projectile and higher arc. Attack ranges, damage, ammunition
+  and counterattack rules are unchanged.
 - Eastern's attack uses an explicitly reviewed strike keyframe, followed by
   separate windup and recovery interpolations. The source pose is preserved in
   `originals/keyframes/battle/eastern/scout-strike.png`. This keeps the complete

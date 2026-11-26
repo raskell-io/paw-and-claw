@@ -94,52 +94,60 @@ fn melee_sound_lands_with_damage_not_before_contact() {
 
 #[test]
 fn each_side_uses_its_own_weapon_animation_including_first_strikes() {
-    for bow_attacker in [true, false] {
-        for counter_first in [false, true] {
-            let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
-            for (entity, bow) in [(attacker, bow_attacker), (defender, !bow_attacker)] {
-                let unit_type = if bow { UnitType::Recon } else { UnitType::Scout };
-                let unit = Unit::new(unit_type, app.world().resource::<GameData>());
-                app.world_mut().entity_mut(entity).insert(unit);
+    for ranged_type in [UnitType::Recon, UnitType::Flak] {
+        for bow_attacker in [true, false] {
+            for counter_first in [false, true] {
+                let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
+                for (entity, bow) in [(attacker, bow_attacker), (defender, !bow_attacker)] {
+                    // Armor survives the slinger's anti-infantry damage so both
+                    // sides can exercise the counterattack path.
+                    let melee_type = if ranged_type == UnitType::Flak { UnitType::Ironclad } else { UnitType::Scout };
+                    let unit_type = if bow { ranged_type } else { melee_type };
+                    let unit = Unit::new(unit_type, app.world().resource::<GameData>());
+                    app.world_mut().entity_mut(entity).insert(unit);
+                }
+                if counter_first {
+                    let mut co = app.world_mut().resource_mut::<Commanders>();
+                    co.set_commander(Faction::Northern, CommanderId::Tanuki);
+                    co.power_active.insert(Faction::Northern, PowerLevel::Super);
+                }
+                step(&mut app, 0.0);
+                let report = &app.world().resource::<BattleScene>().current.as_ref().unwrap().0;
+                assert_eq!(report.strikes.len(), 2, "a cosmetic projectile still permits an adjacent counterattack");
+                assert_eq!(report.strikes[0].by_attacker, !counter_first);
+                for strike in &report.strikes {
+                    assert_eq!(strike.ranged, strike.by_attacker == bow_attacker);
+                }
+                assert_eq!(hp_ammo(&app, attacker).0, 100);
+                assert_eq!(hp_ammo(&app, defender).0, 100);
             }
-            if counter_first {
-                let mut co = app.world_mut().resource_mut::<Commanders>();
-                co.set_commander(Faction::Northern, CommanderId::Tanuki);
-                co.power_active.insert(Faction::Northern, PowerLevel::Super);
-            }
-            step(&mut app, 0.0);
-            let report = &app.world().resource::<BattleScene>().current.as_ref().unwrap().0;
-            assert_eq!(report.strikes.len(), 2, "the mounted bow still permits an adjacent counterattack");
-            assert_eq!(report.strikes[0].by_attacker, !counter_first);
-            for strike in &report.strikes {
-                assert_eq!(strike.ranged, strike.by_attacker == bow_attacker);
-            }
-            assert_eq!(hp_ammo(&app, attacker).0, 100);
-            assert_eq!(hp_ammo(&app, defender).0, 100);
         }
     }
 }
 
 #[test]
-fn mounted_bow_releases_with_a_shot_before_impact_without_revealing_board_damage() {
-    let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
-    let bow = Unit::new(UnitType::Recon, app.world().resource::<GameData>());
-    app.world_mut().entity_mut(attacker).insert(bow);
-    step(&mut app, 0.0);
-    app.world_mut().resource_mut::<Messages<PlaySfx>>().clear();
-    step(&mut app, INTRO + PROJECTILE_RELEASE - 0.01);
-    assert_eq!(app.world().resource::<Messages<PlaySfx>>().len(), 0);
-    step(&mut app, 0.02);
-    let sounds: Vec<_> = app.world_mut().resource_mut::<Messages<PlaySfx>>().drain().map(|s| s.0).collect();
-    assert_eq!(sounds, vec!["shot"]); // A mounted bow is not a siege-engine boom.
-    let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
-    assert_eq!(report.hp_at(*t).1, 100.0);
-    step(&mut app, WINDUP - PROJECTILE_RELEASE);
-    let sounds: Vec<_> = app.world_mut().resource_mut::<Messages<PlaySfx>>().drain().map(|s| s.0).collect();
-    assert_eq!(sounds, vec!["hit"]);
-    let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
-    assert!(report.hp_at(*t).1 < 100.0);
-    assert_eq!(hp_ammo(&app, defender).0, 100);
+fn bows_and_slings_release_before_impact_without_revealing_board_damage() {
+    for ranged_type in [UnitType::Recon, UnitType::Flak] {
+        let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
+        let bow = Unit::new(ranged_type, app.world().resource::<GameData>());
+        app.world_mut().entity_mut(attacker).insert(bow);
+        let before = (hp_ammo(&app, attacker), hp_ammo(&app, defender));
+        step(&mut app, 0.0);
+        app.world_mut().resource_mut::<Messages<PlaySfx>>().clear();
+        step(&mut app, INTRO + PROJECTILE_RELEASE - 0.01);
+        assert_eq!(app.world().resource::<Messages<PlaySfx>>().len(), 0);
+        step(&mut app, 0.02);
+        let sounds: Vec<_> = app.world_mut().resource_mut::<Messages<PlaySfx>>().drain().map(|s| s.0).collect();
+        assert_eq!(sounds, vec!["shot"]); // A mounted bow is not a siege-engine boom.
+        let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
+        assert_eq!(report.hp_at(*t).1, 100.0);
+        step(&mut app, WINDUP - PROJECTILE_RELEASE);
+        let sounds: Vec<_> = app.world_mut().resource_mut::<Messages<PlaySfx>>().drain().map(|s| s.0).collect();
+        assert_eq!(sounds, vec!["hit"]);
+        let (report, t) = app.world().resource::<BattleScene>().current.as_ref().unwrap();
+        assert!(report.hp_at(*t).1 < 100.0);
+        assert_eq!((hp_ammo(&app, attacker), hp_ammo(&app, defender)), before);
+    }
 }
 
 #[test]

@@ -107,7 +107,8 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   views. North is negative world Z. At rest restore idle art and army facing.
   Native 32px or evenly padded square frames up to 64px are supported; only the
   visible body scales to compensate for padding. All five factions' Militia,
-  Bowmen, Halberdiers, Outriders, Chargers, Warbeasts and Colossi have their own
+  Bowmen, Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane and
+  Catapults have their own
   four-direction walks and battle attacks. Heavy beasts keep crew seated and
   towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
@@ -116,6 +117,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   `factions.ron`'s optional `projectile_units` gives a direct unit a cosmetic bow
   shot (Outriders except Southern's spear). Resolve this per combatant, including
   counters and first strikes; it never changes range, damage or counterattack rules.
+  A unit's optional `projectile` selects Arrow, Stone or Boulder artwork and
+  release timing. Hawkbane throws one small stone; Catapults launch a larger
+  stone on a higher arc. Keep this outside combat stats and preserve the
+  omitted-field defaults for old mods.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input

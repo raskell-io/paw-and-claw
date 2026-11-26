@@ -1,0 +1,1390 @@
+{
+  "date": "2026-11-26",
+  "provider": "PixelLab",
+  "scope": "Hawkbane and Catapults in all five factions: forty cardinal moves and ten battle attacks",
+  "units": {
+    "eastern-flak": {
+      "rotations": {
+        "character_id": "1bbca9b3-a4ae-4ef8-96f3-b81973df99f4",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a crane slinger riding an armored sika deer, whirling a stone sling above its head aimed at the sky from the reference into cardinal views. Preserve the four-legged mount species, mounted rider, stone sling, armor, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera with centered nose, both eyes and both front legs visible. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. The rider stays seated; the long curved sling stays attached to the rider's raised hand. Crisp one-pixel outline and limited palette. Entire mount, rider and sling inside canvas. No redesign, bipedal mount, extra limbs, dismounted rider, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "4ba55a26-17b4-4b18-9dba-3783808651c6",
+        "prompt": "A seamless eight-frame mounted walk IN PLACE in the existing direction. The exact a crane slinger riding an armored sika deer, whirling a stone sling above its head aimed at the sky. Four legs lift and plant in a clear alternating gait, with a small natural head nod. The rider follows the saddle gently and keeps the sling carried safely overhead, no throwing or loose stones during movement. Preserve species, saddle, armor, markings, complete sling, green team cloth and crisp 32px pixel scale. The rider remains mounted. Fixed view and baseline, no turning or translation, no leaping, extra legs, missing rope, particles, ground or shadows. Keep the full mount and weapon visible and close the last-to-first gait smoothly.",
+        "generations": 4,
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "1fa13225-c12a-4d41-9805-aa8e0bdd0615",
+            "prompt": "One readable eight-frame sling throw toward the RIGHT while mounted IN PLACE. The rider circles the existing loaded sling overhead in a compact windup, then snaps the throwing hand forward toward the enemy on the right. At the middle frame the sling opens to release its stone; show only the empty two leather cords following the hand, with no flying projectile drawn. Recover the throwing arm and settle back to the original ready pose at the end. The four-legged mount stays planted with a slight weight shift, no walking or lunging. Rider remains seated, sling attached to that same hand. Preserve exact animal species, armor, headgear, mount markings, green cloth and native 64px art scale inside the padded 96px transparent canvas. Fixed camera and baseline. Keep the complete rope, ears, antlers, tail and feet visible, no particles, shadows or scenery. The game draws the flying stone separately.",
+            "seed": 261123,
+            "frames_requested": 8
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Middle frame is release; end with settled follow-through."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "81615dc8d7fdc2dc876d54e4359d46efacbd52a8834a1914104c77c5faf963a1",
+        "battle": "66818b57e42b79af17d813e4a13786ff403dcf891e0b7b7ca78d666b32559e15"
+      }
+    },
+    "northern-flak": {
+      "rotations": {
+        "character_id": "38ff029b-343c-4820-ba8f-20784fba8c77",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a hedgehog slinger riding an armored reindeer, whirling a stone sling above its head aimed at the sky from the reference into cardinal views. Preserve the four-legged mount species, mounted rider, stone sling, armor, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera with centered nose, both eyes and both front legs visible. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. The rider stays seated; the long curved sling stays attached to the rider's raised hand. Crisp one-pixel outline and limited palette. Entire mount, rider and sling inside canvas. No redesign, bipedal mount, extra limbs, dismounted rider, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "b5acef10-ec88-4132-b6b3-90c6f70fa4f7",
+        "prompt": "A seamless eight-frame mounted walk IN PLACE in the existing direction. The exact a hedgehog slinger riding an armored reindeer, whirling a stone sling above its head aimed at the sky. Four legs lift and plant in a clear alternating gait, with a small natural head nod. The rider follows the saddle gently and keeps the sling carried safely overhead, no throwing or loose stones during movement. Preserve species, saddle, armor, markings, complete sling, green team cloth and crisp 32px pixel scale. The rider remains mounted. Fixed view and baseline, no turning or translation, no leaping, extra legs, missing rope, particles, ground or shadows. Keep the full mount and weapon visible and close the last-to-first gait smoothly.",
+        "generations": 4,
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "446d32f8-0617-4a49-9b3e-443d4288fb51",
+            "prompt": "One readable eight-frame sling throw toward the RIGHT while mounted IN PLACE. The rider circles the existing loaded sling overhead in a compact windup, then snaps the throwing hand forward toward the enemy on the right. At the middle frame the sling opens to release its stone; show only the empty two leather cords following the hand, with no flying projectile drawn. Recover the throwing arm and settle back to the original ready pose at the end. The four-legged mount stays planted with a slight weight shift, no walking or lunging. Rider remains seated, sling attached to that same hand. Preserve exact animal species, armor, headgear, mount markings, green cloth and native 64px art scale inside the padded 96px transparent canvas. Fixed camera and baseline. Keep the complete rope, ears, antlers, tail and feet visible, no particles, shadows or scenery. The game draws the flying stone separately.",
+            "seed": 261121,
+            "frames_requested": 8
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Hold last loaded pose until empty-sling release. Exclude source frame 3 because the extended cord touches the canvas edge."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "c4d7a5a666f50233a1d5e80f94a5e4ae79ebc314950fecae8f6a9650bb0e6462",
+        "battle": "654fe87fb1457fc281a06f3afb0634596889f3b61a03c9fa95a208158d36fb86"
+      }
+    },
+    "western-flak": {
+      "rotations": {
+        "character_id": "3960d3a4-c5cc-463f-bf63-b1ee573dbbef",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a raccoon slinger riding an armored pronghorn, whirling a stone sling above its head aimed at the sky from the reference into cardinal views. Preserve the four-legged mount species, mounted rider, stone sling, armor, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera with centered nose, both eyes and both front legs visible. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. The rider stays seated; the long curved sling stays attached to the rider's raised hand. Crisp one-pixel outline and limited palette. Entire mount, rider and sling inside canvas. No redesign, bipedal mount, extra limbs, dismounted rider, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "4d5c4460-2742-4c40-920a-8dad92ded369",
+        "prompt": "A seamless eight-frame mounted walk IN PLACE in the existing direction. The exact a raccoon slinger riding an armored pronghorn, whirling a stone sling above its head aimed at the sky. Four legs lift and plant in a clear alternating gait, with a small natural head nod. The rider follows the saddle gently and keeps the sling carried safely overhead, no throwing or loose stones during movement. Preserve species, saddle, armor, markings, complete sling, green team cloth and crisp 32px pixel scale. The rider remains mounted. Fixed view and baseline, no turning or translation, no leaping, extra legs, missing rope, particles, ground or shadows. Keep the full mount and weapon visible and close the last-to-first gait smoothly.",
+        "generations": 4,
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 40,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "6b8f3f6a-4b0d-4aa7-9124-46dcf5ee0982",
+            "prompt": "One readable eight-frame sling throw toward the RIGHT while mounted IN PLACE. The rider circles the existing loaded sling overhead in a compact windup, then snaps the throwing hand forward toward the enemy on the right. At the middle frame the sling opens to release its stone; show only the empty two leather cords following the hand, with no flying projectile drawn. Recover the throwing arm and settle back to the original ready pose at the end. The four-legged mount stays planted with a slight weight shift, no walking or lunging. Rider remains seated, sling attached to that same hand. Preserve exact animal species, armor, headgear, mount markings, green cloth and native 64px art scale inside the padded 96px transparent canvas. Fixed camera and baseline. Keep the complete rope, ears, antlers, tail and feet visible, no particles, shadows or scenery. The game draws the flying stone separately.",
+            "seed": 261120,
+            "frames_requested": 8
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              7
+            ],
+            [
+              "attack",
+              7
+            ],
+            [
+              "attack",
+              8
+            ],
+            [
+              "attack",
+              0
+            ]
+          ],
+          "note": "Wind up through a compact sling arc, then hold the empty-sling release and return to ready. Omit source frame 5 with a clipped cord and frame 6 with a generated airborne stone."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "e41332f45b2685a56db3bc384b9815af60d74ecc7e961ae4371e9aa97a0d402d",
+        "battle": "3096a36bac6bd8f9ddf5856443300ecee9de26de5e85ab04693d9d0eafd91874"
+      }
+    },
+    "southern-flak": {
+      "rotations": {
+        "character_id": "17447bad-32d9-44dd-b403-21fa77cdf031",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a meerkat slinger riding an armored zebra, whirling a stone sling above its head aimed at the sky from the reference into cardinal views. Preserve the four-legged mount species, mounted rider, stone sling, armor, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera with centered nose, both eyes and both front legs visible. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. The rider stays seated; the long curved sling stays attached to the rider's raised hand. Crisp one-pixel outline and limited palette. Entire mount, rider and sling inside canvas. No redesign, bipedal mount, extra limbs, dismounted rider, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "8e3df02d-24b9-4ef0-a5e6-0f469916235b",
+        "prompt": "A seamless eight-frame mounted walk IN PLACE in the existing direction. The exact a meerkat slinger riding an armored zebra, whirling a stone sling above its head aimed at the sky. Four legs lift and plant in a clear alternating gait, with a small natural head nod. The rider follows the saddle gently and keeps the sling carried safely overhead, no throwing or loose stones during movement. Preserve species, saddle, armor, markings, complete sling, green team cloth and crisp 32px pixel scale. The rider remains mounted. Fixed view and baseline, no turning or translation, no leaping, extra legs, missing rope, particles, ground or shadows. Keep the full mount and weapon visible and close the last-to-first gait smoothly.",
+        "generations": 4,
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "44058c90-67e5-4339-ab08-401dc97ded90",
+            "prompt": "One readable eight-frame sling throw toward the RIGHT while mounted IN PLACE. The rider circles the existing loaded sling overhead in a compact windup, then snaps the throwing hand forward toward the enemy on the right. At the middle frame the sling opens to release its stone; show only the empty two leather cords following the hand, with no flying projectile drawn. Recover the throwing arm and settle back to the original ready pose at the end. The four-legged mount stays planted with a slight weight shift, no walking or lunging. Rider remains seated, sling attached to that same hand. Preserve exact animal species, armor, headgear, mount markings, green cloth and native 64px art scale inside the padded 96px transparent canvas. Fixed camera and baseline. Keep the complete rope, ears, antlers, tail and feet visible, no particles, shadows or scenery. The game draws the flying stone separately.",
+            "seed": 261122,
+            "frames_requested": 8
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Middle frame is release; end with settled follow-through."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "4865313c181b51f8b97ffab5ed43fe07e4fcf93696ef430138f66f8a27615e4a",
+        "battle": "811a170efc93db3d23d9cbe962db03e2343001b29c02ed55b3af2af83833e3e2"
+      }
+    },
+    "nether-flak": {
+      "rotations": {
+        "character_id": "49e9fbc0-52f0-416f-bd82-9d9a6fa1c78e",
+        "mode": "pro",
+        "canvas": 32,
+        "prompt": "Rotate the exact a skunk slinger riding an armored giant shrew, whirling a stone sling above its head aimed at the sky from the reference into cardinal views. Preserve the four-legged mount species, mounted rider, stone sling, armor, green team cloth, proportions and compact 32px pixel scale. SOUTH is a true straight FRONT view toward camera with centered nose, both eyes and both front legs visible. NORTH is a true straight BACK view away from camera. EAST and WEST are distinct right and left profiles. The rider stays seated; the long curved sling stays attached to the rider's raised hand. Crisp one-pixel outline and limited palette. Entire mount, rider and sling inside canvas. No redesign, bipedal mount, extra limbs, dismounted rider, shadows, scenery or effects.",
+        "generations": 10
+      },
+      "walk": {
+        "group_id": "6e41744a-5053-403b-ae2a-47e1fd13f042",
+        "prompt": "A seamless eight-frame mounted walk IN PLACE in the existing direction. The exact a skunk slinger riding an armored giant shrew, whirling a stone sling above its head aimed at the sky. Four legs lift and plant in a clear alternating gait, with a small natural head nod. The rider follows the saddle gently and keeps the sling carried safely overhead, no throwing or loose stones during movement. Preserve species, saddle, armor, markings, complete sling, green team cloth and crisp 32px pixel scale. The rider remains mounted. Fixed view and baseline, no turning or translation, no leaping, extra legs, missing rope, particles, ground or shadows. Keep the full mount and weapon visible and close the last-to-first gait smoothly.",
+        "generations": 4,
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selected_export_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "17846878-f2be-410c-9421-a9c91a7d474e",
+            "prompt": "One readable eight-frame sling throw toward the RIGHT while mounted IN PLACE. The rider circles the existing loaded sling overhead in a compact windup, then snaps the throwing hand forward toward the enemy on the right. At the middle frame the sling opens to release its stone; show only the empty two leather cords following the hand, with no flying projectile drawn. Recover the throwing arm and settle back to the original ready pose at the end. The four-legged mount stays planted with a slight weight shift, no walking or lunging. Rider remains seated, sling attached to that same hand. Preserve exact animal species, armor, headgear, mount markings, green cloth and native 64px art scale inside the padded 96px transparent canvas. Fixed camera and baseline. Keep the complete rope, ears, antlers, tail and feet visible, no particles, shadows or scenery. The game draws the flying stone separately.",
+            "seed": 261124,
+            "frames_requested": 8
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Omit generated airborne stone at index 3; hold loaded pose until empty-sling release."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "194bd6524c74547dc2781394a33b5d898ba726aa2d330d2cb21c34013aa3be29",
+        "battle": "b5c89d40118a1a3ca676021b08e4d3a2a9d79db3f9eb091f1285fb03bdeedbb0"
+      }
+    },
+    "eastern-siege": {
+      "rotations": {
+        "job_id": "7f50efb4-e58a-45f1-8edb-3af8d6e9e88d",
+        "prompt": "a red panda engineer operating a small wooden catapult loaded with a stone. Rotate this exact complete wheeled catapult and single engineer as one assembly; the engineer stays beside the same wheel, the machine retains its wooden triangular frame, circular wheels, stone-loaded spoon arm and team flag. SOUTH faces camera straight on, NORTH is the rear. Keep native 32px pixel scale, full proportions, green cloth, dark outline, practical wooden machinery. No creature legs on the machine, no new crew, no scenery.",
+        "seed": 261104,
+        "frames_requested": null,
+        "mode": "rotate-image",
+        "canvas": 32,
+        "generations": 1
+      },
+      "walk": {
+        "north": {
+          "job_id": "eccef63f-4c44-4d54-b777-69c1f037bb62",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing NORTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261212,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "south": {
+          "job_id": "792f4140-b8ec-4654-a031-6d41b13b8995",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing SOUTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261213,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "job_id": "456f02d4-2dd4-4188-a4e7-d5cf19c132be",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing EAST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261214,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "job_id": "f07229ed-c26f-4304-be15-e459057492a7",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing WEST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261215,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        }
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "f95f2467-59d7-48cd-bb84-2621207b3158",
+            "prompt": "One eight-frame catapult firing cycle toward the RIGHT, in place. The engineer braces beside the wheeled wooden frame and works the release. First the existing loaded spoon arm draws back to the LEFT around its fixed axle as tension builds. Around the MIDDLE frame the arm snaps forward and upward toward the RIGHT to launch the stone; the spoon is EMPTY after release. Do not draw the flying stone: the game adds it separately. The wooden arm remains one rigid beam joined to its original pivot throughout, never bending or becoming a new object. Settle the arm and engineer back to the original ready pose by the final frame. Keep wheels planted, frame and banner mast intact, same crew species and clothing. Preserve the original compact 64px pixel scale within the 96px padded transparent canvas. Entire spoon, flag, crew and wheels visible. Fixed camera, no travel, particles, dust, shadows, scenery or new parts.",
+            "seed": 261143,
+            "frames_requested": 8
+          },
+          "windup": {
+            "job_id": "4af66871-2a1a-48ed-849d-5ffdd27ce776",
+            "prompt": "Four-frame MECHANICAL WINDUP ONLY, ending fully wound back, no firing yet. The long wooden throwing arm and its spoon with the stone are ONE RIGID LEVER rotating about the visible central axle above the wheels. The engineer cranks the lever far BACK to the LEFT, until its loaded spoon is low behind the upright mast on the LEFT side of the machine. This is a large visible rotation of the long beam, about 100 degrees counterclockwise from its current upper-right ready position, not a small wiggle and not a moving stone alone. The stone stays resting in the spoon throughout. The wooden base, wheel centers, mast and flag stay fixed, the engineer braces with hands at the crank. Preserve exact original wood, iron, clothing and pixel scale. Transparent background, no projectile, no new parts. Keep the whole lever and engineer visible inside the padded canvas. End holding the arm pulled back LEFT, do not return to the initial pose.",
+            "seed": 261173,
+            "frames_requested": 4
+          },
+          "attack-minimax": {
+            "job_id": "be652516-a102-46b7-b6af-480e5ea20f73",
+            "prompt": "A powerful catapult shot and reset. The engineer yanks the release. The wooden throwing arm WHIPS UP through a broad fast arc around its fixed axle, visibly passing near vertical above the wheels; the long wooden beam stays rigid and attached to that axle. The stone disappears from the spoon exactly as the arm whips upward, leaving the spoon empty. Do not show any flying rock: the game draws the projectile separately. The engineer recoils with effort, then winds the arm back to the ready pose. Wheels remain planted, mast and flag remain attached. Fixed camera, preserve the original native pixel size and all body proportions. Transparent backdrop without dust, sparks, shadows, extra crew or added machine parts.",
+            "seed": 261193,
+            "frames_requested": 16
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "minimax",
+              4
+            ],
+            [
+              "minimax",
+              9
+            ],
+            [
+              "minimax",
+              12
+            ],
+            [
+              "minimax",
+              14
+            ],
+            [
+              "minimax",
+              16
+            ]
+          ],
+          "note": "Separate mechanical windup and release. Keep only clean empty-spoon frames after release, then return to ready."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "fec2baedf1dfcf1be338a48361874a517c46e3d5d755077b1f29b81f1f6ab08d",
+        "battle": "164a2e072eb802a507b784d4642e6614e65014939c21f74278fb5c795be63eb8"
+      }
+    },
+    "northern-siege": {
+      "rotations": {
+        "job_id": "97563e1f-1094-48ce-8305-42c0a57f6362",
+        "prompt": "a badger engineer operating a small torsion catapult with iron fittings. Rotate this exact complete wheeled catapult and single engineer as one assembly; the engineer stays beside the same wheel, the machine retains its wooden triangular frame, circular wheels, stone-loaded spoon arm and team flag. SOUTH faces camera straight on, NORTH is the rear. Keep native 32px pixel scale, full proportions, green cloth, dark outline, practical wooden machinery. No creature legs on the machine, no new crew, no scenery.",
+        "seed": 261102,
+        "frames_requested": null,
+        "mode": "rotate-image",
+        "canvas": 32,
+        "generations": 1
+      },
+      "walk": {
+        "north": {
+          "job_id": "55cc3b65-a36a-4f3c-a7b7-9bd6670f3ebb",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing NORTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261204,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "south": {
+          "job_id": "389b203a-565a-43f9-b9d3-82ce4f90e7e1",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing SOUTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261205,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "job_id": "53b9ae22-d2b6-476a-a0cf-4e2cacc3548a",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing EAST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261206,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "job_id": "b445a7dc-576e-4930-9bb6-e9ca713c3328",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing WEST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261207,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        }
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "b377094a-ddd2-4f28-81c4-c748a096a49d",
+            "prompt": "One eight-frame catapult firing cycle toward the RIGHT, in place. The engineer braces beside the wheeled wooden frame and works the release. First the existing loaded spoon arm draws back to the LEFT around its fixed axle as tension builds. Around the MIDDLE frame the arm snaps forward and upward toward the RIGHT to launch the stone; the spoon is EMPTY after release. Do not draw the flying stone: the game adds it separately. The wooden arm remains one rigid beam joined to its original pivot throughout, never bending or becoming a new object. Settle the arm and engineer back to the original ready pose by the final frame. Keep wheels planted, frame and banner mast intact, same crew species and clothing. Preserve the original compact 64px pixel scale within the 96px padded transparent canvas. Entire spoon, flag, crew and wheels visible. Fixed camera, no travel, particles, dust, shadows, scenery or new parts.",
+            "seed": 261141,
+            "frames_requested": 8
+          },
+          "windup": {
+            "job_id": "969f2b64-477c-4bc1-ad54-98df39261c17",
+            "prompt": "Four-frame MECHANICAL WINDUP ONLY, ending fully wound back, no firing yet. The long wooden throwing arm and its spoon with the stone are ONE RIGID LEVER rotating about the visible central axle above the wheels. The engineer cranks the lever far BACK to the LEFT, until its loaded spoon is low behind the upright mast on the LEFT side of the machine. This is a large visible rotation of the long beam, about 100 degrees counterclockwise from its current upper-right ready position, not a small wiggle and not a moving stone alone. The stone stays resting in the spoon throughout. The wooden base, wheel centers, mast and flag stay fixed, the engineer braces with hands at the crank. Preserve exact original wood, iron, clothing and pixel scale. Transparent background, no projectile, no new parts. Keep the whole lever and engineer visible inside the padded canvas. End holding the arm pulled back LEFT, do not return to the initial pose.",
+            "seed": 261171,
+            "frames_requested": 4
+          },
+          "attack-minimax": {
+            "job_id": "7731cbb9-fcc8-41d5-a9b3-275ec318d322",
+            "prompt": "A powerful catapult shot and reset. The engineer yanks the release. The wooden throwing arm WHIPS UP through a broad fast arc around its fixed axle, visibly passing near vertical above the wheels; the long wooden beam stays rigid and attached to that axle. The stone disappears from the spoon exactly as the arm whips upward, leaving the spoon empty. Do not show any flying rock: the game draws the projectile separately. The engineer recoils with effort, then winds the arm back to the ready pose. Wheels remain planted, mast and flag remain attached. Fixed camera, preserve the original native pixel size and all body proportions. Transparent backdrop without dust, sparks, shadows, extra crew or added machine parts.",
+            "seed": 261191,
+            "frames_requested": 16
+          },
+          "attack-minimax-retry": {
+            "job_id": "f1852348-aaa6-4756-95c8-50407ac171f3",
+            "prompt": "ONE catapult release, then HOLD the EMPTY spoon upright. From the loaded lowered arm, the engineer pulls the trigger. The long wooden spoon lever rapidly rotates UP around its original fixed axle, stops almost vertical above the wheels, and stays raised. The stone vanishes from its spoon on release; leave the cup completely EMPTY in all remaining frames. No reloading, no return to the ready pose, no flying stone, no projectile anywhere, no sparks or dust. Show a single decisive rigid-arm swing and small crew recoil only. Keep wheels, axle, mast, flag and body fixed. Preserve all construction and original native pixel scale. Final pose is the upright EMPTY spoon held after firing, engineer standing beside the catapult.",
+            "seed": 261241,
+            "frames_requested": 8
+          },
+          "recovery": {
+            "job_id": "7f1fd1b3-9ca2-48b2-937b-2e669c46733e",
+            "prompt": "Four-frame RECOVERY ONLY after firing. The engineer relaxes from recoil and lowers the upright EMPTY spoon arm smoothly around its fixed axle back into the original angled ready position shown in the final reference. Only at the end does the engineer place the next stone into the spoon. No firing, no loose flying stone, no sparks or effects. Wheels and wooden base stay planted, banner stays attached. Keep exact construction, character, scale and baseline; the arm remains a rigid joined beam. Match the final reference pose precisely.",
+            "seed": 261281,
+            "frames_requested": 4
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "minimax-retry",
+              4
+            ],
+            [
+              "minimax-retry",
+              7
+            ],
+            [
+              "recovery",
+              1
+            ],
+            [
+              "recovery",
+              1
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Mechanical windup, clean empty-spoon release, then reset and reload. Omit generated flying stones and spark frames; the game supplies the projectile at packed frame 4."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "86b2e8e63ddb47ad68db32a3c0b6cd8f0fc8e04b7bbb30475f0e5c413207b012",
+        "battle": "6ffb7f3c945b6933495ad29d771317afd0e129c045127515368470eb985af53f"
+      }
+    },
+    "western-siege": {
+      "rotations": {
+        "job_id": "10d7d56c-2765-458b-a796-4007087d1e73",
+        "prompt": "A wheeled log catapult with one opossum engineer beside it. Rotate this exact complete unit as one assembly; the engineer stays beside the same wheel, the catapult retains its wooden triangular frame, circular wheels, stone-loaded spoon arm and team flag. SOUTH faces camera straight on, NORTH is the rear. Keep native 32px pixel scale, full proportions, green cloth, dark outline, practical wooden machinery. No creature legs on the machine, no new crew, no scenery.",
+        "seed": 261101,
+        "frames_requested": null,
+        "mode": "rotate-image",
+        "canvas": 32,
+        "generations": 1
+      },
+      "walk": {
+        "north": {
+          "job_id": "7ecaeb4a-d3c7-459b-9a9b-091a310f82dc",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing NORTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261200,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "south": {
+          "job_id": "0d14f675-5814-4782-9a40-a9533b670ffe",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing SOUTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261201,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "job_id": "aa61dc1a-4455-4c08-8338-2f070c2bdaf8",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing EAST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261202,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "job_id": "ddc19413-c27f-4eff-b021-a0ae3964f9c8",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing WEST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261203,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        }
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "0c4ec5f6-b831-4e65-88aa-b5b0b262eb96",
+            "prompt": "One eight-frame catapult firing cycle toward the RIGHT, in place. The engineer braces beside the wheeled wooden frame and works the release. First the existing loaded spoon arm draws back to the LEFT around its fixed axle as tension builds. Around the MIDDLE frame the arm snaps forward and upward toward the RIGHT to launch the stone; the spoon is EMPTY after release. Do not draw the flying stone: the game adds it separately. The wooden arm remains one rigid beam joined to its original pivot throughout, never bending or becoming a new object. Settle the arm and engineer back to the original ready pose by the final frame. Keep wheels planted, frame and banner mast intact, same crew species and clothing. Preserve the original compact 64px pixel scale within the 96px padded transparent canvas. Entire spoon, flag, crew and wheels visible. Fixed camera, no travel, particles, dust, shadows, scenery or new parts.",
+            "seed": 261140,
+            "frames_requested": 8
+          },
+          "windup": {
+            "job_id": "9c0e4908-c417-4b43-a389-cbb6f67062b3",
+            "prompt": "Four-frame MECHANICAL WINDUP ONLY, ending fully wound back, no firing yet. The long wooden throwing arm and its spoon with the stone are ONE RIGID LEVER rotating about the visible central axle above the wheels. The engineer cranks the lever far BACK to the LEFT, until its loaded spoon is low behind the upright mast on the LEFT side of the machine. This is a large visible rotation of the long beam, about 100 degrees counterclockwise from its current upper-right ready position, not a small wiggle and not a moving stone alone. The stone stays resting in the spoon throughout. The wooden base, wheel centers, mast and flag stay fixed, the engineer braces with hands at the crank. Preserve exact original wood, iron, clothing and pixel scale. Transparent background, no projectile, no new parts. Keep the whole lever and engineer visible inside the padded canvas. End holding the arm pulled back LEFT, do not return to the initial pose.",
+            "seed": 261170,
+            "frames_requested": 4
+          },
+          "attack-minimax": {
+            "job_id": "dab560fa-4493-4be6-aea5-9f6d04fc491e",
+            "prompt": "A powerful catapult shot and reset. The engineer yanks the release. The wooden throwing arm WHIPS UP through a broad fast arc around its fixed axle, visibly passing near vertical above the wheels; the long wooden beam stays rigid and attached to that axle. The stone disappears from the spoon exactly as the arm whips upward, leaving the spoon empty. Do not show any flying rock: the game draws the projectile separately. The engineer recoils with effort, then winds the arm back to the ready pose. Wheels remain planted, mast and flag remain attached. Fixed camera, preserve the original native pixel size and all body proportions. Transparent backdrop without dust, sparks, shadows, extra crew or added machine parts.",
+            "seed": 261190,
+            "frames_requested": 16
+          },
+          "attack-minimax-retry": {
+            "job_id": "c7739725-a4e5-445f-963e-e4699ca6f608",
+            "prompt": "ONE catapult release, then HOLD the EMPTY spoon upright. From the loaded lowered arm, the engineer pulls the trigger. The long wooden spoon lever rapidly rotates UP around its original fixed axle, stops almost vertical above the wheels, and stays raised. The stone vanishes from its spoon on release; leave the cup completely EMPTY in all remaining frames. No reloading, no return to the ready pose, no flying stone, no projectile anywhere, no sparks or dust. Show a single decisive rigid-arm swing and small crew recoil only. Keep wheels, axle, mast, flag and body fixed. Preserve all construction and original native pixel scale. Final pose is the upright EMPTY spoon held after firing, engineer standing beside the catapult.",
+            "seed": 261240,
+            "frames_requested": 8
+          },
+          "recovery": {
+            "job_id": "f09d74d7-1e91-47b4-8b83-c3f35c442e6b",
+            "prompt": "Four-frame RECOVERY ONLY after firing. The engineer relaxes from recoil and lowers the upright EMPTY spoon arm smoothly around its fixed axle back into the original angled ready position shown in the final reference. Only at the end does the engineer place the next stone into the spoon. No firing, no loose flying stone, no sparks or effects. Wheels and wooden base stay planted, banner stays attached. Keep exact construction, character, scale and baseline; the arm remains a rigid joined beam. Match the final reference pose precisely.",
+            "seed": 261280,
+            "frames_requested": 4
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "minimax-retry",
+              3
+            ],
+            [
+              "minimax-retry",
+              7
+            ],
+            [
+              "minimax-retry",
+              8
+            ],
+            [
+              "recovery",
+              3
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Mechanical windup, clean empty-spoon release, then reset and reload. Omit generated flying stones and spark frames; the game supplies the projectile at packed frame 4."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "27463ce723de1e3d311aeff93006db9c7137ea76d171b87fd089df0876a13ed4",
+        "battle": "d6ac611f5380f31146c9fcd79df1eb4244e339610ce9ab8cd95e9fbcd97c125e"
+      }
+    },
+    "southern-siege": {
+      "rotations": {
+        "job_id": "e6f4406a-a97b-4b77-8d9e-e2eda251f822",
+        "prompt": "a hyena engineer operating a small wooden catapult with bronze fittings. Rotate this exact complete wheeled catapult and single engineer as one assembly; the engineer stays beside the same wheel, the machine retains its wooden triangular frame, circular wheels, stone-loaded spoon arm and team flag. SOUTH faces camera straight on, NORTH is the rear. Keep native 32px pixel scale, full proportions, green cloth, dark outline, practical wooden machinery. No creature legs on the machine, no new crew, no scenery.",
+        "seed": 261103,
+        "frames_requested": null,
+        "mode": "rotate-image",
+        "canvas": 32,
+        "generations": 1
+      },
+      "walk": {
+        "north": {
+          "job_id": "52f5f01b-527d-4ad1-8450-8397a9cba2d1",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing NORTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261208,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "south": {
+          "job_id": "119a1299-ff1b-422c-a8fa-a98dd2d152f0",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing SOUTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261209,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "job_id": "2b7b4742-e7c6-423a-a2cb-2392ca28c3cb",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing EAST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261210,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "job_id": "a9f7fe51-2743-4b81-9dfa-25cbbd7c84e5",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing WEST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261211,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        }
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "cacd076b-2f11-4374-b61e-7ea345b5354a",
+            "prompt": "One eight-frame catapult firing cycle toward the RIGHT, in place. The engineer braces beside the wheeled wooden frame and works the release. First the existing loaded spoon arm draws back to the LEFT around its fixed axle as tension builds. Around the MIDDLE frame the arm snaps forward and upward toward the RIGHT to launch the stone; the spoon is EMPTY after release. Do not draw the flying stone: the game adds it separately. The wooden arm remains one rigid beam joined to its original pivot throughout, never bending or becoming a new object. Settle the arm and engineer back to the original ready pose by the final frame. Keep wheels planted, frame and banner mast intact, same crew species and clothing. Preserve the original compact 64px pixel scale within the 96px padded transparent canvas. Entire spoon, flag, crew and wheels visible. Fixed camera, no travel, particles, dust, shadows, scenery or new parts.",
+            "seed": 261142,
+            "frames_requested": 8
+          },
+          "windup": {
+            "job_id": "93a4ff66-3e16-4794-884d-d4d167a9cb6b",
+            "prompt": "Four-frame MECHANICAL WINDUP ONLY, ending fully wound back, no firing yet. The long wooden throwing arm and its spoon with the stone are ONE RIGID LEVER rotating about the visible central axle above the wheels. The engineer cranks the lever far BACK to the LEFT, until its loaded spoon is low behind the upright mast on the LEFT side of the machine. This is a large visible rotation of the long beam, about 100 degrees counterclockwise from its current upper-right ready position, not a small wiggle and not a moving stone alone. The stone stays resting in the spoon throughout. The wooden base, wheel centers, mast and flag stay fixed, the engineer braces with hands at the crank. Preserve exact original wood, iron, clothing and pixel scale. Transparent background, no projectile, no new parts. Keep the whole lever and engineer visible inside the padded canvas. End holding the arm pulled back LEFT, do not return to the initial pose.",
+            "seed": 261172,
+            "frames_requested": 4
+          },
+          "attack-minimax": {
+            "job_id": "8af4663a-fcbb-407d-93cc-ef50170ec0c8",
+            "prompt": "A powerful catapult shot and reset. The engineer yanks the release. The wooden throwing arm WHIPS UP through a broad fast arc around its fixed axle, visibly passing near vertical above the wheels; the long wooden beam stays rigid and attached to that axle. The stone disappears from the spoon exactly as the arm whips upward, leaving the spoon empty. Do not show any flying rock: the game draws the projectile separately. The engineer recoils with effort, then winds the arm back to the ready pose. Wheels remain planted, mast and flag remain attached. Fixed camera, preserve the original native pixel size and all body proportions. Transparent backdrop without dust, sparks, shadows, extra crew or added machine parts.",
+            "seed": 261192,
+            "frames_requested": 16
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "minimax",
+              7
+            ],
+            [
+              "minimax",
+              11
+            ],
+            [
+              "minimax",
+              12
+            ],
+            [
+              "minimax",
+              13
+            ],
+            [
+              "minimax",
+              16
+            ]
+          ],
+          "note": "Lower the loaded arm during windup, snap to the clean empty-spoon release, then recover. Skip generated projectile and spark frames."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "85d8a4fc626d741a8f2571291fb257a49868951b1b9b7eb253e9b05bb43daddf",
+        "battle": "6267061b2bb7e0030efe34ecf17c3dd3f1665939e3d427f063729b0aff875107"
+      }
+    },
+    "nether-siege": {
+      "rotations": {
+        "job_id": "83347719-5d26-43dd-a18e-6c763178fc9c",
+        "prompt": "a naked mole rat engineer operating a small wooden catapult. Rotate this exact complete wheeled catapult and single engineer as one assembly; the engineer stays beside the same wheel, the machine retains its wooden triangular frame, circular wheels, stone-loaded spoon arm and team flag. SOUTH faces camera straight on, NORTH is the rear. Keep native 32px pixel scale, full proportions, green cloth, dark outline, practical wooden machinery. No creature legs on the machine, no new crew, no scenery.",
+        "seed": 261105,
+        "frames_requested": null,
+        "mode": "rotate-image",
+        "canvas": 32,
+        "generations": 1
+      },
+      "walk": {
+        "north": {
+          "job_id": "e1fedd48-7655-49a3-96a8-8dc4f5ebb678",
+          "prompt": "Eight-frame steady transport loop, facing north without turning. Only the wheel spokes rotate and the mole engineer's feet alternate short walking steps. His hands remain LOW, holding the wooden side rail to push the cart, arms never raised. Everything above the wheels stays almost still: rigid wooden frame, unchanged secured spoon arm, and the same single stone motionless inside its cup. The machine is being transported, never operated or fired. Preserve all source pixels' design, dark brown and green palette, compact size, center and transparent margin. Absolutely no white flashes, sparks, smoke, flying objects, airborne stones, dust, glowing pixels or firing. Fixed camera and position. End in the matching starting stride for a smooth loop.",
+          "seed": 261260,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "south": {
+          "job_id": "b417083c-1695-4fb8-bcef-71128985b573",
+          "prompt": "Seamless eight-frame rolling march IN PLACE, facing SOUTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+          "seed": 261217,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "east": {
+          "job_id": "648aed97-9117-4d38-84de-9b0159f0f6cc",
+          "prompt": "A smooth eight-frame WALKING AND ROLLING loop in place. The mole takes alternating small steps and pushes the cart while the two wheel spokes revolve. Preserve the cart's shape exactly. The sloping beam and its grey tip are a completely still part of the cart, unchanged in every frame. Keep hands at the same rail, subtle cape sway. No operation of any mechanism, no arm swing, no flashes, fire, smoke, sparks, projectiles, dust or new marks. The only movement is feet, rotating wheels and a small cape sway. Fixed camera, orientation, scale and center, transparent background.",
+          "seed": 261300,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            0,
+            6,
+            7,
+            8,
+            0,
+            6,
+            7,
+            8
+          ]
+        },
+        "west": {
+          "job_id": "e513f728-a204-4c2c-8de0-656febcfffd5",
+          "prompt": "A smooth eight-frame WALKING AND ROLLING loop in place. The mole takes alternating small steps and pushes the cart while the two wheel spokes revolve. Preserve the cart's shape exactly. The sloping beam and its grey tip are a completely still part of the cart, unchanged in every frame. Keep hands at the same rail, subtle cape sway. No operation of any mechanism, no arm swing, no flashes, fire, smoke, sparks, projectiles, dust or new marks. The only movement is feet, rotating wheels and a small cape sway. Fixed camera, orientation, scale and center, transparent background.",
+          "seed": 261301,
+          "frames_requested": 8,
+          "selected_export_indices": [
+            0,
+            6,
+            7,
+            8,
+            0,
+            6,
+            7,
+            8
+          ]
+        },
+        "canvas_by_direction": {
+          "north": 44,
+          "south": 44,
+          "east": 44,
+          "west": 44
+        },
+        "selection_note": "Side views repeat four clean footfall/wheel poses twice. Early PixMiniMax frames added helmet flames or wheel dust and were excluded."
+      },
+      "attack": {
+        "stages": {
+          "attack": {
+            "job_id": "afa43acf-6905-4aa8-a866-5720b69aec3d",
+            "prompt": "One eight-frame catapult firing cycle toward the RIGHT, in place. The engineer braces beside the wheeled wooden frame and works the release. First the existing loaded spoon arm draws back to the LEFT around its fixed axle as tension builds. Around the MIDDLE frame the arm snaps forward and upward toward the RIGHT to launch the stone; the spoon is EMPTY after release. Do not draw the flying stone: the game adds it separately. The wooden arm remains one rigid beam joined to its original pivot throughout, never bending or becoming a new object. Settle the arm and engineer back to the original ready pose by the final frame. Keep wheels planted, frame and banner mast intact, same crew species and clothing. Preserve the original compact 64px pixel scale within the 96px padded transparent canvas. Entire spoon, flag, crew and wheels visible. Fixed camera, no travel, particles, dust, shadows, scenery or new parts.",
+            "seed": 261144,
+            "frames_requested": 8
+          },
+          "windup": {
+            "job_id": "c3f6b55c-2650-4772-9c72-f3c1b79240dc",
+            "prompt": "Four-frame MECHANICAL WINDUP ONLY, ending fully wound back, no firing yet. The long wooden throwing arm and its spoon with the stone are ONE RIGID LEVER rotating about the visible central axle above the wheels. The engineer cranks the lever far BACK to the LEFT, until its loaded spoon is low behind the upright mast on the LEFT side of the machine. This is a large visible rotation of the long beam, about 100 degrees counterclockwise from its current upper-right ready position, not a small wiggle and not a moving stone alone. The stone stays resting in the spoon throughout. The wooden base, wheel centers, mast and flag stay fixed, the engineer braces with hands at the crank. Preserve exact original wood, iron, clothing and pixel scale. Transparent background, no projectile, no new parts. Keep the whole lever and engineer visible inside the padded canvas. End holding the arm pulled back LEFT, do not return to the initial pose.",
+            "seed": 261174,
+            "frames_requested": 4
+          },
+          "attack-minimax": {
+            "job_id": "da5e0286-a080-4d61-894e-31817311d5d1",
+            "prompt": "A powerful catapult shot and reset. The engineer yanks the release. The wooden throwing arm WHIPS UP through a broad fast arc around its fixed axle, visibly passing near vertical above the wheels; the long wooden beam stays rigid and attached to that axle. The stone disappears from the spoon exactly as the arm whips upward, leaving the spoon empty. Do not show any flying rock: the game draws the projectile separately. The engineer recoils with effort, then winds the arm back to the ready pose. Wheels remain planted, mast and flag remain attached. Fixed camera, preserve the original native pixel size and all body proportions. Transparent backdrop without dust, sparks, shadows, extra crew or added machine parts.",
+            "seed": 261194,
+            "frames_requested": 16
+          },
+          "attack-minimax-retry": {
+            "job_id": "61214238-e796-4b61-adc7-97a6bc360256",
+            "prompt": "ONE catapult release, then HOLD the EMPTY spoon upright. From the loaded lowered arm, the engineer pulls the trigger. The long wooden spoon lever rapidly rotates UP around its original fixed axle, stops almost vertical above the wheels, and stays raised. The stone vanishes from its spoon on release; leave the cup completely EMPTY in all remaining frames. No reloading, no return to the ready pose, no flying stone, no projectile anywhere, no sparks or dust. Show a single decisive rigid-arm swing and small crew recoil only. Keep wheels, axle, mast, flag and body fixed. Preserve all construction and original native pixel scale. Final pose is the upright EMPTY spoon held after firing, engineer standing beside the catapult.",
+            "seed": 261242,
+            "frames_requested": 8
+          },
+          "recovery": {
+            "job_id": "c621a8c8-3973-471e-bf50-8697226e3e8a",
+            "prompt": "Four-frame RECOVERY ONLY after firing. The engineer relaxes from recoil and lowers the upright EMPTY spoon arm smoothly around its fixed axle back into the original angled ready position shown in the final reference. Only at the end does the engineer place the next stone into the spoon. No firing, no loose flying stone, no sparks or effects. Wheels and wooden base stay planted, banner stays attached. Keep exact construction, character, scale and baseline; the arm remains a rigid joined beam. Match the final reference pose precisely.",
+            "seed": 261282,
+            "frames_requested": 4
+          }
+        },
+        "selection": {
+          "frames": [
+            [
+              "windup",
+              0
+            ],
+            [
+              "windup",
+              2
+            ],
+            [
+              "windup",
+              4
+            ],
+            [
+              "minimax-retry",
+              4
+            ],
+            [
+              "minimax-retry",
+              6
+            ],
+            [
+              "minimax-retry",
+              8
+            ],
+            [
+              "recovery",
+              3
+            ],
+            [
+              "recovery",
+              4
+            ]
+          ],
+          "note": "Mechanical windup, clean empty-spoon release, then reset and reload. Omit generated flying stones and spark frames; the game supplies the projectile at packed frame 4."
+        },
+        "release_frame_index": 4,
+        "canvas": 96
+      },
+      "source_reference_sha256": {
+        "units": "343571e68c1359fb96b0c65346e293440c81408cc5c4277c4b7c4303dfbc5851",
+        "battle": "44895cd50fc3b7aaec3effecff1d2ed0b6a0ad922efa41257cfeb948d8bbf270"
+      }
+    }
+  },
+  "requested_generations": 141,
+  "rejected_candidates": [
+    {
+      "unit": "eastern-siege",
+      "job_id": "f95f2467-59d7-48cd-bb84-2621207b3158",
+      "reason": "Initial full-cycle candidate lifted the stone without a convincing throwing-arm swing. Replaced with separately reviewed windup and release stages."
+    },
+    {
+      "unit": "northern-siege",
+      "job_id": "b377094a-ddd2-4f28-81c4-c748a096a49d",
+      "reason": "Initial full-cycle candidate lifted the stone without a convincing throwing-arm swing. Replaced with separately reviewed windup and release stages."
+    },
+    {
+      "unit": "northern-siege",
+      "job_id": "7731cbb9-fcc8-41d5-a9b3-275ec318d322",
+      "reason": "Return-to-ready interpolation reloaded the spoon too early or added distracting release effects. Retried with an empty-spoon hold."
+    },
+    {
+      "unit": "western-siege",
+      "job_id": "0c4ec5f6-b831-4e65-88aa-b5b0b262eb96",
+      "reason": "Initial full-cycle candidate lifted the stone without a convincing throwing-arm swing. Replaced with separately reviewed windup and release stages."
+    },
+    {
+      "unit": "western-siege",
+      "job_id": "dab560fa-4493-4be6-aea5-9f6d04fc491e",
+      "reason": "Return-to-ready interpolation reloaded the spoon too early or added distracting release effects. Retried with an empty-spoon hold."
+    },
+    {
+      "unit": "southern-siege",
+      "job_id": "cacd076b-2f11-4374-b61e-7ea345b5354a",
+      "reason": "Initial full-cycle candidate lifted the stone without a convincing throwing-arm swing. Replaced with separately reviewed windup and release stages."
+    },
+    {
+      "unit": "nether-siege",
+      "direction": "north",
+      "job_id": "3f8e470b-ec3f-47ef-b8a1-945cd28f84c3",
+      "prompt": "Seamless eight-frame rolling march IN PLACE, facing NORTH throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+      "reason": "Transport candidate added firing flashes or flying particles. Regenerated with the engineer holding the low side rail and ammunition secured."
+    },
+    {
+      "unit": "nether-siege",
+      "direction": "east",
+      "job_id": "eb4ce3cc-0a81-4c95-a034-fd2ae38eeef8",
+      "prompt": "Seamless eight-frame rolling march IN PLACE, facing EAST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+      "reason": "Transport candidate added firing flashes or flying particles. Regenerated with the engineer holding the low side rail and ammunition secured."
+    },
+    {
+      "unit": "nether-siege",
+      "direction": "east",
+      "job_id": "c91f9ed7-64b3-43e9-afd7-7aa5c5849a0a",
+      "prompt": "Eight-frame steady transport loop, facing east without turning. Only the wheel spokes rotate and the mole engineer's feet alternate short walking steps. His hands remain LOW, holding the wooden side rail to push the cart, arms never raised. Everything above the wheels stays almost still: rigid wooden frame, unchanged secured spoon arm, and the same single stone motionless inside its cup. The machine is being transported, never operated or fired. Preserve all source pixels' design, dark brown and green palette, compact size, center and transparent margin. Absolutely no white flashes, sparks, smoke, flying objects, airborne stones, dust, glowing pixels or firing. Fixed camera and position. End in the matching starting stride for a smooth loop.",
+      "reason": "V3 retry still animated a flash at the secured spoon. Replaced with a reviewed PixMiniMax cart-transport loop."
+    },
+    {
+      "unit": "nether-siege",
+      "direction": "west",
+      "job_id": "3e48da9f-2260-4c3c-b409-4df5c811e994",
+      "prompt": "Seamless eight-frame rolling march IN PLACE, facing WEST throughout. The catapult's wheels rotate smoothly forward about their fixed axles while its animal engineer walks beside it, alternating clear footfalls and pushing the frame with hands attached to the same rail. The wooden machine stays rigid, its loaded spoon arm secured for travel; no firing or bouncing stone. Only a small cloth flutter and subtle body rise and fall. Preserve exact crew, wheels, wood, flag, stone and 32px native pixel scale centered inside this 44px padded canvas. Fixed camera, footing and center, no turning or translation, no new wheels, legs on the machine, particles, dust or shadows. Close the gait from final to first frame smoothly.",
+      "reason": "Transport candidate added firing flashes or flying particles. Regenerated with the engineer holding the low side rail and ammunition secured."
+    },
+    {
+      "unit": "nether-siege",
+      "direction": "west",
+      "job_id": "0d47cdf9-af05-45db-82a5-ea00bbe79fc4",
+      "prompt": "Eight-frame steady transport loop, facing west without turning. Only the wheel spokes rotate and the mole engineer's feet alternate short walking steps. His hands remain LOW, holding the wooden side rail to push the cart, arms never raised. Everything above the wheels stays almost still: rigid wooden frame, unchanged secured spoon arm, and the same single stone motionless inside its cup. The machine is being transported, never operated or fired. Preserve all source pixels' design, dark brown and green palette, compact size, center and transparent margin. Absolutely no white flashes, sparks, smoke, flying objects, airborne stones, dust, glowing pixels or firing. Fixed camera and position. End in the matching starting stride for a smooth loop.",
+      "reason": "V3 retry still animated a flash at the secured spoon. Replaced with a reviewed PixMiniMax cart-transport loop."
+    },
+    {
+      "unit": "nether-siege",
+      "job_id": "afa43acf-6905-4aa8-a866-5720b69aec3d",
+      "reason": "Initial full-cycle candidate lifted the stone without a convincing throwing-arm swing. Replaced with separately reviewed windup and release stages."
+    },
+    {
+      "unit": "nether-siege",
+      "job_id": "da5e0286-a080-4d61-894e-31817311d5d1",
+      "reason": "Return-to-ready interpolation reloaded the spoon too early or added distracting release effects. Retried with an empty-spoon hold."
+    }
+  ],
+  "registration": "Forty first walk frames verified pixel-exact against centered 32px references. Battle references add sixteen transparent pixels on each side of unchanged 64px art. No generated frame is recentered or scaled.",
+  "timing": "Eight frames per clip. Packed frame index 4 is release at 0.7s in Full mode; the engine stone reaches its target and HP starts falling at 0.9s. Empty-spoon/sling frames avoid duplicating the engine projectile.",
+  "runtime_processing": "Palette conversion only, preserving frame order, padding, pixel scale and ground center.",
+  "source_strips_sha256": {
+    "originals/animations/units/eastern/flak-walk-east.png": "2752bb2abc25bc04766dfdfd5bbc86bab97c609a1e5df82ffe3a9d7f88ba3b11",
+    "originals/animations/units/eastern/flak-walk-north.png": "287325157d39598d9817f26b8fde854fb0e8ba8b8612c948f120ae5b2f6ab527",
+    "originals/animations/units/eastern/flak-walk-south.png": "edda20f3903b1a4bd3098fed78555d2bce4abcee6914b93ccc20d29d1b2259ae",
+    "originals/animations/units/eastern/flak-walk-west.png": "79a22202652d6af825e55a2d7cf4377a17b83c0137149d45be4b0af5f4762246",
+    "originals/animations/battle/eastern/flak-attack.png": "c8e0a277978106c4ace8cae9c7571fc2e9188929f97d0a1f9fb218b3ea3bc9b0",
+    "originals/directions/units/eastern/flak-east.png": "3b366a103551a14aa9c092e8348ae29419914029576516431dbeadbe1ecf4d56",
+    "originals/directions/units/eastern/flak-north.png": "c1964dfa51604881a50584347bb16d034b5b8ff02ab37b9ed353fcc69bee5c19",
+    "originals/directions/units/eastern/flak-south.png": "c7be1e6f304aef4e6e2e27f7a65b08669a48c30846cc43cffb74c7df364a62c8",
+    "originals/directions/units/eastern/flak-west.png": "24beee56f63ba46455f35d3bc8ab9577fba948121baef42410222169ddccaac7",
+    "originals/keyframes/battle/eastern/flak-ready.png": "e8801e4d0ac0504548a4fc11eb8dc1760c71685edfa8c6a26130e2c620913ba4",
+    "originals/animations/units/northern/flak-walk-east.png": "d34741d0c54421888670fd96e8f9c9ddf0433290735ccb6bc688c98b03c06289",
+    "originals/animations/units/northern/flak-walk-north.png": "ecb201a6fd942ceca376a9a711f1385ebcf23a70497d6bc5ff0ae6cc18a5e624",
+    "originals/animations/units/northern/flak-walk-south.png": "61aaa6ab7794241fb3695fc66458f05bf8be6b5ee20b9bfcd62a7fe7cf5f4e8c",
+    "originals/animations/units/northern/flak-walk-west.png": "a35b8c515accef478720c092bc7c3f59e43a350970d0d9e8645d4aab4c6c3545",
+    "originals/animations/battle/northern/flak-attack.png": "d4e5e72f6182ed0f7815d8c7f88c2754cd5197bdf739f65e15a9f63826053ab0",
+    "originals/directions/units/northern/flak-east.png": "03753208fa3d4db142ffa05b7bf67738110c692ebc2928f6af53bbf113132fe8",
+    "originals/directions/units/northern/flak-north.png": "d99bba4ebb486cf3290929f6da64a8e4a8c89e565033aa54ff47b02fd28ce605",
+    "originals/directions/units/northern/flak-south.png": "e5a271afc057fafc2f342e175406460872b5482a50a2598900375599a2a900de",
+    "originals/directions/units/northern/flak-west.png": "da872df92a56c942098c1e077790e97576b2bace236b01167326fc5ddaee1952",
+    "originals/keyframes/battle/northern/flak-ready.png": "528b748ddcf4b4cd088c6b639cc0b04a770a51caf9a31241101792fec2dd056b",
+    "originals/animations/units/western/flak-walk-east.png": "7f4c238c091e8927edc51148dcf057255ed328327b3af6c4417843a6c173738f",
+    "originals/animations/units/western/flak-walk-north.png": "03ebebb8341a5de936200b1a87da33080d49f8818813b566d3b998bced85fb61",
+    "originals/animations/units/western/flak-walk-south.png": "062ca1fa23b4abe0bc4ae8936256a1296867a0a90cafdd0481418b52d6f76c51",
+    "originals/animations/units/western/flak-walk-west.png": "3626b71ae23b70450838cdab6b8a9ed008bbe57266438c67d6f3acb22803becb",
+    "originals/animations/battle/western/flak-attack.png": "4d5691c0b48c76bf435b3c311f0679cf6c5cc4a59229f5b47ad66c3e0600ecd4",
+    "originals/directions/units/western/flak-east.png": "d0cdb2c190f9d2f4644b081a4e7b2f48014ac6e09cc44a39531022c0eb6cc4c5",
+    "originals/directions/units/western/flak-north.png": "84d53f06f3b1e3a26c8b8975555288b05a576cebd6c77721d56f97f8228c3c8a",
+    "originals/directions/units/western/flak-south.png": "db2ab19431ea6b6cd5f601c2cf3f08aa12587245ee6cbf656998eab622e0d7fb",
+    "originals/directions/units/western/flak-west.png": "961439cdc2f5c553e5c3472cb106b234fb19ac31f8917aff543f830f83efe192",
+    "originals/keyframes/battle/western/flak-ready.png": "beb8f556643a25af9fd1bce40068bd984cf969478f705d57d98211b9fb097142",
+    "originals/animations/units/southern/flak-walk-east.png": "25fe8486285387c6eee4d3bb03c4969504ad04290e96331a527f336854034edb",
+    "originals/animations/units/southern/flak-walk-north.png": "6ebeb49d37bef16b8e0da173195e3245210f9df801efa36b88ad3633cae455d9",
+    "originals/animations/units/southern/flak-walk-south.png": "ac384a0bad19ea2ffaa1d40e59a36d811d525b689ea19d8f75e2fe811038a00a",
+    "originals/animations/units/southern/flak-walk-west.png": "37cac8c3cf563d5444997156de4e21da58d49f2dc613bdb07a2278f45e7c5b88",
+    "originals/animations/battle/southern/flak-attack.png": "ce874a630f650e788261a1b1401aa7c963d8c3d2e20e37d2748cbcc24edc1aec",
+    "originals/directions/units/southern/flak-east.png": "8275f5b7d49821b1b96d914e3f112fb83ab0a82abe4ae811f3605167f1801fb1",
+    "originals/directions/units/southern/flak-north.png": "c61ef95b12346f7d1a285af16aa00a48728ff0b8e2bed9bd985a029b7487b547",
+    "originals/directions/units/southern/flak-south.png": "d517408cdb597bbdaf7647af312e0f0d1720c9e943141d60365c50fb173c5d58",
+    "originals/directions/units/southern/flak-west.png": "73f4397ea5b71c68b60125d0ee11dccdaf58756349856c5b93544ac7d27e875c",
+    "originals/keyframes/battle/southern/flak-ready.png": "65ae69d7412b6f68ea5f518ad0b91bffec6f726b595d8d773f88f631e592120d",
+    "originals/animations/units/nether/flak-walk-east.png": "35ffdb1f00807b2c029897daa4ede03a28fdbfa1756505fcb663aeda6f12b84c",
+    "originals/animations/units/nether/flak-walk-north.png": "657229c48f87cf5b7b3811a580196d6b4e983b9660c4e189cda088a6bbc19bca",
+    "originals/animations/units/nether/flak-walk-south.png": "54ac779ba6bc49394ad22463a8486db00d32beaed807f59974da9c6fb88e2531",
+    "originals/animations/units/nether/flak-walk-west.png": "1ad8ef9578f7997078cdf8566925828a6f177d1c9d6aa873d7663a717747c876",
+    "originals/animations/battle/nether/flak-attack.png": "95da84b48c4413962b4718ddb40d03576926550f3088dcfc85644badea947b41",
+    "originals/directions/units/nether/flak-east.png": "5f38e53b80d7300cd8e13a0364439454071ded29ad6b7bdf57cf37d41f6662f1",
+    "originals/directions/units/nether/flak-north.png": "21480dc3a46b1be06ace047c88eb107464146b1fe4add475355b294ca12cd527",
+    "originals/directions/units/nether/flak-south.png": "37256737c83658dabcad472abb8e42299b44a6bebab5d96e27ff39217af4482a",
+    "originals/directions/units/nether/flak-west.png": "8422887249844ab0a669d8b26fe46fbe98d5a5e490fd14bc65259d17560f49fc",
+    "originals/keyframes/battle/nether/flak-ready.png": "6280415d4f095f73e7f4098326d3250ab8343245bb994baaa5cee7ab80e43ec5",
+    "originals/animations/units/eastern/siege-walk-east.png": "e97e2f5f94cb516930db7d410fe3b1bc11b2780a4b6e460aba64e2124b68476a",
+    "originals/animations/units/eastern/siege-walk-north.png": "a160009f81246392790e628cb6516773209b45eb75aebed24d35dc9a289ef450",
+    "originals/animations/units/eastern/siege-walk-south.png": "2eb931be56c36971a5288eb700d76bb3be11aa19e897f4090513b54a9c6f12c7",
+    "originals/animations/units/eastern/siege-walk-west.png": "a65a4d48279ef1cd582e83118b59366ac4a49f2428daacb1217dbfd018d7fe66",
+    "originals/animations/battle/eastern/siege-attack.png": "345aabbec6fb0da6221e182041dba693670a04401d7c7e7b727aed896ed0df28",
+    "originals/directions/units/eastern/siege-east.png": "7cc6e685369c849b37185def52515a256ba4ff767d5e2dac5baa570f81a91a98",
+    "originals/directions/units/eastern/siege-north.png": "4bfd1fe4b7e071e8c5b1c984b741a89d8fe2243e6e6829c5933e068af665086c",
+    "originals/directions/units/eastern/siege-south.png": "3fd8340049bf7cf51124c9d90f3af9a679814236249e9d4df2a344e9bdc8cfc9",
+    "originals/directions/units/eastern/siege-west.png": "fcbcc65195c533f3866c7dbcf592f3a37e454aa3c7f92957bc9461ea3df3447b",
+    "originals/keyframes/battle/eastern/siege-ready.png": "bf1c353e4cde07bc250868689bcca223ca2f2e56cea7e53bc6f9982ace722801",
+    "originals/keyframes/battle/eastern/siege-wound.png": "6cf1899e1318a586028725c6215d95dd194acf664d109c12d2a5c791e5e1c253",
+    "originals/animations/units/northern/siege-walk-east.png": "ca80230b3197edcbf12b14206e4d6389d924e0d2ccaae516c0a2b2663dcbc96f",
+    "originals/animations/units/northern/siege-walk-north.png": "44efbeb553d7739afc49b6b0c4a65f54d67b0ba5bb88e0dc9df294e53c98a5dd",
+    "originals/animations/units/northern/siege-walk-south.png": "6d4d6bb73d7f368e4c2f1252acc16332ac2848264b15a5a96981c1c164d24e92",
+    "originals/animations/units/northern/siege-walk-west.png": "a282e11b774c8cf8aa9f2bfbc5c9c646bc1aefb70f25dd33d2051ee3df0b3f83",
+    "originals/animations/battle/northern/siege-attack.png": "2dfec36d0003a0c4acce8fa647c581ee448d1cdf2120c962256a2c42a46aa9ef",
+    "originals/directions/units/northern/siege-east.png": "e0d57cd2e5bde13107bb87d3ab6e71e0a5d53aa4a94729ebd795a905e5b12f7a",
+    "originals/directions/units/northern/siege-north.png": "3b00f3922650517509b961d9e073fa823b660e74d273a99b8750d6fa2bd9b22c",
+    "originals/directions/units/northern/siege-south.png": "36bdb357ce57fb68dea4baa6f163cf7334ba685cf26e8fc4a69c308047098f3c",
+    "originals/directions/units/northern/siege-west.png": "f990649b3134b6ce3469e317c2911579e77f7c2f77afa83f35f90ef6f193bc19",
+    "originals/keyframes/battle/northern/siege-ready.png": "961a6ea04c7ff411f1a72f2bcc902dbfb76f32fedf924c51137218f498382855",
+    "originals/keyframes/battle/northern/siege-released.png": "a64a67d2f3fc2a14ba1155eebcff7f76c620c822502709bb9e66671387257c3e",
+    "originals/keyframes/battle/northern/siege-wound.png": "7e2259834448a6f2ad8feb204dde85529c56d3963712168871bf23174d52c1c0",
+    "originals/animations/units/western/siege-walk-east.png": "ebf63e759c3abf5a711181b1561cd40b91bbc1f8bec71aafb2d02591fbb9133c",
+    "originals/animations/units/western/siege-walk-north.png": "4f68899f7bf2762b294b276bac8d657076892d3b64da9eb218396819109afbd3",
+    "originals/animations/units/western/siege-walk-south.png": "cb6e6a25c1f16302f76ed624d0cc23f97e637b186bb4abcb77991e5e98888ac9",
+    "originals/animations/units/western/siege-walk-west.png": "750dce6de0a5c95083673a7aced0f45df44af357316fed8e5d43b7a819beff87",
+    "originals/animations/battle/western/siege-attack.png": "d15e8a4e5a342db35f61b7fd6f70c1bb5cd4a6aa87ddcd3b1fd43100acba306f",
+    "originals/directions/units/western/siege-east.png": "ebc79031e95cb9258c8e34c0ff6f3fb98abd94a79ec8c3311fea45db1627a91b",
+    "originals/directions/units/western/siege-north.png": "b79d5954bd0faeaa9345a0dcec4435bdb339122e4bcc445ee905bac75cc1b50f",
+    "originals/directions/units/western/siege-south.png": "77df24d5586201149c362ce0cb2b29c52d2f6601f1e67e83848a360ee190ab71",
+    "originals/directions/units/western/siege-west.png": "c2fce1d512f3195ec17759c5ec0412e8bd6bb1e49db18943d5ef939b213a616f",
+    "originals/keyframes/battle/western/siege-ready.png": "56fe530b9d8780cc1b8d41cdaa7928b0d16edb64008d7b861963ee4a79e31034",
+    "originals/keyframes/battle/western/siege-released.png": "504f65dd07cbe6e69f753789e6ed93bc4e8a574ce175814038d89c25a5a43127",
+    "originals/keyframes/battle/western/siege-wound.png": "8636b6f278954bebf8acb591f54c774752882b32527ed5e0c40b5d44ca445bff",
+    "originals/animations/units/southern/siege-walk-east.png": "af229bdab1dc3790b56dbfe3e5ce961fe9800b0e5c635776629f73dac772bf89",
+    "originals/animations/units/southern/siege-walk-north.png": "19e290ac5e801f296e368ee24c1f951c5a911d0ab50e9907fd059458ad93b38c",
+    "originals/animations/units/southern/siege-walk-south.png": "3c0a859ea4da4a5ddfbed994fd4d992d8067cbda5e8bb89493ecaee477f61045",
+    "originals/animations/units/southern/siege-walk-west.png": "ad59ae8574e8b3d3901dafe350c5a08b0fb8f6a3c5e3dd474ed0195e775fa24a",
+    "originals/animations/battle/southern/siege-attack.png": "ace3ff6496048419aac1d2e5cc12b418c194184b48322c26fd1372b6805335fd",
+    "originals/directions/units/southern/siege-east.png": "cee1988d6acb1694b41ecc95e2b865e54b81ac45e6d2949764a8d8aa51daf26a",
+    "originals/directions/units/southern/siege-north.png": "032a8f604203154d60f707b69780527033857c2fdc908756a6652e78071d44a8",
+    "originals/directions/units/southern/siege-south.png": "b5834fd2582ff52226f6c14b759ab987347f9f743938c1aae5a9c0b0e3098ba9",
+    "originals/directions/units/southern/siege-west.png": "8f2a789d0c377426d4ca3628eb39a07750405ee7518ea29615d125021246dfc9",
+    "originals/keyframes/battle/southern/siege-ready.png": "855174f7f00f8742c1959c4efed89079a9620f4964be8c557d5fca7b29c80ee2",
+    "originals/keyframes/battle/southern/siege-wound.png": "8cea4e6cac8e8868f6374fcb3e9b036d510fa13538076e90403ee4b6ef84d473",
+    "originals/animations/units/nether/siege-walk-east.png": "05a4478d9315517fac32a085b21a0f6eb193dbc151c702b5ae711a50b00a5383",
+    "originals/animations/units/nether/siege-walk-north.png": "15010b18c90f52b9c14a9207e9525852fe52c5ed78c9f0ce6a07f557e0770f16",
+    "originals/animations/units/nether/siege-walk-south.png": "2ec190b56ca9c223b23145e01a053c1b3d2f2c2d44f11a80be3e35185c9e39d9",
+    "originals/animations/units/nether/siege-walk-west.png": "1d02fd271f5fe52179feedb4ed1761419d6204615a73e68833f8027a0bada4c4",
+    "originals/animations/battle/nether/siege-attack.png": "6fad585e4aee4c39668eb24d056de45c971fe2036d3866b192efd079437330be",
+    "originals/directions/units/nether/siege-east.png": "5f0f4a6ce927aa469ee0aa6fb0a239e05af144bfb4833eb159bbad0540d75338",
+    "originals/directions/units/nether/siege-north.png": "877963e6062c557d72496edf2c3937f88a2d220e0fcb57a54ea0ca31bc6a9888",
+    "originals/directions/units/nether/siege-south.png": "d6eeeea4e4c1e59ad5670e3f613d2fbf367fb5d75dec43406ce0b3c1672ddf66",
+    "originals/directions/units/nether/siege-west.png": "8e95d0a2469ae844461d50ff5fe4af36fba4fe34c791656996575b609dbcf315",
+    "originals/keyframes/battle/nether/siege-ready.png": "3075ea89247a488e3714a5ea9997d295e9ae80db6bf39ca5feecb632675ff703",
+    "originals/keyframes/battle/nether/siege-released.png": "2611ee2eb358ecad75401c42a18cf8fa8c4839bc37257816b0079326e2d892e9",
+    "originals/keyframes/battle/nether/siege-wound.png": "425955c246b01ea195dc7071ff9086e82afcd04948942bfbe95636cd52e0189f"
+  }
+}

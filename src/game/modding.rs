@@ -80,6 +80,14 @@ pub struct FactionData {
     pub projectile_units: Vec<UnitType>,
 }
 
+/// Cosmetic battle ammunition; it never changes targeting or damage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ProjectileStyle {
+    Arrow,
+    Stone,
+    Boulder,
+}
+
 /// Moddable unit data
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UnitData {
@@ -89,6 +97,10 @@ pub struct UnitData {
     pub symbol: char,
     /// Asset filename (without extension)
     pub asset_name: String,
+    /// Optional projectile artwork and early release for this unit's weapon.
+    /// Old mods retain the generic arrow effect for ranged attacks.
+    #[serde(default)]
+    pub projectile: Option<ProjectileStyle>,
     /// Unit statistics
     pub stats: UnitStatsData,
 }
@@ -475,6 +487,7 @@ impl GameData {
     /// How this faction's weapon is shown in a battle, independent of legality.
     pub fn projectile_attack(&self, faction: Faction, unit_type: UnitType) -> bool {
         self.unit_stats(unit_type).attack_range.0 > 1
+            || self.unit(unit_type).projectile.is_some()
             || self.faction(faction).projectile_units.contains(&unit_type)
     }
 
@@ -823,6 +836,25 @@ mod tests {
         // Existing faction mods can omit the presentation-only field.
         let old: FactionData = ron::from_str("(name:\"Test\",description:\"\",color:(1.0,0.0,0.0),animals:[],asset_folder:\"test\")").unwrap();
         assert!(old.projectile_units.is_empty());
+    }
+
+    #[test]
+    fn stone_art_preserves_ranges_and_accepts_units_from_old_mods() {
+        let data = GameData::load_defaults();
+        for &faction in Faction::all() {
+            assert!(data.projectile_attack(faction, UnitType::Flak));
+            assert!(data.projectile_attack(faction, UnitType::Siege));
+        }
+        assert_eq!(data.unit(UnitType::Flak).projectile, Some(ProjectileStyle::Stone));
+        assert_eq!(data.unit(UnitType::Siege).projectile, Some(ProjectileStyle::Boulder));
+        assert_eq!(data.unit_stats(UnitType::Flak).attack_range, (1, 1));
+        assert_eq!(data.unit_stats(UnitType::Siege).attack_range, (2, 3));
+        let original = data.unit(UnitType::Flak);
+        let mut legacy = serde_json::to_value(original).unwrap();
+        legacy.as_object_mut().unwrap().remove("projectile");
+        let loaded: UnitData = serde_json::from_value(legacy).unwrap();
+        assert_eq!(loaded.projectile, None);
+        assert_eq!(serde_json::to_value(loaded.stats).unwrap(), serde_json::to_value(&original.stats).unwrap());
     }
 
     #[test]
