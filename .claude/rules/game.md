@@ -112,6 +112,10 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   Hawk Riders, Sky Knights and Bombardiers also have battle attacks. Skyferries
   remain noncombatant transports. Flying movement uses the same `walk` path convention;
   animate the bird or bat wings, keep riders seated and banners attached.
+  Rafts and Galleys also have four rowing views in every faction, with crew
+  strokes and moving oars; keep their hulls and rigging together. Rafts remain
+  noncombatant transports. Galleys throw a harpoon from the forward deck,
+  using `Bolt` artwork on a shallow arc against divers and flying targets.
   Heavy beasts keep crew seated and towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
   64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;
@@ -130,7 +134,8 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   Clean Bombardier ready and movement poses contain no falling ammunition;
   generated projectiles and premature impact flashes stay out of attack strips.
   Each bow release draws one arrow. Projectile origins account for a flying
-  rider's bow height, and flight endpoints account for airborne targets.
+  rider's bow height or a sailor's deck height. Flight endpoints account for
+  airborne targets and naval hulls; naval shots must not originate at the sail.
 - Grid coordinates: (x, y) maps to world (x, 0, z)
 
 ## Input

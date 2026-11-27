@@ -104,7 +104,9 @@ pub fn draw_battle_scene(
                         let shooter = if strike.by_attacker { &report.attacker } else { &report.defender };
                         let target = if strike.by_attacker { &report.defender } else { &report.attacker };
                         let airborne = |unit| matches!(game_data.unit_class(unit), UnitClass::Air | UnitClass::AirTransport);
+                        let naval = |unit| matches!(game_data.unit_class(unit), UnitClass::Naval | UnitClass::NavalTransport);
                         let from_air = airborne(shooter.unit_type);
+                        let from_naval = naval(shooter.unit_type);
                         let style = game_data.projectile_style(shooter.faction, shooter.unit_type).unwrap_or(ProjectileStyle::Arrow);
                         let dropping = from_air && matches!(style, ProjectileStyle::Boulder | ProjectileStyle::Stone | ProjectileStyle::Firepot);
                         let toward = if shooter_left { 1.0 } else { -1.0 };
@@ -113,6 +115,10 @@ pub fn draw_battle_scene(
                             // the bow above the bird's body.
                             let lift = if dropping { 0.13 } else { 0.23 };
                             from += egui::vec2(toward * height * 0.08, -height * lift);
+                        } else if from_naval {
+                            // Sailors release from the forward deck, below the
+                            // sail; keep the harpoon attached to that hand.
+                            from += egui::vec2(toward * height * 0.13, height * 0.12);
                         } else if style != ProjectileStyle::Arrow {
                             // Raised weapons release above and ahead of the
                             // rider or chassis, then strike the target's body.
@@ -121,10 +127,13 @@ pub fn draw_battle_scene(
                         }
                         if airborne(target.unit_type) {
                             to.y -= height * 0.14;
+                        } else if naval(target.unit_type) {
+                            to.y += height * 0.12;
                         }
                         let arc = match style {
                             _ if dropping => 0.0,
                             ProjectileStyle::Boulder => 0.30,
+                            ProjectileStyle::Bolt if from_naval => 0.06,
                             ProjectileStyle::Bolt => 0.12,
                             ProjectileStyle::Arrow if from_air => 0.08,
                             _ => 0.20,

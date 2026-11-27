@@ -117,7 +117,10 @@ Units may also set `projectile: Some(Arrow)`, `Some(Bolt)`, `Some(Stone)`, `Some
 outside `stats`. This selects battle artwork and release timing; it never
 changes targeting, range, damage, ammo use or counterattacks. Hawkbane uses
 `Stone`, Catapult and Trebuchet use `Boulder`, and Skylance uses one heavy
-`Bolt` on a shallower arc. Bombardiers use `Firepot`, with a quiet release and
+`Bolt` on a shallower arc. Galleys use `Bolt` for a deck-thrown harpoon, with
+naval release/target heights and a shallow arc. Their adjacent anti-diver and
+anti-air targeting and primary/secondary ammunition rules stay unchanged.
+Bombardiers use `Firepot`, with a quiet release and
 an explosion sound on impact. A faction can set
 `projectile_overrides: {Talon: Boulder}` to change one unit's ammunition;
 Northern's raven rider uses this to drop a stone. Overrides take precedence

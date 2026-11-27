@@ -421,6 +421,8 @@
             description: "Oared warship that hunts divers and flyers",
             symbol: 'G',
             asset_name: "frigate",
+            // A deck-thrown harpoon; presentation only, including anti-air shots.
+            projectile: Some(Bolt),
             stats: (
                 max_hp: 100,
                 attack: 75,

@@ -311,3 +311,48 @@ remain the next balance review. No arbitrary unit or commander stat changes were
 - The native script now supports `until action`; action selection waits for
   movement completion instead of assuming a fixed frame count. These are
   native phone-size checks; physical iPhone Safari remains a device playtest.
+
+## Raft and Galley animations (2026-11-26)
+
+- All five factions gain four eight-frame rowing loops for both units and an
+  eight-frame Galley attack: 40 movement clips and five attacks. The manifest
+  now contains 415 clips: 340 movement views and 75 attacks across seventeen
+  unit types. Divers, Flagships and the two ground support types are next.
+- Crew pole or row while sails billow and hulls hold together. Each faction
+  keeps its original hull, rigging, colors and crew. Map art retains its 32px
+  scale inside 44px canvases, and battle art its 64px scale inside 96px canvases.
+  All 360 selected frames pass clipping and reference-registration checks.
+  The prior 370 animation definitions and every existing PNG are unchanged.
+- Galleys throw one harpoon from the forward deck. Release occurs at packed
+  frame index 4 (0.7 seconds in Full mode), before impact and HP loss at 0.9
+  seconds. Their cosmetic `Bolt` setting preserves adjacent anti-diver and
+  anti-air attacks and existing primary/secondary ammunition rules. Rafts
+  remain noncombatant transports.
+- Naval projectiles now originate at deck height and strike naval hulls;
+  Galley harpoons use a shallow arc. A native review caught the original
+  raised-weapon origin launching above the sail. Airborne targets retain
+  their separate height adjustment.
+- Northern's first attack candidate kept holding its spear and was replaced
+  with an overarm throw. Western's detached generated harpoon was removed
+  with a guarded 19-pixel edit; all other pixels are unchanged. Southern's
+  eastward Raft loop omits a frame with a stray wake pixel at the canvas edge.
+- Provenance, prompts, frame selections, exact edits and hashes are in
+  `originals/naval-animation-generation.json`: 56 generation jobs / 56
+  generations, plus one free exact edit. Local evidence is under the ignored
+  `.sprite-work/naval-animation-20261126/` directory.
+- Validation completed November 27: 127 Rust tests pass (one catalog sweep
+  ignored), along with all 16 Python sprite tests, the manifest check and
+  native build. Forty three-tile moves reach their expected destinations and
+  persist to manual saves. All 832 runtime sprites load without failures.
+- Ten 750×320 battle previews cover windup, release, flight, impact, recovery
+  and mirroring, plus each Raft defending against a Diver. Five Galley
+  anti-air cases and five counterattack cases exercise the deck launch point;
+  eight existing projectile cases include Bombardiers and Flagships firing
+  on ships. The checks record 342 screenshots, logs and
+  `native-verification.json`.
+- Every faction's Raft boards a Militia and Ram Riders, rows three tiles and
+  unloads both in one action. Manual saves preserve both passengers' HP,
+  stamina and ammunition and the empty Raft. One native driver run opened
+  Campaign instead of Continue; its retry and the final projectile checks use
+  F9 to load the fixture directly. These are native phone-size checks;
+  physical iPhone Safari playback remains a device playtest.

@@ -1,0 +1,1679 @@
+{
+  "date": "2026-11-26",
+  "provider": "PixelLab",
+  "scope": "Rafts and Galleys in all five factions: forty cardinal rowing loops and five Galley attacks",
+  "units": {
+    "western-barge": {
+      "subject": "a log raft with a push pole and rope lashings",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "5aaaf059-0096-4a13-86f3-9e8c04de8f86",
+          "prompt": "a log raft with a push pole and rope lashings",
+          "seed": 261126700,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "dd0e475e-60b0-4340-bc26-dd7581d51aef",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126820,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2a4e4596-eb37-400b-b3c8-c7c9041ed34e",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126800,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bb93679f-1945-4e2f-a88e-2abe02b75c2f",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126810,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8376ef64-95cb-4017-b303-165519418163",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126830,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "5f5ee69cebdaae1cf5ef8f8b9f8fc960486da5ab6af5b6d53077e5381308451f",
+        "battle": "d602c174326b44f8dac3e9a5a9eda32d9f2c3217c294e6ef26ee2d1d2bb24a01"
+      }
+    },
+    "northern-barge": {
+      "subject": "a log raft with a striped square sail",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "6ffe8dd2-1dee-4cdb-b565-922350f3b583",
+          "prompt": "a log raft with a striped square sail",
+          "seed": 261126701,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3dc78fd3-8281-44db-a339-b75331fe1c87",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126821,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "24fa9b04-3952-4136-9db7-676aba53781f",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126801,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f61a4196-76d8-4717-a358-62a04b57c6a5",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126811,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "298ece20-63b6-4abd-9bf8-b246c977f4c9",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126831,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "43cc982d55373d3a434ab69b3fc21032579fc3366891035ddd3c81442a7ceb53",
+        "battle": "a2dcdd71c34dfc7a08a86ef6b112cdc3054de0d92329c21e682a0f1c6e6d5f16"
+      }
+    },
+    "southern-barge": {
+      "subject": "a papyrus reed raft with a woven sail",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "8dc8d770-9d2d-4313-a177-dd7313623f92",
+          "prompt": "a papyrus reed raft with a woven sail",
+          "seed": 261126702,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d6900458-4738-429f-bf45-37e53333801c",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126822,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "611b2a18-9eb8-45ee-811e-9380a8ff024c",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126802,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "34af17d0-bf34-4479-a3be-c6f80f6f26c5",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126812,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6dbce5a4-f09a-46d9-93e2-c69624ecc662",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126832,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "note": "Source frame 7 has an isolated wake pixel on the canvas edge; close with the matching ready pose 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "2d38373ca24e016d551d6ed4d9419af39e10c30a6e6c4932678dcd707c39eef8",
+        "battle": "5b9fc16153bfbcef0c7a4b8c86a10c62cca7e17b30b758c4ab7f55f9c0ac6959"
+      }
+    },
+    "eastern-barge": {
+      "subject": "a bamboo raft with a small square paper sail",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "2a4caaf5-9cfe-4b30-bd14-d77ced9d0752",
+          "prompt": "a bamboo raft with a small square paper sail",
+          "seed": 261126703,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b929673b-4668-409d-97ca-fcc7ca1a2b12",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126823,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5d573211-8aeb-4442-b5c3-78f8dfe94865",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126803,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "14e15f8d-376d-4e47-8032-3299c5da45e7",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126813,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "46582b50-43e1-4426-8142-629bb7e897d8",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126833,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "8edd32d04ba39d7749abdc5a9ac789f871837382db192fe3e9e26b6eb15c9c7b",
+        "battle": "15b2254da8409d3e1999f88de6a18f4885c8e3ad008936cfcbcd42ead982ef3f"
+      }
+    },
+    "nether-barge": {
+      "subject": "a flat wooden barge poled by moles",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "d44d9fb5-be77-4351-8ad8-e4aa8a9344b6",
+          "prompt": "a flat wooden barge poled by moles",
+          "seed": 261126704,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f5076977-8f80-4812-8fd1-7ee102edf8c2",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126824,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5e61c59f-8d9b-4b6a-ac13-1e81b162415f",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126804,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "111ffe73-fec1-4ea6-b264-52feacf7a8b7",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126814,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "787ce4fb-f558-4447-ac0e-d7502e55a698",
+          "prompt": "One full rowing or poling stroke cycle: the existing crew lean forward, dip their existing paddles or poles, pull firmly back, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126834,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": null,
+      "source_reference_sha256": {
+        "units": "b2377a7c50f1ca70a601fc0365b67d235d388c831a78c73cb808a0f1b0a68c12",
+        "battle": "628eb6829aea429e0fabbade34b5db1ee5510436723df839aa51ff9287f13c5d"
+      }
+    },
+    "western-frigate": {
+      "subject": "a river keelboat with oars and a canvas awning",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0823ae01-9a4c-4985-b1cc-fff24b127e5a",
+          "prompt": "One readable naval harpoon attack towards the right. The frontmost existing sailor at the bow brings up a short wooden harpoon from below the gunwale, draws the throwing arm back, then snaps that arm forward and opens the empty hand in a strong release at the middle frame. Finish with a short empty-hand follow-through, then duck back to the exact ready pose. The existing oars pause and brace, hull rocks back by at most one pixel, sail cloth moves gently. Keep the ship hull, sail, mast, crew species, colors, size and placement unchanged. Static side camera. No extra crew, no cannon, no flashes, no explosions, no flying projectile, no splash, no water, no background. Only the held harpoon before release; the game draws its flight separately.",
+          "seed": 261126900,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "ffee7759-1486-444d-893a-7a19ea96fec7",
+          "prompt": "a river keelboat with oars and a canvas awning",
+          "seed": 261126705,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "25f28541-f32e-4a18-bd83-976d3cc95682",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126825,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b020af94-e6cf-488e-9217-1164471d0fb8",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126805,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b0dab6d3-003e-4212-9c0b-6e801357a674",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126815,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "59fc5ea7-faad-456e-bcec-4c3fd511884a",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126835,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "clean",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              7
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Galley crew wind up, throw one harpoon at packed frame 5, follow through with an empty hand and settle. The engine draws the sole airborne harpoon; preserve the hull and rigging."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "536aca9780f7899890c139f1d95c05f44eb88c21cc2271540d3ab5281473ac35",
+        "battle": "a46052f7e3bb8a3161fce2d56f7de68071772073bc623ea23c1f159e6611be74"
+      }
+    },
+    "northern-frigate": {
+      "subject": "a small longship with round shields along the side and oars",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0400a5e8-ce03-4d97-82b7-1e0342aea749",
+          "prompt": "One readable naval harpoon attack towards the right. The frontmost existing sailor at the bow brings up a short wooden harpoon from below the gunwale, draws the throwing arm back, then snaps that arm forward and opens the empty hand in a strong release at the middle frame. Finish with a short empty-hand follow-through, then duck back to the exact ready pose. The existing oars pause and brace, hull rocks back by at most one pixel, sail cloth moves gently. Keep the ship hull, sail, mast, crew species, colors, size and placement unchanged. Static side camera. No extra crew, no cannon, no flashes, no explosions, no flying projectile, no splash, no water, no background. Only the held harpoon before release; the game draws its flight separately.",
+          "seed": 261126901,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "d4b2acbf-d9db-4fb3-9025-4e5e5d3c8090",
+          "prompt": "a small longship with round shields along the side and oars",
+          "seed": 261126706,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "throw": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c8c4954e-2f62-4721-99c3-528cfc5c4612",
+          "prompt": "The frontmost helmeted sailor stands at the bow and THROWs one short harpoon east. Anticipation: sailor lifts the harpoon OVERHEAD behind the head and leans BACK. Release at halfway: the whole throwing arm whips forward, hand OPENS EMPTY and the spear LEAVES the hand. Follow-through: sailor leans FORWARD with empty hand extended, then sits back down. This is a THROW, not a thrust or a stab; after halfway there is NO spear in the hand. Keep the longship stationary, its hull, shields, sail and seated remaining crew intact. Sail sways slightly; oars brace. No sailing or zoom, no camera movement, no flashes, no explosions or background. Do not draw the detached spear; the game adds it.",
+          "seed": 261126905,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "58293205-b3f4-4e58-b670-3fd418218573",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126826,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "66047a64-4168-4e6c-82a3-0c4cc5e57281",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126806,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "42cb7791-918b-411b-9795-4ef83cf8e6ab",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126816,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d22a0aab-8d4b-425f-a2bb-ff7064f911c5",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126836,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "throw",
+              0
+            ],
+            [
+              "throw",
+              1
+            ],
+            [
+              "throw",
+              1
+            ],
+            [
+              "throw",
+              2
+            ],
+            [
+              "throw",
+              3
+            ],
+            [
+              "throw",
+              5
+            ],
+            [
+              "throw",
+              7
+            ],
+            [
+              "throw",
+              8
+            ]
+          ],
+          "note": "Galley crew wind up, throw one harpoon at packed frame 5, follow through with an empty hand and settle. The engine draws the sole airborne harpoon; preserve the hull and rigging."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "954e60b9f1878f5f9a6a661dfa2b4c9d1f22f1f6798ce9959420809dd19b9e21",
+        "battle": "8122107df632d4ff0752151c80fc2a563799eb50ac986a934a5e5055ae3349f0"
+      }
+    },
+    "southern-frigate": {
+      "subject": "a river galley with oars and a sun-emblem sail",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0eb0c431-3be7-4333-9859-a9b5869a7aee",
+          "prompt": "One readable naval harpoon attack towards the right. The frontmost existing sailor at the bow brings up a short wooden harpoon from below the gunwale, draws the throwing arm back, then snaps that arm forward and opens the empty hand in a strong release at the middle frame. Finish with a short empty-hand follow-through, then duck back to the exact ready pose. The existing oars pause and brace, hull rocks back by at most one pixel, sail cloth moves gently. Keep the ship hull, sail, mast, crew species, colors, size and placement unchanged. Static side camera. No extra crew, no cannon, no flashes, no explosions, no flying projectile, no splash, no water, no background. Only the held harpoon before release; the game draws its flight separately.",
+          "seed": 261126902,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "771f906a-9712-423b-8f3a-0f6cd0060adf",
+          "prompt": "a river galley with oars and a sun-emblem sail",
+          "seed": 261126707,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fe7a32a9-0753-40d9-9ec5-895c4d0f2a5a",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126827,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "45d39937-5e04-4b54-86b7-f7a917093f9e",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126807,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "98f9500b-d02c-4880-b0c8-0357840c66ba",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126817,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e56b9230-aabd-4892-b21e-abb1b9087df5",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126837,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Galley crew wind up, throw one harpoon at packed frame 5, follow through with an empty hand and settle. The engine draws the sole airborne harpoon; preserve the hull and rigging."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "ebf7a1fcd87cd2723e3c96c4764f9f3a1400175ccace963120124cc1c470a1f4",
+        "battle": "e945ecff5eb01fed3ba940f811f604450601ea6b496f1e4ef777405a19c6485e"
+      }
+    },
+    "eastern-frigate": {
+      "subject": "a small red lacquered war junk with oars and a ribbed paper sail",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "70a622e9-d770-4d79-bbc6-b880f9aa53d4",
+          "prompt": "One readable naval harpoon attack towards the right. The frontmost existing sailor at the bow brings up a short wooden harpoon from below the gunwale, draws the throwing arm back, then snaps that arm forward and opens the empty hand in a strong release at the middle frame. Finish with a short empty-hand follow-through, then duck back to the exact ready pose. The existing oars pause and brace, hull rocks back by at most one pixel, sail cloth moves gently. Keep the ship hull, sail, mast, crew species, colors, size and placement unchanged. Static side camera. No extra crew, no cannon, no flashes, no explosions, no flying projectile, no splash, no water, no background. Only the held harpoon before release; the game draws its flight separately.",
+          "seed": 261126903,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "f21fae61-2576-480e-889d-977eb5cf50bb",
+          "prompt": "a small red lacquered war junk with oars and a ribbed paper sail",
+          "seed": 261126708,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c8f289ec-2b2f-4d49-a23b-7f8a730f868b",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126828,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "087fca32-d3fa-49d5-9775-8f54386d7c25",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126808,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "86dbd9ca-5d79-40e4-94eb-d568eb0caa3b",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126818,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "67787d7c-4d75-49dc-b314-9faa31262ec6",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126838,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Galley crew wind up, throw one harpoon at packed frame 5, follow through with an empty hand and settle. The engine draws the sole airborne harpoon; preserve the hull and rigging."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "1baa70d650a7a70776eebed111699b18c8d869f9d2e9dd1d8ca75b760d6c88a1",
+        "battle": "3730fb1ca4e2c039757c9a7835dc23c3529193c6a85ad1d8de6667b7b99fb214"
+      }
+    },
+    "nether-frigate": {
+      "subject": "a dark wooden galley with oars and a violet sail",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6491fa4c-4bad-4c82-91c9-f0d28c4b0a65",
+          "prompt": "One readable naval harpoon attack towards the right. The frontmost existing sailor at the bow brings up a short wooden harpoon from below the gunwale, draws the throwing arm back, then snaps that arm forward and opens the empty hand in a strong release at the middle frame. Finish with a short empty-hand follow-through, then duck back to the exact ready pose. The existing oars pause and brace, hull rocks back by at most one pixel, sail cloth moves gently. Keep the ship hull, sail, mast, crew species, colors, size and placement unchanged. Static side camera. No extra crew, no cannon, no flashes, no explosions, no flying projectile, no splash, no water, no background. Only the held harpoon before release; the game draws its flight separately.",
+          "seed": 261126904,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "a4f21663-444c-4cee-9194-3560e2420a68",
+          "prompt": "a dark wooden galley with oars and a violet sail",
+          "seed": 261126709,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bbb57ebb-34f9-4d3e-8851-5523a359df8c",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing east. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126829,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ccc90777-e244-4fa8-91a2-df0fa34e55d1",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing north. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126809,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fc89c8f9-e80c-4e43-91e1-437f5af2a9e4",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing south. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126819,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9c85497f-6d4d-4523-baf2-faa68c8657c7",
+          "prompt": "One full synchronized rowing cycle: the existing oars visibly pivot forward, sweep backwards together, lift and recover. Continuous sailing locomotion facing west. Hull, mast and cargo remain rigid, centered in place; sail cloth softly billows. Preserve the exact existing crew, hull, sail and equipment, species and pixel art. No walking legs, no new crew or objects, no attack, no splash or water, no shadows or background. Small vertical bob at most one pixel. End in the initial pose for a seamless loop; static camera, unchanged scale and heading.",
+          "seed": 261126839,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete rowing cycle; omit duplicated closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              3
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Galley crew wind up, throw one harpoon at packed frame 5, follow through with an empty hand and settle. The engine draws the sole airborne harpoon; preserve the hull and rigging."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "04c0e0c93b5859ac5d38d5d36cb0a3377b3fd07e1349609155d8728796c8930a",
+        "battle": "cf5c6ba82c7bfd498ef11a8dadd0262f340574afa2d5f6b6e99eb046e923b20a"
+      }
+    }
+  },
+  "rejected_candidates": [
+    {
+      "unit": "northern-frigate",
+      "stage": "attack",
+      "reason": "Crew kept holding the harpoon through the release; replaced with an overarm throw."
+    },
+    {
+      "unit": "southern-barge",
+      "stage": "walk-east",
+      "excluded_indices": [
+        7
+      ],
+      "reason": "Isolated wake pixel touches the canvas edge; close the cycle with source pose 8."
+    }
+  ],
+  "exact_cleanup": {
+    "tool": "pixelart_workbench",
+    "output_id": "0bbf834a-63dc-489c-bdf9-75eb3319bc5c",
+    "removed_pixels": 19,
+    "changes": [
+      {
+        "operation": "patch_pixels",
+        "layer": "image",
+        "frames": [
+          6
+        ],
+        "reason": "Remove only the detached harpoon cluster; engine draws one projectile after release.",
+        "pixels": [
+          [
+            88,
+            55,
+            "#7b756cff",
+            "#00000000"
+          ],
+          [
+            89,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            90,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            91,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            92,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            93,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            94,
+            55,
+            "#c4883dff",
+            "#00000000"
+          ],
+          [
+            84,
+            56,
+            "#321a0dff",
+            "#00000000"
+          ],
+          [
+            85,
+            56,
+            "#452311ff",
+            "#00000000"
+          ],
+          [
+            86,
+            56,
+            "#321a0dff",
+            "#00000000"
+          ],
+          [
+            87,
+            56,
+            "#321a0dff",
+            "#00000000"
+          ],
+          [
+            88,
+            56,
+            "#321a0dff",
+            "#00000000"
+          ],
+          [
+            89,
+            56,
+            "#532812ff",
+            "#00000000"
+          ],
+          [
+            90,
+            56,
+            "#532812ff",
+            "#00000000"
+          ],
+          [
+            91,
+            56,
+            "#532812ff",
+            "#00000000"
+          ],
+          [
+            92,
+            56,
+            "#653618ff",
+            "#00000000"
+          ],
+          [
+            93,
+            56,
+            "#653618ff",
+            "#00000000"
+          ],
+          [
+            94,
+            56,
+            "#653618ff",
+            "#00000000"
+          ],
+          [
+            95,
+            56,
+            "#321a0dff",
+            "#00000000"
+          ]
+        ]
+      }
+    ],
+    "note": "Western source frame 5 only: erase the detached generated harpoon, preserving all other pixels. Exact source-frame extraction from the resulting 3x3 sheet."
+  },
+  "generation_jobs": 56,
+  "charged_generations": 56.0,
+  "registration": "Forty initial movement frames visually match centered 32px directional references (ignoring RGB only where alpha is zero), with six pixels of padding per side. Battle art preserves its original 64px scale inside 96px canvases. No generated frame is recentered or resized. Existing idle sprites remain unchanged.",
+  "timing": "Eight packed frames. Galleys release at frame index 4, 0.7s in Full mode. The engine projectile arrives at 0.9s; HP loss and impact sound start together. Rafts remain noncombatant transports. Quick and skip use the same timeline.",
+  "runtime_processing": "Palette conversion only; preserve pixel scale, ground line, frame order and transparent padding.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/barge-walk-east.png": "eb59e2f293ab2994233e9f0438a8b1d36e0b7d7d00de8395d5b712b0a041e555",
+    "originals/animations/units/western/barge-walk-north.png": "780685d92124e3c070af18c65f86e92c7030bab13fe2316bb3ed3a594b824db8",
+    "originals/animations/units/western/barge-walk-south.png": "d3aba1d32bd608dd3321c02f619a47d07a8b89cf845e1db927b4cc9ae542ca6c",
+    "originals/animations/units/western/barge-walk-west.png": "19008391b9fe2124f810d3abdf5b8127a2a511362a17114d22a9103152c8ea18",
+    "originals/directions/units/western/barge-east.png": "58dc3eeca67ff809e62ab5e79bfae266057a593408b16d35797c6d3b7df7af10",
+    "originals/directions/units/western/barge-north.png": "19ca5b42051bfe1000f8fb744905c0f23639241c52d4adf2f99a9a106c0f6470",
+    "originals/directions/units/western/barge-south.png": "f1b44339522e7f9ed6aba0c9c9f61c444cd4e7e01fd07fe4c138a015d2c42654",
+    "originals/directions/units/western/barge-west.png": "cf30e1ffd603ed799029eb4e9338d2144c3ccf032b783fc3900185b41aad35d0",
+    "originals/animations/units/northern/barge-walk-east.png": "d5a1a3909f818f552cd59802a745516b818559adb36bd396d49d45a7115d8fc3",
+    "originals/animations/units/northern/barge-walk-north.png": "77532b54af908c49693cd710d244325609a78201181bf4a591ba63657b4abfbd",
+    "originals/animations/units/northern/barge-walk-south.png": "a945fba3c2cd2b7ee78d3fdfbcd67cea7bd97dd510881f88c78e90f918c4a4f5",
+    "originals/animations/units/northern/barge-walk-west.png": "5e8deb09ba104b1462d82eb5db25c43cef5db6a921567ff2c0c0f7dff6d73a23",
+    "originals/directions/units/northern/barge-east.png": "7a2ff20c244a8d4cac2c41c36fff5615a1bffade17bcee50773774da6734b4c9",
+    "originals/directions/units/northern/barge-north.png": "284e577857795032db1b982064e972efc689ff5ee0aab6494f27da4ddd926890",
+    "originals/directions/units/northern/barge-south.png": "b9889c154ce082a6fc6a20dd005b73ab7522be56b994a676863ba6ca052ccc51",
+    "originals/directions/units/northern/barge-west.png": "0399e8ff9c2ce1912eac390b3984e51629c5eb55a9cec79a3f529c0895ecd385",
+    "originals/animations/units/southern/barge-walk-east.png": "4517cc299d8c2a15ae2cfb1c566a0859f9e817aebc564754e98082bf9fdeb7d1",
+    "originals/animations/units/southern/barge-walk-north.png": "6d46baff6721983a42f40ce1c483f85b4bc6ca927bbb379759828ba2f327e983",
+    "originals/animations/units/southern/barge-walk-south.png": "ddf50efd73d8287dff7b0d5682ff67c5ed069f911c4a44a17ead43e33a6c9145",
+    "originals/animations/units/southern/barge-walk-west.png": "3fbf18d0bba2d43187391ba9a76b49c7e97cfdb40569cb12d16c153abf2916eb",
+    "originals/directions/units/southern/barge-east.png": "f841531c2254037c8974519890f71f76c511c2a76419437e62233dffea7d3127",
+    "originals/directions/units/southern/barge-north.png": "fd904c405622a654155bd1a90744f14f919bcf4a0d3e4a8f89e4ffbf261d3648",
+    "originals/directions/units/southern/barge-south.png": "4da90bf62204af88caeefe6903ff2d6766e0bedfa4f69eb283527e8daae19153",
+    "originals/directions/units/southern/barge-west.png": "9d7449d7c3895831f2f5b3297b1a0a9e7ad3b565cff0e295c95c36108f436c4a",
+    "originals/animations/units/eastern/barge-walk-east.png": "126b377fc6c5c38bd99f620ca3e35ddb63bf9d077abe4228996466087cd5a44b",
+    "originals/animations/units/eastern/barge-walk-north.png": "256f3efc031c210c5aabf34b5d77bbd2521edd7688454aabd8294653fcd8e75a",
+    "originals/animations/units/eastern/barge-walk-south.png": "d129fa4c304c1f44fbd61af7f5b7ea69d63875a5081ff3544d57b6f94983c709",
+    "originals/animations/units/eastern/barge-walk-west.png": "2261093546174d0249f44f9eb3f330dd9232fce117b4568c87409101a6b952c0",
+    "originals/directions/units/eastern/barge-east.png": "320f07a258839f54259a44ca774e4d0458b96bd44f30deeb8fca42ab9f5df3ad",
+    "originals/directions/units/eastern/barge-north.png": "fcdee3e1a9e68c3ed71d01fdbcfcaf5688ec492850cd35ab6a45699fd9f3da9b",
+    "originals/directions/units/eastern/barge-south.png": "ceac235d5ed5d91a2d3b9769e66dfb8070d4c1395f2479624288a39b4453cb0d",
+    "originals/directions/units/eastern/barge-west.png": "798b3751e4d317568a596351e999cdfa3485a21290b8a6bd36741b40e72abf63",
+    "originals/animations/units/nether/barge-walk-east.png": "9a0ef43fe0c2ae9c81126d6e67ed37475482231a9ed5fa0239dc21069b50153a",
+    "originals/animations/units/nether/barge-walk-north.png": "7375e529c9b8be96ffd3906dc7ea56e34fc8eee537129725da8bf86775eb3695",
+    "originals/animations/units/nether/barge-walk-south.png": "3f5879839910501ee8c8a553b0120edb48b1910fc684dd91c29dd374a657bddb",
+    "originals/animations/units/nether/barge-walk-west.png": "6f05b2fefd40420ca713882837d432a65f6ad195bfafa15a5d13e58c924f2a0a",
+    "originals/directions/units/nether/barge-east.png": "40c6b5b634e1eec7c3849a00da2e5cb9d786c284722490854b6eac5fc8abe710",
+    "originals/directions/units/nether/barge-north.png": "77e88a7da67492dcfd3379a5ff101d298b20ad37f88e6bba08d9521dbe930202",
+    "originals/directions/units/nether/barge-south.png": "6f79933906c67448aa6c2865a29219760c64bd5953d7a5f124bce3602bbba44b",
+    "originals/directions/units/nether/barge-west.png": "49f4f1fe2ffeb4b03666fbf85ba691fa3e0a050e1f3a12be40bf246d4745d436",
+    "originals/animations/units/western/frigate-walk-east.png": "22329b55d2c9d73d01fb3921bea49230c3fefc9bf322861c6a0fe02bcc01d206",
+    "originals/animations/units/western/frigate-walk-north.png": "fd8f067ade425ea3136423fc3eb07b1b1855404e813eeaa14e16a70f9ef28b9e",
+    "originals/animations/units/western/frigate-walk-south.png": "c6acb6d8a8da876b91e224c1938d147671739a1bb3da98dab33b73669f505722",
+    "originals/animations/units/western/frigate-walk-west.png": "bc09c3d11333bbad679558e9fbb7edf55a789d9a811b76308904516c530b7e84",
+    "originals/animations/battle/western/frigate-attack.png": "e7c65107425ed9618abd06db906f1a237bd2c4220bd37ef785438e25e62d3ad4",
+    "originals/directions/units/western/frigate-east.png": "c8ac901d11699f4dc4d8d0e8520b4a80cf316d59064d77696f862db2891f8869",
+    "originals/directions/units/western/frigate-north.png": "b7d17889f45b685579d463042e6a72b5df6ef317143bac9744f0a81582437c29",
+    "originals/directions/units/western/frigate-south.png": "e23f3ef23b7983c63574e4aeafdb1c5375c61fc37465843328b06039c6243354",
+    "originals/directions/units/western/frigate-west.png": "3654ca0a638cbe833abbb48f581fc5b9951c2d20ad6691a5b0aa61e09f5a8777",
+    "originals/keyframes/battle/western/frigate-ready.png": "5bb213eca863e44ec1beb644c25b601499795c7ed0431064db0491bafb4ebab1",
+    "originals/animations/units/northern/frigate-walk-east.png": "e1e1bab7fff156b0407a1bc3ad9a47229d43ef44dc9af8fb634b95b08a814ee9",
+    "originals/animations/units/northern/frigate-walk-north.png": "18a1d567d71bedb2c10c09fdc98eabe101e9bc8339ff273c989f68c25f0dfff0",
+    "originals/animations/units/northern/frigate-walk-south.png": "d327486a0523b5630d5f9215cf3334237ebad67c64337ba8748a205a5b41d16b",
+    "originals/animations/units/northern/frigate-walk-west.png": "90c37863cc598daf21927d58526296a8225db02d4632d6e2aa35aa43c0148ebd",
+    "originals/animations/battle/northern/frigate-attack.png": "3f09eaa3c48cee5792b7483494f5d314d4b1a1ff3347a0b6a878a366a1dbd933",
+    "originals/directions/units/northern/frigate-east.png": "da9aa2be32a96f56e67e2d3767829b76d748f49535dc891d2cfda55971276b15",
+    "originals/directions/units/northern/frigate-north.png": "11c7ab909dbf621c5201573996a7e9c615b3a9e99e4f89b39ab13a7bec998265",
+    "originals/directions/units/northern/frigate-south.png": "9f8fb8dc9f82cb132594ccd1930368e60894cfd2949f5979c03214341558a54f",
+    "originals/directions/units/northern/frigate-west.png": "0f450b274a270218a8ce3f5e2f4483a042d513f6a8da0d333538090d9afd1116",
+    "originals/keyframes/battle/northern/frigate-ready.png": "60ec7656f85020e5578f0557cc512c75cb970798d7d42034412f9673a71f3085",
+    "originals/animations/units/southern/frigate-walk-east.png": "39be4ccd75dd2231d617c769d42d2e1e5697904aa411cde5382e15d1b86b10f9",
+    "originals/animations/units/southern/frigate-walk-north.png": "1d2d8e452a125a88202ddb2b3c53b2160477ecd4e128054822009d0a9dbbeb88",
+    "originals/animations/units/southern/frigate-walk-south.png": "e9b89fbf4c4f71b77a1cfdc56e8bb4d241c1e1cf5d81a04e1a78a9f44d967674",
+    "originals/animations/units/southern/frigate-walk-west.png": "41e3e943fc5a28dd6848d08b7ac98db52e76d76c5d16472949cfe057f362be34",
+    "originals/animations/battle/southern/frigate-attack.png": "de1534f4dcae21e95a1593071be98064fabad8762ed90c89eb3f526bd8545831",
+    "originals/directions/units/southern/frigate-east.png": "c77f9b534d9ed81d18feccb8b21c4244dca236967ac543e9126349df3cac5474",
+    "originals/directions/units/southern/frigate-north.png": "ebe50e1a0e4c42437becd6492983bc9e770067a747622411a6a22bc11fad9c6f",
+    "originals/directions/units/southern/frigate-south.png": "c7e797168e914fa8bdb894049cc0979c54a945efa438a0763dd90a69e35e3060",
+    "originals/directions/units/southern/frigate-west.png": "6b188c1ecdc6610146cd91d265ed11a3a5c05de2a1ab1cccae0b84a8a23bfce9",
+    "originals/keyframes/battle/southern/frigate-ready.png": "8c2a2873bf92796bd498391e7e881f3ee18c1ff157174d14fd93f06fa7c0e203",
+    "originals/animations/units/eastern/frigate-walk-east.png": "51110bd686761aa0c39dca9394225f6af6f2f50b5784f1dc8e6222c243c2f851",
+    "originals/animations/units/eastern/frigate-walk-north.png": "7ff0e3b0ca51f5cc310a6ae03fdad3531a14018aefb62df6a42a0d24ba9a7bf2",
+    "originals/animations/units/eastern/frigate-walk-south.png": "98e18d72fed74e67faae166ab85eea684621e33114a24913f9ce3646f5dce2cc",
+    "originals/animations/units/eastern/frigate-walk-west.png": "cca5e7a552c59867a5556ec773936ced26a4995a9093a0e0fe7c88a0f0faed2d",
+    "originals/animations/battle/eastern/frigate-attack.png": "4e07f6377a84535dd8dc7b54010eb43e1f385385bee8a89ad630fb3cc2e0c188",
+    "originals/directions/units/eastern/frigate-east.png": "cdee42b7bb177c5e859d834df91c606d132aa1860d4d47a264cc3b5ce5229a91",
+    "originals/directions/units/eastern/frigate-north.png": "79c7ae6bf98129dca7e5eac3d5c5a0d9a08f13afd29085496a149f2d9f599aa5",
+    "originals/directions/units/eastern/frigate-south.png": "9d702c404add3e02830552e21bdc137514944bb62550489a33dd2d3ca8bd8646",
+    "originals/directions/units/eastern/frigate-west.png": "603f0859bb24d9e32b505c2490cc49664a8e4e54e9a626ec2e1ba4318ba28fce",
+    "originals/keyframes/battle/eastern/frigate-ready.png": "2bfea290a353714e375c9af0e797ebaa8d1873c0fd5cff127e15f97becbb1647",
+    "originals/animations/units/nether/frigate-walk-east.png": "9c92c7cddef3d943dfe9f9db3ab3dd66218afc2dd9b3b9a9815c3e02eb69dfd5",
+    "originals/animations/units/nether/frigate-walk-north.png": "6d0e23b2513e81427ed8d967fd2670767c514e5e4a9c44d9f253b0ba26c3b351",
+    "originals/animations/units/nether/frigate-walk-south.png": "b1c64d541f446f3f923c74286dd5ecb11dacdd252fd15af787c93ed3a894fe90",
+    "originals/animations/units/nether/frigate-walk-west.png": "553c89f58f89cc28bfa597f5af9d80dc9aba52abb7a1cd7af284599b6ac4e70e",
+    "originals/animations/battle/nether/frigate-attack.png": "19ed06d4a7d98a6dbf7431ae48c6d00f2272d5b25941d0fc8431dac016cc9719",
+    "originals/directions/units/nether/frigate-east.png": "e192a0c22d1c921bbd7ab91428f33cde5b0c8c6bcfefbabfeb4a28aac78d9b14",
+    "originals/directions/units/nether/frigate-north.png": "d684b15d8622139724d59af2bb0653fe283de9fd3f132dcda7d14e127d15577c",
+    "originals/directions/units/nether/frigate-south.png": "3c2fe7b9e017f7f78c484009fa7140b3eb96a5771c7895aece25e4a966e88b9a",
+    "originals/directions/units/nether/frigate-west.png": "68f4569a4a63b091de286406afaf65edfe4781e6fb386cb942e960d213e7d726",
+    "originals/keyframes/battle/nether/frigate-ready.png": "49ea3accd49d4a34508d341a6427ffc2203274265359b0ab45be03b482ecd6df"
+  }
+}
