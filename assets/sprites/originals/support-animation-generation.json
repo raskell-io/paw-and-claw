@@ -1,0 +1,1273 @@
+{
+  "date": "2026-11-27",
+  "provider": "PixelLab",
+  "scope": "Caravan and Supply Cart cardinal movement in all five factions; completes all twenty-one unit types",
+  "units": {
+    "western-carrier": {
+      "subject": "a covered frontier wagon with a canvas top pulled by a mule",
+      "stages": {
+        "align-north": {
+          "tool": "edit_image_pixen",
+          "job_id": "817d59aa-198a-476a-9937-049b39589233",
+          "prompt": "Turn this same mule-drawn covered wagon to a straight REAR view, facing NORTH away from us. Its long axis is VERTICAL, with the wagon rear centered below and the mule ahead at the TOP, partly hidden by the green canopy. Two rear wheels left and right. Keep the same mule, wooden wagon, bright green canvas and 32px chunky pixel style. No side view or diagonal pose. Whole connected unit centered, transparent background.",
+          "seed": 271600,
+          "direction": null,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "align-south": {
+          "tool": "edit_image_pixen",
+          "job_id": "8d3de34a-44eb-4150-a41c-f3bf63ebc602",
+          "prompt": "Turn this same mule-drawn covered wagon to a straight FRONT view, facing SOUTH toward us. Its long axis is VERTICAL: mule face and front hooves centered at the BOTTOM, green covered wagon directly BEHIND it at the TOP. Show two mule ears and symmetrical eyes, harness attached to cart. Keep the original mule, wooden wagon, bright green canvas and 32px chunky pixel style. No side view or diagonal pose. Whole connected unit centered, transparent background.",
+          "seed": 271601,
+          "direction": null,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "79c232d7-cce6-4c18-bea2-89f579a569d2",
+          "prompt": "a covered frontier wagon with a canvas top pulled by a mule. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271400,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "stride-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "61c73db0-c2cf-4ba6-9e68-f655edabfce7",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271700,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "stride-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "06a48d9f-f081-4b46-8552-dd7b1c75cf81",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271710,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2d19e65f-e7e6-4a6a-b5d5-97282c722e62",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the RIGHT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271520,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4c0f444d-5080-4c5e-8cc2-b464f0972f5f",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271500,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d192e39f-2ad4-4a16-9469-939e4973a332",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271510,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ec0aacff-0c25-4fa2-851a-cfe92ee8239e",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the LEFT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271530,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {
+        "north": "align-north frame 0",
+        "south": "align-south frame 0"
+      },
+      "movement_selections": {
+        "north": {
+          "stage": "stride-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "stride-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "0ed26c5809b65c402ac69ade4ae8e2139215f0dbdc6f61dfe7b63621cfac016d"
+    },
+    "northern-carrier": {
+      "subject": "a covered sledge-wagon with fur blankets pulled by a reindeer",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "06702df7-caf4-4f0e-8e11-ce53e52d6041",
+          "prompt": "a covered sledge-wagon with fur blankets pulled by a reindeer. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271401,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2daa5e06-8d1f-49c7-aed0-4e8207c35aa8",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the RIGHT. Animate alternating hoof or paw steps with small natural body bob and the existing sled runners gliding smoothly; do not invent wheels. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271521,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f84cf9da-d1f1-41da-8008-deb64cf81415",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing sled runners gliding smoothly; do not invent wheels. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271501,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2940f258-2ed1-4e08-bb6a-110ce28e8423",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing sled runners gliding smoothly; do not invent wheels. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271511,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "becfdf8a-b7f8-49d1-8d09-a2e22aada912",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the LEFT. Animate alternating hoof or paw steps with small natural body bob and the existing sled runners gliding smoothly; do not invent wheels. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271530,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "406bc8830e829c085bb0749a975770a593cbdf83d74feed114ee6d2fc5d884c5"
+    },
+    "southern-carrier": {
+      "subject": "a covered cart with a striped awning pulled by a zebra",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "f6e08d58-be0f-422f-ac1d-3c3acaf8e615",
+          "prompt": "a covered cart with a striped awning pulled by a zebra. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271402,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "642e4bdc-3bb7-4e78-8ffa-03ce71fbb0c6",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the RIGHT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271522,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f9c5867f-8dd2-45c5-8e6c-d5d18fc023bd",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271502,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "20c51b05-815f-41a2-adbe-2d1090985a0d",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271512,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6cea8a82-5763-46c8-8d38-83c8e82017fd",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the LEFT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271531,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "b2a44c239a66dc7cda8d98c43cffd1dd3b55648cc04dc127fc3f67e84d8b7f80"
+    },
+    "eastern-carrier": {
+      "subject": "a covered ox cart with a red lacquered canopy pulled by a water buffalo",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "eb02b033-9a74-4a8b-98cb-c81600c0898d",
+          "prompt": "a covered ox cart with a red lacquered canopy pulled by a water buffalo. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271403,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d6d7a7f8-ded4-4dbd-924a-71bc7e41bf4c",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the RIGHT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271523,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6f70cd8c-b542-419b-bffd-8b3e2bfa6f3d",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271503,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6dd5531a-8b5c-4678-a87c-a0ed9bd116fd",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271513,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bbe99d90-9763-45bd-b764-678510392369",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the LEFT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271532,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "6af55cffa59ac0d51f70ab7b30777a2119ad722bd19f8c0b454771385483fa22"
+    },
+    "nether-carrier": {
+      "subject": "a covered troop wagon pulled by an aardvark",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "3d0bdbf2-4112-46f6-93f5-d73c53c1d576",
+          "prompt": "a covered troop wagon pulled by an aardvark. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271404,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e934e5de-3e01-4133-aca1-d5c16d241c7b",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the RIGHT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271524,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9b987121-2ce8-4753-adab-0a37ab26a006",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271504,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bedf8bd7-bb47-48d9-9d90-b753d1acb063",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271514,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d2ef9b10-801e-4b1d-b0a9-684892b0f0f5",
+          "prompt": "A seamless steady draft animal walking while pulling its attached covered wagon cycle, facing to the LEFT. Animate alternating hoof or paw steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The harness and shafts stay attached between the animal and wagon. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271533,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "91698444bcd19be02dd8f17cbdce2e189f56bd1f142bdc5f3e8c9e3397f42448"
+    },
+    "western-supplier": {
+      "subject": "a squirrel quartermaster pulling a handcart piled with acorns, barrels and arrows",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "2a1a7bac-caef-4d15-974d-11f4f6df0335",
+          "prompt": "a squirrel quartermaster pulling a handcart piled with acorns, barrels and arrows. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271405,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c0f053ee-fb15-46a0-95a6-669a8d39670f",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the RIGHT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271525,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ba75270a-aec9-4afd-8541-725f5e619ec3",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271505,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3289448b-10e3-4fe6-9698-9b953749d670",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271515,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "278722e4-3179-41b6-b94d-27adc83efd15",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the LEFT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271531,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "5d04cf395aed356ccce7d87140e0a27dba2cee7f3d79fc23e5f0da0b6984cc7e"
+    },
+    "northern-supplier": {
+      "subject": "a badger quartermaster pulling a handcart of barrels, furs and arrow bundles",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "0419c407-942a-4279-b36c-8677109624be",
+          "prompt": "a badger quartermaster pulling a handcart of barrels, furs and arrow bundles. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271406,
+          "direction": "west",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e21e4a0a-8a4c-4cb2-8fef-80109fdd38d0",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the RIGHT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271526,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6e25f2b9-e2a8-43e7-be8c-29f06d8f7d3a",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271506,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b3c9b6bc-b1bb-4dc1-b00b-ab963a1b644a",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271516,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "bdce8ec6-e096-42cc-870b-9fe03d79ab2b",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the LEFT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271534,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 6,
+        "south": 2,
+        "east": 4,
+        "west": 0
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "1c4b121c823d16f15080bf7e6ec9b510b67fcb5975e970cf20bfc061acd14b82"
+    },
+    "southern-supplier": {
+      "subject": "a warthog quartermaster pulling a handcart of clay jars and bundled spears",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "d676577d-1650-400a-abe8-9fa227ac2a62",
+          "prompt": "a warthog quartermaster pulling a handcart of clay jars and bundled spears. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271407,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a2ad3a15-dabf-463a-8956-daac99f3f2f7",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the RIGHT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271527,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c2402e16-e626-4b0d-a740-1bb9ddcca083",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271507,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "a979183a-1a8b-4461-b87c-c4ffd15aecc0",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271517,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6e5943d5-ee59-4185-a957-d2f4ec7b7836",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the LEFT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271535,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "ba2a73bd305a06732643ce0a0a62ab583a26901af65a16eb1d552685fee7ce32"
+    },
+    "eastern-supplier": {
+      "subject": "a tanuki quartermaster pulling a handcart stacked with rice bales and sake barrels",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "5cb4c9ed-44dd-41aa-ba5c-61c6f047e8da",
+          "prompt": "a tanuki quartermaster pulling a handcart stacked with rice bales and sake barrels. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271408,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "98fb89f7-d335-4a7d-8c9e-925bd6bcfef5",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the RIGHT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271528,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "649381a0-9a24-4cdd-8d11-7edb0281473f",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271508,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2929a008-67aa-43b8-a148-863c98e750af",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271518,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f3d2e198-8754-45cb-a10c-b270244ac1c4",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the LEFT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271536,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "1aae23f95dedf70fa646c4075d52545f091067cf142c0f7817082ea728a3690b"
+    },
+    "nether-supplier": {
+      "subject": "a naked mole rat hauling a supply cart of crates and lamp oil",
+      "stages": {
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "8e59993b-b5cc-4c91-9816-4111e22bb4c2",
+          "prompt": "a naked mole rat hauling a supply cart of crates and lamp oil. Keep the same creature, attached harness or handcart shafts, wagon, cargo, canopy, green team cloth and existing pixel style. Show the complete connected unit from each angle. The pulling creature leads the cart; cart follows behind. No ground shadow.",
+          "seed": 271409,
+          "direction": "east",
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "2e65d40f-ecff-4cae-864b-440fd38a2ba2",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the RIGHT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271529,
+          "direction": "east",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "717ad891-7114-4f24-84c3-d17762cf4e4a",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing AWAY from the viewer toward the TOP of the picture, showing the rear of the cart. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271509,
+          "direction": "north",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3fe71649-9086-4ff1-9bcc-d0b77007f3de",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing TOWARD the viewer toward the BOTTOM of the picture, showing the pulling creature in front. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271519,
+          "direction": "south",
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4acef35a-2ba1-4394-84ca-783f7ab4d707",
+          "prompt": "A seamless steady quartermaster walking while pulling the attached handcart cycle, facing to the LEFT. Animate alternating walking steps with small natural body bob and the existing wheels visibly rotating around fixed axles. The paws grip the cart shafts throughout, arms stay connected. Keep the full cart, cargo, canopy, flags and creature unchanged and moving together as one connected unit. Cargo remains firmly stacked, no bouncing away. Preserve the facing angle throughout; do not turn or slide across the canvas. Return smoothly to the first pose. No added wheels, creatures, riders, smoke, dust, sparks or effects. Keep every pixel inside the transparent padding.",
+          "seed": 271537,
+          "direction": "west",
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "cardinal_rotation_indices": {
+        "north": 2,
+        "south": 6,
+        "east": 0,
+        "west": 4
+      },
+      "direction_reference_overrides": {},
+      "movement_selections": {
+        "north": {
+          "stage": "walk-north",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "south": {
+          "stage": "walk-south",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "east": {
+          "stage": "walk-east",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "west": {
+          "stage": "walk-west",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "source_reference_sha256": "9a47224be94caed8fb6393b2789631033ef53d4e646688167d4ea82a9ea89afb"
+    }
+  },
+  "generation_jobs": 54,
+  "charged_generations": 54.0,
+  "review": {
+    "reference_facing": "Northern quartermaster original faces west; its rotation starts west with cardinal indices remapped. All other originals face east.",
+    "preserved": "Distinct pulling animals, quartermaster species, canopies, cargo, attached shafts and faction cloth. Northern Caravan keeps its sled runners.",
+    "rejected_candidates": [
+      {
+        "unit": "western-carrier",
+        "directions": [
+          "north",
+          "south"
+        ],
+        "reason": "Initial cardinal views were too diagonal; edited true front and rear references, then regenerated both loops."
+      }
+    ],
+    "direction_reference_edits": {
+      "western-carrier": {
+        "north": "align-north frame 0",
+        "south": "align-south frame 0",
+        "note": "Straight vertical cart axis, rear wheel view to north and mule face leading south. Edited references registered once before animation."
+      }
+    }
+  },
+  "registration": "Native 32px references are registered once before rotation, then each reviewed cardinal reference is padded by six pixels on each side. All generated frames retain 44px canvases and native pixel scale; no frame is recentered or resized.",
+  "runtime_processing": "Palette conversion only; preserve frame order, transparent padding and connected creature/cart silhouettes. Existing idles and battle art are unchanged.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/carrier-walk-east.png": "0d125b8688fd56a55c3bbce7be89e6c85454c80f466885275e7260007b7ad763",
+    "originals/animations/units/western/carrier-walk-north.png": "43f00e250dfaa7dc31fd887e81288ffd831c532ba139ca35a4842dedd37b4d70",
+    "originals/animations/units/western/carrier-walk-south.png": "21f96c260c0dbdf3711ace1b2639b2b9acc1c181ec91f01de0a2cbd4fcd93901",
+    "originals/animations/units/western/carrier-walk-west.png": "9f284858168fc952aa6b503f5558285737f8211d68eb0e93be7fda722887f259",
+    "originals/directions/units/western/carrier-east.png": "942e852d3f016b013c438926a480de47467bc98699efc86660c314806c46fd05",
+    "originals/directions/units/western/carrier-north.png": "846055057ca1143146b69fa741c00573d05832e98a40b1eb569bf3759e9a241d",
+    "originals/directions/units/western/carrier-south.png": "1db76f20cf35701794189b87e08dce995f29b52d38ff72817a5d02e2872c5011",
+    "originals/directions/units/western/carrier-west.png": "2b882bfa3aa057026eda6be8a5075b24bfb98934c9c372402f406163746168b7",
+    "originals/animations/units/northern/carrier-walk-east.png": "a337c218cdf2a87d995d8eda62ac37b54d1161c35f5e0be1ac5b047579dab3a8",
+    "originals/animations/units/northern/carrier-walk-north.png": "28b7a1403a46b1b4b3f1c786f5ceb5503acf0bdd3ff39f7e2d0f4d5e50efa472",
+    "originals/animations/units/northern/carrier-walk-south.png": "3f635a6ca1495bda86b2195a55fcdcdb695b3fb798c9a595f001421e53168b9d",
+    "originals/animations/units/northern/carrier-walk-west.png": "065c49297d8133a14544fd8ab106ab42d74192025bb0b938997ecf4b65e5f77e",
+    "originals/directions/units/northern/carrier-east.png": "069388a38b66756e66df9dba4d23e0feb867efe83d9ef3e81c1477c0bacc4ec0",
+    "originals/directions/units/northern/carrier-north.png": "c9e4db865e6d046c0f779b5d8909f4ddd5af578e88f0fded9463989933ec6d8c",
+    "originals/directions/units/northern/carrier-south.png": "f51538ced378d78650b00e04cc6d481c98c222ceaabf6610e09175ebbf1606d4",
+    "originals/directions/units/northern/carrier-west.png": "57f7f023250fbf252f554751719a7e7628472977e176a169daa48c581b81e366",
+    "originals/animations/units/southern/carrier-walk-east.png": "945bbd161f3cd23f4ea750dc94f939a0b22986fc7c03fe505f0701c4f07f99f4",
+    "originals/animations/units/southern/carrier-walk-north.png": "d1606dc7c740b0fdff394174460368aa5200829ee6c955387729fea75533a6fa",
+    "originals/animations/units/southern/carrier-walk-south.png": "2a8d0584093257f52cfc5333f0449bbe709b8d8194512ad4d0d4f2788a1f5dd0",
+    "originals/animations/units/southern/carrier-walk-west.png": "be19285030fb92a4d529af8463fe0975c73a192fde4c6f9f79006d6e38eae8d9",
+    "originals/directions/units/southern/carrier-east.png": "cf35e61b3a5befd5753a8419b157905c7053ace5c7844766ba4c79356ba366c4",
+    "originals/directions/units/southern/carrier-north.png": "deb213a4644cd1ef251ec0a999303a2c897f0f43b6895bcb4f987e62f3e6ce21",
+    "originals/directions/units/southern/carrier-south.png": "b837603713c4372961dc113135528376828e820d4844e21c5feb617cf60bf8a7",
+    "originals/directions/units/southern/carrier-west.png": "6e47f042433aed365011f66ccc53ac5bf68f0c08873729b4432fd85fe9f7a085",
+    "originals/animations/units/eastern/carrier-walk-east.png": "20e2cf11907dffbeabb1979da7b8420fa93f67b702ec63e8ca29056ae289e616",
+    "originals/animations/units/eastern/carrier-walk-north.png": "87ca117a4690b4097de2b0e68f7bc286d10db91672daeba6486947ed5249f6fe",
+    "originals/animations/units/eastern/carrier-walk-south.png": "8230ce5716414f9ae7d5d41e4815d034b15d8ad878d17ce32bb13d15fbcd46ad",
+    "originals/animations/units/eastern/carrier-walk-west.png": "7cdf7fb6d0a48c448df332a98a6d6bd34ba2621f7273279a253563befb17ae94",
+    "originals/directions/units/eastern/carrier-east.png": "170687540ba712aedae6e398a94a2d53bb2b119073b158d0b6e33244b9c70001",
+    "originals/directions/units/eastern/carrier-north.png": "410767eb44112f783cb61a9f299bc6861c351bac83826d3233c2d09f04bf804b",
+    "originals/directions/units/eastern/carrier-south.png": "8b0e346e5bfcf45188e330e829505292e405c34f84824640546d49a8769c6756",
+    "originals/directions/units/eastern/carrier-west.png": "4c837f78ad5b30ccfdefcd39d019ac274f5acc922d249f4ba2e05dc0ff974717",
+    "originals/animations/units/nether/carrier-walk-east.png": "04340cd6f5784a8ea7cacf7d7139f80f61fb9a7cc9491159a2d92b73983af5cc",
+    "originals/animations/units/nether/carrier-walk-north.png": "76cb1517776101de6a3cabd7e9dc06c4a70778e88273269d6f1b77881f569c17",
+    "originals/animations/units/nether/carrier-walk-south.png": "244e93396fa9106f591e85dee5e912e8822df48c0e340de75fef68d2fb155209",
+    "originals/animations/units/nether/carrier-walk-west.png": "70dbfa36d768ff660df84ebcd8fc6afdef4a61e2ad0fff2a98458513d3b34f27",
+    "originals/directions/units/nether/carrier-east.png": "1f9a182ef20f558e44520d585c3c3d75eec7f664fda992669c83b83d70ca9043",
+    "originals/directions/units/nether/carrier-north.png": "2df43e276f580edd82c804f8133b7e9c418a78a788c8a75e48471c0b4975576a",
+    "originals/directions/units/nether/carrier-south.png": "5c4d6bd8c149478b200d5aa8cbc4a13b3837ae6239648b05a7f73f722b26e097",
+    "originals/directions/units/nether/carrier-west.png": "b4db8888453ff9cb39110f0c0ab498795c135c4dedd47bb51f256754b9d945a6",
+    "originals/animations/units/western/supplier-walk-east.png": "7fd74fb597fa16d78631f4d29b13f6296a00ebc46fbd266767760d787e82d5f0",
+    "originals/animations/units/western/supplier-walk-north.png": "7045dd30e75bb2c0fce178a8435a44888813df5c16a32184331e627f6cbdb2b9",
+    "originals/animations/units/western/supplier-walk-south.png": "f15bde3c15aba078f4d10d84617e4fd82faad5b652a195e8c812cc9b12fc8ff8",
+    "originals/animations/units/western/supplier-walk-west.png": "a8026913e45552ffbb6c8beae0a5c6eef84bf93a6884495ca67afae4973b147e",
+    "originals/directions/units/western/supplier-east.png": "36a9b1c3d3c14d9949d87ca6d8e0ecbd14b30f5b3f2f059670eb2e4617cbe3d7",
+    "originals/directions/units/western/supplier-north.png": "1235d21e9eebb6afb2f3343de25868382dccf66986e295e65e9be461d097f84d",
+    "originals/directions/units/western/supplier-south.png": "cf09b5ef20a0e5a5500ff826ab0487558e9fbf6a40318d14abb992635499a489",
+    "originals/directions/units/western/supplier-west.png": "5f3a76a3fa02944ace4ec06e18724c01d0c14a7ab560755e555c919a33be8727",
+    "originals/animations/units/northern/supplier-walk-east.png": "d211a49dd4fab3b2bc7546a7fc4f671064f1b2c9510b784d3e5823c73d271bb2",
+    "originals/animations/units/northern/supplier-walk-north.png": "d74ce945def468c4e1d689a8b6d16af38a7ee0f5c836b9151f8a5fea9c1d15fd",
+    "originals/animations/units/northern/supplier-walk-south.png": "d8adf5b7c69ad92d8b4f5e4a251e4f0390e291f22eaf52fdb5d25000b54cad80",
+    "originals/animations/units/northern/supplier-walk-west.png": "752cc80867036d89f844059c912cc751a8f86ed8c63da402dda1586010dc08fe",
+    "originals/directions/units/northern/supplier-east.png": "efa058e9ab976d7b0f863f69cca4ba1068fe4c8cc272b42704e3e2227ef70cfe",
+    "originals/directions/units/northern/supplier-north.png": "291c997538da668238ef502c2f738771543526b39647b529ddbd48a3eba7d822",
+    "originals/directions/units/northern/supplier-south.png": "28d2e70cfc736f03c58d16e2d7ef0e11cb5a811fb5d3b2b1a01dc9364ac34534",
+    "originals/directions/units/northern/supplier-west.png": "12abdecaf21273cb6946c43c8f693ea74d0b7e264dfc5cfbc1a81ceb12e244b5",
+    "originals/animations/units/southern/supplier-walk-east.png": "1a085981ad011f8ae38874708541c59d9afa49ddd1093f31156190a31918e00e",
+    "originals/animations/units/southern/supplier-walk-north.png": "76e081f278d54b8d9ed323773a86cafbf30f725a787a9f361ad94113b1e5cca4",
+    "originals/animations/units/southern/supplier-walk-south.png": "f2f3b6b52d546c482f145ed316fa6e8d3a66e772c1e57ec800e9b74b6e937b7d",
+    "originals/animations/units/southern/supplier-walk-west.png": "51cb9cfd1cb57aefdebcf7a9fece4490784320ef81e20eb924fb4063a79bab27",
+    "originals/directions/units/southern/supplier-east.png": "c3661a35e8828b1e9ae3794bfa6dceeed8fcef720eb78e6358cae8897519d91e",
+    "originals/directions/units/southern/supplier-north.png": "3c1cabd77f114c344cff47cc3da3522c8a56f00b228e289d3bc95be0c8549617",
+    "originals/directions/units/southern/supplier-south.png": "b535ea276afcc355ec5cd4e1056a999905594e6d4d53305c4747c2b8200d6704",
+    "originals/directions/units/southern/supplier-west.png": "7e88a28eb75b9f1ed578d205ef6b34e66e459b182514b92079ed168ee8ecd100",
+    "originals/animations/units/eastern/supplier-walk-east.png": "184967f48c4ed25d2752f562cd02d1588bffe5429b80c107658453804ee0f199",
+    "originals/animations/units/eastern/supplier-walk-north.png": "ae203d941edc5a877224d1c3283d3cc71b766105bbaadb62171fa67bde23ea3f",
+    "originals/animations/units/eastern/supplier-walk-south.png": "8aa436e4830226911b32213a22864ff76858bd4be6fc902ee9cd108c828da449",
+    "originals/animations/units/eastern/supplier-walk-west.png": "60c2b521bbd7508d6daa7c4a58e16652ccc41d77b0db1b9741b951edbe56cb0f",
+    "originals/directions/units/eastern/supplier-east.png": "d09d4bfff22221d0764a9c38ee4457ce608313cdfa1c5dd69322253b0dc119d7",
+    "originals/directions/units/eastern/supplier-north.png": "de03e67f60d97fb1dc96863451daf96671603a957b5a17c146c68db80ab54d01",
+    "originals/directions/units/eastern/supplier-south.png": "a48b0cedca6443130e54e14ca7211108169d1d922824fa3077a78ff8f117fd15",
+    "originals/directions/units/eastern/supplier-west.png": "e66b855ce42f3a6962fa6033cc5577b3308c4159a18f281a1e55aa59b2a939a9",
+    "originals/animations/units/nether/supplier-walk-east.png": "448529950f0805610a157bd2b6b1f1dace4f4fadcf27f8656d367047fbf516af",
+    "originals/animations/units/nether/supplier-walk-north.png": "8e6f8dc321d41b0298ecb80773e6aef671e6689b37882fd861be64b0339c11d1",
+    "originals/animations/units/nether/supplier-walk-south.png": "4a07fd8ecfdd1582378b60c8fb6d65698f89f1a8b7040be1c3616db102b9638c",
+    "originals/animations/units/nether/supplier-walk-west.png": "e6c96e08df67146fe4a0918016d6afe08ffb88af20f7a0f6e750ce8eaa0428bf",
+    "originals/directions/units/nether/supplier-east.png": "f69e80ef23de2b833a58df8220121d0d11a7858aaf2ac4d827257c450bf50359",
+    "originals/directions/units/nether/supplier-north.png": "1f1b115df0f40cd349160e9437bc2f65a8084a504727e1b8bfe812d9a7d39863",
+    "originals/directions/units/nether/supplier-south.png": "a37385f44d7e352e9d11f932b55f43a009639ea8cfbbb9fb92ce05427218bbc2",
+    "originals/directions/units/nether/supplier-west.png": "07b6df7e774939219eb9fb037e33712eef0c2ed986c286e6c8595ec04756629c"
+  }
+}

@@ -288,6 +288,43 @@ fn check_asset_loading_state(asset_server: Res<AssetServer>, mut sprites: ResMut
 mod tests {
     use super::*;
 
+    /// Stress the same concurrent file reader used at startup. piper 0.2.4
+    /// could report EOF before delivering valid PNG bytes; keep 0.2.5+ locked.
+    /// Run explicitly after changing asset I/O dependencies.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    #[ignore = "concurrent native file-reader stress check"]
+    fn native_sprite_reads_preserve_every_byte() {
+        use bevy::asset::io::{file::FileAssetReader, AssetReader, Reader};
+        use bevy::tasks::TaskPoolBuilder;
+        use std::path::Path;
+
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+        let sources: Vec<_> = include_str!(concat!(env!("OUT_DIR"), "/sprite_files.txt"))
+            .lines()
+            .filter(|path| path.starts_with("sprites/units/"))
+            .map(|path| (path, std::fs::read(root.join(path)).unwrap()))
+            .collect();
+        assert!(!sources.is_empty());
+        let reader = FileAssetReader::new(&root);
+        let pool = TaskPoolBuilder::new().num_threads(4).build();
+        for round in 0..100 {
+            pool.scope(|scope| {
+                for (path, expected) in &sources {
+                    let reader = &reader;
+                    scope.spawn(async move {
+                        let mut file = reader.read(Path::new(path)).await.unwrap();
+                        let mut bytes = Vec::new();
+                        file.read_to_end(&mut bytes).await.unwrap();
+                        assert!(bytes == *expected,
+                            "round {round}, {path}: expected {} bytes, got {}",
+                            expected.len(), bytes.len());
+                    });
+                }
+            });
+        }
+    }
+
     #[test]
     fn action_loading_waits_for_valid_strips_and_keeps_the_idle_fallback() {
         let mut images = Assets::<Image>::default();

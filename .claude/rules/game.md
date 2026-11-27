@@ -121,6 +121,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   beneath their own sails and cabins. Divers strike with their held weapon
   or crocodile jaws; Flagship deck catapults launch one `Boulder` on a high arc.
   Dive/Surface tint and state remain independent of movement animation.
+  Caravans and Supply Carts complete four-direction movement for all 21 unit
+  types in all five factions. Keep draft animals, quartermasters, harnesses,
+  shafts, wheels and cargo connected throughout the gait; the Northern
+  Caravan keeps its sled runners. Both support units remain noncombatants,
+  with their existing cargo and resupply rules and battle idle art.
   Heavy beasts keep crew seated and towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
   64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;

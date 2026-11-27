@@ -409,3 +409,52 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   882 sprites loaded. Initial failure logs remain in the local evidence.
   These checks use native phone-sized windows; physical iPhone Safari still
   requires device playtesting.
+
+
+## Caravans and Supply Carts (November 27, 2026)
+
+- All five factions gain four eight-frame movement loops for both support
+  units: 40 clips. Four-direction movement now covers all 21 unit types in
+  every faction. The manifest contains 505 clips: 420 movement views and
+  85 attacks. Caravans and Supply Carts remain noncombatants.
+- Caravans keep their faction-specific draft animals (mule, reindeer, zebra,
+  water buffalo and aardvark). Quartermasters keep their squirrel, badger,
+  warthog, tanuki and naked mole rat designs. Harnesses, cart shafts, cargo,
+  canopies and team cloth remain attached through the gait; wheels rotate
+  around their axles, and the Northern Caravan keeps its sled runners.
+- The Northern quartermaster reference faces west, so its cardinal rotation
+  indices account for that rather than treating it as an east-facing source.
+  Western Caravan front and rear references were corrected to a vertical
+  travel axis after the first candidates read too diagonally. Both corrected
+  references received new walking loops.
+- All 320 selected frames pass 44px canvas, clear-edge and first-pose
+  registration checks, with at least four distinct poses per loop. Native
+  32px art keeps six pixels of transparent padding per side. No generated
+  animation frame is recentered or resized. All existing PNGs, the prior
+  465 animation definitions, combat stats, cargo rules and resupply rules
+  are unchanged.
+- Prompts, generation IDs, reference overrides, selections and source hashes
+  are in `originals/support-animation-generation.json`: 54 generation jobs /
+  54 generations. Local evidence is under
+  `.sprite-work/support-animation-20261127/`.
+- All 127 regular Rust tests, all 16 Python sprite tests and the manifest
+  check pass. The regular Rust run leaves the catalog sweep and native I/O
+  stress test opt-in; the I/O stress test passes separately.
+- Native visual checks exposed the intermittent PNG EOF seen in the prior
+  batch. An isolated stress check reproduced a zero-byte read of an intact
+  1,622-byte Archer strip (one mismatch in 52,500 concurrent reads). The
+  dependency lock now uses `piper` 0.2.5, whose upstream fix addresses bytes
+  lost when its writer closes: <https://github.com/smol-rs/piper/pull/31>.
+  `native_sprite_reads_preserve_every_byte` is an opt-in native regression
+  check (`cargo test native_sprite_reads_preserve_every_byte -- --ignored`).
+  After the update, all 52,500 reads match their source bytes. The initial
+  failure and reproduction logs remain in the local evidence.
+- The native build passes. Final scripted evidence covers 40 three-tile
+  moves, ten defending battle previews, ten Caravan boarding/unloading
+  cases and five Supply Cart resupply cases (290 screenshots). All final
+  runs load 922 sprites with zero failures. Both foot classes retain their
+  passenger HP, ammunition and spent stamina; carts refill only adjacent
+  friendly ammunition and stamina, leaving HP, enemies and distant allies
+  unchanged. The 15 cargo/resupply cases run on the rebuilt I/O fix.
+  Battle previews use native phone-sized windows; physical iPhone Safari
+  remains a device playtest.
