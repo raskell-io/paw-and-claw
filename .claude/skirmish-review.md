@@ -356,3 +356,56 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Campaign instead of Continue; its retry and the final projectile checks use
   F9 to load the fixture directly. These are native phone-size checks;
   physical iPhone Safari playback remains a device playtest.
+
+
+## Divers and Flagships (November 27, 2026)
+
+- All five factions gain four eight-frame movement loops and one battle attack
+  for each unit: 40 movement clips and ten attacks. The manifest now has 465
+  clips: 380 movement views and 85 attacks across nineteen unit types. All
+  four naval types are covered; Caravan and Supply Cart movement remain next.
+- Divers retain their faction-specific swimming bodies, weapons and clothing;
+  Nether's water-shrew rows its covered boat. Flagships retain their hulls,
+  cabins, sails and rowing crew. Western swimming corrections preserve the
+  green hood; Eastern Flagship corrections keep the pagoda visible instead
+  of inventing a large sail over it.
+- Divers strike with their held weapon or Southern crocodile jaws at packed
+  frame index 4 (0.9 seconds in Full mode). Flagships release a single stone
+  at index 4 (0.7 seconds); the engine projectile arrives at 0.9 seconds,
+  when HP begins falling. The cosmetic `Boulder` setting preserves indirect
+  range, targeting, damage, ammo and counterattack rules.
+- Southern, Eastern and Nether Flagship battle idles now show a visible
+  foredeck catapult. These three source images and their runtime idle sheets
+  are the only pre-existing PNGs changed. Map idles and the prior 415
+  animation definitions are unchanged. No generated animation frame is
+  resized or recentered; all 400 selected frames pass edge and registration
+  checks at their original 32px/64px art scales inside 44px/96px canvases.
+- Flash-bearing or hand-throw candidates were replaced or excluded. Three
+  free guarded PixelLab edits remove 283 isolated stone pixels from nine
+  frames, preserving every other visible pixel. The engine owns the single
+  projectile and impact. Western's Diver retains a small water splash during
+  its lunge, without a premature hit effect.
+- Prompts, generation IDs, selections, exact edits and source hashes are in
+  `originals/deepwater-animation-generation.json`: 75 jobs / 91 generations.
+  Local evidence is under `.sprite-work/deepwater-animation-20261127/`.
+- The native build, all 127 Rust tests (one catalog sweep ignored), all 16
+  Python sprite tests and the manifest check pass. All 882 runtime sprites
+  load without failures.
+- Forty three-tile movement cases reach their intended destinations and
+  persist to manual saves. Ten 750×320 battle previews cover windup,
+  release, flight, contact, impact, recovery and mirroring. Five Diver
+  counters, five shore bombardments and eight existing projectile cases
+  complete the battle review.
+- Every faction's Diver moves surfaced and submerged, then Dives or Surfaces.
+  Ten saved-state checks preserve HP 83 and ammo 4, spend exactly three
+  movement stamina (57 to 54), and save the expected submerged/exhausted state.
+  Visual checks confirm submerged tint during movement and normal color on
+  surfacing. The final checks contain 357 screenshots plus logs and
+  `native-verification.json`.
+- Two initial native launches reported one failed sprite load: the Northern
+  Diver battle visibly substituted a token for an existing Western Galley,
+  and a Nether westward movement run logged one failure. Both cases passed
+  on explicit rerun without asset changes; the final harness requires all
+  882 sprites loaded. Initial failure logs remain in the local evidence.
+  These checks use native phone-sized windows; physical iPhone Safari still
+  requires device playtesting.

@@ -116,6 +116,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   strokes and moving oars; keep their hulls and rigging together. Rafts remain
   noncombatant transports. Galleys throw a harpoon from the forward deck,
   using `Bolt` artwork on a shallow arc against divers and flying targets.
+  Divers and Flagships complete the naval movement roster in every faction:
+  Divers swim (or row their covered Nether boat), while Flagship crew row
+  beneath their own sails and cabins. Divers strike with their held weapon
+  or crocodile jaws; Flagship deck catapults launch one `Boulder` on a high arc.
+  Dive/Surface tint and state remain independent of movement animation.
   Heavy beasts keep crew seated and towers attached through their strides and contact poses.
   Battle attacks support evenly padded 64–96px canvases, preserving the original
   64px pixel scale and center. Frame 5 of 8 is melee contact or ranged release;

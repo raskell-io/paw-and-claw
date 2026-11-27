@@ -469,6 +469,8 @@
             description: "Mighty warship that bombards from afar",
             symbol: 'X',
             asset_name: "dreadnought",
+            // The deck catapult throws a stone; combat stats remain unchanged.
+            projectile: Some(Boulder),
             stats: (
                 max_hp: 100,
                 attack: 100,

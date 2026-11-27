@@ -1,0 +1,3804 @@
+{
+  "date": "2026-11-27",
+  "provider": "PixelLab",
+  "scope": "Divers and Flagships in all five factions: forty cardinal movement loops and ten attacks",
+  "units": {
+    "western-lurker": {
+      "subject": "a beaver diver swimming at the surface with a short spear",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8e1b4435-c096-4df8-a736-0988e2382a28",
+          "prompt": "The beaver draws its existing short spear back, braces and thrusts it decisively toward the right at the middle frame, then retracts to guard. Forepaws articulate and the broad tail kicks lightly. Stay swimming low at the surface, not standing. One anticipation, one contact, one recovery. Preserve the original species, equipment, proportions and pixel-art style. Keep the weapon attached to its hand throughout; no projectile or new weapons. No flashes, starbursts, slash trails or impacts; game draws contact effects separately. Fixed camera, fixed scale, transparent background, end exactly at the ready pose.",
+          "seed": 261127300,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "reach": {
+          "tool": "animate_image",
+          "job_id": "54fa221a-af41-4552-86db-4c9efb34ba48",
+          "prompt": "A restrained spear practice motion in place. Keeping the short silver-tipped spear in both forepaws, the beaver pulls it back towards its chest, reaches both arms forward with the spear pointing right, pauses with the blade fully extended, then draws it back to the original guard. One smooth reach-and-return cycle. All spear parts remain solid and attached. Keep body low, goggles, green clothes and pennant unchanged. Plain sprite only, no visual effects, no flashes, no sparks or trails. Static camera and transparent background.",
+          "seed": 261127350,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "47ff026f-cc47-4b58-89e5-f7cc6aface33",
+          "prompt": "a beaver diver swimming at the surface with a short spear. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127100,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "swim-north": {
+          "tool": "animate_image",
+          "job_id": "95be45cc-9645-44f6-9bc2-fe1f2d9ef59f",
+          "prompt": "Slow gentle swimming in place. The beaver makes short alternate forepaw strokes, keeping its broad tail low in the water. Its green hood and held short stick remain fixed. Preserve the exact pose, shape, direction and scale of the supplied sprite; keep its head pointed away from the camera. Subtle blue ripples only. One steady smooth loop on transparency.",
+          "seed": 261127251,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "swim-south": {
+          "tool": "animate_image",
+          "job_id": "5b5184da-108d-4a9b-b7ff-8dbb8046768a",
+          "prompt": "Slow gentle swimming in place facing south. The beaver makes short alternate forepaw strokes, keeping its broad tail LOW in the water. Its GREEN HOOD stays over its head and back in every frame. Keep the hood, head, held short spear and body exactly as drawn; only forepaws and tail tips paddle. Preserve original proportions, center and heading. Tiny blue ripples only, no flashes or effects. One quiet smooth loop on transparency, returning to the supplied initial pose.",
+          "seed": 261127254,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "swim-west": {
+          "tool": "animate_image",
+          "job_id": "7cf146cf-7764-4afc-8fb0-5f566bd841c2",
+          "prompt": "Slow gentle swimming in place facing west. The beaver makes short alternate forepaw strokes, keeping its broad tail LOW in the water. Its GREEN HOOD stays over its head and back in every frame. Keep the hood, head, held short spear and body exactly as drawn; only forepaws and tail tips paddle. Preserve original proportions, center and heading. Tiny blue ripples only, no flashes or effects. One quiet smooth loop on transparency, returning to the supplied initial pose.",
+          "seed": 261127255,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0ef029a3-a3e5-4249-8280-64272e5e6034",
+          "prompt": "The beaver swims horizontally at the water surface: alternating short forepaw strokes, hind feet kick gently, broad tail sweeps. Keep spear held safely forward and the pennant attached. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127220,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "dce9f18e-b571-4bf4-9f69-01cc2648cbe0",
+          "prompt": "The beaver swims horizontally at the water surface: alternating short forepaw strokes, hind feet kick gently, broad tail sweeps. Keep spear held safely forward and the pennant attached. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127200,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c428cf85-c560-494e-9b47-acfb867c7101",
+          "prompt": "The beaver swims horizontally at the water surface: alternating short forepaw strokes, hind feet kick gently, broad tail sweeps. Keep spear held safely forward and the pennant attached. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127210,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "77a0105a-827d-4416-9000-71a7091fa331",
+          "prompt": "The beaver swims horizontally at the water surface: alternating short forepaw strokes, hind feet kick gently, broad tail sweeps. Keep spear held safely forward and the pennant attached. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127230,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "swim-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "swim-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "swim-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "reach",
+              0
+            ],
+            [
+              "reach",
+              1
+            ],
+            [
+              "reach",
+              2
+            ],
+            [
+              "reach",
+              3
+            ],
+            [
+              "reach",
+              4
+            ],
+            [
+              "reach",
+              5
+            ],
+            [
+              "reach",
+              6
+            ],
+            [
+              "reach",
+              8
+            ]
+          ],
+          "note": "One restrained melee strike, held weapon or crocodile jaw contact on frame index 4; no baked-in damage or hit flash."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "c6efc3739ffb1b862623e0c2d3a66935880f48c1bbc7c0387ea02b1d519fdad4",
+        "battle": "7c870447212e333fe9a0d001c79a5ec99763fdee34fc92c18d06bcfba08e90f8"
+      }
+    },
+    "northern-lurker": {
+      "subject": "a harbor seal diver swimming at the surface with a seax knife",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "cbb7033b-e95a-4657-954f-7f6fc43f8ede",
+          "prompt": "The seal coils its front flipper holding the existing seax knife, then lunges its head and flipper forward with one strong knife slash toward the right at the middle frame. Rear flippers counterbalance. Retract the knife and return to the same low swimming guard. One anticipation, one contact, one recovery. Preserve the original species, equipment, proportions and pixel-art style. Keep the weapon attached to its hand throughout; no projectile or new weapons. No flashes, starbursts, slash trails or impacts; game draws contact effects separately. Fixed camera, fixed scale, transparent background, end exactly at the ready pose.",
+          "seed": 261127301,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "reach": {
+          "tool": "animate_image",
+          "job_id": "06c9dae8-067b-413e-92d4-f374ecb44556",
+          "prompt": "A restrained knife practice motion in place. The seal raises the foreflipper holding its short seax knife, reaches forward to the right with a firm small diagonal cut, pauses with the foreflipper extended, then returns to its original low guard. Keep the knife visible and attached to the flipper throughout. Body stays horizontal, rear flippers flex, shield and pennant stay attached. Plain sprite only, no motion trails, no flashes, no sparks or effects. Static camera and transparent background.",
+          "seed": 261127351,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "2caf689f-36ce-4108-b1c9-80e6b8007fa1",
+          "prompt": "a harbor seal diver swimming at the surface with a seax knife. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127101,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "883076e8-478a-4ef8-aa74-03cfd2a82134",
+          "prompt": "The harbor seal swims horizontally: front flippers sweep outward then pull back, its rear flippers and tail flex gently. Keep the seax knife braced and the back pennant attached. No legs or walking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127221,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "33806ed7-83e3-476a-a8e6-21aad8723362",
+          "prompt": "The harbor seal swims horizontally: front flippers sweep outward then pull back, its rear flippers and tail flex gently. Keep the seax knife braced and the back pennant attached. No legs or walking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127201,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ab622479-005c-439d-9bd3-440e685cc8ff",
+          "prompt": "The harbor seal swims horizontally: front flippers sweep outward then pull back, its rear flippers and tail flex gently. Keep the seax knife braced and the back pennant attached. No legs or walking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127211,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0fafa348-91c5-46dc-b93c-ae5b13dcee87",
+          "prompt": "The harbor seal swims horizontally: front flippers sweep outward then pull back, its rear flippers and tail flex gently. Keep the seax knife braced and the back pennant attached. No legs or walking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127231,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "reach",
+              0
+            ],
+            [
+              "reach",
+              1
+            ],
+            [
+              "reach",
+              2
+            ],
+            [
+              "reach",
+              3
+            ],
+            [
+              "reach",
+              4
+            ],
+            [
+              "reach",
+              5
+            ],
+            [
+              "reach",
+              6
+            ],
+            [
+              "reach",
+              8
+            ]
+          ],
+          "note": "One restrained melee strike, held weapon or crocodile jaw contact on frame index 4; no baked-in damage or hit flash."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "3936600b26da73ee9b27320a7f55e5c10d17efc67fd506c4e3a1f7dcaa1ed6b9",
+        "battle": "d22cc480a3355de8db62dde562a0626686966bb621f3a2616975df1d851c00b7"
+      }
+    },
+    "southern-lurker": {
+      "subject": "a crocodile ambusher half-submerged with only eyes and back above the water",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "e77ba310-a5ae-4b65-a80b-155cee11c711",
+          "prompt": "The crocodile draws its head back and opens its jaws, snaps forward toward the right with a powerful bite at the middle frame, then closes its jaws and settles back low. Keep the armored back and pennant attached; tail flexes slightly. Remain a low crawling swimmer, not standing upright. One anticipation, one contact, one recovery. Preserve the original species, equipment, proportions and pixel-art style. Keep the weapon attached to its hand throughout; no projectile or new weapons. No flashes, starbursts, slash trails or impacts; game draws contact effects separately. Fixed camera, fixed scale, transparent background, end exactly at the ready pose.",
+          "seed": 261127302,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "8c190fde-57dc-4d3a-ac0b-f845f75b652f",
+          "prompt": "a crocodile ambusher half-submerged with only eyes and back above the water. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127102,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "246678ac-3f9e-4347-abd1-dd08f2ac5bb5",
+          "prompt": "The crocodile glides half-submerged: long tail makes one gentle side-to-side swimming wave, small legs paddle below the back, head and armored back remain low and level. Do not raise its body or stand up. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127222,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "f3001e12-579e-4208-a5ad-64edcd7677ef",
+          "prompt": "The crocodile glides half-submerged: long tail makes one gentle side-to-side swimming wave, small legs paddle below the back, head and armored back remain low and level. Do not raise its body or stand up. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127202,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "615fc20e-13eb-46d1-afa3-84cc169736fe",
+          "prompt": "The crocodile glides half-submerged: long tail makes one gentle side-to-side swimming wave, small legs paddle below the back, head and armored back remain low and level. Do not raise its body or stand up. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127212,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d55a7182-1ab9-4c88-9dad-ef568342004a",
+          "prompt": "The crocodile glides half-submerged: long tail makes one gentle side-to-side swimming wave, small legs paddle below the back, head and armored back remain low and level. Do not raise its body or stand up. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127232,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              4
+            ],
+            [
+              "attack",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              7
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "One restrained melee strike, held weapon or crocodile jaw contact on frame index 4; no baked-in damage or hit flash."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "2fd8188a6d9f9dc2b7e5283d45ee072638b3569c1835a136130cfc9b57a1f9f9",
+        "battle": "fba03c1afdcf1df40c489bcc9c503acdff4aed7798ce1b887adda8b11f0ab70c"
+      }
+    },
+    "eastern-lurker": {
+      "subject": "an otter diver swimming at the surface with a breathing reed and a dagger",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d41e1475-c6fb-4747-9825-692022a18abb",
+          "prompt": "The otter draws its dagger hand back, pushes its body forward with its rear feet and makes one clear forward dagger thrust toward the right at the middle frame. Free forepaw balances. Retract to the same swimming guard; keep reed and pennant attached. One anticipation, one contact, one recovery. Preserve the original species, equipment, proportions and pixel-art style. Keep the weapon attached to its hand throughout; no projectile or new weapons. No flashes, starbursts, slash trails or impacts; game draws contact effects separately. Fixed camera, fixed scale, transparent background, end exactly at the ready pose.",
+          "seed": 261127303,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "reach": {
+          "tool": "animate_image",
+          "job_id": "8916754e-2280-4e67-ac89-1a1d110e96e1",
+          "prompt": "One short straight dagger practice motion in place. The swimming otter pulls its dagger hand back beside its shoulder, extends that hand and the small dagger straight forward to the right, then retracts it to its original guard. Keep the body horizontal and the dagger in the hand throughout. Keep the reed, green pennant, clothing, ears and tail unchanged. This is a small forward reach, not a sweeping sword swing. Plain sprite only, without trails, flashes, starbursts or effects. Static camera and transparent background.",
+          "seed": 261127352,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "efc1c797-7bbc-41e9-8d94-0cccd53ce787",
+          "prompt": "an otter diver swimming at the surface with a breathing reed and a dagger. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127103,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "28775392-6eb3-49dd-bade-5668ec7047a7",
+          "prompt": "The otter swims horizontally: forepaws paddle in an alternating stroke, rear feet kick and long tail waves gently. Keep the dagger and breathing reed braced, the back pennant attached. No standing or walking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127223,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b823d1c1-ad96-41bf-b900-92c9e91fdb95",
+          "prompt": "The otter swims horizontally: forepaws paddle in an alternating stroke, rear feet kick and long tail waves gently. Keep the dagger and breathing reed braced, the back pennant attached. No standing or walking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127203,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "78c88fc0-318d-4b27-a398-2b5b11cd33d8",
+          "prompt": "The otter swims horizontally: forepaws paddle in an alternating stroke, rear feet kick and long tail waves gently. Keep the dagger and breathing reed braced, the back pennant attached. No standing or walking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127213,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b9839d01-c1f4-417d-9a4c-3bb3943ef95a",
+          "prompt": "The otter swims horizontally: forepaws paddle in an alternating stroke, rear feet kick and long tail waves gently. Keep the dagger and breathing reed braced, the back pennant attached. No standing or walking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127233,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "reach",
+              0
+            ],
+            [
+              "reach",
+              1
+            ],
+            [
+              "reach",
+              2
+            ],
+            [
+              "reach",
+              3
+            ],
+            [
+              "reach",
+              4
+            ],
+            [
+              "reach",
+              5
+            ],
+            [
+              "reach",
+              6
+            ],
+            [
+              "reach",
+              8
+            ]
+          ],
+          "note": "One restrained melee strike, held weapon or crocodile jaw contact on frame index 4; no baked-in damage or hit flash."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "03470ac8635ed971d3f9779f36be772b560764ea8bbc55b45f4788fccd8a0582",
+        "battle": "769c2de749385fc9a2a874f09fb138c98e8202cd527ef9d19832feb6c2274585"
+      }
+    },
+    "nether-lurker": {
+      "subject": "a water shrew raider in a low covered boat that rides almost under the water",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "088e8c15-a6a9-4b02-9478-7167eade7577",
+          "prompt": "The shrew braces inside its low covered boat, draws its existing hooked boarding blade back, then slashes forward from the bow toward the right at the middle frame. The shrew's arm and shoulders articulate; boat rocks very slightly and settles. Keep the hull, awning and other equipment unchanged. One anticipation, one contact, one recovery. Preserve the original species, equipment, proportions and pixel-art style. Keep the weapon attached to its hand throughout; no projectile or new weapons. No flashes, starbursts, slash trails or impacts; game draws contact effects separately. Fixed camera, fixed scale, transparent background, end exactly at the ready pose.",
+          "seed": 261127304,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "reach": {
+          "tool": "animate_image",
+          "job_id": "ce4b0f70-84fd-4ac0-89b5-2369f736d7da",
+          "prompt": "The seated water-shrew practices one small forward reach with the EXISTING hooked blade. Pull the blade hand back beside the chest, extend it straight forward beyond the boat's bow, then retract it to the starting position. Keep the hooked blade attached to the hand. Only arm, shoulders and a tiny hull rocking move. Keep the shrew seated and the boat, awning, equipment and scale unchanged. Plain character sprite on transparency, without slash trails, sparks, flashes or additional effects. End in the original guard.",
+          "seed": 261127353,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "958da92e-5a7e-405a-8c94-abce9335632a",
+          "prompt": "a water shrew raider in a low covered boat that rides almost under the water. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127104,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "3e8c606f-e479-4c95-b253-25fd3c0f49ad",
+          "prompt": "The low covered boat glides forward: the existing shrew rows with short low paddle strokes from behind the gunwale, sail cloth softly billows, boat gently rocks in place. Keep the hull and cover rigid. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127224,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "85c90b85-8ad5-4a2a-abf4-98231e5e0a61",
+          "prompt": "The low covered boat glides forward: the existing shrew rows with short low paddle strokes from behind the gunwale, sail cloth softly billows, boat gently rocks in place. Keep the hull and cover rigid. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127204,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1486321f-b805-4ee6-b2bc-1311ef067ab0",
+          "prompt": "The low covered boat glides forward: the existing shrew rows with short low paddle strokes from behind the gunwale, sail cloth softly billows, boat gently rocks in place. Keep the hull and cover rigid. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127214,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4d53fc05-0a17-4329-afe3-5a63ff5c4eb9",
+          "prompt": "The low covered boat glides forward: the existing shrew rows with short low paddle strokes from behind the gunwale, sail cloth softly billows, boat gently rocks in place. Keep the hull and cover rigid. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127234,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "reach",
+              0
+            ],
+            [
+              "reach",
+              1
+            ],
+            [
+              "reach",
+              2
+            ],
+            [
+              "reach",
+              3
+            ],
+            [
+              "reach",
+              4
+            ],
+            [
+              "reach",
+              5
+            ],
+            [
+              "reach",
+              6
+            ],
+            [
+              "reach",
+              8
+            ]
+          ],
+          "note": "One restrained melee strike, held weapon or crocodile jaw contact on frame index 4; no baked-in damage or hit flash."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "6448cde61be63eff7c1118b72a3a422d254ddcaf042b41b4f95542572207aacc",
+        "battle": "c5a5ee038e660f4ee19d3db069a8d5f1aa5a9d053e6ea6df24bc6bbbb96f7491"
+      }
+    },
+    "western-dreadnought": {
+      "subject": "a large fortified riverboat with a log palisade and a catapult on deck",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0eb1a0e5-23d1-4857-bf74-d0a6bfc8ade9",
+          "prompt": "One medieval naval catapult shot toward the right. The crew wind back the wooden deck catapult arm and brace; the arm visibly rotates about its fixed deck pivot, snaps UP and FORWARD at the middle frame and ends with an EMPTY spoon pointing up-right, then recoils and slowly returns to the ready position. The ship rocks back at most one pixel from the release. Hull, mast, sail and cabin stay firmly attached and unchanged; the mechanism stays visible above the gunwale. Preserve this ship and all its details. No cannon, no explosions, no flashes, no detached projectile, no new crew, no camera movement. The game adds the flying stone. Transparent background, fixed scale and center.",
+          "seed": 261127320,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "6483d87e-b485-44ab-98f7-00a7bc7181c9",
+          "prompt": "a large fortified riverboat with a log palisade and a catapult on deck. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127105,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "49e01f28-0ac0-4eed-a6b4-db7bc6960e32",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127225,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4226adda-54f6-4d48-b422-d8f071a6585e",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127205,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ae117a27-3def-49c0-97e5-34691ee9e2ff",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127215,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "faeba6f4-61fe-4638-a8d9-193b94e63119",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127235,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "clean",
+              3
+            ],
+            [
+              "clean",
+              3
+            ],
+            [
+              "clean",
+              4
+            ],
+            [
+              "clean",
+              5
+            ],
+            [
+              "clean",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Deck catapult winds up and releases at frame index 4; isolated generated stones removed, engine owns projectile and impact."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "2f46463ad700742cd278d37ffc6c16a45950ed08779c9ef236dd000e5b66de41",
+        "battle": "c1a837906114b8e8b90b20efbf899e57fb9f02b8b8003ba82c292c3f0169e6fa"
+      }
+    },
+    "northern-dreadnought": {
+      "subject": "a large dragon-prowed longship with a striped sail and a catapult on deck",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6cd4e68a-d941-490d-b034-0706e2fb0de8",
+          "prompt": "One medieval naval catapult shot toward the right. The crew wind back the wooden deck catapult arm and brace; the arm visibly rotates about its fixed deck pivot, snaps UP and FORWARD at the middle frame and ends with an EMPTY spoon pointing up-right, then recoils and slowly returns to the ready position. The ship rocks back at most one pixel from the release. Hull, mast, sail and cabin stay firmly attached and unchanged; the mechanism stays visible above the gunwale. Preserve this ship and all its details. No cannon, no explosions, no flashes, no detached projectile, no new crew, no camera movement. The game adds the flying stone. Transparent background, fixed scale and center.",
+          "seed": 261127321,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "83c64a9b-090f-4342-8422-dfe72a31af27",
+          "prompt": "a large dragon-prowed longship with a striped sail and a catapult on deck. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127106,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "db9c3101-40e6-4825-b876-66ca4e5bb0e8",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127226,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "9cc27952-f26c-497e-98a4-692906e88612",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127206,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "af84097f-237a-4926-85ca-f2752d5a96ce",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127216,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "048362a5-9b8c-4963-b962-e7d6d360280c",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127236,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "attack",
+              0
+            ],
+            [
+              "attack",
+              1
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "attack",
+              2
+            ],
+            [
+              "clean",
+              4
+            ],
+            [
+              "clean",
+              5
+            ],
+            [
+              "attack",
+              6
+            ],
+            [
+              "attack",
+              8
+            ]
+          ],
+          "note": "Deck catapult winds up and releases at frame index 4; flash pose excluded and isolated generated stones removed, engine owns projectile and impact."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "46d2b674530424f4dcf914f3da46006b9a7b844700028ee401578b718ab8e9f7",
+        "battle": "410bea1006ef4e51300a70ae1c926be37ca15e6bfce53f7e6f99494188b8599e"
+      }
+    },
+    "southern-dreadnought": {
+      "subject": "a great reed-and-timber warship with a golden sun sail and a catapult on deck",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "0ff560b7-f371-47da-8bf3-10cff63ea60a",
+          "prompt": "One medieval naval catapult shot toward the right. The crew wind back the wooden deck catapult arm and brace; the arm visibly rotates about its fixed deck pivot, snaps UP and FORWARD at the middle frame and ends with an EMPTY spoon pointing up-right, then recoils and slowly returns to the ready position. The ship rocks back at most one pixel from the release. Hull, mast, sail and cabin stay firmly attached and unchanged; the mechanism stays visible above the gunwale. Preserve this ship and all its details. No cannon, no explosions, no flashes, no detached projectile, no new crew, no camera movement. The game adds the flying stone. Transparent background, fixed scale and center.",
+          "seed": 261127322,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "catapult": {
+          "tool": "animate_image",
+          "job_id": "8ad35de3-3752-412a-b0ff-78d591cb8323",
+          "prompt": "One mechanical deck-catapult arm cycle, on this stationary ship facing RIGHT. The rigid wooden spoon arm on the front RIGHT deck cocks backward a little, pivots rapidly FORWARD and upward around its fixed axle, pauses extended toward the RIGHT, then lowers back to its exact starting pose. Only the catapult arm and its loading crew move, with a tiny hull recoil. Preserve the ship, hull, sail, flags, cabin and size exactly. The spoon cup stays attached to the arm at all times. This is a mechanical practice cycle with no projectile visible: no stone leaving the cup, no flying object, no flash, no spark, no smoke, no attack streak, no added effects. Keep the whole sprite fully inside the transparent canvas.",
+          "seed": 271200,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "lever": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "23421b9a-dbfc-4f8d-b131-5ae18b018830",
+          "prompt": "Quiet mechanical movement, stationary warship. On the front deck, the long WOODEN CATAPULT LEVER pivots at its fixed triangular support: the spoon cup moves from its resting angle back toward the LEFT mast, then swings up and FORWARD toward the RIGHT bow. The lever stops leaning right, then slowly returns to rest. A small wooden mechanism moving, no other action. The cup is empty throughout. The crew stay on deck, the ship remains still. Completely clean silhouette, plain transparent background, no light effects, no flash, no fire, no sparks, no smoke, no glowing pixels, no streak, no projectile, no stone in the air. Preserve the original hull, sail, mast, crew, colors and size exactly.",
+          "seed": 271300,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "b26a1adf-7082-42ac-8487-fe5d1a0697c1",
+          "prompt": "a great reed-and-timber warship with a golden sun sail and a catapult on deck. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127107,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d9238a88-6d46-4333-933c-8b295aeea1f4",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127227,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8dd77056-a2c4-49f5-950e-0740d821981e",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127207,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "c312c074-ebee-4b94-b519-e87ac1b026e4",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127217,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "8d867e9d-a867-4df1-89ab-6fdd80112312",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127237,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "lever",
+              0
+            ],
+            [
+              "lever",
+              1
+            ],
+            [
+              "lever",
+              2
+            ],
+            [
+              "lever",
+              2
+            ],
+            [
+              "lever",
+              3
+            ],
+            [
+              "lever",
+              4
+            ],
+            [
+              "lever",
+              6
+            ],
+            [
+              "lever",
+              8
+            ]
+          ],
+          "note": "Visible foredeck lever swings from cocked left to extended right at packed index 4; no generated effects or projectile."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "1fd3eca9eb791024d48895693de3c3cb84a13c43c5b95daa1cb044163520d4eb",
+        "battle": "8b4a8d8b0ed556e3b7ad006f9bf706b40bf3a801c252627b3ed44fce762f4cfd"
+      }
+    },
+    "eastern-dreadnought": {
+      "subject": "a large red atakebune warship with a pagoda castle deck",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "db6cbb0c-ccd3-4de9-b262-18a397629627",
+          "prompt": "One medieval naval catapult shot toward the right. The crew wind back the wooden deck catapult arm and brace; the arm visibly rotates about its fixed deck pivot, snaps UP and FORWARD at the middle frame and ends with an EMPTY spoon pointing up-right, then recoils and slowly returns to the ready position. The ship rocks back at most one pixel from the release. Hull, mast, sail and cabin stay firmly attached and unchanged; the mechanism stays visible above the gunwale. Preserve this ship and all its details. No cannon, no explosions, no flashes, no detached projectile, no new crew, no camera movement. The game adds the flying stone. Transparent background, fixed scale and center.",
+          "seed": 261127323,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "catapult": {
+          "tool": "animate_image",
+          "job_id": "bc3310bf-e9b2-466b-ae48-a2ec2322ce28",
+          "prompt": "One mechanical deck-catapult arm cycle, on this stationary ship facing RIGHT. The rigid wooden spoon arm on the front RIGHT deck cocks backward a little, pivots rapidly FORWARD and upward around its fixed axle, pauses extended toward the RIGHT, then lowers back to its exact starting pose. Only the catapult arm and its loading crew move, with a tiny hull recoil. Preserve the ship, hull, sail, flags, cabin and size exactly. The spoon cup stays attached to the arm at all times. This is a mechanical practice cycle with no projectile visible: no stone leaving the cup, no flying object, no flash, no spark, no smoke, no attack streak, no added effects. Keep the whole sprite fully inside the transparent canvas.",
+          "seed": 271201,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "5b888c18-ee79-43c9-aa42-efbef6bd406e",
+          "prompt": "a large red atakebune warship with a pagoda castle deck. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127108,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "rowing-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fb6dbebd-5391-4da7-ad7f-8f6f72fef813",
+          "prompt": "One smooth rowing cycle in place facing north. Oars at the hull swing backwards together then recover. The small existing pennants flutter a little. The tall pagoda cabin stays completely rigid and clearly visible at all times. Keep the exact flag sizes, poles, red hull, dark tiered pagoda and deck details from the image. NO large sail, no added sheet of cloth, no new equipment. Only oars and tiny flag tips move, with at most one pixel of hull rocking. Fixed heading and center, transparent background, end in the starting pose.",
+          "seed": 261127252,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rowing-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "4cf3c36a-53aa-4db2-917b-9a70e347c59d",
+          "prompt": "One smooth rowing cycle in place facing south. Oars at the hull swing backwards together then recover. The small existing pennants flutter a little. The tall pagoda cabin stays completely rigid and clearly visible at all times. Keep the exact flag sizes, poles, red hull, dark tiered pagoda and deck details from the image. NO large sail, no added sheet of cloth, no new equipment. Only oars and tiny flag tips move, with at most one pixel of hull rocking. Fixed heading and center, transparent background, end in the starting pose.",
+          "seed": 261127253,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1418ac06-2ede-49bb-840b-5b1c32bbe544",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127228,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "923d1edf-a18d-407a-8664-6a57c721e754",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127208,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "cac66b0a-504e-49fe-a3f1-65074b02da31",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127218,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "5da91b65-46a0-453a-ab1e-ed33dfa9e07c",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127238,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "rowing-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "rowing-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "catapult",
+              0
+            ],
+            [
+              "catapult",
+              1
+            ],
+            [
+              "catapult",
+              2
+            ],
+            [
+              "catapult",
+              2
+            ],
+            [
+              "catapult",
+              3
+            ],
+            [
+              "catapult",
+              5
+            ],
+            [
+              "catapult",
+              6
+            ],
+            [
+              "catapult",
+              8
+            ]
+          ],
+          "note": "Visible foredeck catapult lever pivots at its axle; release at packed index 4, no generated projectile or effects."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "279f8ca14978cb899da12bdd3cc913e0e16f5192a271dd6cc83e98ffccd23d02",
+        "battle": "517d9fe9d747a82d4900992407e1a71e61e0f8b44e0ae1c15dd906c30321e493"
+      }
+    },
+    "nether-dreadnought": {
+      "subject": "a big wooden warship with an iron-plated prow and violet sails",
+      "stages": {
+        "attack": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "ad671360-135b-4586-a7a2-8d570a1e2b5b",
+          "prompt": "One medieval naval catapult shot toward the right. The crew wind back the wooden deck catapult arm and brace; the arm visibly rotates about its fixed deck pivot, snaps UP and FORWARD at the middle frame and ends with an EMPTY spoon pointing up-right, then recoils and slowly returns to the ready position. The ship rocks back at most one pixel from the release. Hull, mast, sail and cabin stay firmly attached and unchanged; the mechanism stays visible above the gunwale. Preserve this ship and all its details. No cannon, no explosions, no flashes, no detached projectile, no new crew, no camera movement. The game adds the flying stone. Transparent background, fixed scale and center.",
+          "seed": 261127324,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "catapult": {
+          "tool": "animate_image",
+          "job_id": "64a10bb2-a289-4700-ac49-cd5674ae9948",
+          "prompt": "One mechanical deck-catapult arm cycle, on this stationary ship facing RIGHT. The rigid wooden spoon arm on the front RIGHT deck cocks backward a little, pivots rapidly FORWARD and upward around its fixed axle, pauses extended toward the RIGHT, then lowers back to its exact starting pose. Only the catapult arm and its loading crew move, with a tiny hull recoil. Preserve the ship, hull, sail, flags, cabin and size exactly. The spoon cup stays attached to the arm at all times. This is a mechanical practice cycle with no projectile visible: no stone leaving the cup, no flying object, no flash, no spark, no smoke, no attack streak, no added effects. Keep the whole sprite fully inside the transparent canvas.",
+          "seed": 271202,
+          "frames_requested": 8,
+          "generations": 2.0
+        },
+        "lever": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "d3952280-c801-4ec6-bb9d-420303184cb8",
+          "prompt": "Quiet mechanical movement, stationary warship. On the front deck, the long WOODEN CATAPULT LEVER pivots at its fixed triangular support: the spoon cup moves from its resting angle back toward the LEFT mast, then swings up and FORWARD toward the RIGHT bow. The lever stops leaning right, then slowly returns to rest. A small wooden mechanism moving, no other action. The cup is empty throughout. The crew stay on deck, the ship remains still. Completely clean silhouette, plain transparent background, no light effects, no flash, no fire, no sparks, no smoke, no glowing pixels, no streak, no projectile, no stone in the air. Preserve the original hull, sail, mast, crew, colors and size exactly.",
+          "seed": 271301,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "rotate": {
+          "tool": "rotate_image",
+          "job_id": "d7a9b473-7d05-4aad-a64e-67bbe681cfad",
+          "prompt": "a big wooden warship with an iron-plated prow and violet sails. Preserve the exact original species, equipment, body or hull, sail and pixel-art style.",
+          "seed": 261127109,
+          "frames_requested": null,
+          "generations": 1.0
+        },
+        "walk-east": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "6f61b0b0-5f89-4eb6-808e-c9dd07b88521",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing east in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127229,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-north": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "fa5bfc6c-a92d-4697-8176-8124e2aedef4",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing north in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127209,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-south": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "b5d524e9-2083-4d01-bbea-b0003afaf6be",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing south in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127219,
+          "frames_requested": 8,
+          "generations": 1.0
+        },
+        "walk-west": {
+          "tool": "animate_image_pixminimax",
+          "job_id": "1555c7de-e637-413b-a9be-ad7832e47683",
+          "prompt": "The flagship sails: one clear cycle of the large sail filling with wind and relaxing, flags flutter, existing oars sweep back and recover together if visible. Keep hull, deck weapon, cabin, crew and rigging rigidly together, with at most one pixel of gentle vertical rocking. One seamless locomotion cycle facing west in place. Preserve original species, body, equipment and pixel art; never turn or change heading. Keep weapons at rest; no attack, no projectile, no flash, no new creatures or equipment. Static camera, fixed center and scale, transparent background. End in the initial pose.",
+          "seed": 261127239,
+          "frames_requested": 8,
+          "generations": 1.0
+        }
+      },
+      "movement": {
+        "canvas": 44,
+        "reference_canvas": 32,
+        "selections": {
+          "north": {
+            "stage": "walk-north",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "south": {
+            "stage": "walk-south",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "east": {
+            "stage": "walk-east",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          },
+          "west": {
+            "stage": "walk-west",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "note": "One complete movement cycle; omit duplicate closing pose at source index 8."
+          }
+        },
+        "cardinal_rotation_indices": {
+          "east": 0,
+          "north": 2,
+          "west": 4,
+          "south": 6
+        }
+      },
+      "attack": {
+        "canvas": 96,
+        "contact_or_release_frame_index": 4,
+        "selection": {
+          "frames": [
+            [
+              "lever",
+              0
+            ],
+            [
+              "lever",
+              1
+            ],
+            [
+              "lever",
+              2
+            ],
+            [
+              "lever",
+              4
+            ],
+            [
+              "clean",
+              5
+            ],
+            [
+              "clean",
+              6
+            ],
+            [
+              "clean",
+              7
+            ],
+            [
+              "lever",
+              0
+            ]
+          ],
+          "note": "Catapult lever releases forward at packed index 4; three isolated generated stones removed by exact guarded edits and final pose returns to ready."
+        }
+      },
+      "source_reference_sha256": {
+        "units": "6986c6f4fa432ae87c3c3559d5648b4c3becfbfbfccb6a0280f5efa85788e546",
+        "battle": "af246474b00451b48bdc449d58b88513a104358202e511e33d4e7c6c56b363f5"
+      }
+    }
+  },
+  "generation_jobs": 75,
+  "charged_generations": 91.0,
+  "ready_edit_job": {
+    "tool": "edit_image",
+    "job_id": "303ad158-5f66-4243-886d-bb1bebea1d19",
+    "prompt": "Add one clearly readable compact medieval wooden deck catapult on the open foredeck toward the RIGHT bow of each ship. Its triangular wooden support and long wooden throwing arm with a loaded stone cup must be plainly visible above the gunwale, in front of the sail or cabin. The arm is cocked back ready to launch a stone to the RIGHT. Preserve the ship's exact hull, sail, cabin, rigging, crew, colors, scale, orientation and pixel-art style. No firearms, no flying stones, no motion trails, no flashes. Keep all content within the central 64 by 64 pixels of this 96 by 96 transparent canvas; preserve the transparent padding.",
+    "seed": 271103,
+    "frames_requested": null,
+    "generations": 10.0
+  },
+  "ready_edits": {
+    "southern-dreadnought": {
+      "job_frame_index": 0,
+      "crop_origin": [
+        16,
+        16
+      ],
+      "original_sha256": "365ca2aec0f2c4a3ef57e328e886e3017ad6d586bd711bb61a6b8b8782fe96c5",
+      "edited_sha256": "8b4a8d8b0ed556e3b7ad006f9bf706b40bf3a801c252627b3ed44fce762f4cfd",
+      "note": "Visible compact foredeck catapult added to the battle idle before animation; authored pixel scale preserved and registered once before generation."
+    },
+    "eastern-dreadnought": {
+      "job_frame_index": 1,
+      "crop_origin": [
+        20,
+        19
+      ],
+      "original_sha256": "def59cc0a2f17533c8e05cc7bc295bf4391c1564c1f574720fa367c7c933f491",
+      "edited_sha256": "517d9fe9d747a82d4900992407e1a71e61e0f8b44e0ae1c15dd906c30321e493",
+      "note": "Visible compact foredeck catapult added to the battle idle before animation; authored pixel scale preserved and registered once before generation."
+    },
+    "nether-dreadnought": {
+      "job_frame_index": 2,
+      "crop_origin": [
+        19,
+        20
+      ],
+      "original_sha256": "2c00f20c05a8e7e61b9d978e2026ab3f5237f296a903eea4dcceb5b8d22830af",
+      "edited_sha256": "af246474b00451b48bdc449d58b88513a104358202e511e33d4e7c6c56b363f5",
+      "note": "Visible compact foredeck catapult added to the battle idle before animation; authored pixel scale preserved and registered once before generation."
+    }
+  },
+  "exact_cleanup": {
+    "tool": "pixelart_workbench",
+    "operation": "patch_pixels",
+    "removed_isolated_projectile_pixels": 283,
+    "changes": {
+      "western-dreadnought": [
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            4
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              77,
+              37,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              78,
+              37,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              79,
+              37,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              76,
+              38,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              77,
+              38,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              78,
+              38,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              79,
+              38,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              80,
+              38,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              75,
+              39,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              76,
+              39,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              77,
+              39,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              78,
+              39,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              79,
+              39,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              80,
+              39,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              81,
+              39,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              75,
+              40,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              76,
+              40,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              77,
+              40,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              78,
+              40,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              79,
+              40,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              80,
+              40,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              81,
+              40,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              75,
+              41,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              76,
+              41,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              77,
+              41,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              78,
+              41,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              79,
+              41,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              80,
+              41,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              81,
+              41,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              75,
+              42,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              76,
+              42,
+              "#2e2e34ff",
+              "#00000000"
+            ],
+            [
+              77,
+              42,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              78,
+              42,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              79,
+              42,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              80,
+              42,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              76,
+              43,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              77,
+              43,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              78,
+              43,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              79,
+              43,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              80,
+              43,
+              "#040609ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            5
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              82,
+              37,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              83,
+              37,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              84,
+              37,
+              "#0e0e13ff",
+              "#00000000"
+            ],
+            [
+              81,
+              38,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              82,
+              38,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              83,
+              38,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              84,
+              38,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              85,
+              38,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              80,
+              39,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              81,
+              39,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              82,
+              39,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              83,
+              39,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              84,
+              39,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              85,
+              39,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              86,
+              39,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              80,
+              40,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              81,
+              40,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              82,
+              40,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              83,
+              40,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              84,
+              40,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              85,
+              40,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              86,
+              40,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              80,
+              41,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              81,
+              41,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              82,
+              41,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              83,
+              41,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              84,
+              41,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              85,
+              41,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              86,
+              41,
+              "#0e0e13ff",
+              "#00000000"
+            ],
+            [
+              80,
+              42,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              81,
+              42,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              82,
+              42,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              83,
+              42,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              84,
+              42,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              85,
+              42,
+              "#2e2e34ff",
+              "#00000000"
+            ],
+            [
+              86,
+              42,
+              "#0e0e13ff",
+              "#00000000"
+            ],
+            [
+              81,
+              43,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              82,
+              43,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              83,
+              43,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              84,
+              43,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              85,
+              43,
+              "#090b09ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            6
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              88,
+              40,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              89,
+              40,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              90,
+              40,
+              "#040609ff",
+              "#00000000"
+            ],
+            [
+              87,
+              41,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              88,
+              41,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              89,
+              41,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              90,
+              41,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              91,
+              41,
+              "#0b2619ff",
+              "#00000000"
+            ],
+            [
+              86,
+              42,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              87,
+              42,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              88,
+              42,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              89,
+              42,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              90,
+              42,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              91,
+              42,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              92,
+              42,
+              "#0e0e13ff",
+              "#00000000"
+            ],
+            [
+              86,
+              43,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              87,
+              43,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              88,
+              43,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              89,
+              43,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              90,
+              43,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              91,
+              43,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              92,
+              43,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              86,
+              44,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              87,
+              44,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              88,
+              44,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              89,
+              44,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              90,
+              44,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              91,
+              44,
+              "#191416ff",
+              "#00000000"
+            ],
+            [
+              92,
+              44,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              87,
+              45,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              88,
+              45,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              89,
+              45,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              90,
+              45,
+              "#090b09ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            7
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              92,
+              42,
+              "#191416ff",
+              "#00000000"
+            ],
+            [
+              93,
+              42,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              94,
+              42,
+              "#301a15ff",
+              "#00000000"
+            ],
+            [
+              91,
+              43,
+              "#191416ff",
+              "#00000000"
+            ],
+            [
+              92,
+              43,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              93,
+              43,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              94,
+              43,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              95,
+              43,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              90,
+              44,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              91,
+              44,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              92,
+              44,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              93,
+              44,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              94,
+              44,
+              "#a3a2a3ff",
+              "#00000000"
+            ],
+            [
+              95,
+              44,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              90,
+              45,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              91,
+              45,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              92,
+              45,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              93,
+              45,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              94,
+              45,
+              "#828387ff",
+              "#00000000"
+            ],
+            [
+              95,
+              45,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              90,
+              46,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              91,
+              46,
+              "#434448ff",
+              "#00000000"
+            ],
+            [
+              92,
+              46,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              93,
+              46,
+              "#c2beb4ff",
+              "#00000000"
+            ],
+            [
+              94,
+              46,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              95,
+              46,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              90,
+              47,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              91,
+              47,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              92,
+              47,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              93,
+              47,
+              "#565658ff",
+              "#00000000"
+            ],
+            [
+              94,
+              47,
+              "#6b6b6fff",
+              "#00000000"
+            ],
+            [
+              95,
+              47,
+              "#0e0e13ff",
+              "#00000000"
+            ],
+            [
+              91,
+              48,
+              "#120e0eff",
+              "#00000000"
+            ],
+            [
+              92,
+              48,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              93,
+              48,
+              "#090b09ff",
+              "#00000000"
+            ],
+            [
+              94,
+              48,
+              "#040609ff",
+              "#00000000"
+            ]
+          ]
+        }
+      ],
+      "northern-dreadnought": [
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            5
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              81,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              82,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              83,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              46,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              81,
+              46,
+              "#a3adc4ff",
+              "#00000000"
+            ],
+            [
+              82,
+              46,
+              "#a3adc4ff",
+              "#00000000"
+            ],
+            [
+              83,
+              46,
+              "#a3adc4ff",
+              "#00000000"
+            ],
+            [
+              84,
+              46,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              79,
+              47,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              47,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              81,
+              47,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              82,
+              47,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              83,
+              47,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              84,
+              47,
+              "#746261ff",
+              "#00000000"
+            ],
+            [
+              85,
+              47,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              79,
+              48,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              48,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              81,
+              48,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              82,
+              48,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              83,
+              48,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              84,
+              48,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              85,
+              48,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              79,
+              49,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              49,
+              "#6a4c59ff",
+              "#00000000"
+            ],
+            [
+              81,
+              49,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              82,
+              49,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              83,
+              49,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              84,
+              49,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              85,
+              49,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              79,
+              50,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              50,
+              "#0c0808ff",
+              "#00000000"
+            ],
+            [
+              81,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              82,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              83,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              84,
+              50,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              80,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              81,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              82,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              83,
+              51,
+              "#000000ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            6
+          ],
+          "reason": "Remove only the isolated generated stone; the engine draws one projectile after release.",
+          "pixels": [
+            [
+              91,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              92,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              93,
+              45,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              46,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              91,
+              46,
+              "#ada8a9ff",
+              "#00000000"
+            ],
+            [
+              92,
+              46,
+              "#ada8a9ff",
+              "#00000000"
+            ],
+            [
+              93,
+              46,
+              "#a3adc4ff",
+              "#00000000"
+            ],
+            [
+              94,
+              46,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              89,
+              47,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              47,
+              "#ada8a9ff",
+              "#00000000"
+            ],
+            [
+              91,
+              47,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              92,
+              47,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              93,
+              47,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              94,
+              47,
+              "#4e536dff",
+              "#00000000"
+            ],
+            [
+              95,
+              47,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              89,
+              48,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              48,
+              "#9696b0ff",
+              "#00000000"
+            ],
+            [
+              91,
+              48,
+              "#ada8a9ff",
+              "#00000000"
+            ],
+            [
+              92,
+              48,
+              "#616c7fff",
+              "#00000000"
+            ],
+            [
+              93,
+              48,
+              "#616c7fff",
+              "#00000000"
+            ],
+            [
+              94,
+              48,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              95,
+              48,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              89,
+              49,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              49,
+              "#364557ff",
+              "#00000000"
+            ],
+            [
+              91,
+              49,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              92,
+              49,
+              "#888490ff",
+              "#00000000"
+            ],
+            [
+              93,
+              49,
+              "#364557ff",
+              "#00000000"
+            ],
+            [
+              94,
+              49,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              95,
+              49,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              89,
+              50,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              50,
+              "#0c0808ff",
+              "#00000000"
+            ],
+            [
+              91,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              92,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              93,
+              50,
+              "#4c3645ff",
+              "#00000000"
+            ],
+            [
+              94,
+              50,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              90,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              91,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              92,
+              51,
+              "#000000ff",
+              "#00000000"
+            ],
+            [
+              93,
+              51,
+              "#000000ff",
+              "#00000000"
+            ]
+          ]
+        }
+      ],
+      "nether-dreadnought": [
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            6
+          ],
+          "reason": "Remove isolated generated projectile; game engine owns flight and impact.",
+          "pixels": [
+            [
+              75,
+              37,
+              "#130a07ff",
+              "#00000000"
+            ],
+            [
+              74,
+              38,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              75,
+              38,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              76,
+              38,
+              "#130a07ff",
+              "#00000000"
+            ],
+            [
+              77,
+              38,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              73,
+              39,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              74,
+              39,
+              "#49403dff",
+              "#00000000"
+            ],
+            [
+              75,
+              39,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              76,
+              39,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              77,
+              39,
+              "#1b1210ff",
+              "#00000000"
+            ],
+            [
+              73,
+              40,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              74,
+              40,
+              "#49403dff",
+              "#00000000"
+            ],
+            [
+              75,
+              40,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              76,
+              40,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              77,
+              40,
+              "#15130eff",
+              "#00000000"
+            ],
+            [
+              74,
+              41,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              75,
+              41,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              76,
+              41,
+              "#130a07ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            7
+          ],
+          "reason": "Remove isolated generated projectile; game engine owns flight and impact.",
+          "pixels": [
+            [
+              76,
+              31,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              77,
+              31,
+              "#1b1210ff",
+              "#00000000"
+            ],
+            [
+              74,
+              32,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              75,
+              32,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              76,
+              32,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              77,
+              32,
+              "#9d9692ff",
+              "#00000000"
+            ],
+            [
+              78,
+              32,
+              "#15130eff",
+              "#00000000"
+            ],
+            [
+              74,
+              33,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              75,
+              33,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              76,
+              33,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              77,
+              33,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              78,
+              33,
+              "#15130eff",
+              "#00000000"
+            ],
+            [
+              74,
+              34,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              75,
+              34,
+              "#49403dff",
+              "#00000000"
+            ],
+            [
+              76,
+              34,
+              "#49403dff",
+              "#00000000"
+            ],
+            [
+              77,
+              34,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              78,
+              34,
+              "#130a07ff",
+              "#00000000"
+            ],
+            [
+              76,
+              35,
+              "#0b0907ff",
+              "#00000000"
+            ],
+            [
+              77,
+              35,
+              "#0b0907ff",
+              "#00000000"
+            ]
+          ]
+        },
+        {
+          "operation": "patch_pixels",
+          "layer": "image",
+          "frames": [
+            8
+          ],
+          "reason": "Remove isolated generated projectile; game engine owns flight and impact.",
+          "pixels": [
+            [
+              76,
+              25,
+              "#271a1aff",
+              "#00000000"
+            ],
+            [
+              77,
+              25,
+              "#15130eff",
+              "#00000000"
+            ],
+            [
+              78,
+              25,
+              "#15130eff",
+              "#00000000"
+            ],
+            [
+              75,
+              26,
+              "#1b1210ff",
+              "#00000000"
+            ],
+            [
+              76,
+              26,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              77,
+              26,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              78,
+              26,
+              "#857f7bff",
+              "#00000000"
+            ],
+            [
+              79,
+              26,
+              "#857f7bff",
+              "#00000000"
+            ],
+            [
+              75,
+              27,
+              "#1b1210ff",
+              "#00000000"
+            ],
+            [
+              76,
+              27,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              77,
+              27,
+              "#6d6461ff",
+              "#00000000"
+            ],
+            [
+              78,
+              27,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              79,
+              27,
+              "#1b1210ff",
+              "#00000000"
+            ],
+            [
+              75,
+              28,
+              "#857f7bff",
+              "#00000000"
+            ],
+            [
+              76,
+              28,
+              "#3c2e28ff",
+              "#00000000"
+            ],
+            [
+              77,
+              28,
+              "#59504eff",
+              "#00000000"
+            ],
+            [
+              78,
+              28,
+              "#1a0d0bff",
+              "#00000000"
+            ],
+            [
+              77,
+              29,
+              "#130a07ff",
+              "#00000000"
+            ]
+          ]
+        }
+      ]
+    },
+    "note": "Guarded RGBA edits verified against every source pixel; all other pixels preserved. Only generated projectiles were removed. Flash-bearing frames were excluded from selection."
+  },
+  "review": {
+    "rejected_candidates": [
+      {
+        "unit": "western-lurker",
+        "stage": "walk-north",
+        "reason": "Unwanted flash during travel; replace with a quieter swimming loop."
+      },
+      {
+        "unit": "western-lurker",
+        "stages": [
+          "walk-south",
+          "walk-west"
+        ],
+        "reason": "Green hood disappeared during the stroke; replace with loops preserving clothing."
+      },
+      {
+        "unit": "eastern-dreadnought",
+        "stages": [
+          "walk-north",
+          "walk-south"
+        ],
+        "reason": "Invented large sail covered the pagoda; replace with small-pennant and oar motion."
+      },
+      {
+        "unit": "western-lurker",
+        "stage": "attack",
+        "reason": "Large generated weapon flash or slash trail; replace with a restrained attached-weapon practice strike."
+      },
+      {
+        "unit": "northern-lurker",
+        "stage": "attack",
+        "reason": "Large generated weapon flash or slash trail; replace with a restrained attached-weapon practice strike."
+      },
+      {
+        "unit": "eastern-lurker",
+        "stage": "attack",
+        "reason": "Large generated weapon flash or slash trail; replace with a restrained attached-weapon practice strike."
+      },
+      {
+        "unit": "nether-lurker",
+        "stage": "attack",
+        "reason": "Large generated weapon flash or slash trail; replace with a restrained attached-weapon practice strike."
+      },
+      {
+        "unit": "southern-dreadnought",
+        "stage": "attack",
+        "reason": "Catapult mechanism was hidden or replaced by a hand-thrown stone. Add a visible deck mechanism to ready art and regenerate the mechanical cycle."
+      },
+      {
+        "unit": "eastern-dreadnought",
+        "stage": "attack",
+        "reason": "Catapult mechanism was hidden or replaced by a hand-thrown stone. Add a visible deck mechanism to ready art and regenerate the mechanical cycle."
+      },
+      {
+        "unit": "nether-dreadnought",
+        "stage": "attack",
+        "reason": "Catapult mechanism was hidden or replaced by a hand-thrown stone. Add a visible deck mechanism to ready art and regenerate the mechanical cycle."
+      },
+      {
+        "unit": "southern-dreadnought",
+        "stage": "catapult",
+        "reason": "Generated fire or flash; replace with a clean mechanical lever cycle."
+      },
+      {
+        "unit": "nether-dreadnought",
+        "stage": "catapult",
+        "reason": "Generated fire or flash; replace with a clean mechanical lever cycle."
+      }
+    ],
+    "curation": {
+      "southern_lurker": "Select closed-jaw bite contact at packed index 4.",
+      "western_lurker": "Retain a small water splash from the swimming lunge, without an impact flash.",
+      "western_northern_flagships": "Exclude early flash-bearing frames, then remove 228 isolated stone pixels using guarded exact PixelLab edits; verified every remaining visible pixel unchanged.",
+      "nether_flagship": "55 isolated stone pixels removed from three lever frames using guarded exact PixelLab edits; every other visible pixel preserved."
+    }
+  },
+  "registration": "Initial movement frames visually match centered 32px directional references (ignoring RGB only where alpha is zero), with six pixels of padding per side. Battle art preserves its 64px scale inside 96px canvases. No generated frame is recentered or resized.",
+  "timing": "Eight packed frames. Divers make melee contact at frame index 4 (0.9s Full). Flagships release a stone at frame index 4 (0.7s Full); the engine projectile arrives at 0.9s. HP loss begins on impact. Quick and skip share the timeline.",
+  "runtime_processing": "Palette conversion only; preserve pixel scale, ground line, frame order and transparent padding.",
+  "source_strips_sha256": {
+    "originals/animations/units/western/lurker-walk-east.png": "dc0609354ba0d477d05139e930f05398fc2be60d88ecdf200b000b8b9c193138",
+    "originals/animations/units/western/lurker-walk-north.png": "155ff157762a50def438e62d15a8764f23544df84bd033cdbec1e0ee95563843",
+    "originals/animations/units/western/lurker-walk-south.png": "c353873e0bb669f41d6fc3a48f5ecf87db4a5eb378a77d3df8a50802b29512e4",
+    "originals/animations/units/western/lurker-walk-west.png": "7e70a0437a62a847c5c675af07cf44836650d29b968d34de490bb3b52d639ee2",
+    "originals/animations/battle/western/lurker-attack.png": "b5c94ba1e44f6f1b3da71963e6812d34e3ba35c8309da6f5489680390e954a3b",
+    "originals/directions/units/western/lurker-east.png": "bb0756672e6b2b0db9426f6c8005fa98654f45de665dcec8dd98e249baf450df",
+    "originals/directions/units/western/lurker-north.png": "78493ca74ada92de6bebcb508698f550fcef3c8ded60c4dc448ff3c9f2ff2c8d",
+    "originals/directions/units/western/lurker-south.png": "6af9084e7acead03e348c4e94289accc33f26ea9ca7a29e5fb0185dfb17057f3",
+    "originals/directions/units/western/lurker-west.png": "cdf17f0906a35b2cdf4d1b39f25838f73e7a440f20955f4bb78259e4020b8acf",
+    "originals/keyframes/battle/western/lurker-ready.png": "5c038712fbb6bca38967cc37774bc92634b63f2f7aa487eb9944035f1c8cf950",
+    "originals/animations/units/northern/lurker-walk-east.png": "3c5acba56fd7eab1c6a242ef5b4f2ed3b9eb97899a66a3f42afe7f567f5e78c4",
+    "originals/animations/units/northern/lurker-walk-north.png": "3fd2394eb0f712508870c00a60a4d828b556070f882472b7ed00700f2ee51409",
+    "originals/animations/units/northern/lurker-walk-south.png": "794b4d8341af9c429a55b3726d26630ab6697679a036724c18d646ad0b3cea08",
+    "originals/animations/units/northern/lurker-walk-west.png": "881239b4ff45007a601c29cf4c1b3b3312ddd0025ba2be31e8ded1ff9b225f6e",
+    "originals/animations/battle/northern/lurker-attack.png": "49add7481099b8d3ee40268152d6ba06c969944980dc236c1cd0c946f0aeb325",
+    "originals/directions/units/northern/lurker-east.png": "dde4efe64782be3270828cbe5e07210d754a520d273cb316a22d0ae42306a1fb",
+    "originals/directions/units/northern/lurker-north.png": "56f5a3571ed25e3c4671312dee2004fbe341a7061d303404fe3c81491cc7c19c",
+    "originals/directions/units/northern/lurker-south.png": "5a7e92030b8c7f629a252f0223662a1ba86b357949fde7de71978d5d975effd2",
+    "originals/directions/units/northern/lurker-west.png": "ab448c5ae5e3f464297b4e56b5808e2d7f7830858f93aeef7178c3f9d27a207e",
+    "originals/keyframes/battle/northern/lurker-ready.png": "33d9f36f26035d40b03cc5be7e1970f514b78abe7e1b4feb189b2c3d936587a5",
+    "originals/animations/units/southern/lurker-walk-east.png": "b381d9858181e1f870a209aa9f900fcd357e969c07bf59c54fc5472ed21b1688",
+    "originals/animations/units/southern/lurker-walk-north.png": "488afba832fd4029ca6dd43721401dd2c6aa5a1c4b9855a1fdfd25d352166a1b",
+    "originals/animations/units/southern/lurker-walk-south.png": "d5591e08f61325b2721dbc06ea15620f3f9b3a61ac8b5a4f069b9f7f8a6375f0",
+    "originals/animations/units/southern/lurker-walk-west.png": "0a11d6d37d7c122a2040745830131f25940e34d83c1cda7bc588e78b8c32a755",
+    "originals/animations/battle/southern/lurker-attack.png": "bf792087b0d77e9978ccf31e9891e2ab621ffa223fb97e06af96993c4ed0a58f",
+    "originals/directions/units/southern/lurker-east.png": "0250b76d72fdae13efff5cc91583fc1aaf252c0482259758c0e67d56b5d65cbf",
+    "originals/directions/units/southern/lurker-north.png": "f593c9f939840c331829664ec48a1b5ff7c71245403c12131e5554fd18f51df5",
+    "originals/directions/units/southern/lurker-south.png": "d405129ed4083fe7ac76bbcb02c5ffc8b345f263c59d9bbc5709dc5ddae255d5",
+    "originals/directions/units/southern/lurker-west.png": "02ff0a8f127fe3b2f570524b8975d69fbf156a230a4c53303a26a978abac54d2",
+    "originals/keyframes/battle/southern/lurker-ready.png": "7cfc3100053bf2357cc03d2548717d80430731cd8f09b977f7b61e1d824fc07a",
+    "originals/animations/units/eastern/lurker-walk-east.png": "e3bfee4bf601d208c83dd40c5b53f26d6ebe418ac3d63f54165c55f5a8189171",
+    "originals/animations/units/eastern/lurker-walk-north.png": "dfb042553f1dc3787f71647dfa5cc68f2d74d3cefd0705d71af6cfa797e7b2d7",
+    "originals/animations/units/eastern/lurker-walk-south.png": "e8637d83b052ad186b083052adb9a7f558be585497bc9f77a94218eea4bb74d5",
+    "originals/animations/units/eastern/lurker-walk-west.png": "a8905b2f23de0c02ebafd9dc8cd53f10b12996da6cfd401176ef9a82a4959c25",
+    "originals/animations/battle/eastern/lurker-attack.png": "bfc7cd3d1bec693e07e17580ce316562d9c8eb0644a1eb3d90dc7147459451b9",
+    "originals/directions/units/eastern/lurker-east.png": "e21328a152f36594ccff317c198455266330b64055d274194b58a435d92108dd",
+    "originals/directions/units/eastern/lurker-north.png": "fb3a8f1bb6e122ad72281f926c879f0b77824f8fc1ed2cc7c322a77a5f6ae480",
+    "originals/directions/units/eastern/lurker-south.png": "f2bc53965d9b1f9ff58cd4d26b60cbdcdd0431ec93d869f4a33f201147a3b620",
+    "originals/directions/units/eastern/lurker-west.png": "cf8cfd63bcd0e7218cf03b7d8a8d7b51ebe3a8865e3b74120c518c684e549645",
+    "originals/keyframes/battle/eastern/lurker-ready.png": "a18a11f6cd85b2b5af7bfe925c465babe28aa1a296ec48c3c79ef3576efc1b88",
+    "originals/animations/units/nether/lurker-walk-east.png": "ba4dd9776fc7a726b6c45dca6ac42fed81d4ba17bc21a278cecc166d644b131c",
+    "originals/animations/units/nether/lurker-walk-north.png": "4c17341e7d64d177c9f109e5b02b251ef3878638301b85254c24552dce9670b2",
+    "originals/animations/units/nether/lurker-walk-south.png": "1da926367ba6abdd94d9258a91d85b158dab888f4dd3befcb140c09107d95f8b",
+    "originals/animations/units/nether/lurker-walk-west.png": "c8c063f6791e5c85d79699568336607696ea9fcdc8c86b885c5a1c4faeb1c504",
+    "originals/animations/battle/nether/lurker-attack.png": "bb6f1fba353711dee52ddfa55235fb832b2f71414e3441105b395c55e53064d9",
+    "originals/directions/units/nether/lurker-east.png": "ea1151cba99ed52f0682f4b4ab3fbd3d22a689afbc08eb7a742e936b687b5114",
+    "originals/directions/units/nether/lurker-north.png": "8e88240413aeb6cf6ef7adc124b11b7855747bd0cb1cd35631e561668927e392",
+    "originals/directions/units/nether/lurker-south.png": "dc78e1c57c2f5086757c552b0db676d97356e9851a79d51de88cbe693cc1560b",
+    "originals/directions/units/nether/lurker-west.png": "fb007b0eea259c12ce6ea0399d2ba9d639051b355224ca8bd37c3be3f593e9e1",
+    "originals/keyframes/battle/nether/lurker-ready.png": "ca0cc88e4b5decbeb47fb8390a9d3da2fd7f61a8ce82a8b40c415697169cdcb7",
+    "originals/animations/units/western/dreadnought-walk-east.png": "da98a67f6f375cf812dcf660362c52317a7896f892c1ba673f59cf2fa936ac60",
+    "originals/animations/units/western/dreadnought-walk-north.png": "a49e165ff69e13abd86645479e8a86343c2664dc1d579c4e75fd1b646c3cfde5",
+    "originals/animations/units/western/dreadnought-walk-south.png": "1f6ab2e8e5aa371cf5cb41488956d86c8cdf7ea7fcd806d5eb17b57207d0285e",
+    "originals/animations/units/western/dreadnought-walk-west.png": "0134f52fa911d110cebfd2163d8637539bc8d69831c4ccb538205a3514b0f5f7",
+    "originals/animations/battle/western/dreadnought-attack.png": "d4da4baa435fda7c6e4c590ce74dc84fa79a2c3ae854c5fc29abeb3d80197a53",
+    "originals/directions/units/western/dreadnought-east.png": "78632fffba4624d47add79d4d880fe36dee6172e2c2455d7f01308a76e0f0446",
+    "originals/directions/units/western/dreadnought-north.png": "0367af69249006b72977622f895326496de9a682bb6b6133755f6334d14403f3",
+    "originals/directions/units/western/dreadnought-south.png": "6ccac4d2cde07c0db69dfeb4fcfd2e7863b298dfaa4fe8213de8b51229768305",
+    "originals/directions/units/western/dreadnought-west.png": "54aa3d2f66af411e7aa15d854995bde3bba269cbf59f8ab9d19531019aa10d30",
+    "originals/keyframes/battle/western/dreadnought-ready.png": "5d5ecdda605b85bd600920374cbd03cc4d2d34617a4d62adca31176672c44728",
+    "originals/animations/units/northern/dreadnought-walk-east.png": "6167c7c8ded232fcf9da4a7389b7c6816981a19af8ddecd8e856394e932174cd",
+    "originals/animations/units/northern/dreadnought-walk-north.png": "954f05f352da220076d7a639858d49ed6938289e802dc09c4a39062d709ca553",
+    "originals/animations/units/northern/dreadnought-walk-south.png": "6c6eb40be0821371edf288ff99c8a22cb5de3b2fc7af1ccfec4eda8ba38c7e9c",
+    "originals/animations/units/northern/dreadnought-walk-west.png": "b0d8ccc712c014cca9c4060048beaaa8406aa9e70d8330cb202f0056386d1810",
+    "originals/animations/battle/northern/dreadnought-attack.png": "2dc9363f4efee14b28ee9e6853cc3c80682b87aefd73ccc8b26c214a705923f7",
+    "originals/directions/units/northern/dreadnought-east.png": "e4b4af6a554aba2da0fd1a2d6bcba13484d04fa1871f96d06ac5a21d690001cb",
+    "originals/directions/units/northern/dreadnought-north.png": "22511422306595d6c5a236343cd9a1f7b97abefbaa09e370ebbdb142c7e06652",
+    "originals/directions/units/northern/dreadnought-south.png": "06f6b2f31a357cfd01a7c7b22920a8c37c9cfc06b43dd74235cee1ca3788e9a9",
+    "originals/directions/units/northern/dreadnought-west.png": "49bddd43bdd38865f06f7be415aa8bd88e703aa2d25e3ab42c74baa431f79dc9",
+    "originals/keyframes/battle/northern/dreadnought-ready.png": "6b2fe1407ee167237b356922963e1dcbd6fcfda312068c2feab33bda5137b6f8",
+    "originals/animations/units/southern/dreadnought-walk-east.png": "2fa9f480d9c24b0b2eca744165db74052dffe6030fa48d28111097c3971c2a96",
+    "originals/animations/units/southern/dreadnought-walk-north.png": "5c2788dd15cc0a8e52a249cfb55094eb23f1a58e031670f831af4cd21bc50bf4",
+    "originals/animations/units/southern/dreadnought-walk-south.png": "87cd757cb1a2427e1c259d8dac5c0feebc5ed68812e6b38a3df87a9ecc547cd5",
+    "originals/animations/units/southern/dreadnought-walk-west.png": "d9d12847da5b88e5335240ab2940acf5fa7873dd0b01ec9f1a356e29e6b4c345",
+    "originals/animations/battle/southern/dreadnought-attack.png": "c921d428b57aeb5446921fdedf004083597e0268d58a81ba22f6a07d827241f5",
+    "originals/directions/units/southern/dreadnought-east.png": "7db206a5122fad6c7f71897825851237799c65d6f094c224730e566f1a750d59",
+    "originals/directions/units/southern/dreadnought-north.png": "3ea94a95bdb91a51d5ac3b1f53b06823b738018fefd3a581180eaee825397b6e",
+    "originals/directions/units/southern/dreadnought-south.png": "ecf6c3a5719d521bc62cce35d8193b6dd1407fe4124d681d2db32fca87251d7b",
+    "originals/directions/units/southern/dreadnought-west.png": "c90dfb77a8b22a9b7a5bcca02f04eb5c48a0ef5bf9d26d8062e62942fc891380",
+    "originals/keyframes/battle/southern/dreadnought-ready.png": "b2f4647aa403df7e4271824be2db533da7a40ae2536ee02c6c2173c80608aa8d",
+    "originals/animations/units/eastern/dreadnought-walk-east.png": "0dd9c097f79164f2b0b5461be3c15b28c67c044c66f020ad0bf6f14cc5704acc",
+    "originals/animations/units/eastern/dreadnought-walk-north.png": "3b8ca74821f84ab869254d89c5cc06f530a2378b7d2e77d138c6d3f4fc50c896",
+    "originals/animations/units/eastern/dreadnought-walk-south.png": "dac6086687d90ec6f4e0a0b6b4612cd7c3a3c0943c232149799da68da9fb3742",
+    "originals/animations/units/eastern/dreadnought-walk-west.png": "b128e71d171581181de98b55bd58b99a8b2bb4fe88873860ee93ac804b0bb071",
+    "originals/animations/battle/eastern/dreadnought-attack.png": "b41a2298a179682f90bc1161624a43b420dc7c443ba48078fbf902f3335ff919",
+    "originals/directions/units/eastern/dreadnought-east.png": "facf537d2bd63fa9a73a3354e01df702f7c0b08311bc7d304f7ab6d48f05d75f",
+    "originals/directions/units/eastern/dreadnought-north.png": "011a1f78edfa9869aa7cb77f72178d1417bcf4c33d7f1fad7a2149e4b8238949",
+    "originals/directions/units/eastern/dreadnought-south.png": "a78546d0a191ef1523b47dffb673d2604618ecc5dc702fd087c93c2f2a829ff6",
+    "originals/directions/units/eastern/dreadnought-west.png": "ceac60275e00ca3177bf77dd2351fb3b585d54a7ce36dfa1ddfc337884fac03f",
+    "originals/keyframes/battle/eastern/dreadnought-ready.png": "85b771fd0105be3b6201ec8c3268bcb322a7ad38aa54ecd00464587710ad168f",
+    "originals/animations/units/nether/dreadnought-walk-east.png": "0290cd08dacf14b823f3a442708321ddbc80780b767e5909effba6fd4dc057d8",
+    "originals/animations/units/nether/dreadnought-walk-north.png": "b5a9fcce0e7e598787b849c5fb473f3556da1d5b1a53a5c626ee6a50b728a22c",
+    "originals/animations/units/nether/dreadnought-walk-south.png": "e037f6343f641d24acf5c54364a41f2d48a29b2cda94d1331f26c013626a682c",
+    "originals/animations/units/nether/dreadnought-walk-west.png": "cb90016bd038f53d82e91cdf804bdfaa0f42e94ff8aa5920e3c0b95c3fd0e47f",
+    "originals/animations/battle/nether/dreadnought-attack.png": "f7b4687d08ac3aa6ea10b8ea9536c0f2505e6ef0e1e8a1e4097e178695ef46ea",
+    "originals/directions/units/nether/dreadnought-east.png": "1844862b6451db8304b3b002137e2efe236896ab5a7b2f8f030c36d6e07abeb4",
+    "originals/directions/units/nether/dreadnought-north.png": "dc0c5f4deb35e101a8cd44710139f2734be8dec27bcfedc763e487812e450f68",
+    "originals/directions/units/nether/dreadnought-south.png": "5d80eecbdd0068556768b4a07ed0e6d90bea97aa3ec4082afd2ba7d7310c70c9",
+    "originals/directions/units/nether/dreadnought-west.png": "a8fb225e7b65c940d7f03171826d993a82d017292fd9fc17417c20d1f1ad5173",
+    "originals/keyframes/battle/nether/dreadnought-ready.png": "4cd1d72714c98e74ccdf7864c99a304125748b088ac98acc5c7dfa648f8dd2c4"
+  }
+}
