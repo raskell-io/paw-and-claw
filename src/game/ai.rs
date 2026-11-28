@@ -13,6 +13,8 @@ use super::{
 
 #[cfg(test)]
 mod tests;
+mod navigation;
+use navigation::MovementRoutes;
 
 /// Bundled AI-related resources to stay under Bevy's system parameter limit
 #[derive(SystemParam)]
@@ -998,6 +1000,7 @@ fn score_action(
     config: &AiConfig,
     game_data: &GameData,
     ai_faction: Faction,
+    routes: &MovementRoutes,
 ) -> f32 {
     let primary_goal = goals.first().cloned().unwrap_or(StrategicGoal::Attack { priority: 50.0 });
 
@@ -1009,7 +1012,7 @@ fn score_action(
             score_capture_action(unit, *move_to, *tile, analysis, influence, &primary_goal, predictions, map, config, ai_faction, game_data)
         }
         AiAction::Move { move_to } => {
-            score_move_action(unit, *move_to, analysis, influence, &primary_goal, predictions, map, config, game_data)
+            score_move_action(unit, *move_to, analysis, influence, &primary_goal, predictions, map, config, game_data, routes)
         }
         AiAction::Wait => {
             score_wait_action(unit, influence, config)
@@ -1261,8 +1264,10 @@ fn score_move_action(
     map: &GameMap,
     config: &AiConfig,
     game_data: &GameData,
+    routes: &MovementRoutes,
 ) -> f32 {
     let mut score = 0.0;
+    let from = (unit.pos.x, unit.pos.y);
 
     let terrain = map.get(move_to.0, move_to.1).unwrap_or(Terrain::Grass);
     let defense_bonus = game_data.terrain_defense(terrain) as i32;
@@ -1284,36 +1289,12 @@ fn score_move_action(
         .count();
     score += UtilityCurves::support_utility(nearby_allies);
 
-    // === STRATEGY-SPECIFIC MOVEMENT ===
+    // Reward progress along legal terrain routes. Using progress rather than
+    // absolute distance keeps far-away objectives worth travelling toward.
     match config.strategy {
-        AiStrategy::Blitz => {
-            // Move toward enemy HQ aggressively
-            let dist_to_enemy_hq = analysis.enemy_properties.iter()
-                .filter(|t| t.terrain == Terrain::Base)
-                .map(|t| ((move_to.0 - t.pos.x).abs() + (move_to.1 - t.pos.y).abs()) as f32)
-                .min_by(|a, b| a.partial_cmp(b).unwrap())
-                .unwrap_or(100.0);
-            score += 50.0 - dist_to_enemy_hq * 3.0; // Strong pull toward HQ
-        }
-        AiStrategy::Fortress => {
-            // Stay near our properties
-            let dist_to_our_base = analysis.our_properties.iter()
-                .filter(|t| t.terrain == Terrain::Base)
-                .map(|t| ((move_to.0 - t.pos.x).abs() + (move_to.1 - t.pos.y).abs()) as f32)
-                .min_by(|a, b| a.partial_cmp(b).unwrap())
-                .unwrap_or(100.0);
-            if dist_to_our_base < 4.0 {
-                score += 20.0; // Bonus for staying close to base
-            }
-        }
-        AiStrategy::Annihilation => {
-            // Move toward enemies always
-            let dist_to_enemy = analysis.enemy_units.iter()
-                .map(|e| ((move_to.0 - e.pos.x).abs() + (move_to.1 - e.pos.y).abs()) as f32)
-                .min_by(|a, b| a.partial_cmp(b).unwrap())
-                .unwrap_or(100.0);
-            score += 30.0 - dist_to_enemy * 2.0;
-        }
+        AiStrategy::Blitz => score += routes.hq_progress(from, move_to) * 6.0,
+        AiStrategy::Fortress if routes.near_home(move_to) => score += 20.0,
+        AiStrategy::Annihilation => score += routes.enemy_progress(from, move_to) * 4.0,
         _ => {}
     }
 
@@ -1330,58 +1311,27 @@ fn score_move_action(
         score -= 45.0;
     }
 
-    // === ADVANCE ===
-    // Fighting units always lean toward the nearest enemy (or enemy property),
-    // whatever the goal, so the army doesn't idle at home
-    let nearest_target = analysis.enemy_units.iter().map(|e| (e.pos.x, e.pos.y))
-        .chain(analysis.enemy_properties.iter().map(|t| (t.pos.x, t.pos.y)))
-        .map(|(x, y)| ((move_to.0 - x).abs() + (move_to.1 - y).abs()) as f32)
-        .min_by(|a, b| a.partial_cmp(b).unwrap());
-    if let (Some(dist), true) = (nearest_target, stats.attack > 0) {
-        // Ranged units like to stand just outside reach, at their longest range
-        let ideal = if unit.is_indirect { stats.attack_range.1 as f32 } else { 1.0 };
-        score += 12.0 - (dist - ideal).abs() * 1.2;
+    // Routes end at an attack position or a reachable objective, so a naval
+    // gunner can approach a coast without trying to walk onto a land HQ.
+    if stats.attack > 0 {
+        score += routes.enemy_progress(from, move_to) * 6.0;
     }
-
-    // === PUSH FOR THE HQ ===
-    // When we're ahead or the battle drags on, capturers head for the enemy
-    // HQ and the rest escort them there
     if config.push_hq > 0.0 {
-        let dist_to_hq = analysis.enemy_properties.iter()
-            .filter(|t| t.terrain == Terrain::Base)
-            .map(|t| ((move_to.0 - t.pos.x).abs() + (move_to.1 - t.pos.y).abs()) as f32)
-            .min_by(|a, b| a.partial_cmp(b).unwrap());
-        if let Some(dist) = dist_to_hq {
-            let pull = if stats.can_capture { 45.0 - dist * 3.0 } else { 25.0 - dist * 1.5 };
-            score += pull * config.push_hq;
-        }
+        let pull = if stats.can_capture { 8.0 } else { 4.0 };
+        score += routes.hq_progress(from, move_to) * pull * config.push_hq;
     }
 
     // === STRATEGIC GOAL ALIGNMENT ===
     match goal {
         StrategicGoal::Attack { priority } => {
-            // Scout toward known enemy holdings when no troops are in sight.
-            // A synthetic distance of 100 made every move worse than waiting
-            // whenever fog hid the opposing army.
-            let dist_to_enemy = analysis.enemy_units.iter()
-                .map(|e| (e.pos.x, e.pos.y))
-                .chain(analysis.enemy_properties.iter().map(|p| (p.pos.x, p.pos.y)))
-                .map(|(x, y)| ((move_to.0 - x).abs() + (move_to.1 - y).abs()) as f32)
-                .min_by(|a, b| a.partial_cmp(b).unwrap())
-                .unwrap_or(100.0);
-            score += (30.0 - dist_to_enemy * 2.0) * (priority / 100.0);
+            score += routes.enemy_progress(from, move_to) * 4.0 * (priority / 100.0);
 
             // Move toward frontline
             let frontline = influence.get_frontline(move_to.0, move_to.1);
             score += frontline * priority * 0.3;
         }
         StrategicGoal::Defend { priority } => {
-            // Move toward our properties
-            let dist_to_property = analysis.our_properties.iter()
-                .map(|p| ((move_to.0 - p.pos.x).abs() + (move_to.1 - p.pos.y).abs()) as f32)
-                .min_by(|a, b| a.partial_cmp(b).unwrap())
-                .unwrap_or(100.0);
-            score += (15.0 - dist_to_property) * (priority / 100.0);
+            score += routes.defense_progress(from, move_to) * 2.0 * (priority / 100.0);
 
             // Interpose between enemies and our base
             for pred in predictions {
@@ -1395,14 +1345,8 @@ fn score_move_action(
             }
         }
         StrategicGoal::Expand { priority } => {
-            // Move toward capturable tiles
-            let stats = game_data.unit_stats(unit.unit.unit_type);
             if stats.can_capture {
-                let dist_to_capture = analysis.capturable_tiles.iter()
-                    .map(|t| ((move_to.0 - t.pos.x).abs() + (move_to.1 - t.pos.y).abs()) as f32)
-                    .min_by(|a, b| a.partial_cmp(b).unwrap())
-                    .unwrap_or(100.0);
-                score += (25.0 - dist_to_capture * 2.0) * (priority / 100.0);
+                score += routes.capture_progress(from, move_to) * 8.0 * (priority / 100.0);
             }
         }
         StrategicGoal::Consolidate { priority } => {
@@ -1428,7 +1372,10 @@ fn score_move_action(
         let can_hit_enemy = analysis.enemy_units.iter().any(|e| {
             let dist = ((move_to.0 - e.pos.x).abs() + (move_to.1 - e.pos.y).abs()) as u32;
             let stats = game_data.unit_stats(unit.unit.unit_type);
-            dist >= stats.attack_range.0 && dist <= stats.attack_range.1
+            let max_range = (stats.attack_range.1 as i32 + unit.co.range(unit.unit_type, game_data))
+                .max(stats.attack_range.0 as i32) as u32;
+            dist >= stats.attack_range.0 && dist <= max_range
+                && game_data.weapon_vs(unit.unit_type, unit.unit.ammo, e.unit_type, e.unit.submerged).is_some()
         });
         if can_hit_enemy {
             score += 25.0;
@@ -1450,22 +1397,9 @@ fn score_move_action(
     let low_ammo = stats.max_ammo > 0 && unit.unit.ammo <= stats.max_ammo / 3;
 
     if low_stamina || low_ammo {
-        // Find distance to the nearest friendly building that resupplies this unit
-        let dist_to_supply = analysis.our_properties.iter()
-            .filter(|t| game_data.terrain_resupplies(t.terrain, unit.unit.unit_type))
-            .map(|t| ((move_to.0 - t.pos.x).abs() + (move_to.1 - t.pos.y).abs()) as f32)
-            .min_by(|a, b| a.partial_cmp(b).unwrap());
-
-        if let Some(dist) = dist_to_supply {
-            // Strong bonus for moving toward supply when resources are low
-            let urgency = if low_stamina && low_ammo { 2.0 } else { 1.0 };
-            score += (40.0 - dist * 4.0) * urgency;
-
-            // Huge bonus for actually being on a supply building
-            if dist == 0.0 {
-                score += 50.0 * urgency;
-            }
-        }
+        let urgency = if low_stamina && low_ammo { 2.0 } else { 1.0 };
+        score += routes.supply_progress(from, move_to) * 8.0 * urgency;
+        if routes.at_supply(move_to) { score += 50.0 * urgency; }
     }
 
     score
@@ -1514,6 +1448,7 @@ fn plan_turn_advanced(
     // Collect all possible actions with scores
     let mut all_possible: Vec<(Entity, AiAction, f32)> = Vec::new();
     let blockers = analysis.blockers_for_us();
+    let mut route_cache = HashMap::new();
 
     for ai_unit in &analysis.ai_units {
         if ai_unit.unit.moved || ai_unit.unit.exhausted {
@@ -1521,6 +1456,10 @@ fn plan_turn_advanced(
         }
 
         let stats = game_data.unit_stats(ai_unit.unit.unit_type);
+        // Terrain and targets are shared by units of a type; ammunition only
+        // changes whether their primary weapon is available.
+        let routes = route_cache.entry((ai_unit.unit_type, ai_unit.unit.ammo > 0))
+            .or_insert_with(|| MovementRoutes::new(ai_unit, analysis, map, co, game_data));
         // Same movement as a player's unit: CO bonus, weather, limited by stamina
         let actual_movement = effective_movement(co.total_movement(ai_unit.unit.unit_type, weather, game_data), ai_unit.unit.stamina);
         // Units pass through their own army, as a player's do; only other
@@ -1566,7 +1505,7 @@ fn plan_turn_advanced(
                             move_to: (*mx, *my),
                             target: enemy.entity,
                         };
-                        let mut score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction);
+                        let mut score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction, routes);
                         // A unit holding its HQ blocks the capture that wins the game:
                         // when pushing, everything that can reach it hits it
                         let on_enemy_hq = analysis.enemy_properties.iter()
@@ -1587,7 +1526,7 @@ fn plan_turn_advanced(
                             move_to: (*mx, *my),
                             tile: tile.entity,
                         };
-                        let score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction);
+                        let score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction, routes);
                         all_possible.push((ai_unit.entity, action, score));
                     }
                 }
@@ -1598,13 +1537,13 @@ fn plan_turn_advanced(
                 continue;
             }
             let action = AiAction::Move { move_to: (*mx, *my) };
-            let score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction);
+            let score = score_action(ai_unit, &action, analysis, influence, goals, predictions, map, config, game_data, ai_faction, routes);
             all_possible.push((ai_unit.entity, action, score));
         }
 
         // Wait action (staying on a factory only when nothing else is possible)
         let wait = AiAction::Wait;
-        let mut score = score_action(ai_unit, &wait, analysis, influence, goals, predictions, map, config, game_data, ai_faction);
+        let mut score = score_action(ai_unit, &wait, analysis, influence, goals, predictions, map, config, game_data, ai_faction, routes);
         if factory(ai_unit.pos.x, ai_unit.pos.y) {
             score -= 200.0;
         }

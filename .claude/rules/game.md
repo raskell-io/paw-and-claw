@@ -88,7 +88,11 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   damage with actual commander bonuses; only combat rolls luck. Revalidate each action against
   the current board, replan stale targets, and use the human movement trap rule for hidden blockers.
   Recruitment considers every combat unit a building supports, including specialist counters.
-  `game/ai/tests.rs` contains a real-system match fixture and the opt-in catalog sweep
+  Long-term movement goals use terrain-cost routes to reachable capture, firing and supply
+  positions, cached per unit type and primary-weapon availability during planning. These
+  routes use only known targets; ordinary movement still enforces blockers and fog traps.
+  `game/ai/tests.rs` contains a real-system match fixture and the opt-in catalog sweep;
+  `game/ai/tests/long_matches.rs` adds 60-day land/naval checks with equal commanders
 - Turns end only through `EndTurnRequest` (handled by `turn::pass_turn`): from the map menu
   or the AI. The map menu (`ui/map_menu.rs`, Esc / right click / Start, or confirm on a tile
   with nothing to do) follows AW: Units, Intel, Commanders, powers, Options, End turn. Each turn opens with

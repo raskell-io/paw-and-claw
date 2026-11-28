@@ -458,3 +458,53 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   unchanged. The 15 cargo/resupply cases run on the rebuilt I/O fix.
   Battle previews use native phone-sized windows; physical iPhone Safari
   remains a device playtest.
+
+## Long-match navigation review (November 27, 2026)
+
+- Two focused regressions reproduced stalled movement: a capturer facing a
+  river waited instead of taking a distant bridge, and another waited beside
+  an unreachable island property instead of heading for a reachable one.
+  Both now pass. An empty Galley also follows a channel around a headland
+  to its dock instead of heading toward an incompatible nearby land property.
+- Strategic movement uses reverse terrain-cost distance fields. Progress
+  toward a reachable goal remains useful even when the route initially leads
+  away from it, or the goal is far across the map. The fields respect movement
+  classes and commander terrain rules; firing destinations respect weapon
+  compatibility, minimum range and commander range bonuses. Ships can approach
+  a valid offshore firing position without needing a route onto dry land.
+- Fields are cached per type and primary-weapon availability within a plan.
+  They ignore temporary occupants for long-term routing; actual movement
+  retains the existing occupancy, stamina and hidden-blocker rules. Hidden
+  troops never become route targets. Unit stats, damage tables, commander
+  powers, combat luck and map layouts are unchanged.
+- All 133 regular Rust tests pass, plus both opt-in match audits. Focused
+  tests cover bridge detours, disconnected islands, dock resupply, terrain
+  costs versus forward paths, commander terrain/range bonuses, offshore
+  firing positions, incompatible targets and hidden troops.
+- The catalog audit runs all 24 layouts with fog on/off and all 28 commanders
+  represented. The new long audit runs eight land/coastal/island layouts with
+  fog on/off, Dusty on both sides and a 60-day cap. All 64 final matches finish
+  with legal HP and no overlapping units. Observed results:
+
+  | Audit | Version | HQ capture | Elimination | Day limit |
+  | --- | --- | ---: | ---: | ---: |
+  | 48 catalog matches, 30 days | Before | 9 | 2 | 37 |
+  | 48 catalog matches, 30 days | After | 11 | 14 | 23 |
+  | 16 long matches, 60 days | Before | 2 | 5 | 9 |
+  | 16 long matches, 60 days | After | 6 | 7 | 3 |
+
+- These are flow observations with live combat luck, not seeded tournaments
+  or human win-rate estimates. Asymmetric map openings remain intentional.
+  Both Toil Crossing runs and foggy Sole Haven still reach 60 days. AI transport
+  boarding/landings and island capture planning remain the next naval review;
+  no balance claim is made for the entire roster or commander catalog.
+- Reproduce with `cargo test skirmish_catalog_audit -- --ignored --nocapture`
+  and `cargo test skirmish_long_match_audit -- --ignored --nocapture`.
+  Local logs and comparisons: `.sprite-work/skirmish-long-match-20261127/`.
+- Native build and four route previews pass at 1000×640 and 750×320, with
+  eight screenshots and four manual saves. The militia moves from (3,8) to
+  (3,5), spending three stamina toward its bridge; the empty Galley moves to
+  (3,2), spending six toward the channel. Every run loads all 922 sprites.
+  The dev driver now supports `until human`, waiting through AI execution
+  and the correct human turn banner before input. Physical iPhone Safari
+  remains a device playtest.

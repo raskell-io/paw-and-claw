@@ -82,12 +82,16 @@
 - [x] Hawkbane and Catapults in all five factions: 40 walks and ten stone attacks
 - [x] Trebuchets and Skylances in all five factions: 40 walks and ten artillery attacks
 - [x] Hawk Riders and Sky Knights in all five factions: 40 flight loops and ten aerial attacks
-- [ ] Authored walk and attack clips for the remaining roster
+- [x] Complete authored movement roster: all 21 types in all five factions,
+  with 420 directional movement clips and 85 attacks for the 17 combat types
 - [x] Sound effects and commander music
 
 ### Gameplay Refinement
 - [x] Initial Skirmish fairness pass: own-army AI fog, commander-aware estimates and movement,
   specialist recruitment, even default opening, side swapping and exact-tie draws
+- [x] Terrain-aware AI routes around rivers/headlands, reachable objectives and dock resupply;
+  full catalog and extended 60-day land/naval flow checks
+- [ ] AI transport boarding, amphibious landings and island capture planning
 - [ ] Balance pass on all units
 - [ ] Balance pass on all commanders
 - [x] Additional maps

@@ -9,8 +9,9 @@
 //!
 //! Steps:
 //! - `wait N`     - let N frames pass
-//! - `until menu|setup|board|turn|action` - wait for the title screen, the skirmish setup or
+//! - `until menu|setup|board|turn|human|action` - wait for the title screen, the skirmish setup or
 //!   a loaded battle board (then a few frames more, past first-frame input guards).
+//!   `human` also waits for the computer to finish and the human turn banner to clear.
 //!   Prefer this over long `wait`s at startup: frame timing varies with load time
 //! - `key NAME`   - press and release a key (`Space`, `Enter`, `Escape`, `Tab`, arrows, `KeyA`..`KeyZ`)
 //! - `hold NAME N` - hold a key down for N frames (zoom, key repeat)
@@ -277,8 +278,12 @@ fn run_script(
             "board" => *state.get() == GameState::Battle && !setup.needs_setup && map.width > 0,
             // The board, once the match intro or "Day N" banner has played and input is live
             "turn" => *state.get() == GameState::Battle && !setup.needs_setup && map.width > 0 && banner.faction.is_some() && !banner.playing(),
+            "human" => *state.get() == GameState::Battle && !setup.needs_setup && map.width > 0
+                && !game_result.game_over && !battle_config.is_ai_faction(turn.current_faction)
+                && turn.phase == crate::game::TurnPhase::Select
+                && banner.faction == Some(turn.current_faction) && !banner.playing(),
             "action" => *state.get() == GameState::Battle && turn.phase == crate::game::TurnPhase::Action,
-            other => panic!("unknown screen '{other}' for `until` (menu, setup, board, turn, action)"),
+            other => panic!("unknown screen '{other}' for `until` (menu, setup, board, turn, human, action)"),
         };
         if ready {
             script.steps.pop_front();

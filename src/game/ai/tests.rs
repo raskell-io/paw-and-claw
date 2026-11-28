@@ -3,6 +3,8 @@ use crate::game::*;
 use std::time::Duration;
 use bevy::ecs::system::RunSystemOnce;
 
+mod long_matches;
+
 #[test]
 fn a_hidden_blocker_stops_the_computer_without_overlap_or_free_travel() {
     for friend in [false, true] {
@@ -38,11 +40,11 @@ fn a_hidden_blocker_stops_the_computer_without_overlap_or_free_travel() {
     }
 }
 
-fn sample(kind: UnitType, faction: Faction, x: i32, y: i32, data: &GameData, id: u32) -> (Entity, GridPosition, FactionMember, Unit) {
+pub(super) fn sample(kind: UnitType, faction: Faction, x: i32, y: i32, data: &GameData, id: u32) -> (Entity, GridPosition, FactionMember, Unit) {
     (Entity::from_raw_u32(id).unwrap(), GridPosition::new(x, y), FactionMember { faction }, Unit::new(kind, data))
 }
 
-fn analyze(units: &[(Entity, GridPosition, FactionMember, Unit)], data: &GameData, co: &Commanders) -> GameAnalysis {
+pub(super) fn analyze(units: &[(Entity, GridPosition, FactionMember, Unit)], data: &GameData, co: &Commanders) -> GameAnalysis {
     analyze_game_state(units, &[], Faction::Western, &BattleConfig::new(Faction::Western, Faction::Northern),
         data, co, &FogOfWar::default())
 }
@@ -145,6 +147,85 @@ fn one_enemy_is_counted_once_per_threatened_tile() {
     let influence = build_influence_maps(&analysis, &map, &[], &data, Faction::Western);
     assert!(influence.get_threat(3, 1) > 0.0);
     assert!(influence.enemy_threat.values().all(|&v| v <= data.unit_stats(UnitType::Ironclad).attack as f32));
+}
+
+#[test]
+fn capturers_take_the_bridge_detour_instead_of_camping_at_the_river() {
+    let data = GameData::load_defaults();
+    let mut map = GameMap { width: 9, height: 11, tiles: vec![vec![Terrain::Grass; 9]; 11], ..default() };
+    for row in map.tiles.iter_mut().skip(1) { row[4] = Terrain::Pond; }
+    map.tiles[0][4] = Terrain::Log;
+    map.tiles[8][7] = Terrain::Base;
+    let tiles = vec![(Entity::from_raw_u32(10).unwrap(), Tile {
+        position: IVec2::new(7, 8), terrain: Terrain::Base, owner: Some(Faction::Northern),
+        capture_progress: 0, capturing_faction: None,
+    })];
+    let mut units = vec![sample(UnitType::Scout, Faction::Western, 3, 8, &data, 1)];
+    let config = AiConfig { push_hq: 1.0, ..default() };
+    for turn in 0..12 {
+        let analysis = analyze_game_state(&units, &tiles, Faction::Western,
+            &BattleConfig::new(Faction::Western, Faction::Northern), &data,
+            &Commanders::default(), &FogOfWar::default());
+        let influence = build_influence_maps(&analysis, &map, &tiles, &data, Faction::Western);
+        let plan = plan_turn_advanced(&analysis, &influence, &[StrategicGoal::Attack { priority: 80.0 }],
+            &[], &map, &config, &data, Faction::Western, &CoBonuses::none(), &Weather::default());
+        match plan[0].action {
+            AiAction::Move { move_to } => {
+                if turn == 0 { assert!(move_to.1 < 8, "head for the bridge even though it initially leads away from the HQ: {:?}", plan[0]); }
+                assert_ne!(move_to, (units[0].1.x, units[0].1.y), "do not spend turns walking in place");
+                units[0].1 = GridPosition::new(move_to.0, move_to.1);
+            }
+            AiAction::Capture { move_to: (7, 8), .. } => return,
+            ref action => panic!("detour stalled at turn {turn}: {action:?}"),
+        }
+    }
+    panic!("never reached the HQ by the bridge");
+}
+
+#[test]
+fn capturers_ignore_properties_on_unreachable_islands() {
+    let data = GameData::load_defaults();
+    let mut map = GameMap { width: 7, height: 7, tiles: vec![vec![Terrain::Grass; 7]; 7], ..default() };
+    for row in &mut map.tiles { row[4] = Terrain::Pond; }
+    let tiles: Vec<_> = [(5, 3), (0, 0)].into_iter().enumerate().map(|(i, (x, y))| {
+        map.tiles[y][x] = Terrain::Storehouse;
+        (Entity::from_raw_u32(10 + i as u32).unwrap(), Tile { position: IVec2::new(x as i32, y as i32),
+            terrain: Terrain::Storehouse, owner: None, capture_progress: 0, capturing_faction: None })
+    }).collect();
+    let units = vec![sample(UnitType::Scout, Faction::Western, 3, 3, &data, 1)];
+    let analysis = analyze_game_state(&units, &tiles, Faction::Western,
+        &BattleConfig::new(Faction::Western, Faction::Northern), &data,
+        &Commanders::default(), &FogOfWar::default());
+    let plan = plan_turn_advanced(&analysis, &InfluenceMaps::new(), &[StrategicGoal::Expand { priority: 100.0 }],
+        &[], &map, &AiConfig::default(), &data, Faction::Western, &CoBonuses::none(), &Weather::default());
+    assert!(matches!(plan[0].action, AiAction::Move { move_to: (x, y) } if x + y < 6), "advance toward the reachable property: {:?}", plan[0]);
+}
+
+#[test]
+fn empty_galleys_follow_the_channel_back_to_a_dock() {
+    let data = GameData::load_defaults();
+    let mut map = GameMap { width: 9, height: 11, tiles: vec![vec![Terrain::Pond; 9]; 11], ..default() };
+    for row in map.tiles.iter_mut().skip(1) { row[4] = Terrain::Grass; }
+    let tiles: Vec<_> = [(7, 8, Terrain::Dock), (2, 8, Terrain::Base)].into_iter().enumerate().map(|(i, (x, y, terrain))| {
+        map.tiles[y][x] = terrain;
+        (Entity::from_raw_u32(10 + i as u32).unwrap(), Tile { position: IVec2::new(x as i32, y as i32),
+            terrain, owner: Some(Faction::Western), capture_progress: 0, capturing_faction: None })
+    }).collect();
+    let mut units = vec![sample(UnitType::Frigate, Faction::Western, 3, 8, &data, 1)];
+    units[0].3.ammo = 0;
+    for turn in 0..8 {
+        let analysis = analyze_game_state(&units, &tiles, Faction::Western,
+            &BattleConfig::new(Faction::Western, Faction::Northern), &data,
+            &Commanders::default(), &FogOfWar::default());
+        let plan = plan_turn_advanced(&analysis, &InfluenceMaps::new(), &[StrategicGoal::Attack { priority: 80.0 }],
+            &[], &map, &AiConfig::default(), &data, Faction::Western, &CoBonuses::none(), &Weather::default());
+        let AiAction::Move { move_to } = plan[0].action else { panic!("empty galley stalled: {:?}", plan[0]); };
+        if turn == 0 { assert!(move_to.1 < 8, "take the channel around the headland"); }
+        assert_ne!(move_to, (units[0].1.x, units[0].1.y));
+        if move_to == (7, 8) { return; }
+        units[0].1 = GridPosition::new(move_to.0, move_to.1);
+    }
+    panic!("galley never reached the dock");
 }
 
 /// No renderer and no altered game outcomes: only visual travel is completed
