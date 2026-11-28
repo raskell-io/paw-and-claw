@@ -298,6 +298,8 @@ pub struct SavedCargoUnit {
 pub struct SavedCommanders {
     pub active: HashMap<Faction, CommanderId>,
     pub power_meter: HashMap<Faction, u32>,
+    #[serde(default)]
+    pub power_remainder: HashMap<Faction, u32>,
     pub power_active: HashMap<Faction, PowerLevel>,
     pub power_uses: HashMap<Faction, u32>,
     pub power_attack: HashMap<Faction, i32>,
@@ -521,6 +523,7 @@ impl BattleSnapshot<'_, '_> {
             commanders: SavedCommanders {
                 active: self.commanders.active.clone(),
                 power_meter: self.commanders.power_meter.clone(),
+                power_remainder: self.commanders.power_remainder.clone(),
                 power_active: self.commanders.power_active.clone(),
                 power_uses: self.commanders.power_uses.clone(),
                 power_attack: self.commanders.power_attack.clone(),
@@ -708,6 +711,7 @@ fn apply_pending_load(
     commands.insert_resource(Commanders {
         active: save.commanders.active.clone(),
         power_meter: save.commanders.power_meter.clone(),
+        power_remainder: save.commanders.power_remainder.clone(),
         power_active: save.commanders.power_active.clone(),
         power_uses: save.commanders.power_uses.clone(),
         power_attack: save.commanders.power_attack.clone(),
@@ -931,6 +935,7 @@ mod tests {
             commanders: SavedCommanders {
                 active: HashMap::from([(Faction::Western, CommanderId::Kira)]),
                 power_meter: HashMap::from([(Faction::Western, 120)]),
+                power_remainder: HashMap::from([(Faction::Western, 50)]),
                 power_active: HashMap::new(),
                 power_uses: HashMap::new(),
                 power_attack: HashMap::new(),
@@ -953,8 +958,18 @@ mod tests {
         assert_eq!(save.tiles[0].capture_progress, 8);
         assert!(save.units[0].exhausted);
         assert_eq!(save.funds[&Faction::Western], 4000);
+        assert_eq!(save.commanders.power_remainder[&Faction::Western], 50);
         let header: SaveHeader = serde_json::from_str(&json).unwrap();
         assert_eq!(header.summary.day, 4);
+    }
+
+    #[test]
+    fn saves_before_fractional_power_charge_keep_their_meters() {
+        let mut old = serde_json::to_value(sample()).unwrap();
+        old["commanders"].as_object_mut().unwrap().remove("power_remainder");
+        let save = parse_save(&old.to_string()).unwrap();
+        assert_eq!(save.commanders.power_meter[&Faction::Western], 120);
+        assert!(save.commanders.power_remainder.is_empty());
     }
 
     #[test]

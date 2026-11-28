@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-26)
+## Current State (2026-11-28)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -30,12 +30,11 @@
   updating the tiled board; preserve the existing damage formula and luck rules.
   The phone usability, battle drama, match flow and initial fairness pass is implemented;
   see `skirmish-review.md` for verification and remaining playtest limits.
-- All eleven ground combat unit types, Hawk Riders and Sky Knights now have
-  four authored movement views and a battle attack in every faction: 325 clips.
-  Next finish flying units (Bombardiers and Skyferries), then naval and
-  support units using motions appropriate to each. Other unit types still use
-  procedural idle frames.
-  See `assets/sprites/README.md`.
+- All 21 unit types now have four authored movement views in every faction:
+  420 movement clips plus 85 combat attacks. See `assets/sprites/README.md`.
+  User priority on 2026-11-28 is play experience before further animation work:
+  direct-only counterattacks, accurate CO charging/readiness and fuller music
+  with a distinct theme for each commander's Advance Wars counterpart.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.

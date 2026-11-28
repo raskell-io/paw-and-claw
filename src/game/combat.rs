@@ -206,11 +206,22 @@ pub fn can_attack(
     distance >= min_range && distance <= max_range
 }
 
+/// AW2 counterattacks are direct combat only. An indirect exchange never
+/// permits retaliation, even when both siege engines can reach each other.
+/// Call after validating the initiating attack (including faction/alliance).
+pub fn can_counterattack(defender: &Unit, attacker: &Unit, distance: u32, game_data: &GameData) -> bool {
+    distance == 1
+        && defender.hp > 0
+        && attacker.hp > 0
+        && game_data.unit_stats(defender.unit_type).attack_range == (1, 1)
+        && game_data.weapon_vs(defender.unit_type, defender.ammo, attacker.unit_type, attacker.submerged).is_some()
+}
+
 /// CO power charge for losing `hp_lost` displayed HP of a unit, as in Advance
-/// Wars: by the funds value lost (1 charge per 100 funds). The army that took
-/// the hit gets this, the army that dealt it half.
-pub fn power_charge(hp_lost: i32, unit_type: UnitType, game_data: &GameData) -> u32 {
-    hp_lost.max(0) as u32 * game_data.unit_stats(unit_type).cost / 10 / 100
+/// Wars: by the funds value lost. The army that took the hit gets this,
+/// the army that dealt it half. Keep funds precision until the meter adds it.
+pub fn power_charge_funds(hp_lost: i32, unit_type: UnitType, game_data: &GameData) -> u32 {
+    hp_lost.clamp(0, 10) as u32 * game_data.unit_stats(unit_type).cost / 10
 }
 
 fn process_attacks(
@@ -239,7 +250,6 @@ fn process_attacks(
         let attacker_co = commanders.get_bonuses(attacker_faction.faction, &game_data);
         let defender_co = commanders.get_bonuses(defender_faction.faction, &game_data);
         let attacker_range = attacker_co.range(attacker_unit.unit_type, &game_data);
-        let defender_range = defender_co.range(defender_unit.unit_type, &game_data);
 
         // Verify attack is valid (allies never fight)
         if battle_config.allied(attacker_faction.faction, defender_faction.faction) || !can_attack(&attacker_unit, attacker_pos, attacker_faction, &defender_unit, defender_pos,
@@ -262,12 +272,12 @@ fn process_attacks(
             strikes: Vec::new(),
         };
         let mut rewards = Vec::new();
-        let ranged = attacker_pos.distance_to(defender_pos) > 1;
+        let distance = attacker_pos.distance_to(defender_pos);
+        let ranged = distance > 1;
         let attacker_ranged = ranged || game_data.projectile_attack(attacker_faction.faction, attacker_unit.unit_type);
         let defender_ranged = ranged || game_data.projectile_attack(defender_faction.faction, defender_unit.unit_type);
         let can_counter = |defender: &Unit, attacker: &Unit| {
-            defender.hp > 0 && can_attack(defender, defender_pos, defender_faction, attacker, attacker_pos,
-                attacker_faction, defender_range, &game_data)
+            can_counterattack(defender, attacker, distance, &game_data)
         };
 
         // AW Sonja's Counter Break: the defender strikes back first
@@ -282,8 +292,7 @@ fn process_attacks(
                 &mut rewards, &weather, &game_data);
             report.strikes.push(super::Strike { by_attacker: true, target_hp_after: defender_unit.hp.max(0), ranged: attacker_ranged });
             attacker_unit.attacked = true;
-            // Counter-attack: the defender survived and can reach the attacker
-            // (indirect units never can: they can't fire at adjacent units)
+            // A surviving direct unit may retaliate against an adjacent attack.
             if !counter_first && can_counter(&defender_unit, &attacker_unit) {
                 strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
                     &mut rewards, &weather, &game_data);
@@ -372,7 +381,7 @@ fn strike(
         game_data.unit_name(target.unit_type), damage, target.hp + damage, target.hp);
 
     // The side that was hit charges fully, the shooter half
-    let charge = power_charge(lost, target.unit_type, game_data);
+    let charge = power_charge_funds(lost, target.unit_type, game_data);
     rewards.push(CombatReward { faction: target_army, charge, funds: 0 });
 
     // AW Sasha's War Bonds: funds worth part of the damage dealt
@@ -766,12 +775,30 @@ mod tests {
     }
 
     #[test]
+    fn counters_require_a_living_adjacent_direct_unit_with_a_usable_weapon() {
+        let gd = GameData::load_defaults();
+        let tank = Unit::new(UnitType::Ironclad, &gd);
+        let infantry = Unit::new(UnitType::Scout, &gd);
+        let indirect = Unit::new(UnitType::Siege, &gd);
+        assert!(can_counterattack(&tank, &tank, 1, &gd));
+        assert!(!can_counterattack(&tank, &tank, 2, &gd));
+        assert!(!can_counterattack(&indirect, &tank, 1, &gd));
+        assert!(!can_counterattack(&indirect, &indirect, 3, &gd));
+        let mut empty = tank.clone();
+        empty.ammo = 0;
+        assert!(!can_counterattack(&empty, &tank, 1, &gd));
+        assert!(can_counterattack(&empty, &infantry, 1, &gd), "secondary weapon remains usable");
+        empty.hp = 0;
+        assert!(!can_counterattack(&empty, &infantry, 1, &gd));
+    }
+
+    #[test]
     fn power_charges_by_funds_value_lost() {
         let gd = GameData::load_defaults();
-        // A whole Militia (1000) is worth 10 charge, a whole Charger (7000) 70
-        assert_eq!(power_charge(10, UnitType::Scout, &gd), 10);
-        assert_eq!(power_charge(10, UnitType::Ironclad, &gd), 70);
-        assert_eq!(power_charge(3, UnitType::Ironclad, &gd), 21);
+        assert_eq!(power_charge_funds(10, UnitType::Scout, &gd), 1000);
+        assert_eq!(power_charge_funds(10, UnitType::Ironclad, &gd), 7000);
+        assert_eq!(power_charge_funds(3, UnitType::Ironclad, &gd), 2100);
+        assert_eq!(power_charge_funds(1, UnitType::Scout, &gd) / 2, 50);
     }
 
     #[test]

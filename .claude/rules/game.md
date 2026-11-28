@@ -60,8 +60,14 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - Repair 2 HP for 10% of cost per HP at turn start, after income; fliers and boats burn
   `daily_stamina` and are lost at 0
 - Units pass through friends, join only if one is wounded, board transports by moving onto them
-- Indirect units can't move and fire; CO meter charges by funds value of HP lost
-- COs copy AW2/DS COs: always-on abilities + CO Power + Super CO Power (stars, +20% per use);
+- Indirect units can't move and fire, and never counterattack, including against
+  another indirect or with Counter Break. Combat, forecast and AI share
+  `can_counterattack`: adjacent direct weapon, live units, ammo and diving checks.
+- CO meter charges by displayed HP funds value lost, half for damage dealt.
+  Meter points remain 100 funds for save compatibility; `power_remainder` preserves
+  smaller amounts across battles/saves. Older saves default the remainder to zero.
+- COs copy AW2/DS COs: always-on abilities + CO Power + Super CO Power (9000 funds
+  per star initially, +20% per use through nine uses, then fixed at 2x after ten);
   either power also gives every unit +10 attack and defense
 - Fog: forests and lily pads hide units except from neighbours; hidden enemies spring traps
 - Diving (AW Sub): units with `dive_stamina` in units.ron get Dive/Surface in the action menu.

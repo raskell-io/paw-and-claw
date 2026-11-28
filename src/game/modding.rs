@@ -619,6 +619,7 @@ impl GameData {
     }
 
     /// Check if attacker can damage defender with either weapon, ammo aside
+    #[cfg(test)]
     pub fn can_damage(&self, attacker: UnitType, defender: UnitType) -> bool {
         self.get_base_damage(attacker, defender).is_some() || self.get_secondary_damage(attacker, defender).is_some()
     }

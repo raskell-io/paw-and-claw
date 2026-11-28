@@ -644,16 +644,13 @@ fn draw_action_menu(
                 let (damage_min, damage_max) = estimate_damage(&attacker_unit, attacker_terrain, &unit, defender_terrain,
                     &attacker_co, &defender_co, &ctx_res.weather, &ctx_res.game_data);
 
-                // Calculate counter-attack damage range (same rule as combat: the
-                // damage table allows it and the attacker is within the defender's range)
-                let (counter_min_range, counter_max_range) = game_data.unit_stats(unit.unit_type).attack_range;
+                // Share combat's direct-only, ammo and submerged-target checks.
                 let distance = ((pos_xy.0 - attacker_pos.0).abs() + (pos_xy.1 - attacker_pos.1).abs()) as u32;
-                let can_counter = game_data.can_damage(unit.unit_type, attacker_unit.unit_type)
-                    && distance >= counter_min_range && distance <= counter_max_range;
+                let can_counter = crate::game::can_counterattack(unit, &attacker_unit, distance, game_data);
                 let counter_damage = if can_counter {
                     // Use average damage (midpoint) for counter calculation
                     let avg_damage = (damage_min + damage_max) / 2;
-                    let defender_hp_after = (unit.hp - avg_damage).max(0);
+                    let defender_hp_after = if defender_co.mods.counter_first { unit.hp } else { (unit.hp - avg_damage).max(0) };
                     if defender_hp_after > 0 {
                         // Create a temporary unit with reduced HP for counter calculation
                         let mut temp_defender = unit.clone();

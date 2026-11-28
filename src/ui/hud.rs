@@ -118,7 +118,8 @@ pub fn draw_hud(
         .show(ctx, |ui| {
             // Like the GBA HUD: a small face, a narrow funds/day row and a
             // power strip. Long names and power descriptions never grow it.
-            let (rect, response) = ui.allocate_exact_size(egui::vec2(px(176.0), px(54.0)), egui::Sense::hover());
+            let height = if power_ready { 72.0 } else { 54.0 };
+            let (rect, response) = ui.allocate_exact_size(egui::vec2(px(176.0), px(height)), egui::Sense::hover());
             let at = |x, y| rect.min + egui::vec2(px(x), px(y));
             let painter = ui.painter();
             let color = theme::faction_color(game_data, current);
@@ -156,7 +157,14 @@ pub fn draw_hud(
             painter.with_clip_rect(funds_rect).text(funds_rect.left_center(), egui::Align2::LEFT_CENTER, funds,
                 egui::FontId::new(px((15.0 * fit).max(10.0)), theme::bold_family()), theme::INK);
             star_meter(painter, egui::Rect::from_min_max(at(57.0, 39.0), at(170.0, 50.0)),
-                charge as f32 / per_star, power_stars, co.super_power.stars, active != PowerLevel::None, px(1.0));
+                charge as f32 / per_star, power_stars, co.super_power.stars, active != PowerLevel::None || power_ready, px(1.0));
+            if power_ready {
+                let band = egui::Rect::from_min_max(at(3.0, 54.0), at(173.0, 69.0));
+                painter.rect_filled(band, 0, theme::WOOD_DARK);
+                let label = if ready(PowerLevel::Super) { "SUPER READY · MENU" } else { "POWER READY · MENU" };
+                painter.text(band.center(), egui::Align2::CENTER_CENTER, label,
+                    egui::FontId::new(px(12.0), theme::bold_family()), theme::GOLD_LIGHT);
+            }
             // Clear skies need no label. Only exceptional weather occupies a badge.
             if hud.weather.current != crate::game::WeatherType::Clear || hud.fog.enabled {
                 let weather = egui::Rect::from_min_size(at(34.0, 34.0), egui::Vec2::splat(px(17.0)));

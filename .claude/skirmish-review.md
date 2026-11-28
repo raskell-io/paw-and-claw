@@ -459,6 +459,34 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Battle previews use native phone-sized windows; physical iPhone Safari
   remains a device playtest.
 
+## Combat and CO charging review — 2026-11-28
+
+- User priority: improve the Skirmish experience before more animation work.
+  Indirect units must never retaliate, including against another indirect unit
+  or under the counter-first power. Combat, forecast and AI now share the same
+  adjacent/direct/weapon/ammo/diving eligibility check. AI risk estimates use
+  that actual counter damage rather than an attack-stat approximation.
+- Initial power thresholds already match AW2: 9000 funds per star, full value
+  of displayed HP lost and half the damage dealt. Fixed small-hit truncation:
+  dealing 1 HP to a Militia now retains its 50 funds of charge instead of losing
+  it. Fractional charge persists across saves; existing saves load with zero
+  remainder and keep their whole meter points. Powered and full meters discard
+  incoming charge as before.
+- Fixed late power fatigue: costs rise by 20% through the ninth use, then
+  settle at 2x after ten uses, rather than remaining at 3x. Reference:
+  [Xenesis's AW2 CO charging research](https://gamefaqs.gamespot.com/gba/589391-advance-wars-2-black-hole-rising/faqs/24202).
+  No arbitrary reduction to the initial power costs was made.
+- The HUD visibly labels normal/super readiness and points to Menu; phones no
+  longer depend on a hover tooltip to discover a charged power.
+- Verification: 138 regular Rust tests pass (three opt-in tests skipped), plus
+  the separate 48-match catalog audit. New regressions cover indirect exchanges,
+  Counter Break, secondary weapons, fractional charge, power fatigue and old saves.
+  Four native runs at 750×320 and 393×750 produced seven screenshots and four
+  saves. The siege exchange leaves the attacker at 100 HP/8 ammo and the wounded
+  defender at 9 ammo even under Counter Break. Meter remainders survive save/load.
+  Evidence: `.sprite-work/experience-20261128/`. Physical iPhone Safari and the
+  player's assessment of pacing remain playtest checks.
+
 ## Long-match navigation review (November 27, 2026)
 
 - Two focused regressions reproduced stalled movement: a capturer facing a

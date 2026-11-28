@@ -93,6 +93,38 @@ fn melee_sound_lands_with_damage_not_before_contact() {
 }
 
 #[test]
+fn indirect_exchanges_never_counter_even_with_counter_break() {
+    for kind in [UnitType::Archer, UnitType::Siege, UnitType::Barrage] {
+        for counter_first in [false, true] {
+            let (mut app, attacker, defender) = battle(BattleAnimation::Full, (100, 100));
+            for entity in [attacker, defender] {
+                let unit = Unit::new(kind, app.world().resource::<GameData>());
+                app.world_mut().entity_mut(entity).insert(unit);
+            }
+            let distance = app.world().resource::<GameData>().unit_stats(kind).attack_range.0;
+            app.world_mut().get_mut::<GridPosition>(defender).unwrap().x = distance as i32;
+            if counter_first {
+                let mut co = app.world_mut().resource_mut::<Commanders>();
+                co.set_commander(Faction::Northern, CommanderId::Tanuki);
+                co.power_active.insert(Faction::Northern, PowerLevel::Super);
+            }
+            let before = (hp_ammo(&app, attacker), hp_ammo(&app, defender));
+            step(&mut app, 0.0);
+            let report = &app.world().resource::<BattleScene>().current.as_ref().unwrap().0;
+            assert_eq!(report.strikes.len(), 1, "{kind:?}, counter-first {counter_first}");
+            assert!(report.strikes[0].by_attacker);
+            assert!(report.strikes[0].target_hp_after < 100);
+            // The board stays private until the scene finishes.
+            assert_eq!((hp_ammo(&app, attacker), hp_ammo(&app, defender)), before);
+            app.world_mut().resource_mut::<BattleScene>().skip = true;
+            step(&mut app, 0.0);
+            assert_eq!(hp_ammo(&app, attacker), (100, before.0.1 - 1));
+            assert_eq!(hp_ammo(&app, defender).1, before.1.1, "defender never spends ammo");
+        }
+    }
+}
+
+#[test]
 fn each_side_uses_its_own_weapon_animation_including_first_strikes() {
     for ranged_type in [UnitType::Recon, UnitType::Flak] {
         for bow_attacker in [true, false] {

@@ -299,6 +299,8 @@ pub struct Commanders {
     pub active: HashMap<Faction, CommanderId>,
     /// Power meter per faction
     pub power_meter: HashMap<Faction, u32>,
+    /// Funds below one meter point (100 funds). Preserve small hits between battles.
+    pub power_remainder: HashMap<Faction, u32>,
     /// Which power is running this turn
     pub power_active: HashMap<Faction, PowerLevel>,
     /// How often each faction has used a power (each use makes stars 20% dearer)
@@ -319,6 +321,7 @@ impl Default for Commanders {
         Self {
             active,
             power_meter: HashMap::new(),
+            power_remainder: HashMap::new(),
             power_active: HashMap::new(),
             power_uses: HashMap::new(),
             power_attack: HashMap::new(),
@@ -331,6 +334,7 @@ impl Commanders {
     pub fn set_commander(&mut self, faction: Faction, co: CommanderId) {
         self.active.insert(faction, co);
         self.power_meter.insert(faction, 0);
+        self.power_remainder.insert(faction, 0);
         self.power_active.insert(faction, PowerLevel::None);
         self.power_uses.insert(faction, 0);
     }
@@ -345,10 +349,11 @@ impl Commanders {
         self.active.get(&faction).map(|&id| game_data.commander(id))
     }
 
-    /// Charge one star costs now (AW: +20% per power used, up to +200%)
+    /// AW2: +20% per use through nine uses, then fixed at double the base.
+    /// https://gamefaqs.gamespot.com/gba/589391-advance-wars-2-black-hole-rising/faqs/24202
     fn star_cost(&self, faction: Faction) -> u32 {
-        let uses = self.power_uses.get(&faction).copied().unwrap_or(0).min(10);
-        CHARGE_PER_STAR * (5 + uses) / 5
+        let uses = self.power_uses.get(&faction).copied().unwrap_or(0);
+        if uses >= 10 { CHARGE_PER_STAR * 2 } else { CHARGE_PER_STAR * (5 + uses) / 5 }
     }
 
     /// Charge a power needs (None if the CO has no such power)
@@ -362,15 +367,19 @@ impl Commanders {
         Some(stars * self.star_cost(faction))
     }
 
-    /// Add charge to power meter (from dealing/taking damage). Charging stops
-    /// while a power runs, and the meter holds at most the Super CO Power.
-    pub fn charge(&mut self, faction: Faction, amount: u32, game_data: &GameData) {
+    /// Add funds value from damage to the meter (100 funds per point).
+    /// Retain fractions: dealing 1 HP to infantry earns 50 funds, not zero.
+    /// Charging stops while a power runs; overflow past the Super is discarded.
+    pub fn charge(&mut self, faction: Faction, funds_value: u32, game_data: &GameData) {
         if self.active_power(faction) != PowerLevel::None {
             return;
         }
         let Some(full) = self.power_cost(faction, PowerLevel::Super, game_data) else { return };
         let current = self.get_charge(faction);
-        self.power_meter.insert(faction, (current + amount).min(full));
+        let funds_value = funds_value as u64 + self.power_remainder.get(&faction).copied().unwrap_or(0) as u64;
+        let next = (current as u64 + funds_value / 100).min(full as u64) as u32;
+        self.power_meter.insert(faction, next);
+        self.power_remainder.insert(faction, if next == full { 0 } else { (funds_value % 100) as u32 });
     }
 
     /// Get current power charge
@@ -638,6 +647,7 @@ fn apply_power_effects(
                         let drain = full * (funds.get(faction) / 5000) * (*percent_per_5000 as u32) / 100;
                         let left = commanders.get_charge(enemy).saturating_sub(drain);
                         commanders.power_meter.insert(enemy, left);
+                        if left == 0 { commanders.power_remainder.insert(enemy, 0); }
                     }
                 }
                 PowerEffect::AttackPerFunds(percent_per_1000) => {
@@ -855,6 +865,38 @@ mod tests {
     }
 
     #[test]
+    fn small_hits_accumulate_and_powered_or_full_meters_discard_charge() {
+        let data = GameData::load_defaults();
+        let mut commanders = Commanders::default();
+        let army = Faction::Western;
+        commanders.set_commander(army, CommanderId::Dusty);
+        commanders.charge(army, 50, &data);
+        assert_eq!((commanders.get_charge(army), commanders.power_remainder[&army]), (0, 50));
+        commanders.charge(army, 50, &data);
+        assert_eq!((commanders.get_charge(army), commanders.power_remainder[&army]), (1, 0));
+        commanders.charge(army, 26_900, &data);
+        assert!(commanders.can_activate(army, PowerLevel::Power, &data), "27,000 funds readies Andy's three-star power");
+        commanders.activate_power(army, PowerLevel::Power, &data).unwrap();
+        commanders.charge(army, 9_050, &data);
+        assert_eq!((commanders.get_charge(army), commanders.power_remainder[&army]), (0, 0));
+        commanders.clear_power(army);
+        commanders.charge(army, 1_000_050, &data);
+        assert_eq!(commanders.get_charge(army), commanders.power_cost(army, PowerLevel::Super, &data).unwrap());
+        assert_eq!(commanders.power_remainder[&army], 0);
+    }
+
+    #[test]
+    fn power_fatigue_follows_aw2_including_the_late_game_discount() {
+        let mut commanders = Commanders::default();
+        for (uses, cost) in [90, 108, 126, 144, 162, 180, 198, 216, 234, 252, 180, 180].into_iter().enumerate() {
+            commanders.power_uses.insert(Faction::Western, uses as u32);
+            assert_eq!(commanders.star_cost(Faction::Western), cost, "after {uses} uses");
+        }
+        commanders.power_uses.insert(Faction::Western, 1000);
+        assert_eq!(commanders.star_cost(Faction::Western), 180);
+    }
+
+    #[test]
     fn powers_charge_in_stars_and_add_the_ten_percent_boost() {
         let data = GameData::load_defaults();
         let mut commanders = Commanders::default();
@@ -863,7 +905,7 @@ mod tests {
         let full = commanders.power_cost(Faction::Western, PowerLevel::Super, &data).unwrap();
         assert_eq!((power, full), (3 * CHARGE_PER_STAR, 6 * CHARGE_PER_STAR));
 
-        commanders.charge(Faction::Western, 10_000, &data);
+        commanders.charge(Faction::Western, 1_000_000, &data);
         assert_eq!(commanders.get_charge(Faction::Western), full, "the meter holds the Super CO Power");
         let effects = commanders.activate_power(Faction::Western, PowerLevel::Power, &data).unwrap();
         assert!(matches!(effects[..], [PowerEffect::Heal(2)]));

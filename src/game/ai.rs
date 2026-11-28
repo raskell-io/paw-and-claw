@@ -1056,14 +1056,19 @@ fn score_attack_action(
 
     // === COUNTER-ATTACK RISK ===
     // Apply personality risk tolerance (lower = ignores risk more)
-    let target_stats = game_data.unit_stats(target_unit.unit.unit_type);
-    if !attacker.is_indirect && target_stats.attack_range.0 == 1 && target_unit.unit.hp > damage {
+    let distance = target_unit.pos.distance_to(&GridPosition::new(move_to.0, move_to.1));
+    let counter = if super::can_counterattack(&target_unit.unit, &attacker.unit, distance, game_data)
+        && (target_unit.co.mods.counter_first || target_unit.unit.hp > damage)
+    {
         let mut temp_target = target_unit.unit.clone();
-        temp_target.hp -= damage;
-        let counter = expected_damage(&temp_target, defender_terrain, &attacker.unit, attacker_terrain, &target_unit.co, &attacker.co, &clear_weather, game_data);
-        score += UtilityCurves::risk_utility(counter, attacker.unit.hp, attacker.value)
-            * config.risk_tolerance();
-    }
+        if !target_unit.co.mods.counter_first {
+            temp_target.hp -= damage;
+        }
+        (expected_damage(&temp_target, defender_terrain, &attacker.unit, attacker_terrain, &target_unit.co, &attacker.co, &clear_weather, game_data) as f32
+            * target_unit.co.counter()).floor() as i32
+    } else { 0 };
+    score += UtilityCurves::risk_utility(counter, attacker.unit.hp, attacker.value)
+        * config.risk_tolerance();
 
     // === FOCUS FIRE BONUS ===
     // If another unit is also attacking this target, big bonus (coordinated attack)
@@ -1090,10 +1095,7 @@ fn score_attack_action(
         }
         AiStrategy::Attrition => {
             // Bonus for favorable trades
-            let our_loss_estimate = if target_stats.attack > 0 && target_stats.attack_range.0 == 1 {
-                (target_stats.attack as f32 * 0.3) as i32
-            } else { 0 };
-            if damage > our_loss_estimate * 2 {
+            if damage > counter * 2 {
                 score += 25.0; // Good trade
             }
         }
@@ -1128,11 +1130,7 @@ fn score_attack_action(
     // === POSITION AFTER ATTACK ===
     // Apply risk tolerance to position safety
     let threat_after = influence.get_threat(move_to.0, move_to.1);
-    let estimated_hp_after = attacker.unit.hp - if damage < target_unit.unit.hp {
-        if target_stats.attack > 0 && target_stats.attack_range.0 == 1 {
-            (target_stats.attack as f32 * 0.3) as i32
-        } else { 0 }
-    } else { 0 };
+    let estimated_hp_after = attacker.unit.hp - counter;
     score += UtilityCurves::position_safety(threat_after, estimated_hp_after)
         * config.risk_tolerance();
 
