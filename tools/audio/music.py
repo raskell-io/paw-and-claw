@@ -22,8 +22,9 @@ How a theme is made:
 Usage:
   python3 tools/audio/music.py [NAME ...]   # default: everything
 
-Writes assets/audio/music/<name>.ogg (mono Vorbis via ffmpeg). Standard
-library + ffmpeg.
+CO themes now use the fuller arrangements in co_themes.json, mastered with
+master_music.py. This legacy composer retains their original sketches as
+references but renders only power themes and jingles. Standard library + ffmpeg.
 """
 
 import math
@@ -1025,7 +1026,9 @@ def encode(wav_path, out_path):
 
 def main():
     pieces = all_pieces()
-    names = sys.argv[1:] or list(pieces)
+    names = sys.argv[1:] or [name for name in pieces if not name.startswith("co_")]
+    if any(name.startswith("co_") for name in names):
+        raise SystemExit("CO arrangements are managed by tools/audio/master_music.py; see co_themes.json")
     OUT.mkdir(parents=True, exist_ok=True)
     for name in names:
         data = pieces[name]()

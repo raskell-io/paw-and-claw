@@ -67,10 +67,13 @@ See `modding.md` for detailed documentation.
   after editing a sound
 - `game/audio.rs` plays them: send `PlaySfx("id")`, or let it react to game events.
   Menu rows queue their own tick/confirm sounds (`theme::queue_sound`)
-- Music is composed in code (`tools/audio/music.py NAME…` renders OGGs into `assets/audio/music/`):
-  CO themes (`co_<key>`, one for each of the 28 commanders; a modded CO without one plays another theme of its army), one CO Power
-  theme per army (`power_<army>`), the title, intro, battle-start, victory and defeat jingles.
-  `audio::choose_music` picks what plays
+- CO music uses original fuller instrumental arrangements: `tools/audio/co_themes.json`
+  records all 28 briefs, counterparts, source IDs and loop points; `master_music.py`
+  masters 44.1 kHz stereo OGGs at matched loudness without the 8-bit stage.
+  See `tools/audio/README.md`. `music.py` still renders army power themes and jingles,
+  and refuses to overwrite the new CO files. `audio::choose_music` selects the
+  `co_<key>` theme (army fallback for modded COs), loaded on demand and crossfaded
+  once the incoming sink is ready. Retired track entities release their handles.
 
 ### Saves
 - `game/save.rs`: a save is a whole battle (`SaveGame`, versioned; older versions are refused).

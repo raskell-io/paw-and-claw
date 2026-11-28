@@ -84,6 +84,8 @@
 - [x] Complete authored movement roster: all 21 types in all five factions,
   with 420 directional movement clips and 85 attacks for the 17 combat types
 - [x] Sound effects and commander music
+- [x] Fuller original stereo arrangements for all 28 COs, matched loudness,
+  verified loops, loading-aware crossfades and released inactive music assets
 
 ### Gameplay Refinement
 - [x] Initial Skirmish fairness pass: own-army AI fog, commander-aware estimates and movement,

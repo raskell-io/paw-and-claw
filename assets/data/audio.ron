@@ -41,8 +41,8 @@
         "letter":       (file: "audio/sfx/letter.wav", volume: 0.6, pitch_variance: 0.06),
         "snap":         (file: "audio/sfx/snap.wav", volume: 0.9),
     },
-    // Music, made by tools/audio/music.py. Still to come: the other commanders'
-    // themes and a power theme per army
+    // Original CO arrangements: tools/audio/co_themes.json + master_music.py.
+    // Power themes and jingles: tools/audio/music.py.
     music: {
         "title": (file: "audio/music/title.ogg", volume: 0.8),
         // The opening sequence's animated intro (plays once)

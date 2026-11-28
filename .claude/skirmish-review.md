@@ -487,6 +487,34 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Evidence: `.sprite-work/experience-20261128/`. Physical iPhone Safari and the
   player's assessment of pacing remain playtest checks.
 
+## Fuller CO soundtrack — 2026-11-28
+
+- Replaced all 28 procedural CO recordings with original instrumental
+  arrangements, using each AW2/DS counterpart's broad musical character as the
+  brief. The assumed direction is the original handheld soundtracks; the user
+  has not yet clarified GBA versus Re-Boot Camp. No original recordings or
+  melodies were imported. The 28 briefs, generation IDs, links and repeat regions
+  live in `tools/audio/co_themes.json`; rebuilding is documented in
+  `tools/audio/README.md`. Legacy sketches remain in `music.py`, whose CLI now
+  prevents overwriting the new CO files.
+- `master_music.py` extracts the repeat regions, matches loudness, encodes
+  44.1 kHz stereo Vorbis without the 8-bit filter, and checks the decoded files.
+  All 28 registry IDs have distinct new recordings: 34.15 minutes total,
+  39.645–93.974 seconds per loop, 43,107,646 bytes total, largest file 2,133,608
+  bytes. No clipping; maximum decoded boundary discontinuity is 0.00653 full
+  scale. A short edge taper covers Vorbis transform ringing.
+- Themes load on demand. An outgoing track remains audible until the incoming
+  player is ready, then both crossfade. Retired players release their asset
+  handles rather than accumulating every visited theme across matches.
+- Verification: 138 Rust tests pass and the native build is clean. A 750×320
+  scripted run exercised CO theme → power theme → enemy CO → returning CO,
+  checked retired-track release/reloading, saved the next turn, and reported no
+  asset failures. Three screenshots and the log are under
+  `.sprite-work/experience-20261128/audio-transition-ai-750x320/`.
+  Audio hashes, mastering measurements and roster verification are under
+  `.sprite-work/music-20261128/`. These are technical playback checks; the
+  musical direction still needs the user's listening and physical-phone feedback.
+
 ## Long-match navigation review (November 27, 2026)
 
 - Two focused regressions reproduced stalled movement: a capturer facing a

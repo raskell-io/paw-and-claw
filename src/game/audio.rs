@@ -71,10 +71,9 @@ struct LoadedSound {
 #[derive(Resource, Default)]
 struct SoundLibrary {
     sfx: HashMap<String, LoadedSound>,
-    /// Music is fetched the first time it's needed (on the web the game would
-    /// otherwise download every theme before it starts), then kept
+    /// Metadata only. AudioPlayer owns each live theme's asset handle; despawning
+    /// a faded track releases it instead of retaining the whole visited roster.
     music: HashMap<String, super::SoundData>,
-    music_handles: HashMap<String, Handle<AudioSource>>,
 }
 
 impl SoundLibrary {
@@ -100,7 +99,6 @@ fn load_sounds(mut commands: Commands, asset_server: Res<AssetServer>, game_data
     commands.insert_resource(SoundLibrary {
         sfx: load(&game_data.audio.sfx),
         music: game_data.audio.music.clone(),
-        music_handles: HashMap::new(),
     });
     commands.insert_resource(MusicCue::default());
 }
@@ -349,6 +347,7 @@ fn choose_music(
         _ => None,
     };
     if cue.0 != wanted {
+        debug!("Music cue: {:?}", wanted);
         cue.0 = wanted;
     }
 }
@@ -358,20 +357,27 @@ fn choose_music(
 fn play_music(
     mut commands: Commands,
     cue: Res<MusicCue>,
-    library: Option<ResMut<SoundLibrary>>,
+    library: Option<Res<SoundLibrary>>,
     asset_server: Res<AssetServer>,
     settings: Res<AudioSettings>,
     time: Res<Time>,
     mut tracks: Query<(Entity, &mut MusicTrack, Option<&mut AudioSink>)>,
 ) {
-    let Some(mut library) = library else { return };
+    let Some(library) = library else { return };
     let step = time.delta_secs() / MUSIC_FADE_SECS;
+    // A mobile download may outlast the fade. Keep the outgoing music until
+    // the new player actually has a sink, then crossfade both together.
+    let incoming_ready = cue.0.is_none() || tracks.iter().any(|(_, track, sink)| {
+        cue.0.as_deref() == Some(track.id.as_str()) && sink.is_some()
+    });
     let mut cued_playing = false;
     for (entity, mut track, sink) in &mut tracks {
         let current = cue.0.as_deref() == Some(track.id.as_str());
         cued_playing |= current;
-        track.level = (track.level + if current { step } else { -step }).clamp(0.0, 1.0);
+        let change = if current && sink.is_some() { step } else if !current && incoming_ready { -step } else { 0.0 };
+        track.level = (track.level + change).clamp(0.0, 1.0);
         if !current && track.level <= 0.0 {
+            debug!("Music released: {}", track.id);
             commands.entity(entity).despawn();
             continue;
         }
@@ -385,9 +391,8 @@ fn play_music(
                 warn_once!("No music '{id}' in audio.ron");
                 return;
             };
-            let handle = library.music_handles.entry(id.clone())
-                .or_insert_with(|| asset_server.load(sound.file.clone()))
-                .clone();
+            let handle: Handle<AudioSource> = asset_server.load(sound.file.clone());
+            debug!("Music loading: {id}");
             // Themes fade in; a jingle starts at full volume and plays once
             let (playback, level) = if sound.looped { (PlaybackSettings::LOOP, 0.0) } else { (PlaybackSettings::ONCE, 1.0) };
             let volume = sound.volume * settings.master * settings.music * level;
