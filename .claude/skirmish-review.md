@@ -564,3 +564,34 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   The dev driver now supports `until human`, waiting through AI execution
   and the correct human turn banner before input. Physical iPhone Safari
   remains a device playtest.
+
+## Infantry hit reactions (2026-11-29)
+
+- Militia, Bowmen and Halberdiers now have eight-frame hit/recovery strips
+  in every faction: 15 clips, 120 frames. The total is 420 movement clips,
+  85 attacks and 15 hit reactions. Runtime loading includes 937 sprites.
+- Reactions begin at impact, after projectile flight. Survivors recover
+  before a counterattack; lethal hits hold the recoil pose through the
+  defeat fade. Zero-damage strikes do not play hurt reactions. Missing or
+  malformed optional strips keep the generic reaction. Board damage still
+  waits until the battle scene finishes.
+- The 96px canvases preserve native 64px art with equal 16px padding.
+  Selected frames preserve faction weapons; Eastern Bowmen exclude generated
+  sparks, Southern Bowmen exclude firing poses, and Nether Halberdiers use a
+  corrected side-facing recoil. Every strip ends on the exact ready reference.
+  Sources and frame selections: `assets/sprites/originals/infantry-hit-animation-generation.json`.
+- Portrait previews exposed names overlapping HP pips. Narrow battle bars
+  now use a name row above the pips and HP number. Landscape bars retain the
+  existing single row.
+- All 141 regular Rust tests and 17 sprite-pipeline tests pass. Focused cases
+  cover impact timing, ranged arrival, reversed strike order, zero damage,
+  lethal holds, malformed strips and preserved frame registration. Manifest
+  validation and native builds pass.
+- Native previews cover all 15 reactions at 750×320 and 393×750, including
+  explicit left-facing army configurations. The portrait pass was repeated
+  after the bar correction. Full, Quick, Off and skipped real combat all
+  resolve retaliation and persist valid outcomes; the skip commits after
+  1.41 seconds, before the 3.4-second full replay would finish.
+- Evidence: `.sprite-work/hit-animation-20261128/`. These are native phone-size
+  checks; physical iPhone Safari remains a device playtest. Other unit types
+  still use the generic hit effect until their authored reactions are added.

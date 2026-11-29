@@ -177,6 +177,25 @@ impl BattleReport {
         };
         Some(frame.min(frames - 1))
     }
+
+    /// Recoil only when damage lands, then recover before the next strike.
+    /// A lethal blow holds the recoil pose through the existing defeat fade.
+    pub fn hit_frame(&self, t: f32, attacker: bool, frames: u32) -> Option<u32> {
+        if frames < 2 { return None; }
+        let mut hp = if attacker { self.attacker.hp } else { self.defender.hp };
+        for (i, strike) in self.strikes.iter().enumerate() {
+            if strike.by_attacker == attacker { continue; }
+            let damaged = strike.target_hp_after < hp;
+            hp = strike.target_hp_after;
+            let contact = INTRO + i as f32 * STRIKE + WINDUP;
+            if damaged && t >= contact && (hp <= 0 || t < contact + IMPACT) {
+                let frame = ((t - contact) / IMPACT * frames as f32) as u32;
+                let last = if hp <= 0 { frames / 2 - 1 } else { frames - 1 };
+                return Some(frame.min(last));
+            }
+        }
+        None
+    }
 }
 
 /// Battles waiting to be shown, and the one on screen
@@ -350,6 +369,53 @@ mod tests {
         }
         assert_eq!(r.attack_frame(r.duration(), true, 8), None);
         assert_eq!(r.attack_frame(INTRO, true, 1), None);
+    }
+
+    #[test]
+    fn hit_reactions_wait_for_contact_and_recover_before_the_counterattack() {
+        for ranged in [false, true] {
+            let mut r = report();
+            for strike in &mut r.strikes { strike.ranged = ranged; }
+            for (i, target) in [(0, false), (1, true)] {
+                let start = INTRO + i as f32 * STRIKE;
+                let contact = start + WINDUP;
+                assert_eq!(r.hit_frame(start + PROJECTILE_RELEASE, target, 8), None);
+                assert_eq!(r.hit_frame(contact - 0.001, target, 8), None);
+                assert_eq!(r.hit_frame(contact, target, 8), Some(0));
+                assert_eq!(r.hit_frame(contact + IMPACT - 0.01, target, 8), Some(7));
+                assert_eq!(r.hit_frame(contact + IMPACT, target, 8), None);
+                assert_eq!(r.hit_frame(start + STRIKE, target, 8), None);
+                assert_eq!(r.hit_frame(contact, !target, 8), None);
+            }
+        }
+    }
+
+    #[test]
+    fn hit_reactions_follow_strike_order_and_ignore_zero_damage() {
+        let mut r = report();
+        // Counter Break strikes first; either side can be the first hit target.
+        r.strikes.reverse();
+        assert_eq!(r.hit_frame(INTRO + WINDUP, true, 8), Some(0));
+        assert_eq!(r.hit_frame(INTRO + WINDUP, false, 8), None);
+        r.strikes = vec![
+            Strike { by_attacker: true, target_hp_after: 30, ranged: false },
+            Strike { by_attacker: true, target_hp_after: 30, ranged: false },
+        ];
+        assert_eq!(r.hit_frame(INTRO + STRIKE + WINDUP, false, 8), None);
+        assert_eq!(r.hit_frame(INTRO + WINDUP, false, 1), None);
+    }
+
+    #[test]
+    fn lethal_hits_hold_recoil_instead_of_recovering_during_defeat() {
+        let mut r = report();
+        r.strikes.truncate(1);
+        r.strikes[0].target_hp_after = 0;
+        let contact = INTRO + WINDUP;
+        assert_eq!(r.hit_frame(contact - 0.01, false, 8), None);
+        assert_eq!(r.hit_frame(contact, false, 8), Some(0));
+        for t in [contact + IMPACT * 0.5, contact + IMPACT, r.duration()] {
+            assert_eq!(r.hit_frame(t, false, 8), Some(3));
+        }
     }
 
     #[test]

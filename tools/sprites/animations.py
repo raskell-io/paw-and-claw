@@ -142,7 +142,7 @@ def main():
     importer.add_argument("kind", choices=["units", "battle"])
     importer.add_argument("faction", choices=FACTIONS)
     importer.add_argument("unit")
-    importer.add_argument("action", choices=["walk", "attack"])
+    importer.add_argument("action", choices=["walk", "attack", "hit"])
     importer.add_argument("frames", nargs="+", type=Path, help="PNG files in playback order, or one horizontal strip")
     importer.add_argument("--replace", action="store_true")
     importer.add_argument("--direction", choices=["north", "south", "east", "west"])

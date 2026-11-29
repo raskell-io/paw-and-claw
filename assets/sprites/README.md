@@ -289,26 +289,24 @@ Lessons from the first tests:
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json`'s 325 animation specifications cover Militia, Bowmen,
-  Halberdiers, Outriders, Chargers, Warbeasts, Colossi, Hawkbane, Catapults,
-  Trebuchets, Skylances, Hawk Riders and Sky Knights in all five factions:
-  260 eight-frame movement views and 65 eight-frame attacks. Militia was
-  integrated on 2026-11-23; Bowmen and Halberdiers on 2026-11-24; Outriders,
-  Chargers, Warbeasts and Colossi on 2026-11-25; Hawkbane, Catapults, Trebuchets,
-  Skylances, Hawk Riders and Sky Knights on
-  2026-11-26. Other unit types retain their
-  own idle art until their clips are authored. Provenance and
-  selected export indices: `originals/militia-animation-generation.json` for
-  Western, and `originals/militia-factions-animation-generation.json` for the
-  other four Militia variants; `originals/infantry-animation-generation.json`
-  covers Bowmen and Halberdiers; `originals/mounted-animation-generation.json`
-  covers Outriders and Chargers, including the corrected Eastern front view;
-  `originals/heavy-animation-generation.json` covers Warbeasts and Colossi;
-  `originals/ranged-animation-generation.json` covers Hawkbane and Catapults;
-  `originals/artillery-animation-generation.json` covers Trebuchets and Skylances;
-  `originals/flight-animation-generation.json` covers Hawk Riders and Sky Knights.
-  Bow draws/releases intentionally hold selected poses to align the first
-  released pose with projectile launch.
+- `manifest.json` now contains 520 animation specifications: all 21 unit types
+  have four directional movement clips in every faction (420 total), the 17
+  combat types have 85 attacks, and Militia, Bowmen and Halberdiers have 15
+  hit reactions. All other types retain the generic hit jolt until their
+  reactions are authored. Generation records and selected frame indices live
+  in `originals/*-animation-generation.json`.
+- Optional `battle/{faction}/{id}-hit.png` strips begin only when damage lands,
+  never during windup or projectile flight. Eight frames recoil and recover
+  across the 0.6-second impact window. A lethal strike holds frame 4 (index 3)
+  through the defeat fade, without returning to a healthy stance. Zero-damage
+  blows do not play hurt reactions. Missing or malformed strips retain the
+  generic hit effect. Hit canvases use 96px with 16px equal padding around the
+  unchanged 64px reference. The first infantry batch covers all five factions;
+  `originals/infantry-hit-animation-generation.json` records its provenance.
+  Eastern Bowmen use a forward/reverse selection of clean recoil poses to
+  exclude generated sparks; Southern Bowmen reverse clean flinch poses and
+  exclude late firing frames. Every clip ends on the exact original reference;
+  impact effects remain controlled by the game.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
   Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
   the other four factions shoot a bow. Their `projectile_units` setting in

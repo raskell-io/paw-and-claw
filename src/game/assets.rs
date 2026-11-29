@@ -35,6 +35,7 @@ pub struct SpriteAssets {
     /// 64x64 battle-scene idle sprites
     pub battle_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     pub battle_attack_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
+    pub battle_hit_sprites: HashMap<(Faction, UnitType), Handle<Image>>,
     pub homeworld_tiles: HashMap<(super::Homeworld, Terrain), Handle<Image>>,
     pub homeworld_features: HashMap<(super::Homeworld, Terrain), Handle<Image>>,
     pub terrain_tiles: HashMap<Terrain, Handle<Image>>,
@@ -72,6 +73,10 @@ impl SpriteAssets {
 
     pub fn battle_attack_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
         Self::battle_sprite_path(game_data, faction, unit_type).replace(".png", "-attack.png")
+    }
+
+    pub fn battle_hit_path(game_data: &GameData, faction: Faction, unit_type: UnitType) -> String {
+        Self::battle_sprite_path(game_data, faction, unit_type).replace(".png", "-hit.png")
     }
 
     pub fn terrain_tile_path(game_data: &GameData, terrain: Terrain) -> String {
@@ -129,7 +134,15 @@ impl SpriteAssets {
     }
 
     pub fn battle_attack(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
-        let handle = Self::ready(images, self.battle_attack_sprites.get(&(faction, unit_type)))?;
+        Self::ready_battle_action(images, self.battle_attack_sprites.get(&(faction, unit_type)))
+    }
+
+    pub fn battle_hit(&self, images: &Assets<Image>, faction: Faction, unit_type: UnitType) -> Option<Handle<Image>> {
+        Self::ready_battle_action(images, self.battle_hit_sprites.get(&(faction, unit_type)))
+    }
+
+    fn ready_battle_action(images: &Assets<Image>, handle: Option<&Handle<Image>>) -> Option<Handle<Image>> {
+        let handle = Self::ready(images, handle)?;
         let image = images.get(&handle)?;
         // Long weapons need room beyond the native 64px idle canvas. The UI
         // preserves pixel scale and the original center when drawing padding.
@@ -173,6 +186,7 @@ impl SpriteAssets {
             .chain(self.unit_directional_walk_sprites.values())
             .chain(self.battle_sprites.values())
             .chain(self.battle_attack_sprites.values())
+            .chain(self.battle_hit_sprites.values())
             .chain(self.homeworld_tiles.values())
             .chain(self.homeworld_features.values())
             .chain(self.terrain_tiles.values())
@@ -220,6 +234,9 @@ fn start_asset_loading(asset_server: Res<AssetServer>, mut sprites: ResMut<Sprit
             }
             if let Some(handle) = load(SpriteAssets::battle_attack_path(&game_data, faction, unit_type)) {
                 sprites.battle_attack_sprites.insert((faction, unit_type), handle);
+            }
+            if let Some(handle) = load(SpriteAssets::battle_hit_path(&game_data, faction, unit_type)) {
+                sprites.battle_hit_sprites.insert((faction, unit_type), handle);
             }
         }
     }
@@ -360,23 +377,27 @@ mod tests {
     }
 
     #[test]
-    fn battle_attacks_accept_padded_horizontal_strips_but_reject_malformed_exports() {
+    fn battle_actions_accept_padded_horizontal_strips_but_reject_malformed_exports() {
         let mut images = Assets::<Image>::default();
         let mut sprites = SpriteAssets::default();
         let key = (Faction::Southern, UnitType::Shocktrooper);
         let attack = images.add(Image::default());
         sprites.battle_attack_sprites.insert(key, attack.clone());
+        sprites.battle_hit_sprites.insert(key, attack.clone());
         for size in [64, 80, 96] {
             images.get_mut(&attack).unwrap().resize(bevy::render::render_resource::Extent3d {
                 width: size * 8, height: size, depth_or_array_layers: 1,
             });
             assert_eq!(sprites.battle_attack(&images, key.0, key.1), Some(attack.clone()));
+            assert_eq!(sprites.battle_hit(&images, key.0, key.1), Some(attack.clone()));
         }
         for (width, height) in [(96, 96), (767, 96), (520, 65), (800, 100)] {
             images.get_mut(&attack).unwrap().resize(bevy::render::render_resource::Extent3d {
                 width, height, depth_or_array_layers: 1,
             });
             assert!(sprites.battle_attack(&images, key.0, key.1).is_none());
+            assert!(sprites.battle_hit(&images, key.0, key.1).is_none());
         }
+        assert!(sprites.battle_hit(&images, Faction::Nether, key.1).is_none());
     }
 }

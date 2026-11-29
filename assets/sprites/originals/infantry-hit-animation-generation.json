@@ -1,0 +1,309 @@
+{
+  "date": "2026-11-29",
+  "provider": "PixelLab",
+  "tool": "animate_image",
+  "scope": "Militia, Bowmen and Halberdiers hit/recovery strips in all five factions",
+  "review": "All selected frames visually reviewed. Equal 16px padding preserves native 64px art. Eastern Bowmen omit generated sparks; Southern Bowmen omit the late firing poses and reverse a clean flinch. Nether Halberdiers reverse a corrected recoil sequence. Final frame is the exact reference (export 0). No per-frame resizing, cropping or recentering.",
+  "units": {
+    "western-scout": {
+      "job_id": "8ea2ac27-d1b7-4df1-87c8-89a62b4243c0",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/scout-hit-ready.png",
+      "reference_sha256": "533cc854ed189b7c4349971d9ba26607b9bf4d7a78a072d874dc270d4e0f4d25",
+      "source_sha256": "400ec7c9c8f87f0aef3f56da53d28dc2b6fd84b824d05391c9c8ca6d14cfe479"
+    },
+    "western-archer": {
+      "job_id": "f17e18b6-3033-48a1-8c7f-457c81a1cb7d",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/archer-hit-ready.png",
+      "reference_sha256": "e01989857c80f45d4e6c5bd62797733272e45599b1d9edf8344bcb9fb85d969a",
+      "source_sha256": "02e726c62cde44469a65de8f697be22ecd5858691e6faa689983b2a5f9c63f1a"
+    },
+    "western-shocktrooper": {
+      "job_id": "255d1304-da82-47bc-82b2-76d9232f53e6",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/shocktrooper-hit-ready.png",
+      "reference_sha256": "44535ee2814e40c28198fedfc4b95f7802c6ea70675beea7e85fda672f699b73",
+      "source_sha256": "4df8551ba6e9941e74a32ceac7d3390ece4836cfe8fe9fffc29cb2bfbe7752b1"
+    },
+    "northern-scout": {
+      "job_id": "916f03d9-6799-4e13-9a4d-624bd346b71b",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/scout-hit-ready.png",
+      "reference_sha256": "385e8cbe9ae187d43edf1f3aa03b3ffaa70c3579515c4332d7f69511787dbf95",
+      "source_sha256": "57da5aaab5315a13999f85421039280848c5c356390b1b5f9b2d71d82130ece6"
+    },
+    "northern-archer": {
+      "job_id": "e7fb9c78-4c2b-4e31-b9cc-e5d345f0f5f5",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/archer-hit-ready.png",
+      "reference_sha256": "bb1d16a547518ae7651d7bcd5cd4a9900f93e45bd3246f40ee6407cdc87d92b2",
+      "source_sha256": "32f7beffac08f80554b8e967a7a55b576154853c8d866d392e5aa5018d205c22"
+    },
+    "northern-shocktrooper": {
+      "job_id": "f203e66f-4713-4de9-80cb-cfb010b1bf75",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/shocktrooper-hit-ready.png",
+      "reference_sha256": "028b67e897cf353414c3ac25f9017a14dc2fd065823ccd3de1fc5a569781146b",
+      "source_sha256": "3864fe8114fad50b50e41b083960f722cb0b903eddc2ebe97bdf0e70e1c27795"
+    },
+    "southern-scout": {
+      "job_id": "a722adec-0748-4a35-ad78-e6066fd19795",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/scout-hit-ready.png",
+      "reference_sha256": "b95c712aa86c03fe8edd24b77c2d9a2a4d32f3231e0801fddc1a1cfafb360e85",
+      "source_sha256": "f89f704e311bdb89a3f12f7185051705357c7fe7518780702f0ef1806bf61045"
+    },
+    "southern-archer": {
+      "job_id": "ed9aeee0-5c60-4068-a497-4e023faf7076",
+      "prompt": "A very short hurt flinch from an unseen hit, while facing right. Lean the head and shoulders backward a little and bend the knees. Keep the bow in exactly the same upright orientation as the reference: one intact rigid brown longbow with clearly visible curved upper AND lower limbs, white string, and nocked arrow. Keep both hands in their existing grip positions. Never release the string or fire. Only the archer's head, shoulders, knees and cloak move; the bow must not bend, break, stretch or change shape. Finish holding the recoil pose, still facing right. Fixed camera, same native pixel size. Transparent background, no impact effects or particles.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        5,
+        6,
+        5,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/archer-hit-ready.png",
+      "reference_sha256": "e9f9200a3f90efa4aadf36ed1a0a5ae6eaacb12b1608c921ef448dddfae32e30",
+      "source_sha256": "d49acca183791c88675b0690a718f1823824ebcfe42fc9e11eade5da5df113f0"
+    },
+    "southern-shocktrooper": {
+      "job_id": "d0843090-47cc-45cb-a793-99fc1ab2b26a",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/shocktrooper-hit-ready.png",
+      "reference_sha256": "36298034a33a593452e8235479f301abf54db0d42f84922d03660f4456333165",
+      "source_sha256": "946e70b6f2e8047ac7aeb2f637826a40d066a05447d93b9f2021af4b0e767d8c"
+    },
+    "eastern-scout": {
+      "job_id": "88f936b0-085a-4c8a-bc82-2c5f14881318",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/scout-hit-ready.png",
+      "reference_sha256": "9a84ec1a505bac9f42452a3fd70076847f32af0d7f105b3e57d1b3db8b56eea5",
+      "source_sha256": "4a37e9475b4a7b36ed3b7471f911ab8fa30dbf02b60000efa4271446d90187fa"
+    },
+    "eastern-archer": {
+      "job_id": "53e949e9-ed25-4e65-93fc-20d0de34e502",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/archer-hit-ready.png",
+      "reference_sha256": "ef193b8da246f0f77e876c5d8d82aee17db3fff34458c64cad1914f9f1883410",
+      "source_sha256": "50c7cec0013f4d86dbe96a88cd71d7a896f6ddc864beebc2f7fa25786d4cdd59"
+    },
+    "eastern-shocktrooper": {
+      "job_id": "b1c89a41-68b0-4110-9282-acc8270362e9",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/shocktrooper-hit-ready.png",
+      "reference_sha256": "ac2f4f0908441efb72eb41e0eb8e10b9d678668faf83293a9134fcadb7d61314",
+      "source_sha256": "1f80a9a9c2e69348ff558abf17095a4da05f312d517974838921cc0e8dedb872"
+    },
+    "nether-scout": {
+      "job_id": "db106598-2284-439e-80af-57f1ea87338c",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/scout-hit-ready.png",
+      "reference_sha256": "0baa69fb799b48c155515f30c392958d95780fe70a1aa73eb9169e57ab81a369",
+      "source_sha256": "d9513afc99f3fcc4b541e7be5d35858c7cb98fddf124d4b7e39175fc200951dd"
+    },
+    "nether-archer": {
+      "job_id": "02f5c7ce-f3f0-4500-bb7e-cf22141a6e8d",
+      "prompt": "Side-view hurt animation, facing right throughout. An unseen impact from the right snaps the head and upper body sharply backward to the LEFT. The torso leans back 25 degrees, knees buckle lower, and the face winces. Hold the strongest backward recoil in the middle, then return to the exact initial pose. Keep both feet planted. Never turn toward the viewer. Keep the same weapon securely held, intact and aimed right; do not attack or shoot. Preserve character, costume, native pixel scale and ground line. Fixed camera. Transparent background. No effects or other characters.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/archer-hit-ready.png",
+      "reference_sha256": "e057c548b7c43193f8a6b6bea8d690ab0b1e30e3cad9113c2cf07c27566f42e9",
+      "source_sha256": "0c845422743ef292d4440e1605a32d3ee88f7391280560f6e0845586d9aa12a9"
+    },
+    "nether-shocktrooper": {
+      "job_id": "a80d940c-0ab7-4e95-8ce3-bc993d359e3f",
+      "prompt": "Right-facing side profile hurt recoil. Keep the helmet, snout and eyes pointed RIGHT in every frame, never look at the camera or rotate the body. An unseen blow to the chest knocks the head and shoulders backward to the LEFT with a pronounced backward lean and bent knees. Do not take a step. Keep holding the same halberd with both hands; preserve its entire shaft and blade. Finish still leaning backward in the hurt pose; do not recover. Preserve all character details, colors and pixel scale. Transparent background, no effects, flashes, particles or shadows.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        6,
+        6,
+        4,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/shocktrooper-hit-ready.png",
+      "reference_sha256": "aebba8fb37de12258d0d8ffea877e4e09e7803c90d760894707f17d1ff5d6624",
+      "source_sha256": "c0b3d4d12cab09a8d6ac684791e1f172848bf6aa4f6be4059c95240f878364db"
+    }
+  }
+}

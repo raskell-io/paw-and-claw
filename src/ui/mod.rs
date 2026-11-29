@@ -359,6 +359,7 @@ pub struct UnitTextures {
     battle: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32)>,
     /// Texture, frames, and padded canvas scale relative to the 64px idle art.
     attack: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32, f32)>,
+    hit: std::collections::HashMap<(crate::game::Faction, crate::game::UnitType), (egui::TextureId, u32, f32)>,
     registered: bool,
 }
 
@@ -374,6 +375,10 @@ impl UnitTextures {
 
     pub fn attack(&self, faction: crate::game::Faction, unit_type: crate::game::UnitType) -> Option<(egui::TextureId, u32, f32)> {
         self.attack.get(&(faction, unit_type)).copied()
+    }
+
+    pub fn hit(&self, faction: crate::game::Faction, unit_type: crate::game::UnitType) -> Option<(egui::TextureId, u32, f32)> {
+        self.hit.get(&(faction, unit_type)).copied()
     }
 }
 
@@ -403,6 +408,12 @@ fn register_unit_textures(
                 let canvas_scale = images.get(&handle).map_or(1.0, |image| image.height() as f32 / 64.0);
                 let texture = contexts.add_image(bevy_egui::EguiTextureHandle::Strong(handle));
                 units.attack.insert((faction, unit_type), (texture, frames, canvas_scale));
+            }
+            if let Some(handle) = sprites.battle_hit(&images, faction, unit_type) {
+                let frames = images.get(&handle).map_or(1, crate::game::frame_count);
+                let canvas_scale = images.get(&handle).map_or(1.0, |image| image.height() as f32 / 64.0);
+                let texture = contexts.add_image(bevy_egui::EguiTextureHandle::Strong(handle));
+                units.hit.insert((faction, unit_type), (texture, frames, canvas_scale));
             }
         }
     }

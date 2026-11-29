@@ -112,6 +112,28 @@ class ActionStripTests(unittest.TestCase):
             animations.import_frames(self.spec, [output, output], replace=True)
         self.assertEqual(output.read_bytes(), original)
 
+    def test_padded_hit_strip_preserves_recoil_and_exact_ready_endpoint(self):
+        self.spec.update(kind="battle", action="hit", size=96)
+        paths = []
+        for frame in range(8):
+            pixels = [(0, 0, 0, 0)] * (96 * 96)
+            # Fixed feet, moving head, and a return to the original ready pose.
+            pixels[74 * 96 + 48] = (40, 180, 40, 255)
+            pixels[36 * 96 + 48 - min(frame, 7 - frame)] = (180, 120, 80, 255)
+            path = self.root / f"hit-{frame}.png"
+            write_png(path, 96, 96, pixels)
+            paths.append(path)
+        original = animations.import_frames(self.spec, paths)
+        with patch.object(animations, "specs", return_value=[self.spec]):
+            self.assertEqual(animations.build_all(["western"]), 1)
+        output = self.root / "battle/western/scout-hit.png"
+        w, h, pixels = read_png(output)
+        self.assertEqual((w, h), (768, 96))
+        self.assertEqual([p[3] for p in pixels], [p[3] for p in read_png(original)[2]])
+        frames = [[pixels[y * w + f * 96 + x] for y in range(96) for x in range(96)] for f in range(8)]
+        self.assertEqual(frames[0], frames[7])
+        self.assertNotEqual(frames[0], frames[3])
+
 
 if __name__ == "__main__":
     unittest.main()

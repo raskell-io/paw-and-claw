@@ -182,17 +182,21 @@ fn draw_side(
     let mut flash = 0.0;
     let attack = unit_textures.attack(side.faction, side.unit_type)
         .and_then(|texture| report.attack_frame(t, is_attacker, texture.1).map(|frame| (texture, frame)));
+    let hit = unit_textures.hit(side.faction, side.unit_type)
+        .and_then(|texture| report.hit_frame(t, is_attacker, texture.1).map(|frame| (texture, frame)));
     if let Some((strike, f)) = report.strike_at(t) {
         let local = f * STRIKE;
         let toward = if left { 1.0 } else { -1.0 };
         if strike.by_attacker == is_attacker {
             let push = strike_motion(local);
             offset.x += toward * if strike.ranged { -10.0 * push } else { (half.width() * 0.2).min(88.0) * push };
-        } else if local > WINDUP && local < WINDUP + IMPACT {
+        } else if local >= WINDUP && local < WINDUP + IMPACT && report.hit_frame(t, is_attacker, 8).is_some() {
             let k = (local - WINDUP) / IMPACT;
             flash = (1.0 - k).powi(2);
-            offset.x += -toward * 12.0 * (k * std::f32::consts::PI).sin()
-                + (t * 70.0).sin() * 6.0 * (1.0 - k);
+            // Authored recoil supplies the body motion; add only a brief jolt.
+            let motion = if hit.is_some() { 0.35 } else { 1.0 };
+            offset.x += motion * (-toward * 12.0 * (k * std::f32::consts::PI).sin()
+                + (t * 70.0).sin() * 6.0 * (1.0 - k));
         }
     }
 
@@ -202,7 +206,7 @@ fn draw_side(
     let size = (half.height() * if big(game_data, side.unit_type) { 0.58 } else { 0.52 }).min(230.0);
     let flier = matches!(game_data.unit_class(side.unit_type), UnitClass::Air | UnitClass::AirTransport);
     let front_y = if flier { half.top() + half.height() * 0.62 } else { ground_top + (bar_top - ground_top) * 0.78 };
-    let (texture, frame, canvas_scale) = match attack {
+    let (texture, frame, canvas_scale) = match hit.or(attack) {
         Some(((texture, frames, scale), frame)) => (Some((texture, frames)), frame, scale),
         None => {
             let texture = unit_textures.battle(side.faction, side.unit_type);
@@ -263,19 +267,28 @@ fn draw_side(
     let bar = egui::Rect::from_min_max(egui::pos2(half.left(), half.bottom() - 46.0), half.max);
     let color = theme::faction_color(game_data, side.faction);
     painter.rect_filled(bar, 0, theme::shade(color, 0.48).gamma_multiply(fade));
+    // Portrait phones need two rows so the name never overlaps the HP pips.
+    let compact = bar.width() < 280.0;
     let (name_x, align) = if left { (bar.left() + 16.0, egui::Align2::LEFT_CENTER) } else { (bar.right() - 16.0, egui::Align2::RIGHT_CENTER) };
-    painter.text(egui::pos2(name_x, bar.center().y), align, game_data.unit_name(side.unit_type),
-        egui::FontId::new(20.0, theme::display_family()), theme::PARCHMENT.gamma_multiply(fade));
+    let (name_pos, name_align, name_size) = if compact {
+        (egui::pos2(bar.center().x, bar.top() + 11.0), egui::Align2::CENTER_CENTER, 13.0)
+    } else { (egui::pos2(name_x, bar.center().y), align, 20.0) };
+    painter.text(name_pos, name_align, game_data.unit_name(side.unit_type),
+        egui::FontId::new(name_size, theme::display_family()), theme::PARCHMENT.gamma_multiply(fade));
     let hp_x = if left { bar.right() - 16.0 } else { bar.left() + 16.0 };
+    let hp_y = if compact { bar.top() + 32.0 } else { bar.center().y };
     let hp_align = if left { egui::Align2::RIGHT_CENTER } else { egui::Align2::LEFT_CENTER };
-    painter.text(egui::pos2(hp_x, bar.center().y), hp_align, format!("{}", shown_hp as i32),
-        egui::FontId::new(30.0, theme::title_family()), theme::GOLD_LIGHT.gamma_multiply(fade));
+    painter.text(egui::pos2(hp_x, hp_y), hp_align, format!("{}", shown_hp as i32),
+        egui::FontId::new(if compact { 22.0 } else { 30.0 }, theme::title_family()), theme::GOLD_LIGHT.gamma_multiply(fade));
     // Ten HP pips beside the number
-    let pip_w = 9.0;
+    let pip_gap = if compact { 2.0 } else { 3.0 };
+    let pip_w = if compact { ((bar.width() - 76.0) / 10.0).clamp(3.0, 8.0) } else { 9.0 };
+    let pip_h = if compact { 9.0 } else { 14.0 };
     for k in 0..10 {
         let on = (k as f32) < shown_hp;
-        let x = if left { hp_x - 40.0 - (9 - k) as f32 * (pip_w + 3.0) } else { hp_x + 40.0 + k as f32 * (pip_w + 3.0) };
-        let pip = egui::Rect::from_min_size(egui::pos2(x - pip_w / 2.0, bar.center().y - 7.0), egui::vec2(pip_w, 14.0));
+        let number_gap = if compact { 30.0 } else { 40.0 };
+        let x = if left { hp_x - number_gap - (9 - k) as f32 * (pip_w + pip_gap) } else { hp_x + number_gap + k as f32 * (pip_w + pip_gap) };
+        let pip = egui::Rect::from_min_size(egui::pos2(x - pip_w / 2.0, hp_y - pip_h / 2.0), egui::vec2(pip_w, pip_h));
         painter.rect_filled(pip, 2, if on { theme::GOLD_LIGHT.gamma_multiply(fade) } else { egui::Color32::from_black_alpha((90.0 * fade) as u8) });
     }
     let _ = ui;

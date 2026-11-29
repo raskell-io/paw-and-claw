@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-28)
+## Current State (2026-11-29)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -32,9 +32,10 @@
   see `skirmish-review.md` for verification and remaining playtest limits.
 - All 21 unit types now have four authored movement views in every faction:
   420 movement clips plus 85 combat attacks. See `assets/sprites/README.md`.
-  User priority on 2026-11-28 is play experience before further animation work:
-  direct-only counterattacks, accurate CO charging/readiness and fuller music
-  with a distinct theme for each commander's Advance Wars counterpart.
+  The counterattack, CO charging/readiness and fuller commander-music pass is
+  complete. The user resumed animations: Militia, Bowmen and Halberdiers now
+  have 15 faction-specific hit reactions. Next animation work is hit reactions
+  for mounted, heavy, air, naval and support units; preserve impact timing.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -83,6 +84,8 @@
 - [x] Hawk Riders and Sky Knights in all five factions: 40 flight loops and ten aerial attacks
 - [x] Complete authored movement roster: all 21 types in all five factions,
   with 420 directional movement clips and 85 attacks for the 17 combat types
+- [x] Militia, Bowmen and Halberdiers: 15 hit/recovery clips, impact-gated
+  playback, lethal recoil holds and generic fallback for the rest of the roster
 - [x] Sound effects and commander music
 - [x] Fuller original stereo arrangements for all 28 COs, matched loudness,
   verified loops, loading-aware crossfades and released inactive music assets

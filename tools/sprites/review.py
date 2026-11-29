@@ -101,7 +101,7 @@ for(const spec of data){
  slider.oninput=()=>{playing=false;play.textContent='Play';frame=Number(slider.value);draw()};
  play.onclick=()=>{playing=!playing;play.textContent=playing?'Pause':'Play';start=performance.now()};
  document.querySelector('#mirror').addEventListener('change',()=>{if(img.complete)draw()});
- function tick(now){if(playing){const t=((now-start)/1000);if(spec.action==='walk')frame=Math.floor(t*8)%spec.actual_frames;else{const local=t%1.2,mid=Math.floor(spec.actual_frames/2),windup=spec.ranged?.2:.4;frame=local<windup?Math.floor(local/windup*mid):local<1?mid+Math.floor((local-windup)/(1-windup)*(spec.actual_frames-mid)):0}draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+ function tick(now){if(playing){const t=((now-start)/1000);if(spec.action==='walk')frame=Math.floor(t*8)%spec.actual_frames;else if(spec.action==='hit'){const local=t%1.2;frame=local<.6?Math.min(spec.actual_frames-1,Math.floor(local/.6*spec.actual_frames)):spec.actual_frames-1}else{const local=t%1.2,mid=Math.floor(spec.actual_frames/2),windup=spec.ranged?.2:.4;frame=local<windup?Math.floor(local/windup*mid):local<1?mid+Math.floor((local-windup)/(1-windup)*(spec.actual_frames-mid)):0}draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 }
 </script></html>'''
 

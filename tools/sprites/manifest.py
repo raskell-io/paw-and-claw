@@ -209,8 +209,8 @@ def cmd_check(_args):
         if animation["unit"] not in unit_ids or animation["faction"] not in factions:
             problems.append(f"unknown animation unit/faction: {key}")
         padded_walk = (animation["kind"], animation["action"]) == ("units", "walk") and animation.get("direction") and animation["size"] in range(32, 65, 2)
-        padded_attack = (animation["kind"], animation["action"]) == ("battle", "attack") and animation["size"] in range(64, 97, 2)
-        if not padded_walk and not padded_attack and (animation["kind"], animation["action"], animation["size"]) != ("units", "walk", 32):
+        padded_battle = animation["kind"] == "battle" and animation["action"] in ("attack", "hit") and animation["size"] in range(64, 97, 2)
+        if not padded_walk and not padded_battle and (animation["kind"], animation["action"], animation["size"]) != ("units", "walk", 32):
             problems.append(f"unsupported animation format: {key}")
         if animation["frames"] not in range(4, 17, 2):
             problems.append(f"animation needs 4-16 even frames: {key}")
