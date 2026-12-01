@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-01",
+  "provider": "PixelLab",
+  "tool": "animate_image",
+  "scope": "Hawk Riders, Sky Knights, Bombardiers and Skyferries: twenty hit/recovery strips across all five factions",
+  "review": "Frames reviewed for attached wings, riders, weapons, cargo and passenger baskets. Northern and Eastern Hawk Rider candidates were regenerated to keep their complete spears visible. Selected recoil poses reverse into recovery without projectile releases or baked-in effects. Equal 16px padding preserves native 64px art. Final frame is the exact ready reference (export 0). No per-frame resizing, cropping or recentering.",
+  "units": {
+    "western-skywing": {
+      "job_id": "ae913e63-5253-47bc-bc58-007a8ac06296",
+      "initial_job_id": "ae913e63-5253-47bc-bc58-007a8ac06296",
+      "prompt": "The rider hunches its shoulders briefly with the mount, remaining seated in the saddle. Keep the held weapon intact and stationary in its ready position, including its full shaft or bow limbs, string and loaded arrow. The weapon and rider remain connected to the saddle throughout. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/skywing-hit-ready.png",
+      "reference_sha256": "ab16efc7e99292ea938a894f8a0f4056fcc1e3521fc47770853fe64cefa00756",
+      "source_sha256": "f6e5ee784d0e39a55a41074a49d2180d447eaddf3a5273598944fa73e87a34fd"
+    },
+    "western-raptor": {
+      "job_id": "8acfa03c-8b4d-4bde-8dc5-c1c7569b9401",
+      "initial_job_id": "8acfa03c-8b4d-4bde-8dc5-c1c7569b9401",
+      "prompt": "The armored rider hunches its shoulders briefly with the mount, remaining seated in the saddle. The entire long lance stays intact and held firmly at its original angle, with both hands on its shaft. Armor and banner stay attached. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/raptor-hit-ready.png",
+      "reference_sha256": "8fbae35664b37e0477895fce3ac79aa949280ffe299ad3f49aabb4d8f68f8482",
+      "source_sha256": "2401b02fff43d622a4c4a214723796928e0a455e8187a1712ab2983294b06bb1"
+    },
+    "western-talon": {
+      "job_id": "33a208ca-da47-43b2-a0f6-e219731c4f5d",
+      "initial_job_id": "33a208ca-da47-43b2-a0f6-e219731c4f5d",
+      "prompt": "The bombardier rider hunches briefly with the mount, remaining seated in the saddle. Keep its existing hands and all carried cargo in the original ready position. All ammunition stays securely held or stored, with nothing released. Preserve the exact equipment and number of riders. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/talon-hit-ready.png",
+      "reference_sha256": "bf3e0c9da25e8dea3f8112eddad36bad6811278747334c863de951d7c0e26e76",
+      "source_sha256": "6989e4ce3a935d2fcb40a982a324bf6bc001286d2ca2d6b52364be3569567c81"
+    },
+    "western-ferrier": {
+      "job_id": "a44368f3-0696-42b0-9772-cdf06de0ed6b",
+      "initial_job_id": "a44368f3-0696-42b0-9772-cdf06de0ed6b",
+      "prompt": "The carrier bird or bat briefly braces its body and steadies its suspended transport basket. Keep the complete basket, ropes, straps, existing cargo and any existing crew attached in their original configuration. The basket makes only a very small sway with the body and returns to its original position. Keep the transport unarmed and retain exactly the existing crew. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/ferrier-hit-ready.png",
+      "reference_sha256": "e589deb7f5936b2557974cbae607bffae10e6070fb603590b8f5f329b0973fc2",
+      "source_sha256": "a1231a62ba233550f5f4a609a52e3d75263672fb07ca017214005c7d7324c2d8"
+    },
+    "northern-skywing": {
+      "job_id": "6927bd88-9cbe-41c8-a8f9-b9e063edd05b",
+      "initial_job_id": "339498d8-e4a7-4353-95d8-3d52026232ea",
+      "prompt": "A small bracing motion in place. Animate ONLY the goshawk's head and feathered wings: its beak draws slightly backward LEFT and its wings tuck closer briefly, then settle exactly to the reference. Keep the stoat rider and its ENTIRE long horizontal spear stationary in the ready pose. The spear has a straight brown shaft and visible metal tip pointing RIGHT, extending beyond the bird's head; both must remain fully visible in every frame. Keep the rider seated, both hands fixed, and retain the saddle and banner. Preserve the bird, rider and weapon designs and native 64px scale inside this 96px canvas. Fixed camera, no travel, no turning, no additional objects, effects, flashes or particles. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/skywing-hit-ready.png",
+      "reference_sha256": "28892946d411e3657488ffd3446ed13ca077fbc15028c6b4a67305d164251132",
+      "source_sha256": "9bd7488411d31061882e904af2328f32a301a4078bac921ab86ac21fd52a2b73"
+    },
+    "northern-raptor": {
+      "job_id": "459f5b7a-ac5a-4789-bba9-71d3f091399b",
+      "initial_job_id": "459f5b7a-ac5a-4789-bba9-71d3f091399b",
+      "prompt": "The armored rider hunches its shoulders briefly with the mount, remaining seated in the saddle. The entire long lance stays intact and held firmly at its original angle, with both hands on its shaft. Armor and banner stay attached. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/raptor-hit-ready.png",
+      "reference_sha256": "4b56165b7fe7842c20ca6f1f9105000894a587865946e2da64be88e65efd6daa",
+      "source_sha256": "d4c33cb9199c5491092f0af8560a796250cb47974ac98b03086b11686a950cfe"
+    },
+    "northern-talon": {
+      "job_id": "89ebe43e-0042-4b4d-8b1c-6294c8d3f024",
+      "initial_job_id": "89ebe43e-0042-4b4d-8b1c-6294c8d3f024",
+      "prompt": "The bombardier rider hunches briefly with the mount, remaining seated in the saddle. Keep its existing hands and all carried cargo in the original ready position. All ammunition stays securely held or stored, with nothing released. Preserve the exact equipment and number of riders. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/talon-hit-ready.png",
+      "reference_sha256": "6d21ce3cb7d7d7033666d5d5c61b3fc427564d77d73c5b3db963965023d4de2b",
+      "source_sha256": "3b6d2496fc52560ec53c0fefd13c4cc4d768da754547bcb35fa1a6a0acb7c311"
+    },
+    "northern-ferrier": {
+      "job_id": "a66c372e-e01c-4584-ae36-d2e2f32c0ee1",
+      "initial_job_id": "a66c372e-e01c-4584-ae36-d2e2f32c0ee1",
+      "prompt": "The carrier bird or bat briefly braces its body and steadies its suspended transport basket. Keep the complete basket, ropes, straps, existing cargo and any existing crew attached in their original configuration. The basket makes only a very small sway with the body and returns to its original position. Keep the transport unarmed and retain exactly the existing crew. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/ferrier-hit-ready.png",
+      "reference_sha256": "e6321756435953770a2f2a4b2e9f61a58d69330d0edfca093253008534dea7b9",
+      "source_sha256": "0179f833f984055444bec9a2c41c3fce7533eed9cfc9496c5567758ac637f003"
+    },
+    "southern-skywing": {
+      "job_id": "fc7d8355-c5e9-4e5d-9661-337d8e6347ec",
+      "initial_job_id": "fc7d8355-c5e9-4e5d-9661-337d8e6347ec",
+      "prompt": "The rider hunches its shoulders briefly with the mount, remaining seated in the saddle. Keep the held weapon intact and stationary in its ready position, including its full shaft or bow limbs, string and loaded arrow. The weapon and rider remain connected to the saddle throughout. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/skywing-hit-ready.png",
+      "reference_sha256": "cb6e28ab464afdb7f8f1d9654d52d73d97874396095c4716929f25a477a49264",
+      "source_sha256": "3b3298652c9e841aaa455719c527f32b3f68b3ccdd162e274dbf8a3a6918f585"
+    },
+    "southern-raptor": {
+      "job_id": "c7805545-aba3-4337-8807-ab2c63688d75",
+      "initial_job_id": "c7805545-aba3-4337-8807-ab2c63688d75",
+      "prompt": "The armored rider hunches its shoulders briefly with the mount, remaining seated in the saddle. The entire long lance stays intact and held firmly at its original angle, with both hands on its shaft. Armor and banner stay attached. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/raptor-hit-ready.png",
+      "reference_sha256": "f1174bcfafb7b7c5af2422910454e12d01540e5c4cd504cb0c7896c82e9f5e59",
+      "source_sha256": "d56eebd261c1ec8339efa7ce34846a1a16002ae2b783d04c7ff44b110df34eee"
+    },
+    "southern-talon": {
+      "job_id": "4824bf52-2d28-4c03-b5d4-0f4afa3c7220",
+      "initial_job_id": "4824bf52-2d28-4c03-b5d4-0f4afa3c7220",
+      "prompt": "The bombardier rider hunches briefly with the mount, remaining seated in the saddle. Keep its existing hands and all carried cargo in the original ready position. All ammunition stays securely held or stored, with nothing released. Preserve the exact equipment and number of riders. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/talon-hit-ready.png",
+      "reference_sha256": "006e1764f00e834e79d92c280bbc8064473e5f44b0dd616f0d9713b851a476bb",
+      "source_sha256": "8e77dfc1859cc9b74b72b487f0542340b1e377f09e65544bdbb350d211da018a"
+    },
+    "southern-ferrier": {
+      "job_id": "fdab4609-fd7a-40a5-8c5b-b135163020bf",
+      "initial_job_id": "fdab4609-fd7a-40a5-8c5b-b135163020bf",
+      "prompt": "The carrier bird or bat briefly braces its body and steadies its suspended transport basket. Keep the complete basket, ropes, straps, existing cargo and any existing crew attached in their original configuration. The basket makes only a very small sway with the body and returns to its original position. Keep the transport unarmed and retain exactly the existing crew. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/ferrier-hit-ready.png",
+      "reference_sha256": "a0adaa590159764dab2f182f6d187bc9620e99d419b963c791d8b6e11358a3e0",
+      "source_sha256": "96b14418f8b59cbcbe6b72b15dc299368b4cb377d6df241775ba12a19a3b3eb0"
+    },
+    "eastern-skywing": {
+      "job_id": "7e9e1c85-3de8-417c-83ba-8d265457c526",
+      "initial_job_id": "862dafe5-0a26-4637-bbd3-7bcebafe0e1f",
+      "prompt": "A small bracing motion in place. Animate ONLY the kite bird's head and feathered wings: its beak draws slightly backward LEFT and its wings tuck closer briefly, then settle exactly to the reference. Keep the existing monkey rider and its ENTIRE spear stationary in the ready pose. Keep the straight brown shaft and visible metal tip pointing RIGHT at the original slight upward angle, extending beyond the bird's head; both must remain fully visible in every frame. Keep the rider seated, both hands fixed, and retain the saddle, armor and banner. Preserve all designs and native 64px scale inside this 96px canvas. Fixed camera, no travel, no turning, no additional objects, effects, flashes or particles. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/skywing-hit-ready.png",
+      "reference_sha256": "04b815c260012176075e16968bf3586cea683385a9ef532c3d49c441edc0c9fc",
+      "source_sha256": "2989434ecd2d6121673711b50ac18fee90566a6cc8daa720c1bfa78712dfd3d4"
+    },
+    "eastern-raptor": {
+      "job_id": "b3aed722-e26d-434f-b788-ffa4c3926161",
+      "initial_job_id": "b3aed722-e26d-434f-b788-ffa4c3926161",
+      "prompt": "The armored rider hunches its shoulders briefly with the mount, remaining seated in the saddle. The entire long lance stays intact and held firmly at its original angle, with both hands on its shaft. Armor and banner stay attached. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/raptor-hit-ready.png",
+      "reference_sha256": "1417f8d90b4032e3fc62072eb18ea2f9ea0c00660806e4339563460e15675dc2",
+      "source_sha256": "1412c39f6c57029a1072628fc39e6bd977ffe7d547db7e16e52e2c131d042492"
+    },
+    "eastern-talon": {
+      "job_id": "d712bfcb-1b07-494b-9805-51c768a3d372",
+      "initial_job_id": "d712bfcb-1b07-494b-9805-51c768a3d372",
+      "prompt": "The bombardier rider hunches briefly with the mount, remaining seated in the saddle. Keep its existing hands and all carried cargo in the original ready position. All ammunition stays securely held or stored, with nothing released. Preserve the exact equipment and number of riders. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/talon-hit-ready.png",
+      "reference_sha256": "014ba0cba6432852a8ed06d43e965b0a25f02d32155479da13e5c0bb37086b4b",
+      "source_sha256": "d5509817b06df7a7558f19618f8f968d03ce2d7c83f2fd33c3eca79c594273b5"
+    },
+    "eastern-ferrier": {
+      "job_id": "d7671467-c61e-4432-a8e0-f8e743e7ba75",
+      "initial_job_id": "d7671467-c61e-4432-a8e0-f8e743e7ba75",
+      "prompt": "The carrier bird or bat briefly braces its body and steadies its suspended transport basket. Keep the complete basket, ropes, straps, existing cargo and any existing crew attached in their original configuration. The basket makes only a very small sway with the body and returns to its original position. Keep the transport unarmed and retain exactly the existing crew. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bird wings with their original feathers; keep the banner or cape separate from the two wings.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/ferrier-hit-ready.png",
+      "reference_sha256": "e822a706eb91af8504be618c86354b134cb8298ae891e0c454fd5348f23828cd",
+      "source_sha256": "f757d7929e566023eb2646299703efb1123a2060adc6c6aa83f5c42a86122d99"
+    },
+    "nether-skywing": {
+      "job_id": "4bde6caf-216a-4dc1-aa12-590ada606d40",
+      "initial_job_id": "4bde6caf-216a-4dc1-aa12-590ada606d40",
+      "prompt": "The rider hunches its shoulders briefly with the mount, remaining seated in the saddle. Keep the held weapon intact and stationary in its ready position, including its full shaft or bow limbs, string and loaded arrow. The weapon and rider remain connected to the saddle throughout. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bat wings with their original membrane and fingers, never replace them with feathers.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/skywing-hit-ready.png",
+      "reference_sha256": "ccaee58d94366c3e86148d18e74d7bb51552d69852c066e59e9635bd3c1b2e50",
+      "source_sha256": "363420b9351bdef2b3439df3725d8215b2523777f58149571ddfcdb693183d33"
+    },
+    "nether-raptor": {
+      "job_id": "9d216a00-7518-4e9c-b305-dcf0ba2f134d",
+      "initial_job_id": "9d216a00-7518-4e9c-b305-dcf0ba2f134d",
+      "prompt": "The armored rider hunches its shoulders briefly with the mount, remaining seated in the saddle. The entire long lance stays intact and held firmly at its original angle, with both hands on its shaft. Armor and banner stay attached. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bat wings with their original membrane and fingers, never replace them with feathers.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/raptor-hit-ready.png",
+      "reference_sha256": "271549c5366fbfb7250949f29257acae5bbe0f179409f5cf6078095539aa17cc",
+      "source_sha256": "c0156833b8486a609a232a7c1f84686f5f3d32dceafbee52159d80c6aa032535"
+    },
+    "nether-talon": {
+      "job_id": "a08fe188-8d57-4a3a-906d-7c55d534e769",
+      "initial_job_id": "a08fe188-8d57-4a3a-906d-7c55d534e769",
+      "prompt": "The bombardier rider hunches briefly with the mount, remaining seated in the saddle. Keep its existing hands and all carried cargo in the original ready position. All ammunition stays securely held or stored, with nothing released. Preserve the exact equipment and number of riders. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bat wings with their original membrane and fingers, never replace them with feathers.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/talon-hit-ready.png",
+      "reference_sha256": "22e90224d34384370d9dd76835e9860f9b55181d118b262e1eef71f4678bea9f",
+      "source_sha256": "516f4106c39b5a7442ad03632b19e20675235586358dd144f6999892a48d532a"
+    },
+    "nether-ferrier": {
+      "job_id": "2b64cb3e-6028-4c97-b8e7-5d5f1d93ca9f",
+      "initial_job_id": "2b64cb3e-6028-4c97-b8e7-5d5f1d93ca9f",
+      "prompt": "The carrier bird or bat briefly braces its body and steadies its suspended transport basket. Keep the complete basket, ropes, straps, existing cargo and any existing crew attached in their original configuration. The basket makes only a very small sway with the body and returns to its original position. Keep the transport unarmed and retain exactly the existing crew. A compact bracing motion in place: the flying mount draws its head back slightly LEFT and briefly tucks its wings closer to its body, while keeping the entire silhouette visible. Then it steadies and returns exactly to the starting pose. Keep facing RIGHT, with the same altitude, native 64px pixel scale and fixed camera. Preserve every species, saddle, feather, membrane and strap in the reference. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows or trails. Preserve the bat wings with their original membrane and fingers, never replace them with feathers.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/ferrier-hit-ready.png",
+      "reference_sha256": "67b1e65b551d83b266e9851c57923f11184cfd4bc9286cb72623552909b18b83",
+      "source_sha256": "b62aff3f098c250df441a14b7e6a673c35aa0cc17a7da76483d4ee5d47da0555"
+    }
+  }
+}

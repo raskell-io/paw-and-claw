@@ -37,7 +37,8 @@
   have 15 faction-specific hit reactions; Outriders, Chargers, Warbeasts and
   Colossi add twenty more. Hawkbane, Catapults, Trebuchets and Skylances add
   another twenty, completing hits for all eleven ground combat types.
-  Next are air, naval and support hit reactions; preserve impact timing.
+  Hawk Riders, Sky Knights, Bombardiers and Skyferries add twenty aerial hits.
+  Next are naval and ground-support hit reactions; preserve impact timing.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -92,6 +93,8 @@
   hit/recovery clips with attached riders, retained weapons and lethal holds
 - [x] Hawkbane, Catapults, Trebuchets and Skylances: 20 faction-specific
   hit/recovery clips with bracing crews, retained loads and secured launchers
+- [x] Hawk Riders, Sky Knights, Bombardiers and Skyferries: 20 faction-specific
+  hit/recovery clips with retained wings, riders, weapons and passenger baskets
 - [x] Sound effects and commander music
 - [x] Fuller original stereo arrangements for all 28 COs, matched loudness,
   verified loops, loading-aware crossfades and released inactive music assets

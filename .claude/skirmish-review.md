@@ -651,3 +651,35 @@ remain the next balance review. No arbitrary unit or commander stat changes were
 - Evidence: `.sprite-work/ranged-hit-animation-20261201/`. These are native
   phone-size checks; physical iPhone Safari remains a device playtest. Air,
   naval and support hit reactions remain, with Skirmish ahead of Campaign.
+
+## Aerial hit reactions (2026-12-01)
+
+- Hawk Riders, Sky Knights, Bombardiers and Skyferries now have eight-frame
+  hit/recovery strips in all five factions: 20 clips, 160 frames. All eleven
+  ground combat types and all four aerial types now have authored hits. Totals
+  are 420 movement clips, 85 attacks and 75 hits, with 997 runtime sprites.
+- Birds and bats briefly brace while keeping riders, wings, weapons, carried
+  ammunition and passenger baskets attached. Northern and Eastern Hawk Rider
+  candidates were regenerated to retain their complete spears. Clean recoil
+  poses reverse into recovery without added flashes or projectile releases.
+  Provenance and selections:
+  `assets/sprites/originals/aerial-hit-animation-generation.json`.
+- Every strip preserves native 64px scale with equal 16px padding on a 96px
+  canvas, transparent frame borders and the exact ready endpoint. Existing
+  impact timing, zero-damage suppression, lethal holds and delayed board
+  damage are unchanged. Skyferries remain unarmed transports.
+- All 141 regular Rust tests and 17 sprite-pipeline tests pass, along with
+  manifest validation and the native build. Twenty native preview runs cover
+  all five factions, both explicit facings and 750×320 / 393×750 windows:
+  400 screenshots spanning pre-impact, recoil, recovery, ready and defeat.
+- Five real Hawkbane attacks exercise every aerial type in Quick or Full
+  playback. Hawk Riders and Bombardiers counterattack and spend ammunition;
+  Sky Knights cannot retaliate against ground units, and Skyferries never
+  retaliate. A surviving loaded Skyferry preserves its passenger's type, HP,
+  stamina and ammunition exactly. A destroyed Skyferry removes its passenger
+  after playback. Saved outcomes pass all assertions, adding 15 screenshots
+  for 415 total.
+- Evidence: `.sprite-work/air-hit-animation-20261201/`. These are native
+  phone-size checks; physical iPhone Safari remains a device playtest. Naval
+  and ground-support hit reactions remain, followed by further Skirmish work
+  on AI transport boarding and island landings. Campaign remains later.

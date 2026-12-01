@@ -289,12 +289,12 @@ Lessons from the first tests:
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json` now contains 560 animation specifications: all 21 unit types
+- `manifest.json` now contains 580 animation specifications: all 21 unit types
   have four directional movement clips in every faction (420 total), the 17
-  combat types have 85 attacks, and all eleven ground combat types have 55 hit
-  reactions across all five factions: Militia, Bowmen, Halberdiers, Outriders,
-  Chargers, Warbeasts, Colossi, Hawkbane, Catapults, Trebuchets and Skylances.
-  All other types retain the generic hit jolt until their
+  combat types have 85 attacks, and fifteen types have 75 hit reactions across
+  all five factions: all eleven ground combat types plus Hawk Riders, Sky
+  Knights, Bombardiers and Skyferries. Naval and ground-support units retain
+  the generic hit jolt until their
   reactions are authored. Generation records and selected frame indices live
   in `originals/*-animation-generation.json`.
 - Optional `battle/{faction}/{id}-hit.png` strips begin only when damage lands,
@@ -324,6 +324,13 @@ Lessons from the first tests:
   reactions do not change combat rules: Hawkbane remains a direct unit;
   Catapults, Trebuchets and Skylances never counterattack. Provenance and frame
   selections: `originals/ranged-siege-hit-animation-generation.json`.
+- Aerial hit clips briefly brace and tuck bird or bat wings while retaining
+  seated riders, complete weapons, carried ammunition and passenger baskets.
+  Northern and Eastern Hawk Riders use corrected clips that keep their entire
+  spears visible. Selected frames preserve native scale and transparent margins,
+  and finish on the exact ready reference. Skyferries remain unarmed transports;
+  hit playback does not alter targeting, cargo or retaliation rules. Provenance
+  and selections: `originals/aerial-hit-animation-generation.json`.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
   Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
   the other four factions shoot a bow. Their `projectile_units` setting in
