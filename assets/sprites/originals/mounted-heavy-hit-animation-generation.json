@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-01",
+  "provider": "PixelLab",
+  "tool": "animate_image",
+  "scope": "Outriders, Chargers, Warbeasts and Colossi: twenty hit/recovery strips across all five factions",
+  "review": "Selected frames reviewed for rider/mount continuity, retained equipment and transparent margins. Equal 16px padding preserves native 64px art. Clean recoil poses are reversed into recovery to exclude extra stepping; the Nether Warbeast reverses clean late recovery poses, excluding generated weapon flashes. Final frame is the exact ready reference (export 0). No per-frame resizing, cropping or recentering.",
+  "units": {
+    "western-recon": {
+      "job_id": "1d82e4e0-8e69-4ae4-9346-7629a5470bbd",
+      "prompt": "The light mount flinches under one hit from the RIGHT: its head jerks back LEFT and its front knees bend slightly. The rider jolts backward with the saddle, staying seated and keeping the weapon firmly held. A quick, compact flinch; do not run, rear, attack or jump. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the bow in its exact original shape and orientation, with both curved limbs, string and any nocked arrow intact. The rider must NEVER release the bowstring or fire. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/recon-hit-ready.png",
+      "reference_sha256": "ba0e58f2bd3170b2cd51417990fc889cba9545912fad448e4670bad3219e477c",
+      "source_sha256": "f849584ee66e5befb676379e699ed9761a2a50e3cb02756172ed129c38f32b9d"
+    },
+    "western-ironclad": {
+      "job_id": "c2db4c21-c049-42a7-b0ae-e3146b87e298",
+      "prompt": "The armored mount flinches under one hit from the RIGHT: draw its head and shoulders backward LEFT and bend the front knees briefly. Its seated rider hunches and recoils with the saddle, keeping the spear securely in both hands. No charge, jump, attack or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/ironclad-hit-ready.png",
+      "reference_sha256": "071ff80d407c9998dd18a4b13486fe18694c686ae2d522365ff28a411dae17da",
+      "source_sha256": "0addb85695a282a8a7736f65f133c3a2bdca27a6806a587e9a9fc1ecfd35b94d"
+    },
+    "western-juggernaut": {
+      "job_id": "4dfe0a8b-0141-4b11-85fa-8331d449c1c2",
+      "prompt": "The heavy war-beast absorbs one hit from the RIGHT: recoil its head and shoulders backward LEFT, bend the front knees slightly and brace its weight. The rider jolts backward with the saddle, remaining seated, then steadies the lance. Weighty, restrained recoil; no charge, jump or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/juggernaut-hit-ready.png",
+      "reference_sha256": "082ab285bf6a2f134ece0a22fc74970434571799dddfbf98c7198f9455bfb780",
+      "source_sha256": "2086aba39f939f9fd7ac8fd3fe28f497821e638470e4e4b90c827c160995d411"
+    },
+    "western-behemoth": {
+      "job_id": "b48f9e2a-c2d5-4ace-a271-1a05c0c0961b",
+      "prompt": "The heavy beast absorbs one hit from the RIGHT: its head recoils back LEFT and down, the front legs bend a little under its weight, and the shoulders briefly compress. The attached fortress platform, tower and crew dip with the body as one solid structure and stay upright and intact. No rearing or jumping. Weighty, restrained recoil. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Do not fire any weapon, dislodge crew, or damage the tower. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/behemoth-hit-ready.png",
+      "reference_sha256": "8bbc33d4c6e14aaccb3659d3aa908937e1d3c37ea51dc4422224b736593d2027",
+      "source_sha256": "bc9b28e81d7483516e5dfbe738e073ea908873102cbebfcf07ce147145f5b47a"
+    },
+    "northern-recon": {
+      "job_id": "fb62710c-8b01-4f23-82d7-7e8f080989ec",
+      "prompt": "The light mount flinches under one hit from the RIGHT: its head jerks back LEFT and its front knees bend slightly. The rider jolts backward with the saddle, staying seated and keeping the weapon firmly held. A quick, compact flinch; do not run, rear, attack or jump. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the bow in its exact original shape and orientation, with both curved limbs, string and any nocked arrow intact. The rider must NEVER release the bowstring or fire. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/recon-hit-ready.png",
+      "reference_sha256": "ccb6c79f045de77c0b822b334fedbd32cada068d95f2e65a5ec3d2ac2fbc3801",
+      "source_sha256": "8d75d74831f7648f576bd954e7f8cfc6a4fcc438c97afecbff9f1028de6f79e7"
+    },
+    "northern-ironclad": {
+      "job_id": "1ba1cf56-19e9-43b9-8110-cc666ace9da9",
+      "prompt": "The armored mount flinches under one hit from the RIGHT: draw its head and shoulders backward LEFT and bend the front knees briefly. Its seated rider hunches and recoils with the saddle, keeping the spear securely in both hands. No charge, jump, attack or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/ironclad-hit-ready.png",
+      "reference_sha256": "23e0ea47a4ce585d54f2306ec3f81320eb921b804ce16eb53d2568dcafdb4477",
+      "source_sha256": "73ecbbaef4ba2637a7ee0dfda1c0e1677360e5e828673d4e7b2b313fb1466cb5"
+    },
+    "northern-juggernaut": {
+      "job_id": "856f95aa-f07c-4514-8e4b-31de1319f7cd",
+      "prompt": "The heavy war-beast absorbs one hit from the RIGHT: recoil its head and shoulders backward LEFT, bend the front knees slightly and brace its weight. The rider jolts backward with the saddle, remaining seated, then steadies the lance. Weighty, restrained recoil; no charge, jump or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/juggernaut-hit-ready.png",
+      "reference_sha256": "68f39b574c41fc29978eb815f671b01cb43dd23683bbcb7a27fbbbfae49e0ad4",
+      "source_sha256": "b5d54262340890a98cfc64109ae06fd98476f9bb7c39ed5548cd97ada191fd38"
+    },
+    "northern-behemoth": {
+      "job_id": "48478661-be9e-4fa8-b479-61e7d0481b2d",
+      "prompt": "The heavy beast absorbs one hit from the RIGHT: its head recoils back LEFT and down, the front legs bend a little under its weight, and the shoulders briefly compress. The attached fortress platform, tower and crew dip with the body as one solid structure and stay upright and intact. No rearing or jumping. Weighty, restrained recoil. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Do not fire any weapon, dislodge crew, or damage the tower. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/behemoth-hit-ready.png",
+      "reference_sha256": "2d2bcee7418bacf896c976e2d56f150d6831786b74e985a27a85f29b0fa7ccd0",
+      "source_sha256": "b23b8dc8ce477a92d073b23b6c1b41aecf6a44722d6aee0f23f619ebeacd87c0"
+    },
+    "southern-recon": {
+      "job_id": "5a2e905d-b556-4669-86a2-d71335294399",
+      "prompt": "The light mount flinches under one hit from the RIGHT: its head jerks back LEFT and its front knees bend slightly. The rider jolts backward with the saddle, staying seated and keeping the weapon firmly held. A quick, compact flinch; do not run, rear, attack or jump. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/recon-hit-ready.png",
+      "reference_sha256": "379e65a139efdb57596310e3f2bfbf78b595d13258469e202981b87bea59cc51",
+      "source_sha256": "d8867880bc5667a00a9dffdf7eea6e78405d1f33cacea10f8ebf62c5011dc295"
+    },
+    "southern-ironclad": {
+      "job_id": "703e9cb7-acb8-4f76-8c8b-c18fd807b679",
+      "prompt": "The armored mount flinches under one hit from the RIGHT: draw its head and shoulders backward LEFT and bend the front knees briefly. Its seated rider hunches and recoils with the saddle, keeping the spear securely in both hands. No charge, jump, attack or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/ironclad-hit-ready.png",
+      "reference_sha256": "d98fe8a82ce8067298d93f6f1dd3ec44fe99c60897f0acc60aada2ecc0cbedb6",
+      "source_sha256": "4a73e26fb4411f5b265777efc16488c12598807ae1abb1f83d4e64a5458875a1"
+    },
+    "southern-juggernaut": {
+      "job_id": "b078be26-8f09-47a1-ad1b-1925d2c028bd",
+      "prompt": "The heavy war-beast absorbs one hit from the RIGHT: recoil its head and shoulders backward LEFT, bend the front knees slightly and brace its weight. The rider jolts backward with the saddle, remaining seated, then steadies the lance. Weighty, restrained recoil; no charge, jump or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/juggernaut-hit-ready.png",
+      "reference_sha256": "5ac43cbcbd1b46262bee8d54866d55b147b064bd438ad44a4f8fd9ecc6564a6d",
+      "source_sha256": "df9e4f096b0bab0ae7b1c7e192f25532666f785d8e839729e975c1ee66f20eb3"
+    },
+    "southern-behemoth": {
+      "job_id": "a86e9414-f0cd-4ef1-85b2-b67e5c612d5e",
+      "prompt": "The heavy beast absorbs one hit from the RIGHT: its head recoils back LEFT and down, the front legs bend a little under its weight, and the shoulders briefly compress. The attached fortress platform, tower and crew dip with the body as one solid structure and stay upright and intact. No rearing or jumping. Weighty, restrained recoil. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Do not fire any weapon, dislodge crew, or damage the tower. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/behemoth-hit-ready.png",
+      "reference_sha256": "a669c988a222cafd4ee20d4d2e249bdb1b1130f17450741c679b82445ac74ada",
+      "source_sha256": "eefde3f0db8e7d43eae1cbd97626ea8b98177b20894eb59ba9d61dd955dd9a69"
+    },
+    "eastern-recon": {
+      "job_id": "c162e6b1-b5a4-46e8-aff0-e801e1b35256",
+      "prompt": "The light mount flinches under one hit from the RIGHT: its head jerks back LEFT and its front knees bend slightly. The rider jolts backward with the saddle, staying seated and keeping the weapon firmly held. A quick, compact flinch; do not run, rear, attack or jump. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the bow in its exact original shape and orientation, with both curved limbs, string and any nocked arrow intact. The rider must NEVER release the bowstring or fire. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/recon-hit-ready.png",
+      "reference_sha256": "6c313c6e75b423b712a5f7e9a7a34044e17c3a40b0d329fbdd77084b4e65f02b",
+      "source_sha256": "3879a67264992d14e443428c3b009047f01d5154887251a16d410925243e03d9"
+    },
+    "eastern-ironclad": {
+      "job_id": "8d579bda-5cd7-4efc-a8c8-9ea0e8b2550a",
+      "prompt": "The armored mount flinches under one hit from the RIGHT: draw its head and shoulders backward LEFT and bend the front knees briefly. Its seated rider hunches and recoils with the saddle, keeping the spear securely in both hands. No charge, jump, attack or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/ironclad-hit-ready.png",
+      "reference_sha256": "3004264a7a06faa7f4bb6a68c3cc67a4c335ee31ace8f79e577057a282327f84",
+      "source_sha256": "1d0d8e252ffd6d51df2e4a715ae1f8ff6115459214e5be32603a3f7a5b31eb7d"
+    },
+    "eastern-juggernaut": {
+      "job_id": "b54cb312-e4bb-451a-8b9d-a2fd45e95946",
+      "prompt": "The heavy war-beast absorbs one hit from the RIGHT: recoil its head and shoulders backward LEFT, bend the front knees slightly and brace its weight. The rider jolts backward with the saddle, remaining seated, then steadies the lance. Weighty, restrained recoil; no charge, jump or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/juggernaut-hit-ready.png",
+      "reference_sha256": "6b1fe5483a4182b486714bca9a9341047578f568d04bf8d1ca0179fc6f468ad5",
+      "source_sha256": "b551e207cc2dc8596895c5b56fb56fb130204d046e7dd7d130053674f1e2ec86"
+    },
+    "eastern-behemoth": {
+      "job_id": "df0e844c-4cb3-4a63-89dd-b9e38a553fbc",
+      "prompt": "The heavy beast absorbs one hit from the RIGHT: its head recoils back LEFT and down, the front legs bend a little under its weight, and the shoulders briefly compress. The attached fortress platform, tower and crew dip with the body as one solid structure and stay upright and intact. No rearing or jumping. Weighty, restrained recoil. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Do not fire any weapon, dislodge crew, or damage the tower. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/behemoth-hit-ready.png",
+      "reference_sha256": "dce26c2f5b68b25e3592ba38f111734ada722d6cc4b4b942c356f0c6a38c8b86",
+      "source_sha256": "aaa65365af7eb8cb118f2c2fe3386ee0585d597426dc64c1ea384a4baa5f2a42"
+    },
+    "nether-recon": {
+      "job_id": "2b63a1c1-8eaa-46b2-8bb2-a9634371a3f8",
+      "prompt": "The light mount flinches under one hit from the RIGHT: its head jerks back LEFT and its front knees bend slightly. The rider jolts backward with the saddle, staying seated and keeping the weapon firmly held. A quick, compact flinch; do not run, rear, attack or jump. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the bow in its exact original shape and orientation, with both curved limbs, string and any nocked arrow intact. The rider must NEVER release the bowstring or fire. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/recon-hit-ready.png",
+      "reference_sha256": "07e5f9a8e6244d96c18e0fc933447de698d40c6fed7776d45bf573cdbf83130f",
+      "source_sha256": "bd3e40d6c5a98980ee971bd97592d4dc21fea27a99ba6bd63dbdb1fd2da053f5"
+    },
+    "nether-ironclad": {
+      "job_id": "ccfbf265-ef17-45d1-9a54-f70abe3dd5cd",
+      "prompt": "The armored mount flinches under one hit from the RIGHT: draw its head and shoulders backward LEFT and bend the front knees briefly. Its seated rider hunches and recoils with the saddle, keeping the spear securely in both hands. No charge, jump, attack or rearing. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Keep the entire spear or lance intact and steady with its point facing right; do not thrust or swing. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/ironclad-hit-ready.png",
+      "reference_sha256": "ba4b8cfbd6e8c07bcd7b06a395b8b030fb79b579abfdb98a71f13ce5438b1cca",
+      "source_sha256": "59e9a86b13dd28d524bf0caf474bc0bf767cf32ccd9442d6ac051356b7af9ec1"
+    },
+    "nether-juggernaut": {
+      "job_id": "a58253f4-c498-4836-98c3-a9093cd5cefe",
+      "prompt": "A defensive hurt reaction, NOT an attack: the armored giant anteater braces and dips its long snout downward slightly after an unseen blow from the right; its front legs bend under its weight. The mole rider recoils backward a little but stays seated. The rider holds a long wooden SPEAR with a pointed steel tip. Keep this entire spear perfectly still and intact in the rider's hands throughout. Animate only the animal's snout, knees and shoulders, and the rider's head/torso. A restrained recoil in the middle, then settle back to the exact starting pose. Facing RIGHT, fixed foot level, fixed camera and 64px native pixel scale inside this 96px transparent canvas. No weapon action, firing, projectile, flash, white puff, smoke, sparks, particles, trails, aura, blood, ground shadow or background. Keep all armor, tail, saddle and flag attached.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        7,
+        6,
+        5,
+        5,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/juggernaut-hit-ready.png",
+      "reference_sha256": "c844249f6c9c44ab3faabed91c41613e5a71e08fbc968fc827bc19f38ff4a769",
+      "source_sha256": "87a26986fa4488db4b1a136f9e5baee61d14d8e3ff9ca65e696d06ea3bdb0186"
+    },
+    "nether-behemoth": {
+      "job_id": "778dc5c7-c4ea-4662-80e2-f23d29bf478c",
+      "prompt": "The heavy beast absorbs one hit from the RIGHT: its head recoils back LEFT and down, the front legs bend a little under its weight, and the shoulders briefly compress. The attached fortress platform, tower and crew dip with the body as one solid structure and stay upright and intact. No rearing or jumping. Weighty, restrained recoil. Strongest recoil in the middle, then recover smoothly to exactly the reference ready pose. Do not fire any weapon, dislodge crew, or damage the tower. Preserve the exact reference species, rider, mount, armor, flags, weapons and proportions. Keep facing RIGHT throughout, never turn toward the viewer. Keep the same foot level and native 64px pixel scale centered in the padded 96px canvas. Fixed camera, no movement across the canvas, no resizing, extra limbs, blood, sparks, flashes, effects, shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/behemoth-hit-ready.png",
+      "reference_sha256": "19f9fac341504313f5f5338c66fb9a207ec4a275a62838e10b1a7a04b6032be1",
+      "source_sha256": "c5fee5a3a9142e3767bd978eb34e569eab682b3a5e2c67f42327e31b7d84f7fa"
+    }
+  }
+}

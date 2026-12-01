@@ -289,10 +289,11 @@ Lessons from the first tests:
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json` now contains 520 animation specifications: all 21 unit types
+- `manifest.json` now contains 540 animation specifications: all 21 unit types
   have four directional movement clips in every faction (420 total), the 17
-  combat types have 85 attacks, and Militia, Bowmen and Halberdiers have 15
-  hit reactions. All other types retain the generic hit jolt until their
+  combat types have 85 attacks, and seven unit types have 35 hit reactions
+  across all five factions: Militia, Bowmen, Halberdiers, Outriders, Chargers,
+  Warbeasts and Colossi. All other types retain the generic hit jolt until their
   reactions are authored. Generation records and selected frame indices live
   in `originals/*-animation-generation.json`.
 - Optional `battle/{faction}/{id}-hit.png` strips begin only when damage lands,
@@ -307,6 +308,13 @@ Lessons from the first tests:
   exclude generated sparks; Southern Bowmen reverse clean flinch poses and
   exclude late firing frames. Every clip ends on the exact original reference;
   impact effects remain controlled by the game.
+- Mounted and heavy hit clips keep the rider attached to the saddle, the
+  weapon intact, and fortress platforms attached to the beast. Outriders
+  flinch; Chargers and Warbeasts brace; Colossi absorb the blow with a smaller
+  head-and-shoulder recoil. The same impact/recovery timing and lethal hold
+  apply. All twenty new strips retain native scale, transparent margins and
+  the exact ready endpoint. Provenance and frame selections are recorded in
+  `originals/mounted-heavy-hit-animation-generation.json`.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
   Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
   the other four factions shoot a bow. Their `projectile_units` setting in

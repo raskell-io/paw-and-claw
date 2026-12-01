@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-11-29)
+## Current State (2026-12-01)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -34,8 +34,9 @@
   420 movement clips plus 85 combat attacks. See `assets/sprites/README.md`.
   The counterattack, CO charging/readiness and fuller commander-music pass is
   complete. The user resumed animations: Militia, Bowmen and Halberdiers now
-  have 15 faction-specific hit reactions. Next animation work is hit reactions
-  for mounted, heavy, air, naval and support units; preserve impact timing.
+  have 15 faction-specific hit reactions; Outriders, Chargers, Warbeasts and
+  Colossi add twenty more. Next are the remaining ranged, air, naval and
+  support hit reactions; preserve impact timing.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -86,6 +87,8 @@
   with 420 directional movement clips and 85 attacks for the 17 combat types
 - [x] Militia, Bowmen and Halberdiers: 15 hit/recovery clips, impact-gated
   playback, lethal recoil holds and generic fallback for the rest of the roster
+- [x] Outriders, Chargers, Warbeasts and Colossi: 20 faction-specific
+  hit/recovery clips with attached riders, retained weapons and lethal holds
 - [x] Sound effects and commander music
 - [x] Fuller original stereo arrangements for all 28 COs, matched loudness,
   verified loops, loading-aware crossfades and released inactive music assets

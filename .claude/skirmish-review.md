@@ -595,3 +595,29 @@ remain the next balance review. No arbitrary unit or commander stat changes were
 - Evidence: `.sprite-work/hit-animation-20261128/`. These are native phone-size
   checks; physical iPhone Safari remains a device playtest. Other unit types
   still use the generic hit effect until their authored reactions are added.
+
+## Mounted and heavy hit reactions (2026-12-01)
+
+- Outriders, Chargers, Warbeasts and Colossi now have eight-frame hit/recovery
+  strips in every faction: 20 clips, 160 frames. The roster now has 420 movement
+  clips, 85 attacks and 35 hit reactions, with 957 runtime sprites loading.
+- Riders, weapons and fortress platforms remain attached to their mounts.
+  The 96px canvases preserve native 64px art with equal 16px padding, without
+  per-frame scaling, cropping or recentering. Every strip returns to its exact
+  ready reference. Clean recoil poses are reversed for recovery; the corrected
+  Nether Warbeast excludes generated weapon flashes. Sources and selections:
+  `assets/sprites/originals/mounted-heavy-hit-animation-generation.json`.
+- Existing playback is unchanged: recoil begins at impact, survivors recover
+  before retaliation, and defeated units hold their recoil through the fade.
+  Zero damage does not trigger a hurt reaction; board damage waits for playback.
+- All 141 regular Rust tests and 17 sprite-pipeline tests pass. Manifest
+  validation and the native build pass. All 20 source/runtime strips have
+  eight nonempty frames, transparent borders and an exact ready endpoint.
+- Twenty native preview runs cover all five factions, both explicit facings,
+  and 750×320 / 393×750 windows. The 400 screenshots cover pre-impact, recoil,
+  recovery, retaliation and defeat. Real Outrider (Quick) and Colossus (Full)
+  exchanges also complete, retaliate and save valid HP, adding six screenshots.
+- Evidence: `.sprite-work/mounted-hit-animation-20261201/`. These are native
+  phone-size checks; physical iPhone Safari remains a device playtest. Ranged,
+  air, naval and support units remain the next hit-reaction batches. Skirmish
+  refinement remains ahead of Campaign work.
