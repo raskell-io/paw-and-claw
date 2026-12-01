@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-01",
+  "provider": "PixelLab",
+  "tool": "animate_image",
+  "scope": "Hawkbane, Catapults, Trebuchets and Skylances: twenty hit/recovery strips across all five factions",
+  "review": "Frames reviewed for retained crews, mounts and secured loaded weapons. Eleven clips regenerated to remove attack-like motion, altered weapon designs or baked-in flashes. Clean recoil poses reverse for recovery; Western Catapult excludes late flashes and Nether Trebuchet uses clean late recovery poses in reverse. Southern Trebuchet retains its unmanned reference. Equal 16px padding preserves native 64px art. Final frame is the exact ready reference (export 0). No per-frame resizing, cropping or recentering.",
+  "units": {
+    "western-flak": {
+      "job_id": "4af0ef1b-89f6-4e69-8546-4eaafd2eecde",
+      "initial_job_id": "661c19e2-242d-43a1-832c-ba06417ce576",
+      "prompt": "A brief bracing motion in place. The pronghorn lowers its snout and bends its front knees. The raccoon hunches down with the saddle, keeping its face pointed RIGHT and its gaze forward throughout. The raccoon's arms and entire curved sling are held completely stationary in the starting pose. The stone remains attached in the pouch. The mount and rider straighten back to the exact reference. Keep all four feet near their original positions, same scale and fixed camera. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/flak-hit-ready.png",
+      "reference_sha256": "beb8f556643a25af9fd1bce40068bd984cf969478f705d57d98211b9fb097142",
+      "source_sha256": "131b1b21d9fae848649d18b8cde5c9ce640270654529c7b2e4f36bca33e62f60"
+    },
+    "western-siege": {
+      "job_id": "c7f4af13-7a09-434e-8ede-74e9ceb2cc68",
+      "initial_job_id": "c7f4af13-7a09-434e-8ede-74e9ceb2cc68",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The catapult crew hunches and recoils backward LEFT, briefly bending their knees and bracing against the rigid wooden chassis. The machine rocks only a little as one connected structure. Keep the wheels planted and all axles, ropes, arm and bucket intact. The throwing arm and loaded stone stay secured in their exact ready position: never wind up, fire or release the stone. No walking or rolling. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/siege-hit-ready.png",
+      "reference_sha256": "56fe530b9d8780cc1b8d41cdaa7928b0d16edb64008d7b861963ee4a79e31034",
+      "source_sha256": "fa4536f74388ca699b1b4f5c5061e19cacab059425e58ca7b480e7e32e0015fa"
+    },
+    "western-barrage": {
+      "job_id": "28af6829-44cb-402a-8b97-fd892354faf1",
+      "initial_job_id": "2764acb2-b8e2-40f6-8bc6-4559b73ddca9",
+      "prompt": "A brief bracing motion in place. The existing coyote crew bends its knees and hunches its head and shoulders downward beside the trebuchet, keeping its original grip. It straightens back to the exact ready pose. Keep the entire wooden machine, wheels, counterweight, ropes and loaded sling stationary and intact. Animate only the existing coyote's knees, torso, head and cape. Fixed camera, same size and position. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/barrage-hit-ready.png",
+      "reference_sha256": "9f142a74e814b5127c40d2ee644bd008c79ed4f0b5c1aa41fa624f95786ef50e",
+      "source_sha256": "924e4be5a8261bca80f861f30747f92edf0d4de2f2ee26e5db27b58922623c24"
+    },
+    "western-stinger": {
+      "job_id": "a9c869b8-3982-467a-9d36-29bf652c7d79",
+      "initial_job_id": "c8f85c28-28c8-4491-b16a-22e54187df23",
+      "prompt": "A small bracing motion in place. The tortoise lowers its head slightly and compresses its forelegs. The raccoon hunches its shoulders downward and then returns upright. Its head keeps facing RIGHT. The large wooden crossbow is fixed to the saddle. Keep the WHOLE CROSSBOW pixel-identical in design and angle, with rigid stock, limbs, string and loaded bolt. Animate only the tortoise's head, forelegs and the raccoon's torso. End exactly on the reference ready pose. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/stinger-hit-ready.png",
+      "reference_sha256": "b2354f9a27cbacedfbf7f6ad0323983e2bc75a40109e21b13f5209afc713fa8d",
+      "source_sha256": "5791f5716218f47198d3ea62a26e39d07445e92138aa7db0c25bf72bdb4b3681"
+    },
+    "northern-flak": {
+      "job_id": "ba3eaf3a-bcd5-4cee-8701-037d3a6281ed",
+      "initial_job_id": "20d076cf-db5d-4a05-beea-2ce9906f7fa0",
+      "prompt": "A brief bracing motion in place. The reindeer lowers its snout and bends its front knees. The hedgehog hunches down with the saddle, keeping its face pointed RIGHT and its gaze forward throughout. Its arms and entire curved sling are held completely stationary in the starting pose. The stone remains attached in the pouch. The mount and rider straighten back to the exact reference. Keep all four feet near their original positions, same scale and fixed camera. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/flak-hit-ready.png",
+      "reference_sha256": "528b748ddcf4b4cd088c6b639cc0b04a770a51caf9a31241101792fec2dd056b",
+      "source_sha256": "216edbbf9ae1c19c20c8365ff499ec4c4373215046e90c6d964ec3cfe140afea"
+    },
+    "northern-siege": {
+      "job_id": "fb483a0b-154d-42c5-b141-4c73bb85e71d",
+      "initial_job_id": "fb483a0b-154d-42c5-b141-4c73bb85e71d",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The catapult crew hunches and recoils backward LEFT, briefly bending their knees and bracing against the rigid wooden chassis. The machine rocks only a little as one connected structure. Keep the wheels planted and all axles, ropes, arm and bucket intact. The throwing arm and loaded stone stay secured in their exact ready position: never wind up, fire or release the stone. No walking or rolling. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/siege-hit-ready.png",
+      "reference_sha256": "961a6ea04c7ff411f1a72f2bcc902dbfb76f32fedf924c51137218f498382855",
+      "source_sha256": "4fbb8aac76ea76b973a3d6e873745806190cf7192a15029d5849125762ca3ed9"
+    },
+    "northern-barrage": {
+      "job_id": "308a32f8-b01e-4950-8b3e-31c0591f2f52",
+      "initial_job_id": "f23a0e61-c6b2-49c2-8a6b-8b1c42b0caf1",
+      "prompt": "A brief bracing motion in place. The existing brown bear crew bends its knees and hunches its head and shoulders downward beside the trebuchet, gripping its original handle. It straightens back to the exact ready pose. Keep the entire wooden machine, wheels, counterweight, ropes and loaded sling stationary and intact. Animate only the existing bear's knees, torso, head and cape. Fixed camera, same size and position. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/barrage-hit-ready.png",
+      "reference_sha256": "073bc3917d0a7f87e1e69c9024ad464975d06f34c7fccf67894e9b63005f04c3",
+      "source_sha256": "5ef1033e5a39c3371bf4eeb4242c40b00b06feb5b518a88f9d3b0cc46b57445f"
+    },
+    "northern-stinger": {
+      "job_id": "6ebcdbfd-ce39-495d-bd7b-2cebd2aa1224",
+      "initial_job_id": "6ebcdbfd-ce39-495d-bd7b-2cebd2aa1224",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The mount braces with a small backward LEFT head recoil and bent front knees. The gunner flinches backward with the saddle while remaining seated. Preserve the rigid saddle-mounted ballista as one intact structure, with its limbs, bowstring, stock and loaded bolt in the exact ready configuration. The launcher remains firmly mounted, never becomes a handheld bow, never fires, never changes shape. No walking, jumping or rearing. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/stinger-hit-ready.png",
+      "reference_sha256": "eb4ba059b370b3e145ee060706e6831b312bbb2b4085bd4200e8ede051a5c249",
+      "source_sha256": "db7ad736b1f5e3ec4a97017925c3d294a100655c20ac7bcfabbb2b8d3c77e475"
+    },
+    "southern-flak": {
+      "job_id": "fb029e6d-d59d-4628-8d8d-b13dbd84aaaa",
+      "initial_job_id": "5191383e-063f-464d-a64a-d3eb1e8500ce",
+      "prompt": "A brief bracing motion in place. The zebra lowers its snout and bends its front knees. The meerkat hunches down with the saddle, keeping its face pointed RIGHT and its gaze forward throughout. Its arms and entire curved sling are held completely stationary in the starting pose. The stone remains attached in the pouch. The mount and rider straighten back to the exact reference. Keep all four feet near their original positions, same scale and fixed camera. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/flak-hit-ready.png",
+      "reference_sha256": "65ae69d7412b6f68ea5f518ad0b91bffec6f726b595d8d773f88f631e592120d",
+      "source_sha256": "5532d80202ced05f763cedeb644c3631b63bc6246a24317fdc58b2478fef9805"
+    },
+    "southern-siege": {
+      "job_id": "0dbd0f5f-91d9-480e-a4e9-92e2ff972cde",
+      "initial_job_id": "9ecaff11-7a84-4e15-8d5c-eec0e0f20f9a",
+      "prompt": "A brief bracing motion in place. The existing hyena crew bends its knees and hunches its head and shoulders downward beside the catapult, keeping its original grip. It straightens back to the exact ready pose. Keep the entire wooden machine, wheels, throwing arm and loaded stone stationary and intact. Animate only the existing hyena's knees, torso, head and cape. Fixed camera, same size and position. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/siege-hit-ready.png",
+      "reference_sha256": "855174f7f00f8742c1959c4efed89079a9620f4964be8c557d5fca7b29c80ee2",
+      "source_sha256": "33db6f6212642dcd381aac169527936a7f035fa322a9c872abb58fef370c6ce6"
+    },
+    "southern-barrage": {
+      "job_id": "d1986113-e2c2-40be-82bc-e21ed8fe015e",
+      "initial_job_id": "d1986113-e2c2-40be-82bc-e21ed8fe015e",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. This unmanned trebuchet braces with a small backward LEFT rock of its heavy rigid chassis and a brief flutter of its existing banner. Keep wheels planted; preserve the entire beam, counterweight, ropes, loaded sling and frame as one connected mechanism in the exact ready configuration. Do not add any crew or character. Never wind up, fire, swing the beam, roll the wheels or release the ammunition. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/barrage-hit-ready.png",
+      "reference_sha256": "97c2245710594c8888bab4a91798f4101c7c6a0e098feacb0c4f6466cbb97b2c",
+      "source_sha256": "a56640aa15541d19444d93e86d6373a56e4d2f712ba2d72dbc94e1f10dbec49f"
+    },
+    "southern-stinger": {
+      "job_id": "3e95a803-5ef4-4bdd-9158-a4c637f5db60",
+      "initial_job_id": "3e95a803-5ef4-4bdd-9158-a4c637f5db60",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The mount braces with a small backward LEFT head recoil and bent front knees. The gunner flinches backward with the saddle while remaining seated. Preserve the rigid saddle-mounted ballista as one intact structure, with its limbs, bowstring, stock and loaded bolt in the exact ready configuration. The launcher remains firmly mounted, never becomes a handheld bow, never fires, never changes shape. No walking, jumping or rearing. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/stinger-hit-ready.png",
+      "reference_sha256": "039d79a9506ee5a4ee135bcadbddacf7da3227a54f973eae9e80f697e0d81e66",
+      "source_sha256": "48591b961d9680239248d1a6bc374cb54e3ef212bd72324269f8c8ed2ee7c56f"
+    },
+    "eastern-flak": {
+      "job_id": "0e43410e-4c72-442a-9bce-69973f6aec18",
+      "initial_job_id": "ea6b354a-ad8f-4df8-bcb9-0a21f121d74f",
+      "prompt": "A brief bracing motion in place. The sika deer lowers its snout and bends its front knees. The crane hunches down with the saddle, keeping its beak pointed RIGHT and gaze forward throughout. Its arms and entire curved sling are held stationary in the starting pose. The stone remains attached in the pouch. The mount and rider straighten back to the exact reference. Keep all four feet near their original positions, same scale and fixed camera. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/flak-hit-ready.png",
+      "reference_sha256": "e8801e4d0ac0504548a4fc11eb8dc1760c71685edfa8c6a26130e2c620913ba4",
+      "source_sha256": "842b85c0804d46dbed55d7f897dbc2eed027155eed18e40483032a62fb16faac"
+    },
+    "eastern-siege": {
+      "job_id": "b804c7b3-ca86-4fe2-b21b-e1da11576492",
+      "initial_job_id": "b7d28994-b6a2-4f7a-b5eb-0ec242c7959f",
+      "prompt": "A brief bracing motion in place. The existing red panda crew bends its knees and hunches its head and shoulders downward beside the catapult, keeping its original grip. It straightens back to the exact ready pose. Keep the entire wooden machine, flagpole, wheels, throwing arm and loaded stone stationary and intact. Animate only the existing red panda's knees, torso, head and cape. Fixed camera, same size and position. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/siege-hit-ready.png",
+      "reference_sha256": "bf1c353e4cde07bc250868689bcca223ca2f2e56cea7e53bc6f9982ace722801",
+      "source_sha256": "6f57c7013948ff3c5de414a526f10251ceb91baa4b88b2998fa8e9617cee8294"
+    },
+    "eastern-barrage": {
+      "job_id": "d3fe23bc-72d2-462e-b050-482c39feb7ef",
+      "initial_job_id": "d3fe23bc-72d2-462e-b050-482c39feb7ef",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The trebuchet crew flinches backward LEFT and bends their knees, steadying themselves beside the machine. The heavy wheeled frame rocks a tiny amount as one connected rigid structure. Keep its entire counterweight, beam, ropes, sling, load and wheels intact and secured in the exact ready configuration. Never wind up, swing the throwing beam, fire or drop ammunition. No walking or rolling. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/barrage-hit-ready.png",
+      "reference_sha256": "02f50cbf7620aa85d4ab7ef62853a3b646580f7c5b11cafc49b07d922c16cb7b",
+      "source_sha256": "ac72f4db6a0139f31816f6daf5ff505129cd56a1d8d081aeb50328527ddcd1d4"
+    },
+    "eastern-stinger": {
+      "job_id": "3f0ecf49-7d4f-4d67-a903-14291f8a8da5",
+      "initial_job_id": "3f0ecf49-7d4f-4d67-a903-14291f8a8da5",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The mount braces with a small backward LEFT head recoil and bent front knees. The gunner flinches backward with the saddle while remaining seated. Preserve the rigid saddle-mounted ballista as one intact structure, with its limbs, bowstring, stock and loaded bolt in the exact ready configuration. The launcher remains firmly mounted, never becomes a handheld bow, never fires, never changes shape. No walking, jumping or rearing. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/stinger-hit-ready.png",
+      "reference_sha256": "3daeb91240f974ddce94274d62fb1023b074b1fe22f0d88ef8d355878ab4a177",
+      "source_sha256": "a1ed0c0b9af6561d603eb20071ff28bdd5835364b8823b8c691e67d41a11ae3e"
+    },
+    "nether-flak": {
+      "job_id": "403c893b-1823-461d-bc15-06050c0d4340",
+      "initial_job_id": "403c893b-1823-461d-bc15-06050c0d4340",
+      "prompt": "A compact defensive hurt reaction from one unseen blow from the RIGHT. The mount dips its head and briefly bends its front knees; the seated slinger flinches backward LEFT with the saddle and then steadies. Keep the sling and its stone still in the exact ready position: do not whirl, throw, release or attack. No running, jumping or rearing. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/flak-hit-ready.png",
+      "reference_sha256": "6280415d4f095f73e7f4098326d3250ab8343245bb994baaa5cee7ab80e43ec5",
+      "source_sha256": "fc7b0d544c15e57b3f3316f8a7b060bcf9e15b1bc0aadb34e1605f63cb041991"
+    },
+    "nether-siege": {
+      "job_id": "6254a4d0-5720-4b79-a593-88ffa7ddbb95",
+      "initial_job_id": "04a1d133-b94b-40be-aaf4-c1b78dd662f7",
+      "prompt": "A brief bracing motion in place. The existing mole-rat crew bends its knees and hunches its head and shoulders downward beside the catapult, keeping its original grip. It straightens back to the exact ready pose. Keep the entire wooden machine, wheels, throwing arm and loaded stone stationary and intact. Animate only the existing mole-rat's knees, torso, head and cape. Fixed camera, same size and position. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/siege-hit-ready.png",
+      "reference_sha256": "3075ea89247a488e3714a5ea9997d295e9ae80db6bf39ca5feecb632675ff703",
+      "source_sha256": "31226d8003c7f9aa37cc77e03df0d902ee1fa265dab4dca5c2591b7437a6da5f"
+    },
+    "nether-barrage": {
+      "job_id": "36a0cb48-abdf-4f33-910d-aa41e079ee79",
+      "initial_job_id": "36a0cb48-abdf-4f33-910d-aa41e079ee79",
+      "prompt": "A defensive hurt reaction from one unseen blow from the RIGHT. The trebuchet crew flinches backward LEFT and bends their knees, steadying themselves beside the machine. The heavy wheeled frame rocks a tiny amount as one connected rigid structure. Keep its entire counterweight, beam, ropes, sling, load and wheels intact and secured in the exact ready configuration. Never wind up, swing the throwing beam, fire or drop ammunition. No walking or rolling. Strongest recoil in the middle, then recover to exactly the starting ready pose. Preserve every reference species, crew member, mount, weapon, flag, armor and proportion. Keep facing RIGHT, fixed camera, same foot level and native 64px pixel scale centered in the padded 96px canvas. No resizing, rotation toward camera, extra limbs, damage, blood, effects, sparks, flashes, particles, smoke, ground shadows or background. Transparent background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        7,
+        6,
+        5,
+        5,
+        5,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/barrage-hit-ready.png",
+      "reference_sha256": "8e01020282d8e45296d3187804182527710e63d5c599ce761fa081f205bfe460",
+      "source_sha256": "87fb54228e264e73e9ab46467717d4f2ac1f1e3a1b0d9a30193ddd7a0ca4fd50"
+    },
+    "nether-stinger": {
+      "job_id": "886088cb-f027-4a96-a338-5cd883c67080",
+      "initial_job_id": "57a1d7e4-682c-4991-a053-915cc7b8e128",
+      "prompt": "A small bracing motion in place. The anteater lowers its long snout slightly and compresses its forelegs. The mole hunches its shoulders downward and then returns upright. Its head keeps facing RIGHT. The large wooden crossbow is fixed to the saddle. Keep the WHOLE CROSSBOW pixel-identical in design and angle, with rigid stock, limbs, string and loaded bolt. Animate only the anteater's head, forelegs and the mole's torso. End exactly on the reference ready pose. Preserve every reference detail and native 64px pixel scale in this 96px canvas. A quiet transparent sprite animation, with nothing added around the subject: no flashes, particles, effects, shadows or background.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/stinger-hit-ready.png",
+      "reference_sha256": "b7a15a22fdc1f5291d8027406492e0b9f9bfa7e24a0bf445867bd7ad385f262e",
+      "source_sha256": "6ceffbc877bfd00cd09bf281cfda42ab00cb566d5fa52437e8ded4f8d09fe45a"
+    }
+  }
+}

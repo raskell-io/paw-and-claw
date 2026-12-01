@@ -621,3 +621,33 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   phone-size checks; physical iPhone Safari remains a device playtest. Ranged,
   air, naval and support units remain the next hit-reaction batches. Skirmish
   refinement remains ahead of Campaign work.
+
+## Ranged and siege hit reactions (2026-12-01)
+
+- Hawkbane, Catapults, Trebuchets and Skylances now have eight-frame
+  hit/recovery strips in all five factions: 20 clips, 160 frames. All eleven
+  ground combat types now have authored hits. Totals are 420 movement clips,
+  85 attacks and 55 hits, with 977 runtime sprites loading.
+- Crews and mounts brace while retaining their loaded weapons and mechanisms.
+  Eleven candidates were regenerated to remove attack-like motion, altered
+  launcher designs or generated flashes. Western Catapult uses clean early
+  recoil frames; Nether Trebuchet reverses clean late recovery poses. Southern
+  Trebuchet retains its unmanned reference. No impact effects are baked into
+  the selected strips. Provenance and exact selections:
+  `assets/sprites/originals/ranged-siege-hit-animation-generation.json`.
+- All strips preserve native 64px scale inside a 96px canvas, with equal 16px
+  padding, transparent frame borders and the exact original ready endpoint.
+  Existing impact timing, zero-damage suppression, lethal recoil holds and
+  delayed board damage are unchanged. This batch changes assets, not rules.
+- All 141 regular Rust tests and 17 sprite-pipeline tests pass, along with
+  manifest validation and the native build. Twenty native preview runs cover
+  every new reaction at 750×320 and 393×750 with both explicit facings: 400
+  screenshots spanning pre-impact, recoil, recovery, ready and defeat poses.
+- Four real Charger attacks exercise Hawkbane/Trebuchet in Quick mode and
+  Catapult/Skylance in Full mode, saving valid outcomes after playback.
+  Hawkbane retaliates and spends one ammunition; the three indirect defenders
+  do not retaliate, leave the attacker at full HP and retain their ammunition.
+  These checks add 12 screenshots, for 412 total.
+- Evidence: `.sprite-work/ranged-hit-animation-20261201/`. These are native
+  phone-size checks; physical iPhone Safari remains a device playtest. Air,
+  naval and support hit reactions remain, with Skirmish ahead of Campaign.
