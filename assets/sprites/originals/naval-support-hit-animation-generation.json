@@ -1,0 +1,754 @@
+{
+  "date": "2026-12-02",
+  "provider": "PixelLab",
+  "tool": "animate_image",
+  "scope": "Caravans, Supply Carts, Rafts, Galleys, Divers and Flagships: thirty hit/recovery strips across all five factions",
+  "review": "Frames reviewed for intact harnesses, cargo, hulls, sails, oars and held equipment. Candidates with generated effects or rowing strokes were replaced. Selected clean poses reverse into recovery; early poses are used for Northern Caravan and Diver, Southern Supply Cart, and Nether Caravan and Supply Cart. Western Diver uses clean late settling frames, excluding generated splashes. Twenty-four initial candidates were regenerated; Western Diver received a second correction. Equal 16px padding preserves native 64px art. Final frame is the exact ready reference (export 0). No per-frame resizing, cropping or recentering.",
+  "units": {
+    "western-carrier": {
+      "job_id": "ce578ec2-041e-4ea8-a432-517ccf65cec0",
+      "initial_job_id": "ce578ec2-041e-4ea8-a432-517ccf65cec0",
+      "prompt": "The harnessed draft animal briefly draws its head back LEFT and compresses its forelegs, then steadies. The covered wagon stays attached through its harness and shafts. Keep all wheels, legs, canopy supports and any existing passengers intact. The canopy may flex very slightly. Keep the load secure and the transport unarmed. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/carrier-hit-ready.png",
+      "reference_sha256": "b9ebf0d443dbf4ddb0a3d470932686041cd7bf6c0baeec231b7bd02e6ac1abba",
+      "source_sha256": "fbb0db2d6e8d25cf4d6983a039d72665f5817ef3dcfca50fbf3cd1d80bb88644",
+      "candidate_job_ids": [
+        "ce578ec2-041e-4ea8-a432-517ccf65cec0"
+      ]
+    },
+    "western-supplier": {
+      "job_id": "8db5db35-52df-4875-83bf-39ab6cf2e831",
+      "initial_job_id": "8db5db35-52df-4875-83bf-39ab6cf2e831",
+      "prompt": "The quartermaster hunches its shoulders and bends its knees slightly while keeping both hands firmly on the handcart handles. The cart stays planted with its wheels and axle intact; all barrels, crates, bundles and cargo remain secured and unchanged. No cargo falls or is thrown. Keep the full character, cart and load visible. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/supplier-hit-ready.png",
+      "reference_sha256": "2a08dbba2bae339b414dfb0a6298d29f4083c559e542914f1c6f33731745410c",
+      "source_sha256": "b8499d7b99d63b21287a63208fb321877dfb3158d414aa53e5be6ee4d7041743",
+      "candidate_job_ids": [
+        "8db5db35-52df-4875-83bf-39ab6cf2e831"
+      ]
+    },
+    "western-barge": {
+      "job_id": "0ea0aef8-7a74-4428-8bc3-898369dbaa24",
+      "initial_job_id": "6202c59d-a661-4b77-b81d-0d5b6eb927db",
+      "prompt": "Animate ONLY the existing crew shoulders lowering slightly, and the upper edge of the sail cloth bending gently LEFT. The entire hull, deck, mast, ropes and any held poles remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/barge-hit-ready.png",
+      "reference_sha256": "7c739a6ef5ac178de5ed4eed9248264b635ddca0d4d4c3532622630f37eefc9b",
+      "source_sha256": "a24dcb503c06503ca345a9f0877d231149bb69af9780fababbbe9cd37936bc61",
+      "candidate_job_ids": [
+        "6202c59d-a661-4b77-b81d-0d5b6eb927db",
+        "0ea0aef8-7a74-4428-8bc3-898369dbaa24"
+      ]
+    },
+    "western-frigate": {
+      "job_id": "18a0b7cf-2ea3-40b7-95ea-55abf1c5d020",
+      "initial_job_id": "c91f5bfa-9528-4fa4-a89c-aed814fbc146",
+      "prompt": "Animate ONLY the existing crew heads lowering slightly, and the top corner of the sail cloth bending gently LEFT. The entire hull, deck, mast, shields, awning and ALL OARS remain completely stationary, pixel-identical in shape and angle throughout. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/frigate-hit-ready.png",
+      "reference_sha256": "5bb213eca863e44ec1beb644c25b601499795c7ed0431064db0491bafb4ebab1",
+      "source_sha256": "1f2e01006aacd5ef2de627830ee10041b06e5cb3ae3e4402f3e76e847cee0b28",
+      "candidate_job_ids": [
+        "c91f5bfa-9528-4fa4-a89c-aed814fbc146",
+        "18a0b7cf-2ea3-40b7-95ea-55abf1c5d020"
+      ]
+    },
+    "western-lurker": {
+      "job_id": "745d1c34-c24e-442c-b9bb-b264643ff243",
+      "initial_job_id": "4b7573b0-91f5-4f9c-a9a7-c82a49d19044",
+      "prompt": "The beaver lowers its head briefly, then raises its head back to the original pose. Animate only its head. Everything else in the image stays perfectly still: the complete flag, spear, body and bottom edge remain identical to the reference. Fixed camera. The surrounding transparent space remains empty.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/lurker-hit-ready.png",
+      "reference_sha256": "5c038712fbb6bca38967cc37774bc92634b63f2f7aa487eb9944035f1c8cf950",
+      "source_sha256": "e9fd101198d1c16cd4e5354c1ff2cb5b85b7456acdcc18623f293cd2782896d0",
+      "candidate_job_ids": [
+        "4b7573b0-91f5-4f9c-a9a7-c82a49d19044",
+        "7c8e83b2-0b72-421f-901a-d99a8ed2be2e",
+        "745d1c34-c24e-442c-b9bb-b264643ff243"
+      ]
+    },
+    "western-dreadnought": {
+      "job_id": "1268c930-48f7-4402-a0ea-c154b59aae83",
+      "initial_job_id": "1268c930-48f7-4402-a0ea-c154b59aae83",
+      "prompt": "The large warship makes a very small heavy rock in place and steadies. Its hull, castle deck, palisade, masts and all rigging remain rigid and connected. Sails flex only slightly. Keep any catapult or other mounted weapon completely secured and unchanged, with no arm release or ammunition movement. Preserve all existing crew and equipment, without adding people. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/western/dreadnought-hit-ready.png",
+      "reference_sha256": "5d5ecdda605b85bd600920374cbd03cc4d2d34617a4d62adca31176672c44728",
+      "source_sha256": "ff90b84cfb91b4e3d0c7b4907252f59fcf628c85e9a838fd2a0e157babcf39e7",
+      "candidate_job_ids": [
+        "1268c930-48f7-4402-a0ea-c154b59aae83"
+      ]
+    },
+    "northern-carrier": {
+      "job_id": "54f05996-191e-4de8-81ca-3f6d1ea64f1c",
+      "initial_job_id": "eab5727d-f0d6-4f90-af9c-18300cd202bc",
+      "prompt": "Animate ONLY the draft animal: its head nods downward and draws back LEFT by two pixels, while its knees bend slightly. Keep its feet at their original ground positions. The entire wagon, all wheels, harness and canopy remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/carrier-hit-ready.png",
+      "reference_sha256": "8ea5dfb4727fb0f5047dd37293715bed1660dca6b835f1adfb558ecccdc85ff2",
+      "source_sha256": "e1c08eb366fe9bc0ce97c6d8d7f2ec97029e7680baaad2941cc1bd856c737805",
+      "candidate_job_ids": [
+        "eab5727d-f0d6-4f90-af9c-18300cd202bc",
+        "54f05996-191e-4de8-81ca-3f6d1ea64f1c"
+      ]
+    },
+    "northern-supplier": {
+      "job_id": "76eeabc8-c0f6-4bfc-a304-2d90f8a63e61",
+      "initial_job_id": "76eeabc8-c0f6-4bfc-a304-2d90f8a63e61",
+      "prompt": "The quartermaster hunches its shoulders and bends its knees slightly while keeping both hands firmly on the handcart handles. The cart stays planted with its wheels and axle intact; all barrels, crates, bundles and cargo remain secured and unchanged. No cargo falls or is thrown. Keep the full character, cart and load visible. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/supplier-hit-ready.png",
+      "reference_sha256": "b284fece8d955b0939e19035d92b1e38f78bb0f1d8d749f5dff99ba9566e5fee",
+      "source_sha256": "0ef10c9050c4ee88bf35e38e36f8e1420670574fc4288d9fd3e49902ca78da21",
+      "candidate_job_ids": [
+        "76eeabc8-c0f6-4bfc-a304-2d90f8a63e61"
+      ]
+    },
+    "northern-barge": {
+      "job_id": "2ad91d9e-ceee-4315-b14a-f7fde6fdbae9",
+      "initial_job_id": "d8535f83-6c0f-45f2-8c91-735cecc978b9",
+      "prompt": "Animate ONLY the existing crew shoulders lowering slightly, and the upper edge of the sail cloth bending gently LEFT. The entire hull, deck, mast, ropes and any held poles remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/barge-hit-ready.png",
+      "reference_sha256": "33ec1c22030c983456d8751116f562aec5603300e5b28f315082170f30d847f4",
+      "source_sha256": "12e9054cb4f152e0bb082a2cb1f157994f789af865f6d3abc1f1703e9691bfc9",
+      "candidate_job_ids": [
+        "d8535f83-6c0f-45f2-8c91-735cecc978b9",
+        "2ad91d9e-ceee-4315-b14a-f7fde6fdbae9"
+      ]
+    },
+    "northern-frigate": {
+      "job_id": "216a70c0-bb07-4578-9100-c6615bba47f5",
+      "initial_job_id": "ffecf1b3-468c-4321-a7c6-7b90a5d93205",
+      "prompt": "Animate ONLY the existing crew heads lowering slightly, and the top corner of the sail cloth bending gently LEFT. The entire hull, deck, mast, shields, awning and ALL OARS remain completely stationary, pixel-identical in shape and angle throughout. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/frigate-hit-ready.png",
+      "reference_sha256": "60ec7656f85020e5578f0557cc512c75cb970798d7d42034412f9673a71f3085",
+      "source_sha256": "bfe88e2db9c7b9368685cd2919f14b3892eff47e76bd3748ec23fbe437cb06a7",
+      "candidate_job_ids": [
+        "ffecf1b3-468c-4321-a7c6-7b90a5d93205",
+        "216a70c0-bb07-4578-9100-c6615bba47f5"
+      ]
+    },
+    "northern-lurker": {
+      "job_id": "ab93c8ed-5572-4d6e-88f4-2290c2214e6e",
+      "initial_job_id": "225ef26d-4673-4819-887a-40787bee9b3e",
+      "prompt": "Animate ONLY the animal head: it tilts slightly downward and draws back LEFT by two pixels, with a small shoulder hunch. Its body, limbs, tail, complete held equipment and the entire bottom quarter of the image remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/lurker-hit-ready.png",
+      "reference_sha256": "33d9f36f26035d40b03cc5be7e1970f514b78abe7e1b4feb189b2c3d936587a5",
+      "source_sha256": "bc9a604df3d046bb174e8b27c921f12399ff1ced1968f005b5856337261b9e55",
+      "candidate_job_ids": [
+        "225ef26d-4673-4819-887a-40787bee9b3e",
+        "ab93c8ed-5572-4d6e-88f4-2290c2214e6e"
+      ]
+    },
+    "northern-dreadnought": {
+      "job_id": "75de8959-02f7-453b-b42b-c53b5eab2b7b",
+      "initial_job_id": "8a5a9d41-0968-4354-9390-b17873334a47",
+      "prompt": "Animate ONLY the top corner of the sail cloth bending gently LEFT, and any existing crew heads lowering slightly. The entire hull, deck, castle, palisade, mast and mounted equipment remain completely stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/northern/dreadnought-hit-ready.png",
+      "reference_sha256": "6b2fe1407ee167237b356922963e1dcbd6fcfda312068c2feab33bda5137b6f8",
+      "source_sha256": "d4cdba8190cd1804f48714e41202cbe308a3aced3a26c5561374b18b06859196",
+      "candidate_job_ids": [
+        "8a5a9d41-0968-4354-9390-b17873334a47",
+        "75de8959-02f7-453b-b42b-c53b5eab2b7b"
+      ]
+    },
+    "southern-carrier": {
+      "job_id": "3788399f-1955-4f2f-b0ab-8df753bd7a4b",
+      "initial_job_id": "6230d11c-7cbf-400a-9484-cb3071e8f44d",
+      "prompt": "Animate ONLY the draft animal: its head nods downward and draws back LEFT by two pixels, while its knees bend slightly. Keep its feet at their original ground positions. The entire wagon, all wheels, harness and canopy remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/carrier-hit-ready.png",
+      "reference_sha256": "b46320ef98aef0e4c96852e80d18612be23ed868b77218cb04eaddfa58e9e7e6",
+      "source_sha256": "e5d78b11ec84cc070fbe15bb3385b4b77b3b5b66630d9677dadd79d3cff0a383",
+      "candidate_job_ids": [
+        "6230d11c-7cbf-400a-9484-cb3071e8f44d",
+        "3788399f-1955-4f2f-b0ab-8df753bd7a4b"
+      ]
+    },
+    "southern-supplier": {
+      "job_id": "1ea4c537-6045-40d6-96db-132831776f23",
+      "initial_job_id": "1ea4c537-6045-40d6-96db-132831776f23",
+      "prompt": "The quartermaster hunches its shoulders and bends its knees slightly while keeping both hands firmly on the handcart handles. The cart stays planted with its wheels and axle intact; all barrels, crates, bundles and cargo remain secured and unchanged. No cargo falls or is thrown. Keep the full character, cart and load visible. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/supplier-hit-ready.png",
+      "reference_sha256": "b7782e99c1913cf92beca1c7f160e9862dc1e61fbd1a87d84489387b2823043d",
+      "source_sha256": "6e13da66b35016be07895c28e0464c14e359f497d739ee3d3f876fb9beb40c90",
+      "candidate_job_ids": [
+        "1ea4c537-6045-40d6-96db-132831776f23"
+      ]
+    },
+    "southern-barge": {
+      "job_id": "aa527224-8e02-430e-b4a9-bbd24be9d7f1",
+      "initial_job_id": "af8ebafe-377a-47fc-8847-0dd1cb25c7cd",
+      "prompt": "Animate ONLY the existing crew shoulders lowering slightly, and the upper edge of the sail cloth bending gently LEFT. The entire hull, deck, mast, ropes and any held poles remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/barge-hit-ready.png",
+      "reference_sha256": "e16554e5602a6110d11c91ffc9dbea7f487d8df9000652a14e448ca6e1aaf5c4",
+      "source_sha256": "212456af73dd14b80f93fe97400feed80b55611b9681f4e7e3f4fd2b23bff9eb",
+      "candidate_job_ids": [
+        "af8ebafe-377a-47fc-8847-0dd1cb25c7cd",
+        "aa527224-8e02-430e-b4a9-bbd24be9d7f1"
+      ]
+    },
+    "southern-frigate": {
+      "job_id": "22ead366-932d-47ea-a8c9-b5e6b5d38d42",
+      "initial_job_id": "fedf03f0-0819-41a0-b90b-50a9c2057bfe",
+      "prompt": "Animate ONLY the existing crew heads lowering slightly, and the top corner of the sail cloth bending gently LEFT. The entire hull, deck, mast, shields, awning and ALL OARS remain completely stationary, pixel-identical in shape and angle throughout. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/frigate-hit-ready.png",
+      "reference_sha256": "8c2a2873bf92796bd498391e7e881f3ee18c1ff157174d14fd93f06fa7c0e203",
+      "source_sha256": "54f10d58292d25ecec9508320d50c53b5595d562b9c5f2910a72230f419fce95",
+      "candidate_job_ids": [
+        "fedf03f0-0819-41a0-b90b-50a9c2057bfe",
+        "22ead366-932d-47ea-a8c9-b5e6b5d38d42"
+      ]
+    },
+    "southern-lurker": {
+      "job_id": "f366d908-e580-4e9e-ba2f-210f15983abb",
+      "initial_job_id": "f9358a86-5f71-406b-afb1-e8c103cafc6c",
+      "prompt": "Animate ONLY the crocodile head: the eyes lower slightly and its snout draws back LEFT by two pixels, then relaxes. The banner, baskets, body and tail remain stationary and unchanged. Keep the full original crocodile silhouette. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/lurker-hit-ready.png",
+      "reference_sha256": "7cfc3100053bf2357cc03d2548717d80430731cd8f09b977f7b61e1d824fc07a",
+      "source_sha256": "00261327cdd09b765967e34cddfd7314072ebfbf3af4e044abf2ff7bc1fb913d",
+      "candidate_job_ids": [
+        "f9358a86-5f71-406b-afb1-e8c103cafc6c",
+        "f366d908-e580-4e9e-ba2f-210f15983abb"
+      ]
+    },
+    "southern-dreadnought": {
+      "job_id": "b6870ae1-3d78-44eb-8c31-01dbf5e09d1a",
+      "initial_job_id": "6ecc5348-d3be-4503-ae15-36f676cf0b2e",
+      "prompt": "Animate ONLY the top corner of the sail cloth bending gently LEFT, and any existing crew heads lowering slightly. The entire hull, deck, castle, palisade, mast and mounted equipment remain completely stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/southern/dreadnought-hit-ready.png",
+      "reference_sha256": "b2f4647aa403df7e4271824be2db533da7a40ae2536ee02c6c2173c80608aa8d",
+      "source_sha256": "59f51fcf0697a10a81ce514eb046be9fb9bb843337b813655c34b0c028d9685e",
+      "candidate_job_ids": [
+        "6ecc5348-d3be-4503-ae15-36f676cf0b2e",
+        "b6870ae1-3d78-44eb-8c31-01dbf5e09d1a"
+      ]
+    },
+    "eastern-carrier": {
+      "job_id": "49168213-b560-4fb8-bd7e-c3d3945eafab",
+      "initial_job_id": "2346ed29-0b91-454b-88fc-fcf7fd47a507",
+      "prompt": "Animate ONLY the draft animal: its head nods downward and draws back LEFT by two pixels, while its knees bend slightly. Keep its feet at their original ground positions. The entire wagon, all wheels, harness and canopy remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/carrier-hit-ready.png",
+      "reference_sha256": "40b604db7298664f0b7da98cdbafc8530a2e63997ff215667e652233ac8c7176",
+      "source_sha256": "912a89dc74f80e98e1145a08647678bb27edabf0cc3e6683b7bfb1b5b32b078e",
+      "candidate_job_ids": [
+        "2346ed29-0b91-454b-88fc-fcf7fd47a507",
+        "49168213-b560-4fb8-bd7e-c3d3945eafab"
+      ]
+    },
+    "eastern-supplier": {
+      "job_id": "a2ee567e-dae6-4929-8ddb-47be29f532a4",
+      "initial_job_id": "a2ee567e-dae6-4929-8ddb-47be29f532a4",
+      "prompt": "The quartermaster hunches its shoulders and bends its knees slightly while keeping both hands firmly on the handcart handles. The cart stays planted with its wheels and axle intact; all barrels, crates, bundles and cargo remain secured and unchanged. No cargo falls or is thrown. Keep the full character, cart and load visible. A small bracing motion in place, then settle exactly to the starting ready pose. Keep facing RIGHT with a fixed camera, fixed footing or waterline, unchanged native 64px pixel scale inside this 96px canvas. Preserve the entire silhouette and original design. Nothing is added around the subject: transparent background, no effects, flashes, particles, shadows, added water, splashes, projectiles or trails. Retain any water pixels already present in the reference. No traveling, turning, breaking or falling pieces.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/supplier-hit-ready.png",
+      "reference_sha256": "881c7513a649ca0eb370cd4f10cf1c29c36cd3772f3849f11b442b5d0c6c8969",
+      "source_sha256": "10a57f53d10947c2cb98177ea71dc2d737fd00b9cb79f32dd9e513b5eda906cd",
+      "candidate_job_ids": [
+        "a2ee567e-dae6-4929-8ddb-47be29f532a4"
+      ]
+    },
+    "eastern-barge": {
+      "job_id": "61ba6bb4-0913-4943-a5be-8ea08bb52691",
+      "initial_job_id": "e9d435cf-266f-46c0-8e39-7d17cc0d867a",
+      "prompt": "Animate ONLY the existing crew shoulders lowering slightly, and the upper edge of the sail cloth bending gently LEFT. The entire hull, deck, mast, ropes and any held poles remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/barge-hit-ready.png",
+      "reference_sha256": "2dfb2e46c7aa19d0f5c337c9244170077da74a56aa0379e2e0056cfb7b264de6",
+      "source_sha256": "090da844526648597b1b87d96ec58fde7e026ddb9ffce57539e9214ba095691c",
+      "candidate_job_ids": [
+        "e9d435cf-266f-46c0-8e39-7d17cc0d867a",
+        "61ba6bb4-0913-4943-a5be-8ea08bb52691"
+      ]
+    },
+    "eastern-frigate": {
+      "job_id": "214b7103-325f-4394-942a-d50b470b7cae",
+      "initial_job_id": "72ee60c2-78e2-4204-b082-f194347d8ba9",
+      "prompt": "Animate ONLY the existing crew heads lowering slightly, and the top corner of the sail cloth bending gently LEFT. The entire hull, deck, mast, shields, awning and ALL OARS remain completely stationary, pixel-identical in shape and angle throughout. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/frigate-hit-ready.png",
+      "reference_sha256": "2bfea290a353714e375c9af0e797ebaa8d1873c0fd5cff127e15f97becbb1647",
+      "source_sha256": "30f9738213a5f57ee70780e59d83d9d84c9b56566b8763cb99e4bd07256dee45",
+      "candidate_job_ids": [
+        "72ee60c2-78e2-4204-b082-f194347d8ba9",
+        "214b7103-325f-4394-942a-d50b470b7cae"
+      ]
+    },
+    "eastern-lurker": {
+      "job_id": "292fad9b-0dc2-4216-ad05-99f5763435e9",
+      "initial_job_id": "af68d403-5ec7-4f66-af62-7c462010d3e7",
+      "prompt": "Animate ONLY the animal head: it tilts slightly downward and draws back LEFT by two pixels, with a small shoulder hunch. Its body, limbs, tail, complete held equipment and the entire bottom quarter of the image remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/lurker-hit-ready.png",
+      "reference_sha256": "a18a11f6cd85b2b5af7bfe925c465babe28aa1a296ec48c3c79ef3576efc1b88",
+      "source_sha256": "c3712d02615eb91e2a9fda01113ed40cb6762c1b5feff7b741d92d39fcbdcda9",
+      "candidate_job_ids": [
+        "af68d403-5ec7-4f66-af62-7c462010d3e7",
+        "292fad9b-0dc2-4216-ad05-99f5763435e9"
+      ]
+    },
+    "eastern-dreadnought": {
+      "job_id": "ccf92b57-b123-42f2-ad7a-5267706fd816",
+      "initial_job_id": "5ebf6ffa-e2d5-4e3e-9343-2a11076801e2",
+      "prompt": "Animate ONLY the top corner of the sail cloth bending gently LEFT, and any existing crew heads lowering slightly. The entire hull, deck, castle, palisade, mast and mounted equipment remain completely stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/eastern/dreadnought-hit-ready.png",
+      "reference_sha256": "85b771fd0105be3b6201ec8c3268bcb322a7ad38aa54ecd00464587710ad168f",
+      "source_sha256": "5b699dc8e326d1cfaf784ce034590487d83bdf8227d5f8122b98c67e34b9e01e",
+      "candidate_job_ids": [
+        "5ebf6ffa-e2d5-4e3e-9343-2a11076801e2",
+        "ccf92b57-b123-42f2-ad7a-5267706fd816"
+      ]
+    },
+    "nether-carrier": {
+      "job_id": "3f8abe58-6990-4b3e-b789-27df486f44c7",
+      "initial_job_id": "23377b86-6533-42b2-a3bf-bc57b9f940a5",
+      "prompt": "Animate ONLY the draft animal: its head nods downward and draws back LEFT by two pixels, while its knees bend slightly. Keep its feet at their original ground positions. The entire wagon, all wheels, harness and canopy remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/carrier-hit-ready.png",
+      "reference_sha256": "1be2c7344d7daa229d0cb7fffb56b45d9a1ecc92088f2efb1a7d70ba6045f7f8",
+      "source_sha256": "21d2f36fbe145a9e49d19dc5f7c3d6f3cc0328fac21b80d72bf161b48c7c81a4",
+      "candidate_job_ids": [
+        "23377b86-6533-42b2-a3bf-bc57b9f940a5",
+        "3f8abe58-6990-4b3e-b789-27df486f44c7"
+      ]
+    },
+    "nether-supplier": {
+      "job_id": "3fb66cff-ec2a-4e7d-8905-31812f174869",
+      "initial_job_id": "589393ed-5e8e-41b7-9d84-e7e6ab41c7f8",
+      "prompt": "Animate ONLY the quartermaster: its head nods down, shoulders lower slightly and knees bend a little, while both hands stay fixed on the handles. The entire cart, load, banner, axle and wheels remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/supplier-hit-ready.png",
+      "reference_sha256": "218fcfe249f18e429e7ca7adf20f7772e5e3a0cd285eef9b506f1986e8d83194",
+      "source_sha256": "ff50fab31834ebb1e20401b9f8de2fce32b85b728abcdaf7cb0243fdebba27e5",
+      "candidate_job_ids": [
+        "589393ed-5e8e-41b7-9d84-e7e6ab41c7f8",
+        "3fb66cff-ec2a-4e7d-8905-31812f174869"
+      ]
+    },
+    "nether-barge": {
+      "job_id": "fda916df-8d45-497c-abde-855bfd03a0f4",
+      "initial_job_id": "ca2f9790-9da3-4599-bb54-d673e288c0fa",
+      "prompt": "Animate ONLY the existing crew shoulders lowering slightly, and the upper edge of the sail cloth bending gently LEFT. The entire hull, deck, mast, ropes and any held poles remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/barge-hit-ready.png",
+      "reference_sha256": "44e0003b619e4708024d32e7a2c9e59546a5077106b3c102b22f6f42b626a506",
+      "source_sha256": "303cbe2d86c79618829b58c194cd1ce03272f21fb2830226ba447ccfc23e519c",
+      "candidate_job_ids": [
+        "ca2f9790-9da3-4599-bb54-d673e288c0fa",
+        "fda916df-8d45-497c-abde-855bfd03a0f4"
+      ]
+    },
+    "nether-frigate": {
+      "job_id": "59c4603a-cd21-450c-abce-c6e6b3c5708a",
+      "initial_job_id": "5eff142b-e859-4e3e-b286-848a4e6a8943",
+      "prompt": "Animate ONLY the existing crew heads lowering slightly, and the top corner of the sail cloth bending gently LEFT. The entire hull, deck, mast, shields, awning and ALL OARS remain completely stationary, pixel-identical in shape and angle throughout. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/frigate-hit-ready.png",
+      "reference_sha256": "49ea3accd49d4a34508d341a6427ffc2203274265359b0ab45be03b482ecd6df",
+      "source_sha256": "a7a9d0680f3cddbb27a368fe983ba3841c6dff3456bdbdb58c062900e92163ac",
+      "candidate_job_ids": [
+        "5eff142b-e859-4e3e-b286-848a4e6a8943",
+        "59c4603a-cd21-450c-abce-c6e6b3c5708a"
+      ]
+    },
+    "nether-lurker": {
+      "job_id": "d3ecb941-4f64-48c9-a500-ee2ae1fabc55",
+      "initial_job_id": "4955076f-61f1-479a-8342-799db4584396",
+      "prompt": "Animate ONLY the existing shrew head nodding slightly downward and back LEFT, then relaxing. Its hands stay fixed on the original equipment. The entire low boat hull, cover, mast and all other parts remain stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/lurker-hit-ready.png",
+      "reference_sha256": "ca0cc88e4b5decbeb47fb8390a9d3da2fd7f61a8ce82a8b40c415697169cdcb7",
+      "source_sha256": "7c66ddf5d0cb0643782f7d77cfa5ab5cb59b8db24f00d6359e6ed16cccd8896f",
+      "candidate_job_ids": [
+        "4955076f-61f1-479a-8342-799db4584396",
+        "d3ecb941-4f64-48c9-a500-ee2ae1fabc55"
+      ]
+    },
+    "nether-dreadnought": {
+      "job_id": "6580fb99-ec2d-4d3b-a1e0-d19563934285",
+      "initial_job_id": "db690567-e4d3-48a1-b358-c32e564f64c0",
+      "prompt": "Animate ONLY the top corner of the sail cloth bending gently LEFT, and any existing crew heads lowering slightly. The entire hull, deck, castle, palisade, mast and mounted equipment remain completely stationary and unchanged. A quiet, compact idle adjustment in place, then return exactly to the starting image. Keep facing RIGHT at the original position and native 64px scale inside the 96px frame. Only the existing subject moves; the surrounding transparent space stays entirely empty. Preserve all original colors, shapes and objects.",
+      "canvas": 96,
+      "generated_frames": 8,
+      "selected_export_indices": [
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        2,
+        0
+      ],
+      "lethal_hold_frame_index": 3,
+      "reference": "originals/keyframes/battle/nether/dreadnought-hit-ready.png",
+      "reference_sha256": "4cd1d72714c98e74ccdf7864c99a304125748b088ac98acc5c7dfa648f8dd2c4",
+      "source_sha256": "541a3690664b83811bb6ad5e36024d7442fd1ab9c312dbf300e0227fc6ee320c",
+      "candidate_job_ids": [
+        "db690567-e4d3-48a1-b358-c32e564f64c0",
+        "6580fb99-ec2d-4d3b-a1e0-d19563934285"
+      ]
+    }
+  }
+}

@@ -289,13 +289,10 @@ Lessons from the first tests:
   tusks, tails and towers visible through an attack. Rendering preserves the same
   pixel scale, center and footing as idle; do not resize the character to fill
   the larger canvas. Padded references live in `originals/keyframes/battle/`.
-- `manifest.json` now contains 580 animation specifications: all 21 unit types
+- `manifest.json` now contains 610 animation specifications: all 21 unit types
   have four directional movement clips in every faction (420 total), the 17
-  combat types have 85 attacks, and fifteen types have 75 hit reactions across
-  all five factions: all eleven ground combat types plus Hawk Riders, Sky
-  Knights, Bombardiers and Skyferries. Naval and ground-support units retain
-  the generic hit jolt until their
-  reactions are authored. Generation records and selected frame indices live
+  combat types have 85 attacks, and all 21 types have 105 hit reactions across
+  all five factions. Generation records and selected frame indices live
   in `originals/*-animation-generation.json`.
 - Optional `battle/{faction}/{id}-hit.png` strips begin only when damage lands,
   never during windup or projectile flight. Eight frames recoil and recover
@@ -331,6 +328,16 @@ Lessons from the first tests:
   and finish on the exact ready reference. Skyferries remain unarmed transports;
   hit playback does not alter targeting, cargo or retaliation rules. Provenance
   and selections: `originals/aerial-hit-animation-generation.json`.
+- Caravans, Supply Carts, Rafts, Galleys, Divers and Flagships complete the hit
+  roster with thirty clips. Draft animals and quartermasters brace while
+  retaining their loads; ship crews and sails flex with hulls and oars secured.
+  Twenty-four initial candidates were regenerated to remove added effects or
+  rowing strokes, with a second correction for Western Diver. Clean early
+  poses keep Northern and Nether Caravans, Northern Diver and Southern/Nether
+  Supply Carts intact. Western Diver uses late settling poses that exclude the
+  generated splashes. Every strip has an exact ready endpoint. These assets
+  leave cargo, diving, resupply, targeting and retaliation rules unchanged.
+  Provenance: `originals/naval-support-hit-animation-generation.json`.
 - Mounted clips keep rider and saddle together, with light trots or bounds for
   Outriders and heavier strides for Chargers. Southern's Outrider thrusts a spear;
   the other four factions shoot a bow. Their `projectile_units` setting in

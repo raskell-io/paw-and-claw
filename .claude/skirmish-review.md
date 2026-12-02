@@ -683,3 +683,41 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   phone-size checks; physical iPhone Safari remains a device playtest. Naval
   and ground-support hit reactions remain, followed by further Skirmish work
   on AI transport boarding and island landings. Campaign remains later.
+
+## Naval and ground-support hit reactions (2026-12-02)
+
+- Caravans, Supply Carts, Rafts, Galleys, Divers and Flagships now have
+  eight-frame hit/recovery strips in every faction: 30 clips, 240 frames.
+  All 21 unit types now have hits across all five factions. Totals are 420
+  movement clips, 85 attacks and 105 hits: 610 animation specifications and
+  1,027 runtime sprites. The new runtime strips add 171,920 bytes.
+- Twenty-four initial candidates were regenerated after review found added
+  effects, splashes or rowing strokes; Western Diver received a second
+  correction. Selected poses retain harnesses, cargo, hulls, masts, oars and
+  held equipment. Early poses preserve the Northern/Nether Caravans, Northern
+  Diver and Southern/Nether Supply Carts. Western Diver uses clean late
+  settling poses. All generation IDs and selected frames are recorded in
+  `assets/sprites/originals/naval-support-hit-animation-generation.json`.
+- The 96px canvases preserve native 64px art with equal 16px padding. All
+  thirty strips have eight nonempty frames, transparent borders and an exact
+  ready endpoint. Existing impact timing, zero-damage suppression, lethal
+  holds and delayed board damage are unchanged. This batch changes assets;
+  cargo, resupply, diving, targeting and retaliation rules are unchanged.
+- All 141 regular Rust tests and 17 sprite-pipeline tests pass, along with
+  manifest validation and the native build.
+- Ten native preview runs cover all thirty clips in 750×320 landscape and
+  393×750 portrait windows, with opposing explicit army facings between the
+  orientations. All 1,027 sprites load without failures. The 180 screenshots
+  cover pre-impact, recoil and defeat; naval units use pond platforms and
+  ground support uses grass, with each faction's homeworld colors.
+- Eight real battles exercise all six new types in Quick or Full playback.
+  Galleys and submerged Divers retaliate and spend ammunition; Flagships and
+  unarmed support units do not. The surviving Diver stays submerged. A loaded
+  Caravan and two-passenger Raft preserve every passenger's type, HP, stamina
+  and ammunition when they survive; lethal attacks remove the transport and
+  its passengers after playback. Saved outcomes pass all assertions. These
+  checks add 24 screenshots, for 204 total.
+- Evidence: `.sprite-work/naval-support-hit-animation-20261202/`. These are
+  native phone-size checks; physical iPhone Safari remains a device playtest.
+  The next Skirmish priority is AI transport boarding and island landings,
+  followed by longer map/balance playtests. Campaign remains later.
