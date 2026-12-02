@@ -260,7 +260,7 @@ fn start_turn_banner(
         .find(|t| t.owner == Some(event.faction) && t.terrain == Terrain::Base)
         .map(|t| (t.position.x, t.position.y));
     let unit = units.iter().find(|(_, f)| f.faction == event.faction).map(|(p, _)| (p.x, p.y));
-    if let Some((x, y)) = hq.or(unit) {
+    if let Some((x, y)) = hq.or(unit).filter(|_| !battle_config.is_ai_faction(event.faction)) {
         cursor.x = x;
         cursor.y = y;
         cursor.follow = true;

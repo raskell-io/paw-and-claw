@@ -284,7 +284,7 @@ pub fn draw_map_menu(
                                 detail.push_str(" · done");
                             }
                             if unit.has_cargo() {
-                                detail.push_str(" · carrying");
+                                detail.push_str(&format!(" · {} aboard", unit.cargo.len()));
                             }
                             detail.push_str(&format!(" · {}", game_data.terrain_name(
                                 info.tiles.iter().find(|t| t.position.x == *x && t.position.y == *y)

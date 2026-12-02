@@ -275,12 +275,17 @@ impl Plugin for MovementPlugin {
             .init_resource::<MapMenu>()
             .init_resource::<BoardPointer>()
             .add_systems(PreUpdate, update_pointer.after(bevy::input::InputSystems))
-            .add_systems(Update, (fit_camera_to_map, update_camera_angle).run_if(in_state(GameState::Battle)))
+            .add_systems(Update, fit_camera_to_map.before(keep_cursor_in_view).before(follow_ai_action)
+                .run_if(in_state(GameState::Battle)))
+            .add_systems(Update, update_camera_angle.run_if(in_state(GameState::Battle)))
             .add_systems(Update, (
                 handle_camera_movement,
                 handle_camera_zoom,
                 handle_camera_angle_toggle,
             ).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
+            .add_systems(Update, follow_ai_action.after(super::ai::AiSet)
+                .after(handle_camera_zoom).after(handle_camera_movement).after(handle_camera_angle_toggle)
+                .before(update_camera_angle).run_if(in_state(GameState::Battle)))
             // Input handling - registered separately due to parameter count limits
             .add_systems(Update, handle_keyboard_input.before(super::CombatSet).run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
             .add_systems(Update, handle_keyboard_path_drawing.run_if(in_state(GameState::Battle)).run_if(board_input_allowed))
@@ -365,6 +370,8 @@ pub struct CameraZoom {
     pub min: f32,
     pub max: f32,
     pub speed: f32,
+    /// Last logical viewport, used to preserve on-screen unit size on rotation.
+    pub viewport: Vec2,
 }
 
 impl Default for CameraZoom {
@@ -375,6 +382,7 @@ impl Default for CameraZoom {
             min: 0.3,
             max: 4.0,
             speed: 0.15,
+            viewport: Vec2::ZERO,
         }
     }
 }
@@ -427,6 +435,8 @@ pub struct CameraAngle {
     pub top_down_height: f32,
     /// The point on the ground (XZ plane) that the camera is looking at
     pub look_at: Vec2,
+    /// Direct camera input takes priority over automatic action following.
+    pub manual_until: f64,
 }
 
 impl Default for CameraAngle {
@@ -439,8 +449,13 @@ impl Default for CameraAngle {
             perspective_pitch: std::f32::consts::FRAC_PI_3,  // 60 degrees from horizontal (more top-down)
             top_down_height: 600.0,
             look_at: Vec2::ZERO,  // Start looking at center
+            manual_until: 0.0,
         }
     }
+}
+
+impl CameraAngle {
+    pub fn pause_follow(&mut self, now: f64) { self.manual_until = now + 3.0; }
 }
 
 /// Tracks a unit that has moved and is waiting for action selection
@@ -1372,6 +1387,7 @@ fn handle_camera_movement(
 
     if movement != Vec2::ZERO {
         angle.look_at += movement.normalize() * speed;
+        angle.pause_follow(time.elapsed_secs_f64());
     }
 }
 
@@ -1382,6 +1398,7 @@ fn handle_camera_zoom(
     keyboard: Res<ButtonInput<KeyCode>>,
     time: Res<Time>,
     mut zoom: ResMut<CameraZoom>,
+    mut angle: ResMut<CameraAngle>,
 ) {
     let mut zoom_delta = 0.0;
 
@@ -1397,7 +1414,7 @@ fn handle_camera_zoom(
     }
 
     // Keyboard zoom (Q to zoom in, E to zoom out)
-    let keyboard_speed = 2.0 * time.delta_secs();
+    let keyboard_speed = time.delta_secs();
     if keyboard.pressed(KeyCode::KeyQ) || keyboard.pressed(KeyCode::Equal) || keyboard.pressed(KeyCode::NumpadAdd) {
         zoom_delta -= keyboard_speed;
     }
@@ -1407,7 +1424,9 @@ fn handle_camera_zoom(
 
     if zoom_delta.abs() > 0.0001 {
         // Update zoom level with clamping - camera position updated by update_camera_angle
-        zoom.current = (zoom.current + zoom_delta).clamp(zoom.min, zoom.max);
+        // Equal input changes tile scale equally in portrait and landscape.
+        zoom.current = (zoom.current * zoom_delta.clamp(-1.0, 1.0).exp()).clamp(zoom.min, zoom.max);
+        angle.pause_follow(time.elapsed_secs_f64());
     }
 }
 
@@ -1418,7 +1437,8 @@ const ZOOM_IN_TILES: f32 = 13.0;
 
 /// Set the zoom limits for the map and window: zoomed fully out the whole board
 /// fits with a little of the canvas around it, zoomed fully in about
-/// `ZOOM_IN_TILES` span the screen. A new map starts fully out.
+/// `ZOOM_IN_TILES` span the screen. Phones start close enough to read units;
+/// the complete overview remains available by zooming out.
 fn fit_camera_to_map(
     map: Res<GameMap>,
     windows: Query<&Window, With<bevy::window::PrimaryWindow>>,
@@ -1432,25 +1452,38 @@ fn fit_camera_to_map(
     if !(new_map || window_changed) || map.width == 0 || map.height == 0 {
         return;
     }
-    let aspect = windows.single().map(|w| w.width() / w.height().max(1.0)).unwrap_or(16.0 / 9.0);
-    let phone = windows.single().is_ok_and(|w| w.width().min(w.height()) < 540.0);
+    let size = windows.single().map(|w| Vec2::new(w.width(), w.height())).unwrap_or(Vec2::new(1280.0, 720.0));
+    let aspect = size.x / size.y.max(1.0);
+    let phone = size.min_element() < 540.0;
     let fov = match projection.single() {
         Ok(Projection::Perspective(p)) => p.fov,
         _ => std::f32::consts::FRAC_PI_6,
     };
     let (width, depth) = (map.width as f32, map.height as f32);
     let zoom_for = |w: f32, d: f32| fit_height(w * TILE_SIZE, d * TILE_SIZE, aspect, angle.perspective_pitch, fov) / angle.perspective_height;
+    let (old_size, old_max) = (zoom.viewport, zoom.max);
     zoom.max = zoom_for(width, depth);
     // On a phone the desktop limit still leaves units too small for a finger.
     let close_tiles = if phone { 7.0 } else { ZOOM_IN_TILES };
     zoom.min = zoom_for(width.min(close_tiles), 0.0).min(zoom.max);
     if new_map {
-        zoom.current = zoom.max;
+        zoom.current = if phone {
+            zoom_for(width.min(if size.x < size.y { 8.5 } else { 12.0 }), 0.0).clamp(zoom.min, zoom.max)
+        } else { zoom.max };
         angle.look_at = Vec2::ZERO;
         angle.mode = CameraMode::Perspective;
+        angle.manual_until = 0.0;
     } else {
-        zoom.current = zoom.current.clamp(zoom.min, zoom.max);
+        // Rotation keeps units the same size in logical pixels, or the full overview if that
+        // was explicitly chosen. Resizing must not reset the player's pan.
+        zoom.current = resized_zoom(zoom.current, old_max, old_size.y, size.y, zoom.min, zoom.max);
     }
+    zoom.viewport = size;
+}
+
+fn resized_zoom(current: f32, old_max: f32, old_height: f32, height: f32, min: f32, max: f32) -> f32 {
+    if current >= old_max * 0.99 { max }
+    else { (current * height / old_height.max(1.0)).clamp(min, max) }
 }
 
 /// Camera height needed to see a `width` x `depth` board (world units) with
@@ -1467,6 +1500,7 @@ fn fit_height(width: f32, depth: f32, aspect: f32, pitch: f32, fov: f32) -> f32 
 fn handle_camera_angle_toggle(
     keyboard: Res<ButtonInput<KeyCode>>,
     mut angle: ResMut<CameraAngle>,
+    time: Res<Time>,
 ) {
     // Toggle with T key (Tab is used for unit cycling)
     if keyboard.just_pressed(KeyCode::KeyT) {
@@ -1475,6 +1509,7 @@ fn handle_camera_angle_toggle(
             CameraMode::TopDown => CameraMode::Perspective,
         };
         angle.look_at = Vec2::ZERO;  // Re-center on toggle
+        angle.pause_follow(time.elapsed_secs_f64());
         info!("Camera mode: {:?}", angle.mode);
     }
 }
@@ -1486,15 +1521,10 @@ fn update_camera_angle(
     mut angle: ResMut<CameraAngle>,
     zoom: Res<CameraZoom>,
     map: Res<GameMap>,
-    mut camera_query: Query<&mut Transform, With<Camera3d>>,
+    mut camera_query: Query<(&mut Transform, &Projection), With<Camera3d>>,
+    windows: Query<&Window, With<bevy::window::PrimaryWindow>>,
 ) {
-    let Ok(mut camera_transform) = camera_query.single_mut() else { return };
-
-    // Keep the board on screen: fully zoomed out it's framed in the middle, and
-    // the closer the zoom the further the view may pan, up to the board's edges
-    let slack = (1.0 - zoom.current / zoom.max.max(0.001)).max(0.0);
-    let reach = Vec2::new(map.width as f32, map.height as f32) * TILE_SIZE / 2.0 * slack;
-    angle.look_at = angle.look_at.clamp(-reach, reach);
+    let Ok((mut camera_transform, projection)) = camera_query.single_mut() else { return };
 
     // Update transition progress based on mode
     let target = match angle.mode {
@@ -1528,6 +1558,15 @@ fn update_camera_angle(
     let base_height = angle.perspective_height + (angle.top_down_height - angle.perspective_height) * t_smooth;
     let height = base_height * zoom.current;
 
+    if let Projection::Perspective(p) = projection {
+        // Projection aspect catches up later in the frame after a resize.
+        // Use the live viewport so rotation cannot briefly clamp away a pan.
+        let aspect = windows.single().map_or(p.aspect_ratio, |w| w.width() / w.height().max(1.0));
+        let reach = pan_reach(Vec2::new(map.width as f32, map.height as f32) * TILE_SIZE,
+            height, current_pitch, p.fov, aspect);
+        angle.look_at = angle.look_at.clamp(-reach, reach);
+    }
+
     // Calculate Z offset for perspective mode (camera behind the look-at point)
     // In top-down (t=1), Z offset is 0; in perspective (t=0), camera is behind
     let z_offset = (height / perspective_pitch.tan()) * (1.0 - t_smooth);
@@ -1546,6 +1585,48 @@ fn update_camera_angle(
         0.0,             // Yaw (no horizontal rotation)
         0.0,             // Roll
     );
+}
+
+/// Clamp each axis to its actual visible span. Wide, shallow islands should
+/// not drift vertically just because the player zoomed in horizontally.
+fn pan_reach(board: Vec2, height: f32, pitch: f32, fov: f32, aspect: f32) -> Vec2 {
+    let visible = Vec2::new(2.0 * (fov / 2.0).tan() * aspect / pitch.sin(),
+        1.0 / (pitch - fov / 2.0).tan() - 1.0 / (pitch + fov / 2.0).tan()) * height;
+    ((board - visible * Vec2::new(0.9, 0.74)) / 2.0).max(Vec2::ZERO)
+}
+
+fn follow_ai_action(
+    ai: Res<AiState>, turn: Res<TurnState>, config: Res<BattleConfig>, fog: Res<super::FogOfWar>,
+    banner: Res<super::TurnBanner>, scene: Res<super::BattleScene>, modal: Res<ModalOpen>,
+    map: Res<GameMap>, time: Res<Time>, mut angle: ResMut<CameraAngle>,
+    units: Query<(&Transform, &GridPosition, &FactionMember), With<Unit>>,
+    cameras: Query<(&Camera, &GlobalTransform), With<Camera3d>>,
+) {
+    if !ai.enabled || !config.is_ai_faction(turn.current_faction) || banner.playing()
+        || scene.busy() || modal.0 || time.elapsed_secs_f64() < angle.manual_until { return; }
+    let Some(entity) = ai.focus else { return; };
+    let Ok((transform, pos, faction)) = units.get(entity) else { return; };
+    let world = transform.translation;
+    // Check both the logical destination and the currently rendered route
+    // tile. Camera motion must never disclose an unseen enemy or its path.
+    let shown = IVec2::new((world.x / TILE_SIZE + map.width as f32 / 2.0).floor() as i32,
+        (world.z / TILE_SIZE + map.height as f32 / 2.0).floor() as i32);
+    if !follow_visible(&config, &fog, turn.current_faction, faction.faction, *pos, shown) { return; }
+    let Ok((camera, camera_transform)) = cameras.single() else { return; };
+    let Some(size) = camera.logical_viewport_size() else { return; };
+    let project = |p| camera.world_to_viewport(camera_transform, p).ok();
+    let (Some(here), Some(east), Some(south)) = (project(world), project(world + Vec3::X * TILE_SIZE), project(world + Vec3::Z * TILE_SIZE)) else { return; };
+    let min = Vec2::new(size.x * 0.22, (size.y * 0.22).max(80.0).min(size.y * 0.4));
+    let max = Vec2::new(size.x * 0.78, (size.y - 100.0).max(size.y * 0.6));
+    let push = here - here.clamp(min, max);
+    let per_tile = Vec2::new((east.x - here.x).abs(), (south.y - here.y).abs()).max(Vec2::ONE);
+    angle.look_at += push / per_tile * TILE_SIZE * (1.0 - (-10.0 * time.delta_secs()).exp());
+}
+
+fn follow_visible(config: &BattleConfig, fog: &super::FogOfWar, current: Faction,
+    faction: Faction, destination: GridPosition, shown: IVec2) -> bool {
+    config.allied(faction, config.viewer(current))
+        || (fog.is_visible(destination.x, destination.y) && fog.is_visible(shown.x, shown.y))
 }
 
 /// Update cursor position from mouse hover. Only an actual mouse movement takes
@@ -1613,8 +1694,10 @@ fn keep_cursor_in_view(
     time: Res<Time>,
     cameras: Query<(&Camera, &GlobalTransform), With<Camera3d>>,
     mut angle: ResMut<CameraAngle>,
+    turn: Res<TurnState>,
+    config: Res<BattleConfig>,
 ) {
-    if !cursor.follow || map.width == 0 || map.height == 0 {
+    if !cursor.follow || config.is_ai_faction(turn.current_faction) || map.width == 0 || map.height == 0 {
         return;
     }
     let Ok((camera, camera_transform)) = cameras.single() else { return };
@@ -2777,6 +2860,50 @@ fn draw_resource_warnings(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rotating_preserves_tile_scale_and_an_explicit_overview() {
+        let portrait = 3.0;
+        let landscape = resized_zoom(portrait, 9.0, 750.0, 320.0, 0.6, 4.0);
+        assert!((portrait / 750.0 - landscape / 320.0).abs() < 0.001);
+        assert!((resized_zoom(landscape, 4.0, 320.0, 750.0, 2.5, 9.0) - portrait).abs() < 0.001);
+        assert_eq!(resized_zoom(9.0, 9.0, 750.0, 320.0, 0.6, 4.0), 4.0);
+        assert_eq!(resized_zoom(3.0, 5.0, 320.0, 750.0, 0.8, 4.0), 4.0);
+    }
+
+    #[test]
+    fn shallow_islands_stay_centered_on_the_axis_that_already_fits() {
+        let angle = CameraAngle::default();
+        let fov = std::f32::consts::FRAC_PI_6;
+        let board = Vec2::new(32.0, 5.0) * TILE_SIZE;
+        let close = fit_height(8.5 * TILE_SIZE, 0.0, 393.0 / 750.0, angle.perspective_pitch, fov);
+        let reach = pan_reach(board, close, angle.perspective_pitch, fov, 393.0 / 750.0);
+        assert!(reach.x > 0.0);
+        assert_eq!(reach.y, 0.0, "a portrait view already contains the shallow island's depth");
+        let overview = fit_height(board.x, board.y, 393.0 / 750.0, angle.perspective_pitch, fov);
+        let reach = pan_reach(board, overview, angle.perspective_pitch, fov, 393.0 / 750.0);
+        assert!(reach.x < TILE_SIZE && reach.y < TILE_SIZE);
+    }
+
+    #[test]
+    fn action_follow_does_not_reveal_hidden_destinations_or_route_tiles() {
+        let data = GameData::load_defaults();
+        let config = BattleConfig::new(Faction::Western, Faction::Northern);
+        let map = map_from_rows(&[&[Terrain::Grass; 12]]);
+        let mut fog = super::super::FogOfWar::default();
+        fog.enabled = true;
+        let unit = Unit::new(UnitType::Scout, &data);
+        let pos = GridPosition::new(0, 0);
+        let faction = FactionMember { faction: Faction::Western };
+        fog.update_for(Faction::Western, &map, &config, &Commanders::default(), &Weather::default(), &data,
+            std::iter::once((&pos, &unit, &faction)), std::iter::empty());
+        let visible = GridPosition::new(1, 0);
+        let hidden = GridPosition::new(11, 0);
+        assert!(follow_visible(&config, &fog, Faction::Northern, Faction::Northern, visible, IVec2::new(1, 0)));
+        assert!(!follow_visible(&config, &fog, Faction::Northern, Faction::Northern, hidden, IVec2::new(1, 0)));
+        assert!(!follow_visible(&config, &fog, Faction::Northern, Faction::Northern, visible, IVec2::new(11, 0)));
+        assert!(follow_visible(&config, &fog, Faction::Northern, Faction::Western, hidden, IVec2::new(11, 0)));
+    }
 
     fn map_from_rows(rows: &[&[Terrain]]) -> GameMap {
         GameMap { homeworld: crate::game::Homeworld::default(),

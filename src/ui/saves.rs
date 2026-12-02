@@ -324,7 +324,7 @@ pub fn draw_save_notice(mut contexts: EguiContexts, notice: Res<SaveNotice>, sce
     ctx.request_repaint();
     egui::Area::new(egui::Id::new("save_notice"))
         .anchor(egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -56.0))
-        .order(egui::Order::Tooltip)
+        .order(egui::Order::Middle)
         .interactable(false)
         .show(ctx, |ui| {
             ui.set_opacity(alpha);

@@ -60,6 +60,7 @@ fn touch_gestures(
     time: Res<Time>,
     cameras: Query<(&Camera, &GlobalTransform), With<Camera3d>>,
     mut angle: ResMut<CameraAngle>,
+    mut cursor: ResMut<super::GridCursor>,
     mut zoom: ResMut<CameraZoom>,
     ui_scale: Query<&bevy_egui::EguiContextSettings>,
 ) {
@@ -100,6 +101,8 @@ fn touch_gestures(
                     continue;
                 }
                 if gesture.pinching && gesture.fingers.len() >= 2 {
+                    angle.pause_follow(now);
+                    cursor.follow = false;
                     // Fingers apart zoom in, together zoom out
                     let spread = finger_spread(&gesture.fingers);
                     if gesture.pinch_distance > 1.0 && spread > 1.0 {
@@ -111,6 +114,8 @@ fn touch_gestures(
                         gesture.panning = true;
                     }
                     if gesture.panning {
+                        angle.pause_follow(now);
+                        cursor.follow = false;
                         // Drag the board along under the finger
                         if let Ok((camera, transform)) = cameras.single() {
                             if let (Some(from), Some(to)) = (ground_point(camera, transform, last), ground_point(camera, transform, touch.position)) {
@@ -135,6 +140,7 @@ fn touch_gestures(
             }
         }
     }
+    if !gesture.fingers.is_empty() && !gesture.on_ui { angle.pause_follow(now); }
 }
 
 /// Distance between the first two fingers

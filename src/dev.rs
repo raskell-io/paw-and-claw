@@ -16,6 +16,7 @@
 //! - `key NAME`   - press and release a key (`Space`, `Enter`, `Escape`, `Tab`, arrows, `KeyA`..`KeyZ`)
 //! - `hold NAME N` - hold a key down for N frames (zoom, key repeat)
 //! - `click X Y`  - left-click at logical window coordinates (reaches egui and cursor-based picking)
+//! - `window W H` - resize the native window (orientation checks)
 //! - `move X Y`   - move the cursor without clicking (hover)
 //! - `touch down|move|up X Y` - a finger on the screen (tap = down then up)
 //! - `boot STAGE SECS` - jump the opening sequence (disclaimer|studio|intro|title|menu)
@@ -99,6 +100,8 @@ enum Step {
     Boot(crate::states::BootStage, f32),
     /// A finger: `touch down|move|up X Y`
     Touch(bevy::input::touch::TouchPhase, f32, f32),
+    /// Resize the native viewport, including phone orientation checks.
+    Window(u32, u32),
     Quit,
 }
 
@@ -172,6 +175,7 @@ fn parse(script: &str) -> VecDeque<Step> {
                     Step::Touch(phase, num(2), num(3))
                 }
                 "shot" => Step::Shot(parts[1].to_string()),
+                "window" => Step::Window(num(1) as u32, num(2) as u32),
                 "unit" => Step::SetUnit(num(1) as i32, num(2) as i32, parts[3].to_string(), num(4) as i32),
                 "battle" => Step::BattlePreview(BattlePreview {
                     left: parts[1].to_string(), right: parts[2].to_string(), homeworld: parts[3].to_string(),
@@ -313,6 +317,7 @@ fn run_script(
         Step::Touch(phase, x, y) => {
             touches.write(bevy::input::touch::TouchInput { phase, position: Vec2::new(x, y), window, force: None, id: 1 });
         }
+        Step::Window(width, height) => { window_state.resolution.set(width as f32, height as f32); }
         Step::Move(x, y) => {
             window_state.set_cursor_position(Some(Vec2::new(x, y)));
             cursor.write(CursorMoved { window, position: Vec2::new(x, y), delta: None });
@@ -325,6 +330,18 @@ fn run_script(
         }
         Step::Shot(name) => {
             let path = script.out_dir.join(format!("{name}.png"));
+            let metadata = script.out_dir.join(format!("{name}.json"));
+            commands.queue(move |world: &mut World| {
+                let zoom = world.resource::<crate::game::CameraZoom>();
+                let angle = world.resource::<crate::game::CameraAngle>();
+                let cursor = world.resource::<crate::game::GridCursor>();
+                let data = serde_json::json!({ "zoom": zoom.current, "min": zoom.min, "max": zoom.max,
+                    "viewport": [zoom.viewport.x, zoom.viewport.y],
+                    "look_at": [angle.look_at.x, angle.look_at.y], "cursor": [cursor.x, cursor.y],
+                    "day": world.resource::<crate::game::TurnState>().turn_number,
+                    "faction": world.resource::<crate::game::TurnState>().current_faction });
+                std::fs::write(metadata, serde_json::to_string_pretty(&data).unwrap()).expect("write screenshot metadata");
+            });
             info!("Dev script: screenshot -> {}", path.display());
             commands.spawn(Screenshot::primary_window()).observe(save_to_disk(path));
             // Give the capture time to be written before the next step

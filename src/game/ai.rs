@@ -143,6 +143,8 @@ pub struct AiState {
     pub action_delay: Timer,
     pub phase: AiTurnPhase,
     pub config: AiConfig,
+    /// Presentation follows the unit performing this order, subject to viewer fog.
+    pub(super) focus: Option<Entity>,
 }
 
 impl Default for AiState {
@@ -152,6 +154,7 @@ impl Default for AiState {
             action_delay: Timer::from_seconds(0.2, TimerMode::Once),
             phase: AiTurnPhase::Waiting,
             config: AiConfig::default(),
+            focus: None,
         }
     }
 }
@@ -1958,6 +1961,7 @@ fn ai_turn_system(
 
     match ai_res.ai_state.phase {
         AiTurnPhase::Waiting => {
+            ai_res.ai_state.focus = None;
             // Update memory with player positions from last turn
             update_memory(&mut ai_res.memory, &units, ai_faction);
             ai_res.memory.turn_count += 1;
@@ -2032,6 +2036,9 @@ fn ai_turn_system(
                 return;
             }
             ai_res.turn_plan.current_index += 1;
+            if !matches!(planned.action, AiAction::Wait) {
+                ai_res.ai_state.focus = Some(planned.unit);
+            }
             // Wait for animation to complete before next action
             ai_res.ai_state.phase = AiTurnPhase::WaitingForAnimation;
             ai_res.ai_state.action_delay.reset();

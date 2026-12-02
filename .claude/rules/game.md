@@ -173,9 +173,15 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   when the pointer jumps) and clicking moves; picking uses the tile-top plane
 - Arrows/WASD move the grid cursor; the camera follows a key-driven cursor,
   keeping `SCROLL_LOOKAHEAD` tiles of map visible beyond it (`keep_cursor_in_view`)
-- Zoom (Q/E, wheel) is limited per map and window by `fit_camera_to_map`: fully out frames
-  the whole board with some canvas around it, fully in shows ~`ZOOM_IN_TILES` across; the
-  view can pan further the closer the zoom, never past the board
+- Zoom (Q/E, wheel) is proportional and limited per map/window by `fit_camera_to_map`:
+  fully out frames the whole board; fully in shows about seven tiles across on phones
+  or `ZOOM_IN_TILES` on desktop. Phones open at about 8.5 tiles in portrait or 12 in
+  landscape. Rotation preserves logical pixel size within the zoom limits, or keeps
+  a deliberately chosen full overview. Pan bounds use the visible ground span on each axis
+- Visible AI actions smoothly pull the camera inside a central viewing area. Both the
+  rendered route tile and destination must be visible to the viewer (allies are exempt).
+  AI turns never jump to an unseen HQ or follow the stale human cursor. Direct camera
+  input pauses following for three seconds; a held board touch keeps it paused
 - Touch (`game/touch.rs`): a finger down hovers, lifting it without dragging is a tap (a left
   click), one-finger drag pans, pinch zooms; touches starting on egui panels belong to egui.
   Board picking reads `BoardPointer` (mouse or finger), never the window cursor directly.
@@ -191,6 +197,12 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
 - HUD: one fixed 176x54 logical-pixel army panel (48px CO portrait, stars, funds, day,
   exceptional weather badge) for the army whose turn it is, in the top corner away
   from the cursor. The tile/unit box uses the opaque `hud_card`.
+- Loaded transports always show a cargo-count badge alongside HP; other status icons
+  cycle above it. Their inspect card lists numbered passenger portraits, HP, stamina
+  and ammunition without requiring hover, respecting hidden-HP commander traits.
+  Landscape transport inspection sits opposite the inspected unit and above the controls.
+  Keyboard cursor inspection takes priority over a resting pointer. Unload rows use the
+  same passenger numbering plus HP, landing direction and terrain; save notices sit below menus
 - Interface text uses Pixel Operator (CC0); keep Alegreya for the title mark.
   Menus follow the user's GBA Advance Wars / Fire Emblem direction: stepped blue-and-ivory
   double frames, hard shadows, opaque parchment, blue title ribbons, gold focus bars and an
@@ -250,13 +262,14 @@ Drive the real game and capture screens with the dev script, e.g.:
 `PAW_SCRIPT="wait 90; key Enter; wait 30; shot setup; quit" cargo run`
 Steps: wait N, until menu|setup|board|turn|action (turn = banner done, input live;
 action = movement finished and the unit's action menu is ready), touch down|move|up X Y,
-key NAME, hold NAME N, click X Y, unit X Y FIELD VALUE, charge, co KEY, move X Y,
+key NAME, hold NAME N, click X Y, window W H, unit X Y FIELD VALUE, charge, co KEY, move X Y,
 shot NAME, gameover win|lose|draw, quit. Use `until action` before choosing a unit's
 post-move action: fixed frame waits vary with render speed.
 `battle TERRAIN TERRAIN HOMEWORLD [SECONDS] [hit|counter|defeat|ranged] [ATTACKER DEFENDER]` previews a battle using terrain
 asset keys and the homeworld faction folder. It changes no live units or combat results.
 Wait 15 frames before the first preview screenshot to let the egui area's opening fade finish.
 Output goes to `screenshots/`, which is gitignored. Captures land a few frames after
-`shot`, so wait before sending the next input.
+`shot`, so wait before sending the next input. Each shot also writes JSON camera/cursor/turn
+metadata. `window W H` resizes the native window for orientation checks.
 `PAW_BARE=1` hides the title screen's UI, leaving only the diorama (website hero shots):
 `PAW_BARE=1 PAW_SCRIPT="until menu; wait 90; shot diorama; quit" cargo run`

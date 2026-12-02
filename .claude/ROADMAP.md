@@ -41,7 +41,9 @@
   Caravans, Supply Carts, Rafts, Galleys, Divers and Flagships add thirty more,
   completing all 105 hit reactions. Preserve their impact timing. AI transport
   pickup, delivery, return trips and island capture planning are implemented.
-  Next are longer human Skirmish playtests and iPhone camera/menu checks.
+  Phone camera framing, rotation, visible AI following and passenger inspection are
+  implemented. Next are longer human Skirmish playtests, remaining naval stalemates,
+  and physical iPhone camera/menu checks.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -110,6 +112,8 @@
 - [x] Terrain-aware AI routes around rivers/headlands, reachable objectives and dock resupply;
   full catalog and extended 60-day land/naval flow checks
 - [x] AI transport boarding, amphibious landings and island capture planning
+- [x] Closer phone camera, rotation scale, fog-safe AI action following and touch priority
+- [x] Persistent cargo counts and readable passenger inspection/unload choices
 - [ ] Balance pass on all units
 - [ ] Balance pass on all commanders
 - [x] Additional maps

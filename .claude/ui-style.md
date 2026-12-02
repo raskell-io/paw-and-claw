@@ -20,6 +20,9 @@ Use original code-drawn UI art with the existing woodland sprites and Pixel Oper
   selection treatment and title ribbons. Contextual buttons size to their labels.
 - Forest menu backgrounds use palette bands, stepped tree silhouettes and square fireflies;
   setup adds a subdued tile grid. Battle terrain and sprites are unchanged.
+- Transport inspection shows numbered passenger portraits and supplies, with a persistent
+  cargo count on the map. In landscape, its larger card sits opposite the unit and above
+  the controls. The keyboard cursor wins over a resting mouse; save toasts stay below menus.
 
 ## Review
 

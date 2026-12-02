@@ -909,7 +909,8 @@ fn draw_action_menu(
                         (-1, 0) => "west", (1, 0) => "east", (0, -1) => "north", _ => "south",
                     };
                     let label = format!("Unload {}", game_data.unit_name(attacker_unit.cargo[i].unit_type));
-                    let detail = format!("To the {dir} · {}", game_data.terrain_name(terrain));
+                    let detail = format!("Passenger {} · {} HP · {dir} · {}", i + 1,
+                        (attacker_unit.cargo[i].hp + 9) / 10, game_data.terrain_name(terrain));
                     if row(ui, Icon::UnloadOut, &label, Some(&detail), theme::Tone::Normal) {
                         unload_position = Some((i, (ux, uy)));
                     }

@@ -199,12 +199,15 @@ pub fn draw_inspect_card(
     commanders: Res<Commanders>,
     unit_textures: Res<super::UnitTextures>,
     dock: Res<super::battle_controls::BattleDock>,
+    cameras: Query<(&Camera, &GlobalTransform), With<Camera3d>>,
+    mut inspect_right: Local<bool>,
 ) {
     if !hud.battle_active() || dock.tools_open() {
         return;
     }
-    // Mouse hover wins; otherwise follow the keyboard/gamepad cursor
-    let target = hovered.entity.and_then(|e| units.get(e).ok()).map(|(_, _, _, p)| IVec2::new(p.x, p.y))
+    // A resting pointer must not override keyboard/gamepad inspection.
+    let target = (cursor.visible && cursor.follow).then(|| IVec2::new(cursor.x, cursor.y))
+        .or_else(|| hovered.entity.and_then(|e| units.get(e).ok()).map(|(_, _, _, p)| IVec2::new(p.x, p.y)))
         .or(hovered_tile.position)
         .or(cursor.visible.then(|| IVec2::new(cursor.x, cursor.y)))
         .or_else(|| highlights.selected_unit.and_then(|e| units.get(e).ok()).map(|(_, _, _, p)| IVec2::new(p.x, p.y)));
@@ -222,12 +225,29 @@ pub fn draw_inspect_card(
     let game_data = &hud.game_data;
 
     let Ok(ctx) = contexts.ctx_mut() else { return };
+    let transport = unit.is_some_and(|(u, _)| u.is_transport(game_data));
+    let landscape = ctx.content_rect().width() > ctx.content_rect().height();
+    if transport && landscape {
+        if let Ok((camera, transform)) = cameras.single() {
+            if let (Some(size), Ok(at)) = (camera.logical_viewport_size(), camera.world_to_viewport(transform,
+                GridPosition::new(pos.x, pos.y).to_world(&map))) {
+                if at.x < size.x * 0.4 { *inspect_right = true; }
+                else if at.x > size.x * 0.6 { *inspect_right = false; }
+            }
+        }
+    } else { *inspect_right = false; }
+    let (anchor, inset) = if *inspect_right { (egui::Align2::RIGHT_BOTTOM, -16.0) }
+        else { (egui::Align2::LEFT_BOTTOM, 16.0) };
     egui::Area::new(egui::Id::new("hud_inspect"))
-        .anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(16.0, -theme::screen_pixels(ctx, 72.0)))
+        .anchor(anchor, egui::vec2(inset, -theme::screen_pixels(ctx, 72.0)))
         .order(egui::Order::Middle)
         .interactable(false)
         .show(ctx, |ui| {
             theme::hud_card().show(ui, |ui| {
+                ui.set_max_width(ctx.content_rect().width() - 40.0);
+                if transport {
+                    ui.set_width(theme::screen_pixels(ctx, 292.0).min(ctx.content_rect().width() - 40.0));
+                }
                 ui.spacing_mut().item_spacing = egui::vec2(4.0, 1.0);
                 ui.horizontal_top(|ui| {
                     if let Some((unit, faction)) = unit {
@@ -239,6 +259,11 @@ pub fn draw_inspect_card(
                     }
                     terrain_panel(ui, game_data, terrain, owner, unit.map(|(u, _)| game_data.unit_class(u.unit_type)));
                 });
+                if let Some((unit, faction)) = unit.filter(|(u, _)| u.is_transport(game_data)) {
+                    let hidden_hp = !hud.battle_config.allied(faction, viewer)
+                        && commanders.get_bonuses(faction, game_data).mods.hidden_hp;
+                    passenger_panel(ui, unit, faction, hidden_hp, game_data, &unit_textures);
+                }
             });
         });
 }
@@ -301,11 +326,49 @@ fn unit_panel(ui: &mut egui::Ui, hud: &HudContext, commanders: &Commanders, unit
             if unit.exhausted {
                 icons::icon(ui, Icon::Hourglass, 15.0).on_hover_text("Done for this turn");
             }
-            for cargo in &unit.cargo {
-                icons::icon(ui, Icon::LoadIn, 15.0).on_hover_text(format!("Carrying {}", game_data.unit_name(cargo.unit_type)));
-            }
         });
     });
+}
+
+/// Passenger information stays readable on touch screens, without hover.
+/// Keep the same order as the unload menu, including duplicate unit types.
+fn passenger_panel(ui: &mut egui::Ui, carrier: &Unit, faction: crate::game::Faction,
+    hidden_hp: bool, data: &GameData, textures: &super::UnitTextures) {
+    let pixel = theme::screen_pixels(ui.ctx(), 1.0);
+    let px = |n| n * pixel;
+    let (row_height, portrait_size, font_size, small_font) = (px(24.0), px(22.0), px(13.0), px(12.0));
+    let width = ui.min_rect().width().max(px(250.0)).min(ui.max_rect().width());
+    ui.separator();
+    ui.horizontal(|ui| {
+        icons::icon(ui, Icon::LoadIn, 15.0);
+        ui.label(theme::bold(format!("Passengers {}/{}", carrier.cargo.len(), data.unit_stats(carrier.unit_type).capacity), font_size)
+            .color(theme::WOOD_DARK));
+        if carrier.cargo.is_empty() { ui.label(theme::body("Empty", small_font).color(theme::INK_SOFT)); }
+    });
+    for (index, cargo) in carrier.cargo.iter().enumerate() {
+        let (rect, _) = ui.allocate_exact_size(egui::vec2(width, row_height), egui::Sense::hover());
+        let portrait = egui::Rect::from_center_size(egui::pos2(rect.left() + portrait_size / 2.0, rect.center().y), egui::Vec2::splat(portrait_size));
+        if let Some((texture, frames)) = textures.get(faction, cargo.unit_type) {
+            ui.painter().image(texture, portrait, egui::Rect::from_min_max(egui::Pos2::ZERO,
+                egui::pos2(1.0 / frames.max(1) as f32, 1.0)), egui::Color32::WHITE);
+        } else { icons::paint(ui.painter(), portrait, Icon::Paw, theme::INK); }
+        let stats = data.unit_stats(cargo.unit_type);
+        let hp = if hidden_hp { "?".into() } else { display_hp(cargo.hp).to_string() };
+        let mut details = vec![(Icon::Heart, hp), (Icon::Flask, cargo.stamina.to_string())];
+        if stats.max_ammo > 0 { details.push((Icon::Arrow, cargo.ammo.to_string())); }
+        let detail_width = px(36.0) * details.len() as f32;
+        let name = egui::Rect::from_min_max(egui::pos2(portrait.right() + 5.0, rect.top()),
+            egui::pos2((rect.right() - detail_width - 8.0).max(portrait.right() + 5.0), rect.bottom()));
+        theme::row_text(ui.painter(), name.left_center(), &format!("{}. {}", index + 1, data.unit_name(cargo.unit_type)),
+            egui::FontId::new(font_size, theme::bold_family()), theme::INK, name.width());
+        for (column, (icon, value)) in details.iter().enumerate() {
+            let x = rect.right() - detail_width + px(36.0) * column as f32;
+            icons::paint(ui.painter(), egui::Rect::from_center_size(egui::pos2(x + px(6.0), rect.center().y),
+                egui::Vec2::splat(px(12.0))), *icon, theme::INK_SOFT);
+            ui.painter().text(egui::pos2(x + px(15.0), rect.center().y), egui::Align2::LEFT_CENTER, value,
+                egui::FontId::new(small_font, theme::bold_family()), theme::INK);
+        }
+    }
 }
 
 /// The terrain half: name, defense stars, move cost, and for properties the
@@ -427,7 +490,13 @@ pub fn draw_unit_tokens(
                 let statuses = unit_statuses(unit, &hud.game_data, capturing.get(&(pos.x, pos.y)) == Some(&faction.faction));
                 if !statuses.is_empty() {
                     let (glyph, color) = statuses[(now / STATUS_CYCLE_SECS) as usize % statuses.len()];
-                    pixel_badge(painter, egui::pos2(bottom_left.x, bottom_left.y), cell, glyph, color, false);
+                    let y = bottom_left.y - if unit.has_cargo() { 8.0 * cell } else { 0.0 };
+                    pixel_badge(painter, egui::pos2(bottom_left.x, y), cell, glyph, color, false);
+                }
+                // Loaded transports always show their passenger count, even
+                // while another status (such as low fuel) is being displayed.
+                if unit.has_cargo() {
+                    cargo_badge(painter, egui::pos2(bottom_left.x, bottom_left.y), cell, unit.cargo.len());
                 }
             }
         });
@@ -473,9 +542,6 @@ fn unit_statuses(unit: &Unit, game_data: &GameData, capturing: bool) -> Vec<(&'s
     if capturing {
         statuses.push((&ICON_CAPTURE, egui::Color32::from_rgb(255, 214, 90)));
     }
-    if unit.has_cargo() {
-        statuses.push((&ICON_CARGO, egui::Color32::from_rgb(232, 208, 160)));
-    }
     if stats.max_ammo > 0 && unit.ammo * 3 <= stats.max_ammo {
         statuses.push((&ICON_AMMO, egui::Color32::from_rgb(255, 140, 90)));
     }
@@ -483,6 +549,26 @@ fn unit_statuses(unit: &Unit, game_data: &GameData, capturing: bool) -> Vec<(&'s
         statuses.push((&ICON_STAMINA, egui::Color32::from_rgb(240, 196, 80)));
     }
     statuses
+}
+
+fn cargo_badge(painter: &egui::Painter, corner: egui::Pos2, cell: f32, count: usize) {
+    let digits = count.to_string();
+    let min = (corner - egui::vec2(0.0, 7.0 * cell)).round();
+    let rect = egui::Rect::from_min_size(min, egui::vec2((7.0 + 4.0 * digits.len() as f32) * cell, 7.0 * cell));
+    painter.rect_filled(rect.expand(1.0), 0, theme::IVORY);
+    painter.rect_filled(rect, 0, theme::FRAME_DARK);
+    let glyphs = std::iter::once((&ICON_CARGO, 1.0, theme::IVORY)).chain(digits.bytes().enumerate()
+        .map(|(i, d)| (&DIGITS[(d - b'0') as usize], 7.0 + 4.0 * i as f32, theme::GOLD_LIGHT)));
+    for (glyph, offset, color) in glyphs {
+        for (row, line) in glyph.iter().enumerate() {
+            for (col, ch) in line.chars().enumerate() {
+                if ch == '#' {
+                    painter.rect_filled(egui::Rect::from_min_size(min + egui::vec2((offset + col as f32) * cell,
+                        (row as f32 + 1.0) * cell), egui::Vec2::splat(cell)), 0, color);
+                }
+            }
+        }
+    }
 }
 
 /// Advance Wars style badge: a black box with a chunky pixel glyph, anchored at

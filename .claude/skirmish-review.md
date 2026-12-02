@@ -762,3 +762,30 @@ remain the next balance review. No arbitrary unit or commander stat changes were
 - Evidence: `.sprite-work/transport-ai-20261202/`. Next: longer human matches
   on the larger naval maps, particularly Toil Ferry, plus physical iPhone
   camera/menu playtesting. Campaign remains later.
+
+## Phone camera and passenger readability (2026-12-02)
+
+- Phones open closer to the action (about 8.5 tiles across in portrait, 12 in
+  landscape), with proportional zoom and a full-board overview still available.
+  Rotation preserves unit pixel size within the map's zoom bounds, or preserves
+  an explicitly chosen overview. Pan limits account for each axis's visible ground.
+- The camera follows the actual rendered position of visible AI actions. Fog checks
+  cover both the current route tile and logical destination; unseen enemy HQs never
+  become turn-start camera targets. Keyboard camera input, dragging and pinching take
+  priority for three seconds, renewed while a board touch remains held.
+- Cargo counts stay visible alongside HP, even when low-supply icons are cycling.
+  Transport inspection lists numbered passengers with portraits, HP, stamina and ammo;
+  hidden-HP CO traits still apply. The landscape card avoids the inspected transport,
+  keyboard inspection beats a resting pointer, and save toasts remain below action menus.
+  Unload choices show the matching passenger number, HP, direction and terrain.
+- Validation: 154 regular Rust tests pass (three opt-in audits remain ignored).
+  Six native runs captured 50 screenshots at 393×750 and 750×320, including rotation
+  in both directions, overview/close zoom, visible and fog-hidden AI orders, held-drag
+  priority, two real unloads and the resulting two/one/empty passenger displays.
+  Both passengers retained their exact HP, stamina and ammo after unloading. All runs
+  loaded 1,027 sprites without failures. Rotation metadata confirms equal zoom/viewport
+  height ratios and overview preservation; camera metadata confirms hidden movement
+  does not pan and a held manual drag stays in control.
+- Evidence: `.sprite-work/phone-camera-cargo-20261202/`. These are native phone-size
+  checks, not physical iPhone Safari results. Next: human playtests on larger naval
+  maps, the remaining Toil Ferry stalemate and broader touch-menu review. Campaign later.
