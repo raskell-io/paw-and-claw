@@ -5,32 +5,48 @@ use std::{cmp::Reverse, collections::BinaryHeap};
 /// Strategic distances follow terrain, not straight lines through rivers.
 /// Occupants are deliberately omitted here: this is a long-term route, while
 /// the ordinary movement range and execution still enforce blockers and fog.
-struct DistanceField {
+pub(super) struct DistanceField {
     width: usize,
     height: usize,
     costs: Vec<u32>,
 }
 
 impl DistanceField {
-    fn new(goals: impl IntoIterator<Item = (i32, i32)>, map: &GameMap,
+    pub(super) fn new(goals: impl IntoIterator<Item = (i32, i32)>, map: &GameMap,
         class: UnitClass, flat: bool, data: &GameData) -> Self {
+        Self::weighted(goals.into_iter().map(|p| (p, 0)), map, class, flat, data, 1)
+    }
+
+    pub(super) fn weighted(goals: impl IntoIterator<Item = ((i32, i32), u32)>, map: &GameMap,
+        class: UnitClass, flat: bool, data: &GameData, step_weight: u32) -> Self {
+        Self::search(goals, map, class, flat, data, step_weight, true)
+    }
+
+    pub(super) fn from_start(start: (i32, i32), map: &GameMap,
+        class: UnitClass, flat: bool, data: &GameData) -> Self {
+        Self::search([(start, 0)], map, class, flat, data, 1, false)
+    }
+
+    fn search(goals: impl IntoIterator<Item = ((i32, i32), u32)>, map: &GameMap,
+        class: UnitClass, flat: bool, data: &GameData, step_weight: u32, reverse: bool) -> Self {
         let mut field = Self { width: map.width as usize, height: map.height as usize,
             costs: vec![u32::MAX; (map.width * map.height) as usize] };
         let mut open = BinaryHeap::new();
-        for (x, y) in goals {
+        for ((x, y), cost) in goals {
             if !map.get(x, y).is_some_and(|t| data.is_passable(t, class)) { continue; }
             let index = field.index(x, y).unwrap();
-            if field.costs[index] == 0 { continue; }
-            field.costs[index] = 0;
-            open.push(Reverse((0, x, y)));
+            if field.costs[index] <= cost { continue; }
+            field.costs[index] = cost;
+            open.push(Reverse((cost, x, y)));
         }
         while let Some(Reverse((cost, x, y))) = open.pop() {
             if cost != field.costs[field.index(x, y).unwrap()] { continue; }
             // Reverse search: a predecessor pays to enter THIS tile, not itself.
-            let next_cost = cost + data.step_cost(map.get(x, y).unwrap(), class, flat);
             for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
                 let (nx, ny) = (x + dx, y + dy);
                 if !map.get(nx, ny).is_some_and(|t| data.is_passable(t, class)) { continue; }
+                let entered = if reverse { (x, y) } else { (nx, ny) };
+                let next_cost = cost + data.step_cost(map.get(entered.0, entered.1).unwrap(), class, flat) * step_weight;
                 let index = field.index(nx, ny).unwrap();
                 if next_cost < field.costs[index] {
                     field.costs[index] = next_cost;
@@ -46,7 +62,7 @@ impl DistanceField {
             .then(|| y as usize * self.width + x as usize)
     }
 
-    fn distance(&self, pos: (i32, i32)) -> Option<u32> {
+    pub(super) fn distance(&self, pos: (i32, i32)) -> Option<u32> {
         self.index(pos.0, pos.1).map(|i| self.costs[i]).filter(|&cost| cost != u32::MAX)
     }
 
@@ -66,6 +82,9 @@ pub(super) struct MovementRoutes {
 }
 
 impl MovementRoutes {
+    pub(super) fn into_objectives(self, can_capture: bool) -> DistanceField {
+        if can_capture && self.captures.costs.iter().any(|&cost| cost != u32::MAX) { self.captures } else { self.enemy }
+    }
     pub(super) fn new(unit: &UnitInfo, analysis: &GameAnalysis, map: &GameMap,
         co: &CoBonuses, data: &GameData) -> Self {
         let stats = data.unit_stats(unit.unit_type);
@@ -136,6 +155,9 @@ mod tests {
                     let route = find_path(IVec2::new(x, y), IVec2::new(3, 0), &map, &HashSet::new(), class, flat, &data).unwrap();
                     let cost: u32 = route.iter().skip(1).map(|p| data.step_cost(map.get(p.x, p.y).unwrap(), class, flat)).sum();
                     assert_eq!(distances.distance((x, y)), Some(cost));
+                    assert_eq!(DistanceField::from_start((x, y), &map, class, flat, &data).distance((3, 0)), Some(cost));
+                    assert_eq!(DistanceField::weighted([((3, 0), 60)], &map, class, flat, &data, 10)
+                        .distance((x, y)), Some(60 + cost * 10));
                 }}
                 assert_eq!(distances.distance((-1, 0)), None);
                 assert_eq!(distances.distance((0, -1)), None);

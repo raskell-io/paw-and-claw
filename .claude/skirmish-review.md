@@ -721,3 +721,44 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   native phone-size checks; physical iPhone Safari remains a device playtest.
   The next Skirmish priority is AI transport boarding and island landings,
   followed by longer map/balance playtests. Campaign remains later.
+
+## AI transport routes and island landings (2026-12-02)
+
+- Caravans, Rafts and Skyferries now coordinate passenger pickups, deliver
+  useful troops near reachable objectives, and return for further rides.
+  Routes compare walking with the entire ride, including the exhausted
+  landing turn. Nearby captures take precedence over boarding. Full carriers,
+  other armies' transports and nested loaded transports are excluded.
+- Boarding waits for the passenger's walk to finish. Pickup orders reserve
+  both units; cargo changes trigger fresh planning. Execution pays real
+  terrain/stamina costs, respects fog traps and checks the actual landing
+  occupancy. Two passengers land on distinct adjacent passable tiles and
+  retain their HP, ammunition and stamina. Low-fuel carriers use supply routes.
+- Recruitment considers transport demand at each factory and existing usable
+  capacity. Embarked troops count toward army composition. Passenger routes,
+  pickup routes and delivery fields are cached for each planning/production
+  pass; no new save state, unit stats or combat rules are introduced.
+- The catalog sweep exposed a CO reinforcement scheduling race. Power effects
+  now resolve before AI planning resumes, so a freshly summoned unit cannot
+  overlap a move planned against the earlier board. Unload resolution also
+  rejects duplicate, occupied and nonadjacent landing tiles.
+- All 151 regular Rust tests pass. Focused real-system fixtures cover all three
+  transport types enabling HQ captures, two-passenger Rafts, return trips,
+  hidden boarding blockers, a lost carrier, invalid unloads and reinforcements.
+  The 48-game catalog sweep passes across all 24 maps and all commanders,
+  checking every update for overlapping units and invalid HP.
+- The final 16-game, 60-day audit records 492 boarding orders and 338 landing
+  orders. Fifteen matches end through HQ capture or elimination; no-fog Toil
+  Ferry reaches the day limit. The pre-change observation was 13 decisive
+  finishes and three day limits. Luck is unseeded, so these runs demonstrate
+  flow and transport use, not comparative win rates or established balance.
+  The slowest native headless update in the final run was 65.5 ms; this is
+  not an iPhone performance measurement.
+- Native rendered checks show a Raft in 750×320 landscape and a Skyferry in
+  393×750 portrait boarding, crossing and landing. Eight screenshots and saved
+  outcomes confirm the passengers reach the opposite island and leave cargo;
+  all 1,027 sprites load without failures. Landing-turn exhaustion is checked
+  before handover in the system tests (handover resets the army's action flags).
+- Evidence: `.sprite-work/transport-ai-20261202/`. Next: longer human matches
+  on the larger naval maps, particularly Toil Ferry, plus physical iPhone
+  camera/menu playtesting. Campaign remains later.

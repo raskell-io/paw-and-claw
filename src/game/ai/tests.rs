@@ -4,6 +4,7 @@ use std::time::Duration;
 use bevy::ecs::system::RunSystemOnce;
 
 mod long_matches;
+mod transport;
 
 #[test]
 fn a_hidden_blocker_stops_the_computer_without_overlap_or_free_travel() {
@@ -29,7 +30,7 @@ fn a_hidden_blocker_stops_the_computer_without_overlap_or_free_travel() {
             let mut vision = FogOfWar::default();
             vision.enabled = true;
             execute_action(&mut commands, AiAction::Move { move_to: (3, 0) }, mover, &mut units,
-                &map, &data, &CoBonuses::none(), &Weather::default(), &vision, &mut attacks, &mut captures)
+                &map, &data, &CoBonuses::none(), &Weather::default(), &vision, &mut attacks, &mut captures, &mut None)
         }).unwrap();
         assert!(completed);
         assert_eq!(world.get::<GridPosition>(mover).unwrap().x, if friend { 0 } else { 1 });

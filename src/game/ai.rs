@@ -14,7 +14,21 @@ use super::{
 #[cfg(test)]
 mod tests;
 mod navigation;
+mod transport;
 use navigation::MovementRoutes;
+
+#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+pub(super) struct AiSet;
+
+#[derive(SystemParam)]
+struct AiEvents<'w> {
+    attacks: MessageWriter<'w, AttackEvent>,
+    captures: MessageWriter<'w, CaptureEvent>,
+    powers: MessageWriter<'w, PowerActivatedEvent>,
+    end_turn: MessageWriter<'w, EndTurnRequest>,
+    loads: MessageWriter<'w, super::LoadEvent>,
+    unloads: MessageWriter<'w, super::UnloadEvent>,
+}
 
 /// Bundled AI-related resources to stay under Bevy's system parameter limit
 #[derive(SystemParam)]
@@ -37,7 +51,7 @@ impl Plugin for AiPlugin {
         app.init_resource::<AiState>()
             .init_resource::<AiTurnPlan>()
             .init_resource::<AiMemory>()
-            .add_systems(Update, ai_turn_system.before(super::CombatSet).before(super::pass_turn));
+            .add_systems(Update, ai_turn_system.in_set(AiSet).before(super::CombatSet).before(super::pass_turn));
     }
 }
 
@@ -177,6 +191,7 @@ pub fn reset_ai(commands: &mut Commands, enabled: bool) {
 struct AiTurnPlan {
     actions: Vec<PlannedAction>,
     current_index: usize,
+    pending_transport: Option<(Entity, AiAction)>,
 }
 
 #[derive(Debug, Clone)]
@@ -191,6 +206,8 @@ enum AiAction {
     Attack { move_to: (i32, i32), target: Entity },
     Capture { move_to: (i32, i32), tile: Entity },
     Move { move_to: (i32, i32) },
+    Board { move_to: (i32, i32), transport: Entity },
+    Unload { move_to: (i32, i32), drops: Vec<(usize, (i32, i32))> },
     Wait,
 }
 
@@ -1017,6 +1034,7 @@ fn score_action(
         AiAction::Wait => {
             score_wait_action(unit, influence, config)
         }
+        AiAction::Board { .. } | AiAction::Unload { .. } => unreachable!("transport orders have coordinated priorities"),
     }
 }
 
@@ -1439,9 +1457,25 @@ fn plan_turn_advanced(
     co: &CoBonuses,
     weather: &Weather,
 ) -> Vec<PlannedAction> {
+    let transport_actions = transport::plan(analysis, influence, map, co, weather, game_data);
     let mut actions: Vec<PlannedAction> = Vec::new();
     let mut planned_positions: HashSet<(i32, i32)> = HashSet::new();
     let mut assigned_units: HashSet<Entity> = HashSet::new();
+    for plan in &transport_actions {
+        assigned_units.insert(plan.unit);
+        match &plan.action {
+            AiAction::Board { move_to, transport } => {
+                assigned_units.insert(*transport);
+                planned_positions.insert(*move_to);
+            }
+            AiAction::Unload { move_to, drops } => {
+                planned_positions.insert(*move_to);
+                planned_positions.extend(drops.iter().map(|(_, p)| *p));
+            }
+            AiAction::Move { move_to } => { planned_positions.insert(*move_to); }
+            _ => {}
+        }
+    }
 
     // Collect all possible actions with scores
     let mut all_possible: Vec<(Entity, AiAction, f32)> = Vec::new();
@@ -1449,7 +1483,7 @@ fn plan_turn_advanced(
     let mut route_cache = HashMap::new();
 
     for ai_unit in &analysis.ai_units {
-        if ai_unit.unit.moved || ai_unit.unit.exhausted {
+        if ai_unit.unit.moved || ai_unit.unit.exhausted || assigned_units.contains(&ai_unit.entity) {
             continue;
         }
 
@@ -1562,6 +1596,7 @@ fn plan_turn_advanced(
             AiAction::Capture { move_to, .. } => Some(*move_to),
             AiAction::Move { move_to } => Some(*move_to),
             AiAction::Wait => None,
+            AiAction::Board { move_to, .. } | AiAction::Unload { move_to, .. } => Some(*move_to),
         };
 
         if let Some(pos) = move_pos {
@@ -1582,7 +1617,7 @@ fn plan_turn_advanced(
     // Sort by priority for execution
     actions.sort_by(|a, b| b.priority.partial_cmp(&a.priority).unwrap_or(std::cmp::Ordering::Equal));
 
-    actions
+    transport_actions.into_iter().chain(actions).collect()
 }
 
 // ============================================================================
@@ -1602,6 +1637,7 @@ fn smart_production(
     co: &CoBonuses,
     occupied: &HashSet<(i32, i32)>,
     game_data: &GameData,
+    weather: &Weather,
 ) {
     let empty_bases: Vec<_> = tiles.iter()
         .filter(|(_, t)| {
@@ -1617,7 +1653,9 @@ fn smart_production(
     }
 
     // Analyze needs
-    let our_scouts = analysis.ai_units.iter().filter(|u| u.unit_type == UnitType::Scout).count();
+    let owned_types: Vec<_> = analysis.ai_units.iter().flat_map(|u|
+        std::iter::once(u.unit_type).chain(u.unit.cargo.iter().map(|c| c.unit_type))).collect();
+    let our_scouts = owned_types.iter().filter(|&&u| u == UnitType::Scout).count();
     let _our_combat = analysis.ai_units.iter().filter(|u| u.unit_type != UnitType::Scout).count();
     let enemy_tanks = analysis.enemy_units.iter().filter(|u| u.unit_type == UnitType::Ironclad).count();
     // Siege engines (not foot archers) are what fast raiders are for
@@ -1744,7 +1782,7 @@ fn smart_production(
     }
 
     // Pushing for the HQ needs units that can capture it
-    let capturers = analysis.ai_units.iter().filter(|u| game_data.unit_stats(u.unit_type).can_capture).count();
+    let capturers = owned_types.iter().filter(|&&u| game_data.unit_stats(u).can_capture).count();
     if config.push_hq > 0.3 && capturers < 3 {
         build_list.push((UnitType::Scout, 92.0));
         build_list.push((UnitType::Shocktrooper, 88.0));
@@ -1753,15 +1791,18 @@ fn smart_production(
     // A mixed army: each unit of a type we already field makes another less
     // wanted (a single favourite used to take over the whole production)
     for (unit_type, priority) in build_list.iter_mut() {
-        let owned = analysis.ai_units.iter().filter(|u| u.unit_type == *unit_type).count();
+        let owned = owned_types.iter().filter(|&&u| u == *unit_type).count();
         *priority -= owned as f32 * 9.0;
     }
     build_list.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
 
     let mut built = HashMap::new();
+    let mut transport_routes = transport::Routes::new(analysis, map, co, weather, game_data);
     for (x, y, terrain) in empty_bases {
         let building = if terrain == Terrain::Storehouse && co.mods.build_on_cities { Terrain::Workshop } else { terrain };
-        let picks = production_candidates(building, &build_list, analysis, co, &built, game_data);
+        let mut priorities = build_list.clone();
+        priorities.extend(transport_routes.recruitment(building, (x, y), &built));
+        let picks = production_candidates(building, &priorities, analysis, co, &built, game_data);
         for unit_type in picks {
             let cost = game_data.production_cost(unit_type, co.cost());
             if funds.spend(faction, cost) {
@@ -1780,11 +1821,15 @@ fn production_candidates(terrain: Terrain, priorities: &[(UnitType, f32)], analy
     co: &CoBonuses, built: &HashMap<UnitType, usize>, data: &GameData) -> Vec<UnitType> {
     let mut choices: Vec<_> = data.buildable_units(terrain).into_iter().filter_map(|kind| {
         let stats = data.unit_stats(kind);
-        if stats.attack == 0 { return None; }
+        if stats.attack == 0 {
+            return priorities.iter().find(|(u, s)| *u == kind && *s > 0.0 && stats.capacity > 0)
+                .map(|(_, score)| (kind, *score));
+        }
         let candidate = Unit::new(kind, data);
         let mut score = priorities.iter().filter(|(u, _)| *u == kind).map(|(_, s)| *s)
             .reduce(f32::max).unwrap_or(35.0);
-        let owned = analysis.ai_units.iter().filter(|u| u.unit_type == kind).count();
+        let owned = analysis.ai_units.iter().map(|u| usize::from(u.unit_type == kind)
+            + u.unit.cargo.iter().filter(|c| c.unit_type == kind).count()).sum::<usize>();
         if !priorities.iter().any(|(u, _)| *u == kind) { score -= owned as f32 * 9.0; }
         score -= built.get(&kind).copied().unwrap_or(0) as f32 * 18.0;
         score += (co.attack(kind, Terrain::Grass, data) - 1.0) * 35.0;
@@ -1854,13 +1899,10 @@ fn ai_turn_system(
     map: Res<GameMap>,
     mut units: Query<(Entity, &mut GridPosition, &Transform, &FactionMember, &mut Unit)>,
     tiles: Query<(Entity, &Tile)>,
-    mut attack_events: MessageWriter<AttackEvent>,
-    mut capture_events: MessageWriter<CaptureEvent>,
+    mut events: AiEvents,
     game_result: Res<GameResult>,
     mut commanders: ResMut<Commanders>,
-    mut power_events: MessageWriter<PowerActivatedEvent>,
     mut sprite_param: SpriteAssetsParam,
-    mut end_turn: MessageWriter<EndTurnRequest>,
     animations_query: Query<(), With<UnitAnimation>>,
 ) {
     if game_result.game_over {
@@ -1932,7 +1974,11 @@ fn ai_turn_system(
             // Use a CO power before moving, as a player would
             if let Some(level) = ai_power_choice(&commanders, &units, ai_faction, game_data) {
                 if let Some(effects) = commanders.activate_power(ai_faction, level, game_data) {
-                    power_events.write(PowerActivatedEvent { faction: ai_faction, level, effects });
+                    events.powers.write(PowerActivatedEvent { faction: ai_faction, level, effects });
+                    // Reinforcements and extra moves change the board. Their
+                    // deferred effects must land before we plan any orders.
+                    ai_res.ai_state.action_delay.reset();
+                    return;
                 }
             }
 
@@ -1963,7 +2009,7 @@ fn ai_turn_system(
                 return;
             }
 
-            let planned = &ai_res.turn_plan.actions[ai_res.turn_plan.current_index];
+            let planned = ai_res.turn_plan.actions[ai_res.turn_plan.current_index].clone();
             let completed = execute_action(
                 &mut commands,
                 planned.action.clone(),
@@ -1974,8 +2020,9 @@ fn ai_turn_system(
                 &commanders.get_bonuses(ai_faction, &ai_res.game_data),
                 &ai_res.weather,
                 &vision,
-                &mut attack_events,
-                &mut capture_events,
+                &mut events.attacks,
+                &mut events.captures,
+                &mut ai_res.turn_plan.pending_transport,
             );
 
             if !completed {
@@ -1993,7 +2040,10 @@ fn ai_turn_system(
         AiTurnPhase::WaitingForAnimation => {
             // Wait until all unit animations have completed
             if animations_query.is_empty() {
-                ai_res.ai_state.phase = AiTurnPhase::ExecutingActions;
+                ai_res.ai_state.phase = if let Some((entity, action)) = ai_res.turn_plan.pending_transport.take() {
+                    transport::finish(entity, action, &mut commands, &units, &map, game_data, &mut events);
+                    AiTurnPhase::Planning
+                } else { AiTurnPhase::ExecutingActions };
                 ai_res.ai_state.action_delay.reset();
             }
         }
@@ -2017,6 +2067,7 @@ fn ai_turn_system(
                 &co_bonuses,
                 &all_units.iter().map(|(_, p, _, _)| (p.x, p.y)).collect(),
                 game_data,
+                &ai_res.weather,
             );
 
             ai_res.ai_state.phase = AiTurnPhase::EndingTurn;
@@ -2026,7 +2077,7 @@ fn ai_turn_system(
         AiTurnPhase::EndingTurn => {
             // Turn handover happens in pass_turn, which runs right after this system
             ai_res.ai_state.phase = AiTurnPhase::Waiting;
-            end_turn.write(EndTurnRequest);
+            events.end_turn.write(EndTurnRequest);
             info!("AI ended its turn on day {}", turn_state.turn_number);
         }
     }
@@ -2075,6 +2126,7 @@ fn execute_action(
     vision: &super::FogOfWar,
     attack_events: &mut MessageWriter<AttackEvent>,
     capture_events: &mut MessageWriter<CaptureEvent>,
+    pending_transport: &mut Option<(Entity, AiAction)>,
 ) -> bool {
     let Ok((_, start, transform, faction, unit)) = units.get(entity) else { return true };
     if unit.exhausted { return true; }
@@ -2082,21 +2134,27 @@ fn execute_action(
     let faction = faction.faction;
     let unit = unit.clone();
     let height = transform.translation.y;
-    let to = match action {
+    let to = match &action {
         AiAction::Attack { move_to, target } => {
-            let Ok((_, pos, _, member, defender)) = units.get(target) else { return false };
+            let Ok((_, pos, _, member, defender)) = units.get(*target) else { return false };
             if !vision.is_visible(pos.x, pos.y) || !super::can_attack(&unit, &GridPosition::new(move_to.0, move_to.1),
                 &FactionMember { faction }, defender, pos, member, co.range(unit.unit_type, game_data), game_data) {
                 return false;
             }
-            move_to
+            *move_to
         }
-        AiAction::Capture { move_to, .. } | AiAction::Move { move_to } => move_to,
+        AiAction::Board { move_to, transport } => {
+            let Ok((_, p, _, f, carrier)) = units.get(*transport) else { return false };
+            if f.faction != faction || (p.x, p.y) != *move_to || !unit.cargo.is_empty()
+                || !carrier.can_carry(unit.unit_type, game_data) { return false; }
+            *move_to
+        }
+        AiAction::Capture { move_to, .. } | AiAction::Move { move_to } | AiAction::Unload { move_to, .. } => *move_to,
         AiAction::Wait => (start.x, start.y),
     };
     let occupied: HashMap<_, _> = units.iter().filter(|(e, ..)| *e != entity)
         .map(|(_, p, _, f, _)| ((p.x, p.y), f.faction)).collect();
-    if occupied.get(&to).is_some_and(|&f| f == faction || vision.is_visible(to.0, to.1)) {
+    if !matches!(action, AiAction::Board { .. }) && occupied.get(&to).is_some_and(|&f| f == faction || vision.is_visible(to.0, to.1)) {
         return false;
     }
     let known_blockers = occupied.iter()
@@ -2120,8 +2178,12 @@ fn execute_action(
             IVec2::new(start.x, start.y), goal, height, map)));
     }
     if let Ok((_, mut pos, _, _, mut unit)) = units.get_mut(entity) {
-        pos.x = goal.x;
-        pos.y = goal.y;
+        // Keep the passenger's tile reserved while it walks aboard. The load
+        // resolves after travel, so logical units never share a board tile.
+        if trapped || !matches!(action, AiAction::Board { .. }) {
+            pos.x = goal.x;
+            pos.y = goal.y;
+        }
         unit.stamina -= cost;
         unit.moved = true;
         unit.exhausted = true;
@@ -2130,6 +2192,10 @@ fn execute_action(
         if dive > 0 { unit.submerged = unit.stamina > dive * 4; }
     }
     if !trapped {
+        if matches!(action, AiAction::Board { .. } | AiAction::Unload { .. }) {
+            *pending_transport = Some((entity, action));
+            return true;
+        }
         match action {
             AiAction::Attack { target, .. } => { attack_events.write(AttackEvent { attacker: entity, defender: target }); }
             AiAction::Capture { tile, .. } => { capture_events.write(CaptureEvent { unit: entity, tile }); }

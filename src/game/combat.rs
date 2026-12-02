@@ -22,7 +22,9 @@ impl Plugin for CombatPlugin {
             .add_message::<LoadEvent>()
             .add_message::<UnloadEvent>()
             .add_systems(Update, (process_attacks, super::tick_battle_scene, apply_combat_outcome).chain().in_set(CombatSet))
-            .add_systems(Update, (process_captures, process_joins, process_resupply, process_load, process_unload))
+            .add_systems(Update, (process_captures, process_joins, process_resupply))
+            .add_systems(Update, (process_load, process_unload).chain().after(super::ai::AiSet)
+                .after(super::commander::CommanderEffects).before(super::pass_turn))
             .add_systems(Update, abandon_interrupted_captures);
     }
 }
@@ -665,10 +667,11 @@ fn process_unload(
     mut materials: ResMut<Assets<StandardMaterial>>,
     game_data: Res<GameData>,
 ) {
+    let mut unloaded_positions = std::collections::HashSet::new();
     for event in events.read() {
         let (ux, uy) = event.position;
         let occupied = units.iter().any(|(_, pos, _)| pos.x == ux && pos.y == uy);
-        let Ok((mut transport_unit, _, transport_faction)) = units.get_mut(event.transport) else {
+        let Ok((mut transport_unit, transport_pos, transport_faction)) = units.get_mut(event.transport) else {
             warn!("Failed to get transport unit!");
             continue;
         };
@@ -677,11 +680,13 @@ fn process_unload(
             continue;
         };
         let passable = map.get(ux, uy).is_some_and(|t| game_data.is_passable(t, game_data.unit_class(cargo.unit_type)));
-        if !passable || occupied {
+        if !passable || occupied || unloaded_positions.contains(&(ux, uy))
+            || (transport_pos.x - ux).abs() + (transport_pos.y - uy).abs() != 1 {
             warn!("Cannot unload onto ({}, {})!", ux, uy);
             continue;
         }
         transport_unit.cargo.remove(event.cargo_index);
+        unloaded_positions.insert((ux, uy));
         transport_unit.attacked = true;
         let faction = transport_faction.faction;
 

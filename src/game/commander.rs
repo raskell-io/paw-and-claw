@@ -9,14 +9,16 @@ use super::{
 
 pub struct CommanderPlugin;
 
+#[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
+pub(super) struct CommanderEffects;
+
 impl Plugin for CommanderPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<Commanders>()
             .add_message::<PowerActivatedEvent>()
-            .add_systems(Update, (
-                clear_power_at_turn_end,
-                apply_power_effects,
-            ));
+            .add_systems(Update, clear_power_at_turn_end)
+            .add_systems(Update, apply_power_effects.in_set(CommanderEffects)
+                .after(super::ai::AiSet).before(super::CombatSet).before(super::pass_turn));
     }
 }
 

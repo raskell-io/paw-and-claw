@@ -39,8 +39,9 @@
   another twenty, completing hits for all eleven ground combat types.
   Hawk Riders, Sky Knights, Bombardiers and Skyferries add twenty aerial hits.
   Caravans, Supply Carts, Rafts, Galleys, Divers and Flagships add thirty more,
-  completing all 105 hit reactions. Preserve their impact timing. Next is AI
-  transport boarding and island landings, followed by longer Skirmish playtests.
+  completing all 105 hit reactions. Preserve their impact timing. AI transport
+  pickup, delivery, return trips and island capture planning are implemented.
+  Next are longer human Skirmish playtests and iPhone camera/menu checks.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.
@@ -108,7 +109,7 @@
   specialist recruitment, even default opening, side swapping and exact-tie draws
 - [x] Terrain-aware AI routes around rivers/headlands, reachable objectives and dock resupply;
   full catalog and extended 60-day land/naval flow checks
-- [ ] AI transport boarding, amphibious landings and island capture planning
+- [x] AI transport boarding, amphibious landings and island capture planning
 - [ ] Balance pass on all units
 - [ ] Balance pass on all commanders
 - [x] Additional maps
