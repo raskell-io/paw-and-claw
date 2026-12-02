@@ -789,3 +789,38 @@ remain the next balance review. No arbitrary unit or commander stat changes were
 - Evidence: `.sprite-work/phone-camera-cargo-20261202/`. These are native phone-size
   checks, not physical iPhone Safari results. Next: human playtests on larger naval
   maps, the remaining Toil Ferry stalemate and broader touch-menu review. Campaign later.
+
+## Capture traffic and transport supply decisions (2026-12-02)
+
+- Two fresh Toil Crossing traces reached day 60, with idle non-capturers repeatedly
+  standing on properties needed by nearby infantry. Ordinary movement now avoids
+  those capture tiles; attacking a defender still receives its normal score.
+- Low-supply movement now prioritizes a reachable friendly supply route instead of
+  balancing it against the enemy HQ's pull. A low-fuel carrier already at a useful
+  landing may unload before returning, while its passengers remain exhausted for
+  the landing turn. It cannot start another pickup while low on fuel.
+- Transport recruitment previously counted every compatible troop as demand, including
+  troops already beside their objective. It now counts only troops whose journey
+  benefits from a ride from that factory, then checks existing/bought capacity.
+- Validation: 157 regular tests pass. New cases cover four escort types clearing
+  cities/workshops/HQs, a ferry returning to a friendly roost under HQ pressure, and
+  all three carrier types completing a low-fuel landing. The recruitment fixture now
+  includes troops already on the destination island who need no ride.
+- All 48 catalog games pass the existing per-update occupancy, HP and turn-progress
+  checks. The 16-game long audit records 692 boarding orders and 509 landing orders:
+  thirteen finish through HQ capture/elimination, while clear Sole Haven, clear
+  Stormy Point and foggy Toil Crossing reach the day limit. Clear Toil Crossing ends
+  by HQ capture on day 54. This run is not evidence that all stalemates are solved,
+  nor a win-rate comparison: combat luck and equal-score order choices are unseeded.
+  The slowest update was 55.1 ms during concurrent audits, not an iPhone timing.
+- Three completed native runs at 750×320 and 393×750 capture seven screenshots.
+  Raft and Skyferry passengers land with their exact HP/stamina/ammo preserved; the
+  carrier stays at its landing tile. A caravan clears a neutral workshop and infantry
+  completes its capture through normal turns. All 1,027 sprites load without failures.
+  An earlier capture fixture correctly ended by HQ capture and was isolated for the
+  workshop check. Physical iPhone Safari remains the user's playtest.
+- Evidence: `.sprite-work/skirmish-flow-20261202/`. Reproduce the detailed audit with
+  `PAW_AUDIT_MAP=ToilFerry PAW_AUDIT_DIR=.sprite-work/toil-audit cargo test skirmish_long_match_audit -- --ignored --nocapture`.
+  Omit `PAW_AUDIT_MAP` for all eight maps in both fog modes. Optional evidence includes
+  turn-start board snapshots, executed-order traces and final boards. Next: larger
+  naval human playtests and broader touch-menu review; Campaign remains later.

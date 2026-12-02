@@ -7,6 +7,65 @@ mod long_matches;
 mod transport;
 
 #[test]
+fn escorts_leave_uncaptured_properties_for_nearby_infantry() {
+    let data = GameData::load_defaults();
+    for kind in [UnitType::Carrier, UnitType::Archer, UnitType::Ironclad, UnitType::Ferrier] {
+        for terrain in [Terrain::Storehouse, Terrain::Workshop, Terrain::Base] {
+            let mut map = GameMap { width: 8, height: 3, tiles: vec![vec![Terrain::Grass; 8]; 3], ..default() };
+            map.tiles[1][4] = terrain;
+            let tiles = [(Entity::from_raw_u32(20).unwrap(), Tile { position: IVec2::new(4, 1), terrain,
+                owner: Some(Faction::Northern), capture_progress: 0, capturing_faction: None })];
+            let mut units = vec![sample(kind, Faction::Western, 4, 1, &data, 1),
+                sample(UnitType::Scout, Faction::Western, 2, 1, &data, 2)];
+            let mut captured = false;
+            for _ in 0..3 {
+                let analysis = analyze_game_state(&units, &tiles, Faction::Western,
+                    &BattleConfig::new(Faction::Western, Faction::Northern), &data, &Commanders::default(), &FogOfWar::default());
+                let influence = build_influence_maps(&analysis, &map, &tiles, &data, Faction::Western);
+                let orders = plan_turn_advanced(&analysis, &influence, &[StrategicGoal::Expand { priority: 80.0 }], &[],
+                    &map, &AiConfig { push_hq: 1.0, ..default() }, &data, Faction::Western, &CoBonuses::none(), &Weather::default());
+                for order in orders {
+                    match order.action {
+                        AiAction::Move { move_to } => units.iter_mut().find(|u| u.0 == order.unit).unwrap().1 = GridPosition::new(move_to.0, move_to.1),
+                        AiAction::Capture { move_to: (4, 1), .. } => captured = true,
+                        _ => {}
+                    }
+                }
+                if captured { break; }
+            }
+            assert!(captured, "{kind:?} blocked infantry from {terrain:?}");
+        }
+    }
+}
+
+#[test]
+fn low_fuel_ferries_return_to_a_friendly_roost_despite_hq_pressure() {
+    let data = GameData::load_defaults();
+    let mut map = GameMap { width: 14, height: 3, tiles: vec![vec![Terrain::Grass; 14]; 3], ..default() };
+    let tiles: Vec<_> = [(0, Terrain::Roost, Faction::Western), (12, Terrain::Roost, Faction::Northern),
+        (13, Terrain::Base, Faction::Northern)].into_iter().enumerate().map(|(i, (x, terrain, faction))| {
+        map.tiles[1][x] = terrain;
+        (Entity::from_raw_u32(20 + i as u32).unwrap(), Tile { position: IVec2::new(x as i32, 1), terrain,
+            owner: Some(faction), capture_progress: 0, capturing_faction: None })
+    }).collect();
+    let mut units = vec![sample(UnitType::Ferrier, Faction::Western, 12, 1, &data, 1)];
+    units[0].3.stamina = 20;
+    for _ in 0..3 {
+        let analysis = analyze_game_state(&units, &tiles, Faction::Western,
+            &BattleConfig::new(Faction::Western, Faction::Northern), &data, &Commanders::default(), &FogOfWar::default());
+        let influence = build_influence_maps(&analysis, &map, &tiles, &data, Faction::Western);
+        let orders = plan_turn_advanced(&analysis, &influence, &[StrategicGoal::Attack { priority: 100.0 }], &[],
+            &map, &AiConfig { push_hq: 1.0, strategy: AiStrategy::Blitz, ..default() }, &data,
+            Faction::Western, &CoBonuses::none(), &Weather::default());
+        let AiAction::Move { move_to } = orders[0].action else { panic!("ferry did not refuel: {:?}", orders[0]); };
+        assert!(move_to.0 < units[0].1.x, "fuel takes priority over the HQ push");
+        units[0].1 = GridPosition::new(move_to.0, move_to.1);
+        if move_to == (0, 1) { return; }
+    }
+    panic!("ferry never reached its friendly roost");
+}
+
+#[test]
 fn a_hidden_blocker_stops_the_computer_without_overlap_or_free_travel() {
     for friend in [false, true] {
         let data = GameData::load_defaults();

@@ -1308,6 +1308,26 @@ fn score_move_action(
         .count();
     score += UtilityCurves::support_utility(nearby_allies);
 
+    let stats = game_data.unit_stats(unit.unit_type);
+    // An escort or idle carrier must leave capture tiles for infantry.
+    // Attacks are scored separately, so clearing a defender is still allowed.
+    if !stats.can_capture && analysis.capturable_tiles.iter()
+        .any(|t| (t.pos.x, t.pos.y) == move_to) {
+        score -= 80.0;
+    }
+
+    // A supply trip is a different objective, not a small bonus competing
+    // with the pull toward the enemy HQ. Otherwise low-fuel ferries camp at
+    // an enemy roost instead of returning to a roost that can refuel them.
+    let low_stamina = unit.unit.stamina <= stats.max_stamina / 3;
+    let low_ammo = stats.max_ammo > 0 && unit.unit.ammo <= stats.max_ammo / 3;
+    if (low_stamina || low_ammo) && routes.can_resupply_from(from) {
+        let urgency = if low_stamina && low_ammo { 2.0 } else { 1.0 };
+        score += routes.supply_progress(from, move_to) * 12.0 * urgency;
+        if routes.at_supply(move_to) { score += 50.0 * urgency; }
+        return score;
+    }
+
     // Reward progress along legal terrain routes. Using progress rather than
     // absolute distance keeps far-away objectives worth travelling toward.
     match config.strategy {
@@ -1407,18 +1427,6 @@ fn score_move_action(
         if adjacent_enemy {
             score -= 30.0;
         }
-    }
-
-    // === RESUPPLY SEEKING ===
-    // If low on stamina or ammo, seek friendly supply buildings
-    let stats = game_data.unit_stats(unit.unit.unit_type);
-    let low_stamina = unit.unit.stamina <= stats.max_stamina / 3;
-    let low_ammo = stats.max_ammo > 0 && unit.unit.ammo <= stats.max_ammo / 3;
-
-    if low_stamina || low_ammo {
-        let urgency = if low_stamina && low_ammo { 2.0 } else { 1.0 };
-        score += routes.supply_progress(from, move_to) * 8.0 * urgency;
-        if routes.at_supply(move_to) { score += 50.0 * urgency; }
     }
 
     score

@@ -108,11 +108,18 @@ fn eligible(carrier: &UnitInfo, passenger: &UnitInfo, routes: &Routes, require_r
 
 fn pickup(carrier: &UnitInfo, routes: &mut Routes, assigned: &HashSet<Entity>,
     reserved: &HashSet<Pos>, require_ready: bool, current_only: bool) -> Option<Pickup> {
+    pickups(carrier, routes, assigned, reserved, require_ready, current_only).into_iter()
+        .reduce(|best, pick| if pick.score > best.score { pick } else { best })
+}
+
+fn pickups(carrier: &UnitInfo, routes: &mut Routes, assigned: &HashSet<Entity>,
+    reserved: &HashSet<Pos>, require_ready: bool, current_only: bool) -> Vec<Pickup> {
     let carrier_cost = routes.from(carrier);
     let carrier_step = routes.step(carrier.unit_type);
-    let mut best: Option<Pickup> = None;
+    let mut candidates = Vec::new();
     for passenger in &routes.analysis.ai_units {
         if assigned.contains(&passenger.entity) || !eligible(carrier, passenger, routes, require_ready) { continue; }
+        let mut best: Option<Pickup> = None;
         let passenger_cost = routes.from(passenger);
         let passenger_budget = effective_movement(routes.co.total_movement(passenger.unit_type, routes.weather, routes.data), passenger.unit.stamina);
         let occupied = &routes.analysis.unit_positions;
@@ -137,8 +144,9 @@ fn pickup(carrier: &UnitInfo, routes: &mut Routes, assigned: &HashSet<Entity>,
                 best = Some(Pickup { passenger: passenger.entity, meeting, score });
             }
         }}
+        if let Some(pick) = best { candidates.push(pick); }
     }
-    best
+    candidates
 }
 
 /// Transport orders precede ordinary combat orders. A rendezvous reserves both
@@ -153,12 +161,13 @@ pub(super) fn plan(analysis: &GameAnalysis, influence: &InfluenceMaps, map: &Gam
     carriers.sort_by_key(|u| (u.unit.cargo.is_empty(), u.entity));
     for carrier in carriers {
         if assigned.contains(&carrier.entity) { continue; }
-        // Preserve the ordinary supply planner when a carrier needs fuel.
-        if carrier.unit.stamina <= data.unit_stats(carrier.unit_type).max_stamina / 3 { continue; }
+        // A carrier already at a useful landing can release its passengers
+        // before returning for fuel. It must not start another pickup trip.
+        let low_fuel = carrier.unit.stamina <= data.unit_stats(carrier.unit_type).max_stamina / 3;
         // Fill a spare berth only when the passenger can board here now.
         // An exhausted carrier can still accept a passenger, just as for a human.
         let current_only = !ready(carrier) || !carrier.unit.cargo.is_empty();
-        if let Some(pick) = pickup(carrier, &mut routes, &assigned, &reserved, true, current_only) {
+        if let Some(pick) = (!low_fuel).then(|| pickup(carrier, &mut routes, &assigned, &reserved, true, current_only)).flatten() {
             let passenger = analysis.ai_units.iter().find(|u| u.entity == pick.passenger).unwrap();
             let carrier_moves = routes.moves(carrier);
             let distance = DistanceField::new([pick.meeting], map, data.unit_class(carrier.unit_type), co.mods.flat_terrain_cost, data);
@@ -197,7 +206,7 @@ pub(super) fn plan(analysis: &GameAnalysis, influence: &InfluenceMaps, map: &Gam
             continue;
         }
         if !ready(carrier) || carrier.unit.cargo.is_empty() { continue; }
-        let moves = routes.moves(carrier);
+        let moves = if low_fuel { vec![position(carrier)] } else { routes.moves(carrier) };
         // Pick a useful delivery for any passenger, then unload everyone who
         // also benefits from this stop. Remaining cargo stays aboard.
         let mut best: Option<(f32, Pos)> = None;
@@ -217,7 +226,7 @@ pub(super) fn plan(analysis: &GameAnalysis, influence: &InfluenceMaps, map: &Gam
             let passenger = cargo_info(carrier, cargo, data);
             let delivery = routes.delivery(carrier, &passenger);
             let Some(&(cost, _)) = delivery.landings.get(&stop) else { continue; };
-            if delivery.ride.distance(stop) != Some(cost) { continue; }
+            if !low_fuel && delivery.ride.distance(stop) != Some(cost) { continue; }
             if let Some((_, drop)) = adjacent(stop).into_iter()
                 .filter(|p| !analysis.unit_positions.contains_key(p) && !reserved.contains(p))
                 .filter_map(|p| delivery.walk.distance(p).map(|d| (d, p))).min() {
@@ -225,6 +234,7 @@ pub(super) fn plan(analysis: &GameAnalysis, influence: &InfluenceMaps, map: &Gam
                 drops.push((index, drop));
             }
         }
+        if low_fuel && drops.is_empty() { continue; } // Ordinary movement seeks supplies.
         let action = if drops.is_empty() { AiAction::Move { move_to: stop } }
             else { AiAction::Unload { move_to: stop, drops } };
         actions.push(order(carrier.entity, action));
@@ -290,15 +300,19 @@ impl Routes<'_> {
             let carrier = UnitInfo { entity: Entity::PLACEHOLDER, pos: GridPosition::new(pos.0, pos.1),
                 unit: Unit::new(kind, data), unit_type: kind, hp_percent: 1.0, value: stats.cost,
                 is_indirect: false, co: co.clone() };
-            let available = analysis.ai_units.iter().filter(|u| eligible(&carrier, u, self, false)).count();
+            // Only troops whose journey actually benefits from this factory's
+            // carrier create demand. Nearby walkers and unreachable islands
+            // used to inflate demand long after enough berths existed.
+            let demand = pickups(&carrier, self, &HashSet::new(), &HashSet::new(), false, false);
+            let available = demand.len();
+            if available == 0 { continue; }
             let capacity: usize = analysis.ai_units.iter().filter(|u| u.unit_type == kind)
                 .filter(|u| !u.unit.cargo.is_empty() || pickup(u, self, &HashSet::new(), &HashSet::new(), false, false).is_some())
                 .map(|_| stats.capacity as usize).sum::<usize>()
                 + built.get(&kind).copied().unwrap_or(0) * stats.capacity as usize;
             if available <= capacity { continue; }
-            if let Some(pick) = pickup(&carrier, self, &HashSet::new(), &HashSet::new(), false, false) {
-                result.push((kind, if pick.score >= 600 { 125.0 } else { 80.0 }));
-            }
+            let best_score = demand.iter().map(|pick| pick.score).max().unwrap();
+            result.push((kind, if best_score >= 600 { 125.0 } else { 80.0 }));
         }
         result
     }

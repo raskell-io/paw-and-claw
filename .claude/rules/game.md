@@ -99,19 +99,25 @@ Rules follow Advance Wars 2 / Dual Strike; check there before inventing a rule.
   routes use only known targets; ordinary movement still enforces blockers and fog traps.
   `game/ai/tests.rs` contains a real-system match fixture and the opt-in catalog sweep;
   `game/ai/tests/long_matches.rs` adds 60-day land/naval checks with equal commanders
+- Non-capturers avoid parking on uncaptured properties so infantry can take them;
+  attacks still get their normal scoring. When stamina/ammunition is low and a friendly
+  supply route exists, movement follows that route instead of competing HQ/attack goals.
+  Low-fuel carriers may unload useful passengers at their current stop before refueling
 - AI transports compare walking with pickup, travel and an exhausted landing turn.
   Reserve both units for a rendezvous, board only after walking finishes, and
   replan after cargo changes. Land on distinct adjacent passable tiles; never
   nest loaded transports. Use only the army's visible board for route planning,
   and actual occupancy for final trap/landing checks. Recruit carriers only
-  for useful routes with unmet demand; count embarked troops in recruitment.
+  for useful routes with unmet demand; count only passengers who benefit from a ride
+  from that factory, not everyone the carrier could hold. Count embarked troops in recruitment.
   Cache passenger, carrier and delivery distances within each planning/production
   pass. CO power effects resolve before planning resumes, including reinforcements.
 - Turns end only through `EndTurnRequest` (handled by `turn::pass_turn`): from the map menu
   or the AI. The map menu (`ui/map_menu.rs`, Esc / right click / Start, or confirm on a tile
   with nothing to do) follows AW: Units, Intel, Commanders, powers, Options, End turn. Each turn opens with
   a "Day N" banner (`TurnBanner`), the battle's first with the map/CO intro; while it plays
-  the board is modal and the AI waits, and the cursor jumps to the army's HQ
+  the board is modal and the AI waits. Human turns move the cursor to that army's HQ;
+  AI camera following respects viewer fog and manual input
 
 ## Rendering
 - 3D perspective camera looking down at board, over a bright daytime sky (`ClearColor`)

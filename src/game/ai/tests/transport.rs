@@ -78,6 +78,10 @@ fn production_requires_a_useful_route_and_unserved_passengers() {
     assert!(demand(&units, Terrain::Dock, (0, 0)).is_empty(), "a landlocked dock cannot reach the island");
     units.push(sample(UnitType::Barge, Faction::Western, 4, 1, &data, 2));
     assert!(demand(&units, Terrain::Dock, (4, 2)).is_empty(), "use the existing berths first");
+    units.push(sample(UnitType::Scout, Faction::Western, 11, 1, &data, 3));
+    units.push(sample(UnitType::Scout, Faction::Western, 12, 3, &data, 4));
+    assert!(demand(&units, Terrain::Dock, (4, 2)).is_empty(),
+        "troops already a short walk from their objective must not inflate transport demand");
 }
 
 fn landing_app(kind: UnitType, cargo: usize) -> (App, Entity) {
@@ -124,6 +128,27 @@ fn step(app: &mut App) {
     for (pos, unit) in app.world_mut().query::<(&GridPosition, &Unit)>().iter(app.world()) {
         assert!(occupied.insert((pos.x, pos.y)), "units overlap at {pos:?}");
         assert!(unit.cargo.len() <= app.world().resource::<GameData>().unit_stats(unit.unit_type).capacity as usize);
+    }
+}
+
+#[test]
+fn low_fuel_carriers_finish_a_useful_landing_before_returning_for_supplies() {
+    for kind in [UnitType::Carrier, UnitType::Barge, UnitType::Ferrier] {
+        let (mut app, carrier) = landing_app(kind, 1);
+        let x = if kind == UnitType::Carrier { 24 } else { 9 };
+        *app.world_mut().get_mut::<GridPosition>(carrier).unwrap() = GridPosition::new(x, 1);
+        app.world_mut().get_mut::<Unit>(carrier).unwrap().stamina = 10;
+        for _ in 0..100 {
+            step(&mut app);
+            if app.world().get::<Unit>(carrier).is_some_and(|u| u.cargo.is_empty()) { break; }
+        }
+        assert!(app.world().get::<Unit>(carrier).unwrap().cargo.is_empty(), "{kind:?} kept its passengers aboard");
+        let (unit, pos) = app.world_mut().query::<(&Unit, &GridPosition)>().iter(app.world())
+            .find(|(u, _)| u.unit_type == UnitType::Scout).unwrap();
+        assert_eq!(unit.hp, 70);
+        assert!(unit.exhausted, "passengers still lose their landing turn");
+        assert!(pos.x >= x, "land toward the objective");
+        assert_eq!(*app.world().get::<GridPosition>(carrier).unwrap(), GridPosition::new(x, 1), "unload before leaving for supplies");
     }
 }
 

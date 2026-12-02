@@ -133,6 +133,7 @@ impl MovementRoutes {
     pub(super) fn defense_progress(&self, from: (i32, i32), to: (i32, i32)) -> f32 { self.properties.progress(from, to) }
     pub(super) fn supply_progress(&self, from: (i32, i32), to: (i32, i32)) -> f32 { self.supply.progress(from, to) }
     pub(super) fn at_supply(&self, pos: (i32, i32)) -> bool { self.supply.distance(pos) == Some(0) }
+    pub(super) fn can_resupply_from(&self, pos: (i32, i32)) -> bool { self.supply.distance(pos).is_some() }
     pub(super) fn near_home(&self, pos: (i32, i32)) -> bool { self.home.distance(pos).is_some_and(|d| d < 4) }
 }
 
