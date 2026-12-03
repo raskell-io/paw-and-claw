@@ -35,6 +35,7 @@ native viewport and touch-message checks; physical iPhone Safari remains the use
 
 ## Portrait and touch follow-up — 2026-12-03
 
+- The opening title uses the compact menu lettering size on phones.
 - Browser and installed-app manifests allow portrait; cards reserve their frame and
   screen gutter before choosing a width. Narrow Intel pages stack army summaries.
   Setup tabs shorten to Armies / CO / Map when the full labels cannot fit.

@@ -596,7 +596,8 @@ fn title(ctx: &egui::Context, painter: &egui::Painter, screen: egui::Rect, t: f3
     theme::forest_frame(painter, screen.translate(shake), ctx.input(|i| i.time) as f32);
     let pos = egui::pos2(screen.center().x, screen.top() + screen.height() * 0.2) + shake;
     let slam = ease_back(t / 0.18);
-    let size = 84.0 * (2.2 - 1.2 * slam).max(0.6);
+    let base_size = if theme::compact(ctx) { 64.0 } else { 84.0 };
+    let size = base_size * (2.2 - 1.2 * slam).max(0.6);
     shadowed(painter, pos, "Paw & Claw", size, theme::title_family(), theme::PARCHMENT);
     let sub = ((t - 0.4) / 0.4).clamp(0.0, 1.0);
     text(painter, pos + egui::vec2(0.0, 58.0), "Tactics of the Woodland Realms", 22.0, theme::display_family(),
