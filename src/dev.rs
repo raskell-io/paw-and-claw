@@ -18,6 +18,7 @@
 //! - `click X Y`  - left-click at logical window coordinates (reaches egui and cursor-based picking)
 //! - `window W H` - resize the native window (orientation checks)
 //! - `move X Y`   - move the cursor without clicking (hover)
+//! - `tap tile|unit X Y` - tap a projected tile or the visible unit sprite
 //! - `touch down|move|up X Y` - a finger on the screen (tap = down then up)
 //! - `boot STAGE SECS` - jump the opening sequence (disclaimer|studio|intro|title|menu)
 //! - `shot NAME`  - save `NAME.png` into `PAW_SHOT_DIR` (default `screenshots/`)
@@ -100,6 +101,7 @@ enum Step {
     Boot(crate::states::BootStage, f32),
     /// A finger: `touch down|move|up X Y`
     Touch(bevy::input::touch::TouchPhase, f32, f32),
+    TapTile(bool, i32, i32),
     /// Resize the native viewport, including phone orientation checks.
     Window(u32, u32),
     Quit,
@@ -134,6 +136,7 @@ struct DevScript {
 enum Release {
     Key(KeyCode),
     Mouse,
+    Touch(Vec2),
 }
 
 fn parse(script: &str) -> VecDeque<Step> {
@@ -152,6 +155,7 @@ fn parse(script: &str) -> VecDeque<Step> {
                 "key" => Step::Key(key_code(parts[1])),
                 "hold" => Step::Hold(key_code(parts[1]), num(2) as u32),
                 "click" => Step::Click(num(1), num(2)),
+                "tap" => Step::TapTile(parts[1] == "unit", num(2) as i32, num(3) as i32),
                 "move" => Step::Move(num(1), num(2)),
                 "boot" => {
                     use crate::states::BootStage;
@@ -251,6 +255,10 @@ fn run_script(
             Release::Key(key_code) => {
                 keys.write(key_message(key_code, ButtonState::Released, window));
             }
+            Release::Touch(position) => {
+                touches.write(bevy::input::touch::TouchInput { phase: bevy::input::touch::TouchPhase::Ended,
+                    position, window, id: 1, force: None });
+            }
             Release::Mouse => {
                 buttons.write(MouseButtonInput { button: MouseButton::Left, state: ButtonState::Released, window });
             }
@@ -317,6 +325,23 @@ fn run_script(
         Step::Touch(phase, x, y) => {
             touches.write(bevy::input::touch::TouchInput { phase, position: Vec2::new(x, y), window, force: None, id: 1 });
         }
+        Step::TapTile(sprite, x, y) => {
+            commands.queue(move |world: &mut World| {
+                let map = world.resource::<crate::game::GameMap>();
+                let tile = Vec3::new((x as f32 + 0.5 - map.width as f32 / 2.0) * crate::game::TILE_SIZE,
+                    4.0, (y as f32 + 0.5 - map.height as f32 / 2.0) * crate::game::TILE_SIZE);
+                let point = if sprite {
+                    world.query::<(&crate::game::GridPosition, &Transform)>().iter(world)
+                        .find(|(p, _)| (p.x, p.y) == (x, y)).expect("tap unit exists").1.translation
+                } else { tile };
+                let (camera, transform) = world.query_filtered::<(&Camera, &GlobalTransform), With<Camera3d>>()
+                    .single(world).expect("board camera");
+                let position = camera.world_to_viewport(transform, point).expect("tap in viewport");
+                world.write_message(bevy::input::touch::TouchInput { phase: bevy::input::touch::TouchPhase::Started,
+                    position, window, id: 1, force: None });
+                world.resource_mut::<DevScript>().release = Some(Release::Touch(position));
+            });
+        }
         Step::Window(width, height) => { window_state.resolution.set(width as f32, height as f32); }
         Step::Move(x, y) => {
             window_state.set_cursor_position(Some(Vec2::new(x, y)));
@@ -332,6 +357,9 @@ fn run_script(
             let path = script.out_dir.join(format!("{name}.png"));
             let metadata = script.out_dir.join(format!("{name}.json"));
             commands.queue(move |world: &mut World| {
+                let units: Vec<_> = world.query::<(Entity, &crate::game::GridPosition, &crate::game::Unit)>().iter(world)
+                    .map(|(e, p, u)| serde_json::json!({"entity":e.to_bits(),"pos":[p.x,p.y],"hp":u.hp,
+                        "stamina":u.stamina,"moved":u.moved,"exhausted":u.exhausted})).collect();
                 let zoom = world.resource::<crate::game::CameraZoom>();
                 let angle = world.resource::<crate::game::CameraAngle>();
                 let cursor = world.resource::<crate::game::GridCursor>();
@@ -339,7 +367,11 @@ fn run_script(
                     "viewport": [zoom.viewport.x, zoom.viewport.y],
                     "look_at": [angle.look_at.x, angle.look_at.y], "cursor": [cursor.x, cursor.y],
                     "day": world.resource::<crate::game::TurnState>().turn_number,
-                    "faction": world.resource::<crate::game::TurnState>().current_faction });
+                    "faction": world.resource::<crate::game::TurnState>().current_faction,
+                    "phase":format!("{:?}",world.resource::<crate::game::TurnState>().phase), "units":units,
+                    "selected":world.resource::<crate::game::MovementHighlights>().selected_unit.map(|e|e.to_bits()),
+                    "touch_preview":world.resource::<crate::game::MovementPath>().touch_order.map(|(_,p,a)|serde_json::json!({"tile":[p.x,p.y],"attack":a})),
+                    "path":world.resource::<crate::game::MovementPath>().path.iter().map(|p|[p.x,p.y]).collect::<Vec<_>>() });
                 std::fs::write(metadata, serde_json::to_string_pretty(&data).unwrap()).expect("write screenshot metadata");
             });
             info!("Dev script: screenshot -> {}", path.display());

@@ -1,5 +1,5 @@
 use bevy::prelude::*;
-use rand::Rng;
+use rand::{Rng, SeedableRng};
 
 use super::{GridPosition, Unit, FactionMember, Terrain, Tile, GameMap, Commanders, CoBonuses, Weather, UnitType, CargoUnit, spawn_unit_with_state, SpriteAssets, GameData, UnitClass};
 
@@ -9,13 +9,27 @@ mod reveal_tests;
 
 pub struct CombatPlugin;
 
+/// Independent luck stream per battle world; live games start from fresh entropy.
+/// Audits can replay the same rolls without changing the damage rules.
+#[derive(Resource)]
+pub(crate) struct CombatLuck(pub rand::rngs::StdRng);
+
+impl Default for CombatLuck {
+    fn default() -> Self { Self(rand::rngs::StdRng::from_entropy()) }
+}
+
+impl CombatLuck {
+    #[cfg(test)]
+    pub(crate) fn seeded(seed: u64) -> Self { Self(rand::rngs::StdRng::seed_from_u64(seed)) }
+}
+
 /// Resolve, animate, then publish combat before saving or checking victory.
 #[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CombatSet;
 
 impl Plugin for CombatPlugin {
     fn build(&self, app: &mut App) {
-        app.add_message::<AttackEvent>()
+        app.init_resource::<CombatLuck>().add_message::<AttackEvent>()
             .add_message::<CaptureEvent>()
             .add_message::<JoinEvent>()
             .add_message::<ResupplyEvent>()
@@ -136,6 +150,7 @@ fn damage_before_luck(
 
 /// Calculate damage dealt by an attack, including the luck roll: up to the
 /// attacker CO's good luck added, up to its bad luck taken away
+#[cfg(test)]
 pub fn calculate_damage(
     attacker: &Unit,
     attacker_terrain: Terrain,
@@ -146,12 +161,26 @@ pub fn calculate_damage(
     weather: &Weather,
     game_data: &GameData,
 ) -> i32 {
+    damage_with_rng(attacker, attacker_terrain, defender, defender_terrain, attacker_co, defender_co,
+        weather, game_data, &mut rand::thread_rng())
+}
+
+fn damage_with_rng(
+    attacker: &Unit,
+    attacker_terrain: Terrain,
+    defender: &Unit,
+    defender_terrain: Terrain,
+    attacker_co: &CoBonuses,
+    defender_co: &CoBonuses,
+    weather: &Weather,
+    game_data: &GameData,
+    rng: &mut impl Rng,
+) -> i32 {
     let Some((base_final, luck_scale)) = damage_before_luck(attacker, attacker_terrain, defender, defender_terrain,
         attacker_co, defender_co, weather, game_data)
     else {
         return 0;
     };
-    let mut rng = rand::thread_rng();
     let good = rng.gen_range(0..=attacker_co.luck()) as f32;
     let bad = rng.gen_range(0..=attacker_co.bad_luck()) as f32;
 
@@ -235,6 +264,7 @@ fn process_attacks(
     game_data: Res<GameData>,
     battle_config: Res<super::BattleConfig>,
     mut scene: ResMut<super::BattleScene>,
+    mut luck: ResMut<CombatLuck>,
 ) {
     scene.attacks.extend(events.read().copied());
     // Keep requests, not precomputed outcomes: a later attack must use the
@@ -286,18 +316,18 @@ fn process_attacks(
         let counter_first = defender_co.mods.counter_first && can_counter(&defender_unit, &attacker_unit);
         if counter_first {
             strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
-                &mut rewards, &weather, &game_data);
+                &mut rewards, &weather, &game_data, &mut luck.0);
             report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged: defender_ranged });
         }
         if attacker_unit.hp > 0 {
             strike(&mut attacker_unit, attacker_side, &mut defender_unit, defender_side, 1.0,
-                &mut rewards, &weather, &game_data);
+                &mut rewards, &weather, &game_data, &mut luck.0);
             report.strikes.push(super::Strike { by_attacker: true, target_hp_after: defender_unit.hp.max(0), ranged: attacker_ranged });
             attacker_unit.attacked = true;
             // A surviving direct unit may retaliate against an adjacent attack.
             if !counter_first && can_counter(&defender_unit, &attacker_unit) {
                 strike(&mut defender_unit, defender_side, &mut attacker_unit, attacker_side, defender_co.counter(),
-                    &mut rewards, &weather, &game_data);
+                    &mut rewards, &weather, &game_data, &mut luck.0);
                 report.strikes.push(super::Strike { by_attacker: false, target_hp_after: attacker_unit.hp.max(0), ranged: defender_ranged });
             }
         }
@@ -368,10 +398,11 @@ fn strike(
     rewards: &mut Vec<CombatReward>,
     weather: &Weather,
     game_data: &GameData,
+    rng: &mut impl Rng,
 ) {
     let uses_ammo = game_data.weapon_vs(shooter.unit_type, shooter.ammo, target.unit_type, target.submerged)
         .is_some_and(|(_, uses_ammo)| uses_ammo);
-    let damage = (calculate_damage(shooter, shooter_terrain, target, target_terrain, shooter_co, target_co, weather, game_data) as f32
+    let damage = (damage_with_rng(shooter, shooter_terrain, target, target_terrain, shooter_co, target_co, weather, game_data, rng) as f32
         * multiplier).floor() as i32;
     if uses_ammo {
         shooter.ammo = shooter.ammo.saturating_sub(1);

@@ -32,3 +32,16 @@ insufficient funds, field menus/options, saves, touch drawers and victory/rematc
 
 Local scripts and images are in `.sprite-work/ui-handheld-20261122/` (ignored). These are
 native viewport and touch-message checks; physical iPhone Safari remains the user's playtest.
+
+## Portrait and touch follow-up — 2026-12-03
+
+- Browser and installed-app manifests allow portrait; cards reserve their frame and
+  screen gutter before choosing a width. Narrow Intel pages stack army summaries.
+  Setup tabs shorten to Armies / CO / Map when the full labels cannot fit.
+- Recruitment previews before Recruit. Powers explain their effect before Activate.
+  Bottom actions remain outside long lists; short field drawers scroll within the screen.
+- Board touch orders use preview then a second tap, with a small instruction above the
+  controls. Undo returns position and stamina; the action menu owns all undo inputs.
+  Ready powers have a direct field tab, and ending a turn warns about troops and powers.
+- Native review includes 320×568 portrait as well as 393×750, 750×320 and 667×240.
+  Detailed checks and reproducible naval scenarios are in `skirmish-review.md`.

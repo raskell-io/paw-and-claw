@@ -290,7 +290,9 @@ pub fn draw_battle_setup(
             if single_column {
                 ui.horizontal(|ui| {
                     let width = (header.width() - 16.0) / 3.0;
-                    for (tab, label) in [(Column::Armies, "1  Armies"), (Column::Commander, "2  Commander"), (Column::Map, "3  Battlefield")] {
+                    let labels = if width < 160.0 { ["1  Armies", "2  CO", "3  Map"] }
+                        else { ["1  Armies", "2  Commander", "3  Battlefield"] };
+                    for (tab, label) in [Column::Armies, Column::Commander, Column::Map].into_iter().zip(labels) {
                         if theme::tab(ui, width, label, *column == tab).clicked() {
                             *column = tab;
                             *scroll_next = true;
@@ -456,7 +458,9 @@ pub fn draw_battle_setup(
                             if theme::primary_button(ui, label, sprites_ready && map_ok, true).clicked() {
                                 start = true;
                             }
-                            ui.add(egui::Label::new(theme::body(format!("{count} armies · {}", maps[map_index].1.name), 18.0)).truncate());
+                            if ui.available_width() > 160.0 {
+                                ui.add(egui::Label::new(theme::body(format!("{count} armies · {}", maps[map_index].1.name), 18.0)).truncate());
+                            }
                         });
                     });
                 });

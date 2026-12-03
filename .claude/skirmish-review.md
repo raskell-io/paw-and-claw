@@ -824,3 +824,56 @@ remain the next balance review. No arbitrary unit or commander stat changes were
   Omit `PAW_AUDIT_MAP` for all eight maps in both fog modes. Optional evidence includes
   turn-start board snapshots, executed-order traces and final boards. Next: larger
   naval human playtests and broader touch-menu review; Campaign remains later.
+
+## Portrait phones, deliberate orders and replayable naval checks — 2026-12-03
+
+- Browser play no longer puts a rotation overlay over portrait screens. The install
+  manifest accepts any orientation; the existing safe-area and dynamic-height canvas
+  sizing remains. Cards clamp their content width to the viewport. Intel stacks army
+  summaries on narrow screens, and setup shortens its tabs before their labels overlap.
+- Recruitment selects a unit before the separate Recruit action. Taller screens show
+  its description; roster scrolling leaves Recruit and Close visible. Save, power,
+  results and action menus retain reachable bottom controls. Short field drawers scroll.
+- Touching a legal move tile or a visible attackable enemy previews the order. Tapping
+  that same tile again commits; changing unit/action/tile re-arms it. Camera drags clear
+  the armed order. After moving, named attack rows identify targets by tile coordinates.
+  Enemy sprite hit areas only include already legal, visible targets.
+- Undo stays outside the action list's scroll area. Escape, controller Back and right-click
+  use that same undo path, restoring position, movement flags and stamina. Board and menu
+  shortcuts no longer race to exhaust or erase the pending unit. Selection cancellation
+  has one owner. A direct mouse target attack also correctly exhausts its attacker.
+- Ready powers have a field button and a description/Activate screen. Turn controls warn
+  about unused troops and ready powers, with Keep playing as the default keyboard choice.
+- Combat uses an independently seeded random stream per world. Live play seeds from
+  entropy; audit fixtures can specify `PAW_AUDIT_SEED`. AI equal-score movement choices and
+  analysis lists use stable spatial ordering. Damage bounds, commander stats and delayed
+  board-result publication are unchanged.
+
+Verification: 158 regular tests pass. All 48 catalog cases (24 maps, fog off/on) finish
+and include combat, with bounded HP and no overlaps: 15 eliminations, ten HQ captures,
+23 day limits. These varied-commander outcomes are flow checks, not balance estimates.
+Native checks cover 320×568, 393×750, 750×320 and 667×240; 65 captures include title/setup,
+recruitment, saves, commanders/powers, intel, drawers, end-turn warnings, results and
+rotation. Real touch events verify preview before movement/attack, exact stamina restoration
+on undo, and board HP remaining unchanged during combat. Recruiting spends the expected
+funds and exhausts the recruit. Deliberate Super activation heals and persists the power.
+All 1,027 sprites load without failure. Physical iPhone Safari remains a device playtest.
+
+Six long naval scenarios (Dusty vs Dusty, two seeds per case) were each run twice.
+Every pair produced byte-identical executed-order traces, final boards and summaries:
+
+| Map / fog | Seed 20261203 | Seed 20261204 |
+| --- | --- | --- |
+| Sole Haven / clear | 60-day limit | Northern HQ capture, day 34 |
+| Stormy Point / clear | Northern HQ capture, day 39 | Northern elimination, day 43 |
+| Toil Crossing / fog | 60-day limit | 60-day limit |
+
+The day-limit cases still fight on day 60. Toil's two runs record 207/248 boardings and
+142/180 landings; late snapshots also show crowded armies and repeated stationary orders.
+This makes its late-game strategy/congestion a reproducible next investigation. Neither
+these six scenarios nor the catalog sweep establish win rates or map balance.
+
+Evidence and runners: `.sprite-work/phone-experience-20261203/` (ignored). Reproduce one
+naval case with `PAW_AUDIT_MAP=ToilFerry PAW_AUDIT_FOG=true PAW_AUDIT_SEED=20261203 PAW_AUDIT_DIR=.sprite-work/toil-seeded cargo test skirmish_long_match_audit -- --ignored --nocapture`.
+Use separate evidence directories for replays; compare `orders`, `final` and `summary`
+JSON files. Invalid map/fog/seed filters fail explicitly. Campaign expansion stays deferred.

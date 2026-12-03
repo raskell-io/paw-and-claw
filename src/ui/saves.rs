@@ -139,7 +139,7 @@ pub fn draw_save_menu(
         .order(egui::Order::Tooltip)
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
-                ui.set_width(470.0);
+                ui.set_width(theme::menu_width(ctx, 470.0));
                 let (icon, title) = match mode {
                     SaveMode::Save => (Icon::Book, "Save game"),
                     SaveMode::Load => (Icon::OpenBook, "Load game"),
@@ -182,8 +182,7 @@ pub fn draw_save_menu(
                 });
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
-                    if theme::compact(ctx) { ui.label(theme::body("Choose a slot", 16.0)); }
-                    else { theme::key_hint(ui, "↑↓", "Choose", false); }
+                    if !theme::compact(ctx) { theme::key_hint(ui, "↑↓", "Choose", false); }
                     if theme::key_hint_button(ui, "Enter", if mode == SaveMode::Save { "Save" } else { "Load" }, false) {
                         hint = Some("Enter");
                     }

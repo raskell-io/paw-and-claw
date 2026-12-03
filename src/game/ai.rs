@@ -769,6 +769,8 @@ fn predict_enemy_actions(
         // Check if enemy has ammo (if they need it)
         let can_attack = stats.attack > 0;
 
+        let mut moves: Vec<_> = moves.into_iter().collect();
+        moves.sort_unstable_by_key(|&(x, y)| (y, x));
         for (mx, my) in &moves {
             let mut score = 0.0;
 
@@ -981,6 +983,11 @@ fn analyze_game_state(
         }
     }
 
+    ai_units.sort_by_key(|u| (u.pos.y, u.pos.x));
+    enemy_units.sort_by_key(|u| (u.pos.y, u.pos.x));
+    for properties in [&mut capturable_tiles, &mut our_properties, &mut enemy_properties] {
+        properties.sort_by_key(|t| (t.pos.y, t.pos.x));
+    }
     GameAnalysis {
         ai_units,
         enemy_units,
@@ -1519,6 +1526,8 @@ fn plan_turn_advanced(
         let factory = |x: i32, y: i32| !needs_supplies && analysis.our_properties.iter()
             .any(|t| (t.pos.x, t.pos.y) == (x, y) && !game_data.terrain(t.terrain).builds.is_empty());
 
+        let mut moves: Vec<_> = moves.into_iter().collect();
+        moves.sort_unstable_by_key(|&(x, y)| (y, x));
         for (mx, my) in &moves {
             if analysis.unit_positions.contains_key(&(*mx, *my))
                 && (*mx, *my) != (ai_unit.pos.x, ai_unit.pos.y) {

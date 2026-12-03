@@ -62,6 +62,7 @@ fn touch_gestures(
     mut angle: ResMut<CameraAngle>,
     mut cursor: ResMut<super::GridCursor>,
     mut zoom: ResMut<CameraZoom>,
+    mut path: ResMut<super::MovementPath>,
     ui_scale: Query<&bevy_egui::EguiContextSettings>,
 ) {
     pointer.tapped = false;
@@ -101,6 +102,7 @@ fn touch_gestures(
                     continue;
                 }
                 if gesture.pinching && gesture.fingers.len() >= 2 {
+                    path.touch_order = None;
                     angle.pause_follow(now);
                     cursor.follow = false;
                     // Fingers apart zoom in, together zoom out
@@ -114,6 +116,7 @@ fn touch_gestures(
                         gesture.panning = true;
                     }
                     if gesture.panning {
+                        path.touch_order = None;
                         angle.pause_follow(now);
                         cursor.follow = false;
                         // Drag the board along under the finger

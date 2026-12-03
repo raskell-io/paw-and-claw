@@ -124,6 +124,11 @@ pub fn compact(ctx: &egui::Context) -> bool {
         || ctx.content_rect().width() < screen_pixels(ctx, 700.0)
 }
 
+/// Content width inside a card, leaving its frame and a small screen gutter.
+pub fn menu_width(ctx: &egui::Context, preferred: f32) -> f32 {
+    preferred.min((ctx.content_rect().width() - 28.0 - screen_pixels(ctx, 16.0)).max(1.0))
+}
+
 pub fn target_height(ctx: &egui::Context, preferred: f32) -> f32 {
     if compact(ctx) { preferred.max(screen_pixels(ctx, 44.0)) } else { preferred }
 }

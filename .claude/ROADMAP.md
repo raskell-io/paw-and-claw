@@ -1,6 +1,6 @@
 # Paw & Claw - Development Roadmap
 
-## Current State (2026-12-01)
+## Current State (2026-12-03)
 
 ### Core Gameplay ✅
 - Turn-based tactics combat
@@ -43,9 +43,11 @@
   pickup, delivery, return trips and island capture planning are implemented.
   Phone camera framing, rotation, visible AI following and passenger inspection are
   implemented, as are capture-tile clearance, stronger supply routing and transport
-  demand based on useful rides. Next are longer human Skirmish playtests, remaining
-  long naval matches (three day limits in the latest 16-game audit), and physical
-  iPhone camera/menu checks.
+  demand based on useful rides. Portrait browser play, responsive menus, touch order
+  previews, undo and ready-power/turn controls are implemented. Six seeded naval
+  scenarios replay exactly; foggy Toil Crossing still reaches the 60-day limit with
+  late-game congestion. Next: its strategy review, longer human Skirmish playtests,
+  and physical iPhone Safari/home-screen checks in both orientations.
 - Check the larger imported skirmish maps in normal play, including naval and
   air routes and phone camera navigation. Layout validation alone does not
   establish balance under Paw & Claw's rules.

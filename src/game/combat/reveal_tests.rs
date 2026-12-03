@@ -19,7 +19,7 @@ fn battle(mode: BattleAnimation, hp: (i32, i32)) -> (App, Entity, Entity) {
         .add_message::<EndTurnRequest>()
         .add_message::<TurnStartEvent>()
         .init_resource::<Time>()
-        .init_resource::<BattleScene>()
+        .init_resource::<BattleScene>().init_resource::<CombatLuck>()
         .init_resource::<Commanders>()
         .init_resource::<FactionFunds>()
         .init_resource::<Weather>()

@@ -540,7 +540,8 @@ fn trigger_battle_setup(mut setup_state: ResMut<BattleSetupState>, pending_load:
 fn handle_ingame_menu_input(
     keyboard: Res<ButtonInput<KeyCode>>,
     mouse: Res<ButtonInput<MouseButton>>,
-    mut pending_action: ResMut<PendingAction>,
+    pending_action: Res<PendingAction>,
+    mut path: ResMut<crate::game::MovementPath>,
     mut highlights: ResMut<MovementHighlights>,
     setup_state: Res<BattleSetupState>,
     game_result: Res<GameResult>,
@@ -554,23 +555,16 @@ fn handle_ingame_menu_input(
     // Don't handle menu during setup or victory screen, or while another menu
     // or a mission's dialogue is open (its own Esc closes it)
     if setup_state.needs_setup || game_result.game_over || production.active || map_menu.open || save_menu.blocks_input()
-        || dialogue.active() || dock.is_open() || end_turn.faction.is_some() {
+        || dialogue.active() || dock.is_open() || end_turn.faction.is_some() || pending_action.unit.is_some() {
         return;
     }
 
     // Esc, or a right click for mouse players
     if keyboard.just_pressed(KeyCode::Escape) || mouse.just_pressed(MouseButton::Right) {
-        // If there's an active action/selection, cancel it first
-        if pending_action.unit.is_some() || highlights.selected_unit.is_some() {
-            pending_action.unit = None;
-            pending_action.targets.clear();
-            pending_action.can_capture = false;
-            pending_action.capture_tile = None;
-            pending_action.can_join = false;
-            pending_action.join_target = None;
-            highlights.selected_unit = None;
-            highlights.tiles.clear();
-            highlights.attack_targets.clear();
+        // The action menu owns undo; this shortcut only clears a selection.
+        if highlights.selected_unit.is_some() {
+            *highlights = MovementHighlights::default();
+            path.clear();
         } else {
             // Otherwise open the map menu (it closes itself on Esc)
             map_menu.open = true;
@@ -589,7 +583,8 @@ fn draw_action_menu(
     mut events: ActionEvents,
     map: Res<GameMap>,
     ctx_res: ActionMenuContext,
-    keyboard: Res<ButtonInput<KeyCode>>,
+    menu_input: input::MenuInput,
+    mouse: Res<ButtonInput<MouseButton>>,
     mut menu_state: ResMut<ActionMenuState>,
     mut cursor: ResMut<GridCursor>,
     screen_positions: Res<hud::UnitScreenPositions>,
@@ -633,10 +628,10 @@ fn draw_action_menu(
     }
 
     // Handle keyboard navigation (skip if menu just opened this frame)
-    let nav_up = !skip_input && (keyboard.just_pressed(KeyCode::ArrowUp) || keyboard.just_pressed(KeyCode::KeyW));
-    let nav_down = !skip_input && (keyboard.just_pressed(KeyCode::ArrowDown) || keyboard.just_pressed(KeyCode::KeyS));
-    let nav_confirm = !skip_input && (keyboard.just_pressed(KeyCode::Enter) || keyboard.just_pressed(KeyCode::Space));
-    let nav_cancel = !skip_input && keyboard.just_pressed(KeyCode::Escape);
+    let nav_up = !skip_input && menu_input.up();
+    let nav_down = !skip_input && menu_input.down();
+    let nav_confirm = !skip_input && menu_input.confirm();
+    let nav_cancel = !skip_input && (menu_input.back() || mouse.just_pressed(MouseButton::Right));
 
     // Get CO bonuses for damage calculation
     let attacker_co = ctx_res.commanders.get_bonuses(turn_state.current_faction, game_data);
@@ -697,7 +692,7 @@ fn draw_action_menu(
     let mut unload_position: Option<(usize, (i32, i32))> = None;
     let mut wait_clicked = false;
     let mut dive_clicked: Option<bool> = None;
-    let mut cancel_clicked = false;
+    let mut cancel_clicked = nav_cancel;
 
     // Check if this is a Supplier unit that can resupply
     let is_supplier = attacker_unit.unit_type == UnitType::Supplier;
@@ -837,7 +832,7 @@ fn draw_action_menu(
     let anchor = screen_positions.0.get(&acting_entity).copied()
         .map(|p| egui::pos2(p.x + 44.0, p.y - 60.0))
         .unwrap_or(egui::pos2(screen.center().x + 60.0, screen.center().y - 120.0));
-    let menu_width = 300.0;
+    let menu_width = theme::menu_width(ctx, 272.0) + 28.0;
     let pos = egui::pos2(
         anchor.x.min(screen.right() - menu_width - 16.0).max(16.0),
         anchor.y.clamp(16.0, (screen.bottom() - 420.0).max(16.0)),
@@ -853,7 +848,7 @@ fn draw_action_menu(
                 ui.set_width(menu_width - 28.0);
                 theme::heading_icon(ui, Some(icons::Icon::Paw), game_data.unit_name(attacker_unit.unit_type));
                 ui.add_space(2.0);
-                egui::ScrollArea::vertical().max_height((screen.bottom() - pos.y - 90.0).max(0.0)).min_scrolled_height(0.0)
+                egui::ScrollArea::vertical().max_height((screen.bottom() - pos.y - 90.0 - if pending_action.original_position.is_some() { theme::target_height(ctx, 44.0) + 4.0 } else { 0.0 }).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                 let mut idx = 0usize;
                 use icons::Icon;
@@ -880,7 +875,9 @@ fn draw_action_menu(
                             None => "  · no counter".to_string(),
                         }
                     };
-                    let detail = format!("Deals {deal}{outcome}");
+                    let location = units.get(*entity).ok().and_then(|(_, _, p)| p)
+                        .map(|p| format!("({}, {}) · ", p.x + 1, p.y + 1)).unwrap_or_default();
+                    let detail = format!("{location}Deals {deal}{outcome}");
                     if row(ui, Icon::Sword, &format!("Attack {name}"), Some(&detail), theme::Tone::Normal) {
                         attack_target = Some(*entity);
                     }
@@ -928,10 +925,15 @@ fn draw_action_menu(
                 if !boarding && row(ui, Icon::Hourglass, "Wait", None, theme::Tone::Normal) {
                     wait_clicked = true;
                 }
-                if pending_action.original_position.is_some() && row(ui, Icon::Undo, "Undo move", None, theme::Tone::Normal) {
-                    cancel_clicked = true;
-                }
                 });
+                if pending_action.original_position.is_some() {
+                    ui.separator();
+                    let index = menu_state.actions.len() - 1;
+                    let response = theme::menu_item_icon(ui, Some(icons::Icon::Undo), "Undo move", None,
+                        selected == index, true, theme::Tone::Normal);
+                    if theme::pointer_selects(ui, &response) { hovered_index = Some(index); }
+                    cancel_clicked |= response.clicked();
+                }
             });
         });
     if let Some(i) = hovered_index {
@@ -1183,23 +1185,6 @@ fn draw_action_menu(
             cursor.x = orig_x;
             cursor.y = orig_y;
             info!("Cancelled move, returning to ({}, {})", orig_x, orig_y);
-        }
-        pending_action.unit = None;
-        pending_action.targets.clear();
-        pending_action.can_capture = false;
-        pending_action.capture_tile = None;
-        pending_action.can_join = false;
-        pending_action.join_target = None;
-        pending_action.original_position = None;
-        pending_action.original_stamina = None;
-        turn_state.phase = TurnPhase::Select;
-    }
-
-
-    // Handle cancel (ESC) - same as Wait
-    if nav_cancel {
-        if let Ok((mut unit, _, _)) = units.get_mut(acting_entity) {
-            unit.exhausted = true;
         }
         pending_action.unit = None;
         pending_action.targets.clear();

@@ -109,10 +109,13 @@ pub struct MovementPath {
     pub dragging: bool,
     /// Every passable terrain costs 1 (the mover's CO; AW Lash, Sturm)
     pub flat_cost: bool,
+    /// A touch previews an order; a second tap on the same tile commits it.
+    pub touch_order: Option<(Entity, IVec2, bool)>,
 }
 
 impl MovementPath {
     pub fn clear(&mut self) {
+        self.touch_order = None;
         self.path.clear();
         self.drawing = false;
         self.total_cost = 0;
@@ -120,10 +123,22 @@ impl MovementPath {
     }
 
     pub fn start(&mut self, start_pos: IVec2) {
+        self.touch_order = None;
         self.path.clear();
         self.path.push(start_pos);
         self.drawing = true;
         self.total_cost = 0;
+    }
+
+    pub fn confirm_touch(&mut self, unit: Entity, tile: IVec2, attack: bool) -> bool {
+        let order = (unit, tile, attack);
+        if self.touch_order == Some(order) {
+            self.touch_order = None;
+            true
+        } else {
+            self.touch_order = Some(order);
+            false
+        }
     }
 
     /// Try to extend the path to the given position
@@ -484,6 +499,7 @@ pub struct ProductionState {
 #[derive(Resource, Default)]
 pub struct MapMenu {
     pub open: bool,
+    pub preview_power: Option<super::PowerLevel>,
 }
 
 /// Resource to track movement range and attack target highlights
@@ -907,18 +923,6 @@ fn handle_keyboard_input(
 
     // If in Action phase, keyboard is handled by UI
     if turn_state.phase == TurnPhase::Action {
-        // ESC cancels action and deselects (unit waits)
-        if keyboard.just_pressed(KeyCode::Escape) {
-            if let Some(entity) = pending_action.unit {
-                if let Ok((_, _, _, _, mut unit)) = units.get_mut(entity) {
-                    unit.attacked = false; // Wait action
-                    unit.exhausted = true; // Mark turn complete
-                }
-            }
-            pending_action.unit = None;
-            pending_action.targets.clear();
-            turn_state.phase = TurnPhase::Select;
-        }
         return;
     }
 
@@ -1082,18 +1086,9 @@ fn handle_keyboard_input(
         }
     }
 
-    // ESC to deselect
-    if keyboard.just_pressed(KeyCode::Escape) {
-        highlights.selected_unit = None;
-        highlights.selected_unit_class = None;
-        highlights.tiles.clear();
-        highlights.tile_costs.clear();
-        highlights.attack_targets.clear();
-        input.movement_path.clear();
-        // The cursor stays up, as in Advance Wars: hiding it here used to hand
-        // the arrow keys to camera panning with no cursor on the board
-        return;
-    }
+    // Selection cancellation belongs to the UI shortcut handler. Sharing it
+    // between Update systems could reopen the menu on the same Escape press.
+    if keyboard.just_pressed(KeyCode::Escape) { return; }
 
     // Space or Enter to select/move/attack
     if keyboard.just_pressed(KeyCode::Space) || keyboard.just_pressed(KeyCode::Enter) {
@@ -1781,7 +1776,8 @@ fn handle_click_input(
 
     // In Action phase, clicks on targets are handled here
     if turn_state.phase == TurnPhase::Action {
-        if !(input.mouse_button.just_pressed(MouseButton::Left) || input.pointer.tapped) {
+        if input.pointer.tapped { return; }
+        if !input.mouse_button.just_pressed(MouseButton::Left) {
             return;
         }
 
@@ -1808,6 +1804,7 @@ fn handle_click_input(
 
                 if let Ok((_, _, _, _, mut unit)) = units.get_mut(acting_entity) {
                     unit.attacked = true;
+                    unit.exhausted = true;
                 }
 
                 pending_action.unit = None;
@@ -1842,9 +1839,11 @@ fn handle_click_input(
             && tiles.iter().any(|(_, tile)| tile.position == p && tile.owner == Some(turn_state.current_faction)
                 && builds_here(tile.terrain, &game_ctx.commanders.get_bonuses(turn_state.current_faction, &game_data), &game_data))
     });
-    let touch_tile = if input.pointer.tapped && highlights.selected_unit.is_none() && !ground_property {
+    let touch_tile = if input.pointer.tapped && !ground_property {
         input.pointer.position.and_then(|pointer| super::nearest_touch_unit(pointer, units.iter()
-            .filter(|(_, _, _, f, u)| f.faction == turn_state.current_faction && !u.exhausted)
+            .filter(|(e, _, _, f, u)| if highlights.selected_unit.is_some() {
+                highlights.attack_targets.contains(e)
+            } else { f.faction == turn_state.current_faction && !u.exhausted })
             .filter_map(|(_, p, transform, _, _)| {
                 let center = camera.world_to_viewport(camera_transform, transform.translation).ok()?;
                 let edge = camera.world_to_viewport(camera_transform,
@@ -1870,6 +1869,7 @@ fn handle_click_input(
             .map(|(e, _, _, _, _)| e);
 
         if let Some(target) = target_entity {
+            if input.pointer.tapped && !input.movement_path.confirm_touch(selected_entity, grid_pos, true) { return; }
             // Attack!
             attack_events.write(AttackEvent {
                 attacker: selected_entity,
@@ -1976,6 +1976,8 @@ fn handle_click_input(
                 info!("Switched selection to unit at ({}, {})", grid_x, grid_y);
                 return;
             }
+
+            if input.pointer.tapped && !input.movement_path.confirm_touch(selected_entity, grid_pos, false) { return; }
 
             // Check if target has a joinable unit (friendly same-type)
             let selected_unit_info = units.get(selected_entity).map(|(_, _, _, f, u)| (f.faction, u.unit_type, u.display_hp() >= 10));
@@ -2918,6 +2920,27 @@ mod tests {
             let step = (pair[1] - pair[0]).abs();
             assert_eq!(step.x + step.y, 1, "diagonal or jumping step {:?} -> {:?}", pair[0], pair[1]);
         }
+    }
+
+    #[test]
+    fn touch_orders_require_the_same_unit_tile_and_action_and_cancel_disarms() {
+        let mut world = World::new();
+        let one = world.spawn_empty().id();
+        let two = world.spawn_empty().id();
+        let mut path = MovementPath::default();
+        let tile = IVec2::new(3, 4);
+        assert!(!path.confirm_touch(one, tile, false));
+        assert!(!path.confirm_touch(one, tile + IVec2::X, false));
+        assert!(!path.confirm_touch(one, tile, false));
+        assert!(!path.confirm_touch(two, tile, false));
+        assert!(!path.confirm_touch(two, tile, true));
+        assert!(path.confirm_touch(two, tile, true));
+        assert!(path.touch_order.is_none());
+        assert!(!path.confirm_touch(one, tile, false));
+        path.clear();
+        assert!(!path.confirm_touch(one, tile, false));
+        path.start(IVec2::ZERO);
+        assert!(!path.confirm_touch(one, tile, false));
     }
 
     #[test]

@@ -106,8 +106,8 @@ pub fn draw_production_menu(
         .order(egui::Order::Tooltip)
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
-                ui.set_width(440.0);
-                let header = theme::banner(ui, Some(Icon::Banner), "Muster troops", theme::FRAME_BLUE);
+                ui.set_width(theme::menu_width(ctx, 440.0));
+                let header = theme::banner(ui, Some(Icon::Banner), "Recruit", theme::FRAME_BLUE);
                 ui.painter().text(egui::pos2(header.right() - 10.0, header.center().y), egui::Align2::RIGHT_CENTER,
                     format!("{} funds", format_funds(available)), egui::FontId::new(18.0, theme::bold_family()), theme::IVORY);
                 if let Some(missing) = *shortfall {
@@ -123,7 +123,9 @@ pub fn draw_production_menu(
                 let tick = (time.elapsed_secs() * 8.0) as u32;
                 // Long rosters scroll, keeping the highlighted row in view
                 let notices = usize::from(shortfall.is_some()) + usize::from(co_cost < 1.0);
-                let list_height = (ctx.content_rect().height() - 180.0 - notices as f32 * 28.0).clamp(0.0, 5.5 * 58.0);
+                let details_height = if ctx.content_rect().height() > theme::screen_pixels(ctx, 350.0) { 54.0 } else { 0.0 };
+                let list_height = (ctx.content_rect().height() - 112.0 - theme::target_height(ctx, 44.0)
+                    - details_height - notices as f32 * 28.0).clamp(0.0, 5.5 * theme::target_height(ctx, 58.0));
                 egui::ScrollArea::vertical().max_height(list_height).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| {
                     for (i, (unit_type, cost)) in roster.iter().enumerate() {
@@ -138,20 +140,24 @@ pub fn draw_production_menu(
                             *selected = i;
                         }
                         if response.clicked() {
-                            build = Some(i);
+                            *selected = i;
+                            *shortfall = None;
                         }
                     }
                 });
 
                 ui.add_space(6.0);
+                if details_height > 0.0 {
+                    ui.add_sized([ui.available_width(), details_height - 4.0], egui::Label::new(
+                        theme::body(&game_data.unit(roster[*selected].0).description, 16.0)).wrap());
+                }
                 ui.horizontal(|ui| {
+                    if theme::key_hint_button(ui, "Enter", "Recruit", false) { build = Some(*selected); }
                     if theme::compact(ui.ctx()) {
                         if theme::key_hint_button(ui, "Esc", "Close", false) { close = true; }
-                        ui.label(theme::body("Tap a unit to recruit", 17.0));
                         return;
                     }
                     theme::key_hint(ui, "↑↓", "Choose", false);
-                    theme::key_hint(ui, "Enter", "Build", false);
                     theme::key_hint(ui, "Esc", "Close", false);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui.button("Close").clicked() {

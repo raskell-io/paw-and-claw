@@ -28,6 +28,7 @@ enum Page {
     Units,
     Intel,
     Commanders,
+    Power(PowerLevel),
     Options,
 }
 
@@ -155,6 +156,11 @@ pub fn draw_map_menu(
         *nav = MenuNav::default();
         return;
     }
+    if let Some(level) = menu.preview_power.take() {
+        nav.page = Page::Power(level);
+        nav.selected = 0;
+        nav.shown = false;
+    }
     let accept_input = std::mem::replace(&mut nav.shown, true);
     let game_data = &*info.game_data;
     let player = info.player();
@@ -182,6 +188,7 @@ pub fn draw_map_menu(
         Page::Units => my_units.len(),
         Page::Options => OPTION_ITEMS.len(),
         Page::Intel | Page::Commanders => 0,
+        Page::Power(_) => 1,
     };
 
     let mut confirmed = None;
@@ -225,15 +232,14 @@ pub fn draw_map_menu(
                     Page::Main => 300.0,
                     Page::Units => 380.0,
                     Page::Intel => (200.0 + 130.0 * info.armies().len() as f32).max(460.0),
-                    Page::Commanders => 460.0,
+                    Page::Commanders | Page::Power(_) => 460.0,
                     Page::Options => 320.0,
                 };
-                ui.set_width(width);
+                ui.set_width(theme::menu_width(ctx, width));
                 let footer = if compact { theme::screen_pixels(ctx, 52.0) } else { 0.0 };
                 egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 64.0 - footer).max(0.0)).min_scrolled_height(0.0)
                     .auto_shrink([false, true]).show(ui, |ui| match nav.page {
                 Page::Main => {
-                    ui.set_width(300.0);
                     theme::heading_icon(ui, Some(Icon::Menu), &info.battle_config.day_label(info.turn_state.turn_number));
                     ui.label(theme::body(format!("{} · {}", info.battle_map.name,
                         info.weather.current.name()), 14.0).color(theme::INK_SOFT));
@@ -272,12 +278,11 @@ pub fn draw_map_menu(
                     hint = hint.or(hints(ui, &[("↑↓", "Choose"), ("Enter", "Select"), ("Esc", "Close")]));
                 }
                 Page::Units => {
-                    ui.set_width(380.0);
                     heading(ui, "Units", &format!("{} in the field", my_units.len()));
                     if my_units.is_empty() {
                         ui.label(theme::body("No units yet. Build some at a workshop.", 15.0).color(theme::INK_SOFT));
                     }
-                    egui::ScrollArea::vertical().max_height(380.0).show(ui, |ui| {
+                    {
                         for (i, (unit, (x, y))) in my_units.iter().enumerate() {
                             let mut detail = format!("{} HP", unit.display_hp());
                             if unit.exhausted {
@@ -301,11 +306,10 @@ pub fn draw_map_menu(
                                 confirmed = Some(i);
                             }
                         }
-                    });
+                    }
                     hint = hint.or(hints(ui, &[("↑↓", "Choose"), ("Enter", "Go to unit"), ("Esc", "Back")]));
                 }
                 Page::Intel => {
-                    ui.set_width((200.0 + 130.0 * info.armies().len() as f32).max(460.0));
                     heading(ui, "Intel", &format!("Day {} · {}", info.turn_state.turn_number,
                         info.weather.current.name()));
                     // A campaign mission says what it asks of the player
@@ -320,13 +324,21 @@ pub fn draw_map_menu(
                     hint = hint.or(hints(ui, &[("Esc", "Back")]));
                 }
                 Page::Commanders => {
-                    ui.set_width(460.0);
                     let army = info.armies().get(nav.selected).copied().unwrap_or(player);
                     commander_page(ui, &info, &actions.commanders, army);
                     hint = hint.or(hints(ui, &[("←→", "Other commander"), ("Esc", "Back")]));
                 }
+                Page::Power(level) => {
+                    let power = if level == PowerLevel::Super { Some(&co.super_power) } else { co.power.as_ref() };
+                    if let Some(power) = power {
+                        theme::heading_icon(ui, Some(Icon::Star), &power.name);
+                        ui.label(theme::bold(&co.name, 20.0));
+                        ui.label(theme::body(&power.description, 19.0));
+                        ui.add_space(8.0);
+                        ui.label(theme::body("Lasts until your next turn. The charge is spent when activated.", 16.0).color(theme::INK_SOFT));
+                    }
+                }
                 Page::Options => {
-                    ui.set_width(320.0);
                     heading(ui, "Options", "");
                     for (i, item) in OPTION_ITEMS.iter().enumerate() {
                         let (label, detail, tone) = match item {
@@ -365,9 +377,13 @@ pub fn draw_map_menu(
                     hint = hint.or(hints(ui, &[("↑↓", "Choose"), ("Enter", "Select"), ("Esc", "Back")]));
                 }
                 });
-                if compact {
+                if compact || matches!(nav.page, Page::Power(_)) {
                     ui.separator();
                     ui.horizontal(|ui| {
+                        if let Page::Power(level) = nav.page {
+                            if actions.commanders.can_activate(player, level, game_data)
+                                && theme::key_hint_button(ui, "Enter", "Activate", false) { confirmed = Some(0); }
+                        }
                         if nav.page == Page::Commanders
                             && theme::key_hint_button(ui, "←→", "Next commander", false) { hint = Some("←→"); }
                         let label = if nav.page == Page::Main { "Close" } else { "Back" };
@@ -393,6 +409,7 @@ pub fn draw_map_menu(
                 Page::Units => MainItem::Units,
                 Page::Intel => MainItem::Intel,
                 Page::Commanders => MainItem::Commanders,
+                Page::Power(level) => MainItem::Power(level),
                 _ => MainItem::Options,
             };
             nav.page = Page::Main;
@@ -411,15 +428,11 @@ pub fn draw_map_menu(
             MainItem::Intel => open_page(&mut nav, Page::Intel),
             MainItem::Commanders => open_page(&mut nav, Page::Commanders),
             MainItem::Options => open_page(&mut nav, Page::Options),
-            MainItem::Power(level) => {
-                if let Some(effects) = actions.commanders.activate_power(player, level, game_data) {
-                    actions.power_events.write(PowerActivatedEvent { faction: player, level, effects });
-                }
-                menu.open = false;
-            }
+            MainItem::Power(level) => open_page(&mut nav, Page::Power(level)),
             MainItem::EndTurn => {
                 let ready = my_units.iter().filter(|(u, _)| !u.exhausted).count();
-                if actions.end_confirmation.request(player, ready) {
+                if actions.end_confirmation.request(player, ready, [PowerLevel::Power, PowerLevel::Super].iter()
+                    .any(|&level| actions.commanders.can_activate(player, level, game_data))) {
                     actions.end_turn.write(EndTurnRequest);
                 }
                 menu.open = false;
@@ -454,6 +467,14 @@ pub fn draw_map_menu(
                 actions.next_state.set(GameState::Menu);
             }
         },
+        Page::Power(level) => {
+            if info.players_turn() {
+                if let Some(effects) = actions.commanders.activate_power(player, level, game_data) {
+                    actions.power_events.write(PowerActivatedEvent { faction: player, level, effects });
+                    menu.open = false;
+                }
+            }
+        }
         Page::Intel | Page::Commanders => {}
     }
 }
@@ -510,6 +531,18 @@ fn intel(ui: &mut egui::Ui, info: &MenuInfo, commanders: &Commanders) {
         (units.len(), value, owned.len(), income.max(0) as u32)
     };
     let columns: Vec<_> = armies.iter().map(|&a| (a, stats(a))).collect();
+    if ui.available_width() < 200.0 + 130.0 * armies.len() as f32 {
+        for (army, (units, value, properties, income)) in &columns {
+            theme::banner(ui, Some(Icon::Banner), game_data.faction_name(*army), theme::faction_color(game_data, *army));
+            ui.label(theme::bold(&game_data.commander(commanders.get_active(*army)).name, 18.0));
+            ui.label(theme::body(format!("{} funds · {} income / day", format_funds(info.funds.get(*army)), format_funds(*income)), 17.0));
+            ui.label(theme::body(format!("{units} units · {properties} properties · {} army value", format_funds(*value)), 17.0));
+            let full = commanders.power_cost(*army, PowerLevel::Super, game_data).unwrap_or(1).max(1);
+            ui.label(theme::body(format!("Power meter: {}%", (commanders.get_charge(*army) * 100 / full).min(100)), 17.0));
+            ui.add_space(8.0);
+        }
+        return;
+    }
     theme::well().show(ui, |ui| {
         ui.set_width(ui.available_width());
         egui::Grid::new("intel").num_columns(armies.len() + 1).spacing([28.0, 6.0]).show(ui, |ui| {

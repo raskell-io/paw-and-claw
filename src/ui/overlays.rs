@@ -168,7 +168,7 @@ pub fn draw_game_over(
         .order(egui::Order::Tooltip)
         .show(ctx, |ui| {
             theme::card().show(ui, |ui| {
-                ui.set_width(420.0);
+                ui.set_width(theme::menu_width(ctx, 420.0));
                 let buttons_height = options.len() as f32 * (theme::target_height(ctx, 38.0) + ui.spacing().item_spacing.y) + 12.0;
                 egui::ScrollArea::vertical().max_height((ctx.content_rect().height() - 64.0 - buttons_height).max(0.0))
                     .min_scrolled_height(0.0)

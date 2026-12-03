@@ -17,10 +17,10 @@ pub struct EndTurnConfirmation {
 }
 
 impl EndTurnConfirmation {
-    /// True means there are no unused units, so the turn may end immediately.
-    pub fn request(&mut self, faction: Faction, ready: usize) -> bool {
+    /// End immediately only when no units or ready powers would be left unused.
+    pub fn request(&mut self, faction: Faction, ready: usize, power_ready: bool) -> bool {
         *self = Self::default();
-        if ready == 0 { return true; }
+        if ready == 0 && !power_ready { return true; }
         self.faction = Some(faction);
         false
     }
@@ -78,6 +78,7 @@ pub struct Controls<'w, 's> {
     hand_over: Res<'w, HandOver>,
     scene: Res<'w, BattleScene>,
     dialogue: Res<'w, Dialogue>,
+    commanders: Res<'w, crate::game::Commanders>,
     saves: Res<'w, super::saves::SaveMenu>,
 }
 
@@ -109,6 +110,8 @@ pub fn draw_battle_controls(
         .filter(|(_, u, f, _)| f.faction == faction && !u.exhausted)
         .map(|(e, _, _, p)| (e, (p.x, p.y))).collect();
     ready.sort_by_key(|(_, (x, y))| (*y, *x));
+    let power = [crate::game::PowerLevel::Super, crate::game::PowerLevel::Power].into_iter()
+        .find(|&level| controls.commanders.can_activate(faction, level, &hud.game_data));
 
     if let Some(requested) = controls.confirmation.faction {
         *dock = BattleDock::default();
@@ -133,7 +136,8 @@ pub fn draw_battle_controls(
                     ui.set_width(theme::screen_pixels(ctx, 330.0).min(ctx.content_rect().width() - 64.0));
                     theme::heading(ui, "End your turn?");
                     let noun = if ready.len() == 1 { "unit can" } else { "units can" };
-                    ui.label(theme::body(format!("{} {noun} still act.", ready.len()), 20.0));
+                    if !ready.is_empty() { ui.label(theme::body(format!("{} {noun} still act.", ready.len()), 20.0)); }
+                    if power.is_some() { ui.label(theme::body("Your CO power is ready.", 20.0).color(theme::LEAF)); }
                     ui.add_space(12.0);
                     ui.horizontal(|ui| {
                         let width = (ui.available_width() - ui.spacing().item_spacing.x) / 2.0;
@@ -150,6 +154,19 @@ pub fn draw_battle_controls(
         return;
     }
     if modal.0 && !dock.is_open() { return; }
+    if let Some((unit, tile, attack)) = controls.path.touch_order {
+        if controls.highlights.selected_unit == Some(unit) && !dock.is_open() {
+            egui::Area::new(egui::Id::new("touch_order_hint"))
+                .anchor(egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -theme::screen_pixels(ctx, 72.0)))
+                .interactable(false)
+                .show(ctx, |ui| {
+                    theme::card().show(ui, |ui| {
+                        let verb = if attack { "attack" } else { "move" };
+                        ui.label(theme::bold(format!("Tap ({}, {}) again to {verb}", tile.x + 1, tile.y + 1), 18.0));
+                    });
+                });
+        }
+    }
 
     let margin = theme::screen_pixels(ctx, 12.0);
     let gap = theme::screen_pixels(ctx, 8.0);
@@ -173,11 +190,18 @@ pub fn draw_battle_controls(
                     controls.path.clear();
                     *dock = BattleDock::default();
                 }
+                if let Some(level) = power {
+                    if edge_tab(ui, Icon::Star, "Power", false, None).clicked() {
+                        controls.menu.open = true;
+                        controls.menu.preview_power = Some(level);
+                        *dock = BattleDock::default();
+                    }
+                }
                 if ready.is_empty() {
                     // The full action appears when it becomes the obvious next step.
                     if button_with_icon(ui, "End turn", theme::screen_pixels(ctx, 126.0), true, true, Some(Icon::Hourglass)).clicked() {
                         *dock = BattleDock::default();
-                        finish_turn(&mut controls);
+                        if controls.confirmation.request(faction, 0, power.is_some()) { finish_turn(&mut controls); }
                     }
                 } else if edge_tab(ui, Icon::Hourglass, "Turn", dock.page == Some(DockPage::Turn), Some(ready.len())).clicked() {
                     dock.toggle(DockPage::Turn, faction);
@@ -216,6 +240,8 @@ pub fn draw_battle_controls(
                         ui.label(theme::body(format!("{} {noun} can still act", ready.len()), 17.0).color(theme::INK_SOFT));
                     }
                     ui.add_space(4.0);
+                    let height = (ctx.content_rect().height() - theme::screen_pixels(ctx, 92.0) - ui.min_rect().height() - 16.0).max(0.0);
+                    egui::ScrollArea::vertical().max_height(height).min_scrolled_height(0.0).show(ui, |ui| {
                     for (i, &item) in actions.iter().enumerate() {
                         let (icon, label, detail, enabled) = match item {
                             DockAction::Menu => (Icon::Menu, "Battle menu", Some("Intel, powers, saves"), true),
@@ -227,7 +253,9 @@ pub fn draw_battle_controls(
                         let response = command_row(ui, icon, label, detail, dock.selected == i, enabled);
                         if theme::pointer_selects(ui, &response) { dock.selected = i; }
                         if response.clicked() { action = Some(item); }
+                        if dock.selected == i && (input.up() || input.down()) { response.scroll_to_me(Some(egui::Align::Center)); }
                     }
+                    });
                 });
         });
     // Outside taps dismiss only; never pass through to the board underneath.
@@ -255,7 +283,9 @@ pub fn draw_battle_controls(
             controls.select_unit.write(SelectUnitRequest(entity));
             *dock = BattleDock::default();
         }
-        Some(DockAction::EndTurn) if dock.take_turn(faction) => finish_turn(&mut controls),
+        Some(DockAction::EndTurn) if dock.take_turn(faction) => {
+            if controls.confirmation.request(faction, ready.len(), power.is_some()) { finish_turn(&mut controls); }
+        },
         _ => {}
     }
 }
@@ -365,13 +395,15 @@ mod tests {
     #[test]
     fn unused_units_require_confirmation_and_it_cannot_carry_into_another_turn() {
         let mut confirmation = EndTurnConfirmation::default();
-        assert!(!confirmation.request(Faction::Western, 3));
+        assert!(!confirmation.request(Faction::Western, 3, false));
         assert!(!confirmation.confirm(Faction::Nether));
         assert!(confirmation.faction.is_none());
-        assert!(!confirmation.request(Faction::Western, 1));
+        assert!(!confirmation.request(Faction::Western, 1, false));
         assert!(confirmation.confirm(Faction::Western));
         assert!(!confirmation.confirm(Faction::Western), "a double tap cannot end two turns");
-        assert!(confirmation.request(Faction::Western, 0));
+        assert!(confirmation.request(Faction::Western, 0, false));
+        assert!(!confirmation.request(Faction::Western, 0, true));
+        assert!(confirmation.confirm(Faction::Western));
         assert!(confirmation.faction.is_none());
     }
 }
