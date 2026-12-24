@@ -1,4 +1,8 @@
-# Paw & Claw
+<p align="center">
+  <a href="https://pawandclaw.raskell.io">
+    <img src=".github/assets/banner.png" alt="Paw & Claw, a tactics game: Woodland armies take turns at war." width="100%">
+  </a>
+</p>
 
 A turn-based tactics game featuring animal factions from different continents battling for territory. High-resolution pixel art aesthetic with deep tactical gameplay.
 
